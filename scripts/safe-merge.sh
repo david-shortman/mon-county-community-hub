@@ -58,8 +58,11 @@ fi
 # High-stakes PRs merge only after the second check. Run with the site's
 # packages installed (npm ci in site/), since the verdict reads the records.
 second_check() {
-  n=$(gh api --paginate "$REPO/issues/$PR/comments?per_page=100" --jq '[.[] | select(.body | startswith("## Second check"))] | length' 2>/dev/null | awk '{s+=$1} END {print s+0}')
-  [ "${n:-0}" -gt 0 ] || refuse "labeled high-stakes, and no \"## Second check\" comment is posted yet. A different session posts it (docs/playbook/second-check.md)."
+  # Only a check posted after the head commit counts, so an old check does not
+  # cover changes pushed after it.
+  since=$(gh api "$REPO/commits/$sha" --jq '.commit.committer.date' 2>/dev/null) || refuse "could not read the date of head commit ${sha:0:7}. Try again."
+  n=$(gh api --paginate "$REPO/issues/$PR/comments?per_page=100" --jq "[.[] | select((.body | startswith(\"## Second check\")) and .created_at > \"$since\")] | length" 2>/dev/null | awk '{s+=$1} END {print s+0}')
+  [ "${n:-0}" -gt 0 ] || refuse "labeled high-stakes, and no \"## Second check\" comment is posted after head commit ${sha:0:7}. A different session posts it (docs/playbook/second-check.md)."
   v=$(cd "$(dirname "$0")/../site" && node scripts/second-check.mjs verdict --pr "$PR" 2>&1) || refuse "labeled high-stakes, and the second check does not pass: $(tr '\n' ' ' <<<"$v")"
   checked_second=1
 }

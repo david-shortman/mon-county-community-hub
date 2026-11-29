@@ -24,7 +24,7 @@ A PR needs a second check when it adds or changes a record in `content/orgs/`, `
 
 One limit: every session posts on GitHub under the same account, so the verdict cannot tell who posted the table. Whoever starts the checker session says so on the PR ("second check by session ..."), and the author never posts the table.
 
-David's own check of shelter, crisis, food and benefits changes (#493) still applies on top: those PRs stay `for:david` either way.
+Since 2026-11-28 (#2100), most shelter, housing, food, money and benefits PRs are labeled `high-stakes` instead of `for:david`. They merge after this check, and `scripts/safe-merge.sh` refuses them until a `## Second check` comment is posted after the PR's latest commit and the verdict passes (#2134). Only the narrow list in `docs/COORDINATION.md` still waits for David: crisis line numbers, the crisis strip and tonight's shelter status. `safe-merge.sh` can see that the comment exists, but not who wrote it. So the author never posts the table, and whoever starts the checker session says so on the PR.
 
 ## What it costs
 
