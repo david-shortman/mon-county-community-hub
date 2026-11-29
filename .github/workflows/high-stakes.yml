@@ -5,7 +5,9 @@ name: High stakes
 # David"). Since 2026-11-28 (#2100, #2134): `for:david` only for the narrow list
 # (a crisis line number, the crisis strip, tonight's shelter status), and
 # `high-stakes` for the rest, which merges after a second check. A takedown
-# gets neither.
+# gets neither. When a re-run finds a PR is no longer on the narrow list, a
+# `for:david` this check added earlier is taken back (#2139). A `for:david` a
+# person or session added by hand is never removed.
 on:
   pull_request:
     types: [opened, synchronize, reopened]
@@ -65,3 +67,20 @@ jobs:
             echo
             sed 's/^/- /' ../high-stakes.txt
           } >> "$GITHUB_STEP_SUMMARY"
+      - name: Take back a for:david this check added
+        if: steps.find.outputs.label != 'for:david'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}
+        run: |
+          has=$(gh api "repos/$REPO/issues/$PR/labels" --jq '[.[].name] | index("for:david") != null')
+          [ "$has" = "true" ] || exit 0
+          who=$(gh api "repos/$REPO/issues/$PR/events" --paginate --jq '.[] | select(.event == "labeled" and .label.name == "for:david") | .actor.login' | tail -n 1)
+          if [ "$who" = "github-actions[bot]" ]; then
+            gh pr edit "$PR" --repo "$REPO" --remove-label "for:david"
+            gh pr comment "$PR" --repo "$REPO" --body "The High stakes check took back the \`for:david\` it added earlier: under the rules since 2026-11-28 (#2100), this PR is not on the narrow list, so it merges after a second check if it is \`high-stakes\`. If it waits for David for another reason (for example it speaks for the project), add \`for:david\` back by hand and this check will leave it."
+            echo "Removed for:david: this check added it, and the PR is no longer on the narrow list." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "Kept for:david: it was added by ${who:-someone}, not by this check." >> "$GITHUB_STEP_SUMMARY"
+          fi

@@ -26,6 +26,8 @@ One limit: every session posts on GitHub under the same account, so the verdict 
 
 Since 2026-11-28 (#2100), most shelter, housing, food, money and benefits PRs are labeled `high-stakes` instead of `for:david`. They merge after this check, and `scripts/safe-merge.sh` refuses them until a `## Second check` comment is posted after the PR's latest commit and the verdict passes (#2134). Only the narrow list in `docs/COORDINATION.md` still waits for David: crisis line numbers, the crisis strip and tonight's shelter status. `safe-merge.sh` can see that the comment exists, but not who wrote it. So the author never posts the table, and whoever starts the checker session says so on the PR.
 
+PRs the High stakes check labeled `for:david` before that date keep the label until the check runs again. Merging `main` into the branch re-runs it: if the PR is not on the narrow list, the check takes back the `for:david` it added (#2139) and adds `high-stakes`. A `for:david` a person or session added by hand stays.
+
 ## What it costs
 
 No money. Each second check is one more short session, so it uses session time from the same budget as other work ([budget](../operations/budget.md)). The risk rubric keeps it to top-tier items so it does not turn into a rubber stamp.
