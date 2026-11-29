@@ -36,3 +36,7 @@ Most of the unsorted items are old epics and "Decide" items (for example #189, #
 ## Cost
 
 $0.
+
+## A note on the High stakes check
+
+The first PR (#2136) had the bare number 211 in the Partners rule. The High stakes check reads any changed line with 211 as a crisis line, so it labeled that PR `for:david`. The rule now matches "data-sharing" instead, the check finds nothing, and the work moved to a fresh PR so the check could run on the new diff. Nobody removed the label by hand.
