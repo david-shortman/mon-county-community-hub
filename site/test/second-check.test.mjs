@@ -57,3 +57,21 @@ test('parseTable reads tables under record headings, as packetMd writes them (#1
   assert.ok(rows.every((r) => r.result === 'confirmed'));
   assert.equal(verdict(rows, items).ok, true);
 });
+
+test('a URL cell wrapped in code marks or angle brackets still counts (#2144)', () => {
+  const rows = parseTable(table([
+    '| Hours | Tue 10 a.m. | confirmed | ` https://example.org/a ` | 2026-11-14 |',
+    '| Phone | 304-555-0100 | confirmed | `` https://example.org/b `` | 2026-11-14 |',
+    '| Cost | Free | confirmed | <https://example.org/c> | 2026-11-14 |',
+  ]));
+  assert.deepEqual(rows.map((r) => r.url), ['https://example.org/a', 'https://example.org/b', 'https://example.org/c']);
+  assert.equal(verdict(rows).ok, true);
+  assert.equal(verdict(parseTable(table(['| Hours | Tue | confirmed | `not a url` | 2026-11-14 |']))).ok, false);
+});
+
+test('a heading in one text does not claim a table in another (#2144)', () => {
+  const body = '## Second check (high-stakes content only)\n\nA checker fills this in.';
+  const old = '## Superseded second check\n\n| Field | Claim | Result | URL | Checked |\n|---|---|---|---|---|\n| Phone | 304 | confirmed. see notes | https://example.org | 2026-11-14 |';
+  assert.equal([body, old].flatMap((t) => parseTable(t)).length, 0);
+  assert.equal(parseTable(`${body}\n\n${old}`).length, 1);
+});
