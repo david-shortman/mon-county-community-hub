@@ -2,7 +2,8 @@
 # Squash-merge a PR only when it is safe to merge without David.
 # Usage: scripts/safe-merge.sh <pr-number>
 # Exit codes: 0 merged and main checked (pr-wait.sh main's result), 4 refused
-#             (labeled for:david, High stakes check not finished or not green,
+#             (labeled for:david, labeled high-stakes with no passing second
+#             check, High stakes check not finished or not green,
 #             Claude review not finished or not green on a site/ or content/
 #             PR, PR closed), 5 GitHub refused the merge.
 # Why: the High stakes check adds the for:david label a minute or two after a
@@ -14,6 +15,9 @@
 # A PR that changes site/ or content/ also waits for the "Claude review" check
 # on the same commit and is refused when it is red or missing (review gate in
 # docs/process/pipeline.md, section 5; #1763).
+# A PR labeled high-stakes (#2100, #2134) also needs an independent second
+# check: a comment that starts with "## Second check", posted by a different
+# session, and a passing `second-check.mjs verdict` (docs/playbook/second-check.md).
 set -uo pipefail
 PR="${1:?usage: scripts/safe-merge.sh <pr-number>}"
 REPO="${PR_WAIT_REPO:-repos/david-shortman/mon-county-community-hub}"
@@ -51,11 +55,26 @@ if grep -qE '^(site|content)/' <<<"$files"; then
   esac
 fi
 
+# High-stakes PRs merge only after the second check. Run with the site's
+# packages installed (npm ci in site/), since the verdict reads the records.
+second_check() {
+  # Only a check posted after the head commit counts, so an old check does not
+  # cover changes pushed after it.
+  since=$(gh api "$REPO/commits/$sha" --jq '.commit.committer.date' 2>/dev/null) || refuse "could not read the date of head commit ${sha:0:7}. Try again."
+  n=$(gh api --paginate "$REPO/issues/$PR/comments?per_page=100" --jq "[.[] | select((.body | startswith(\"## Second check\")) and .created_at > \"$since\")] | length" 2>/dev/null | awk '{s+=$1} END {print s+0}')
+  [ "${n:-0}" -gt 0 ] || refuse "labeled high-stakes, and no \"## Second check\" comment is posted after head commit ${sha:0:7}. A different session posts it (docs/playbook/second-check.md)."
+  v=$(cd "$(dirname "$0")/../site" && node scripts/second-check.mjs verdict --pr "$PR" 2>&1) || refuse "labeled high-stakes, and the second check does not pass: $(tr '\n' ' ' <<<"$v")"
+  checked_second=1
+}
+checked_second=0
+case ",$(labels)," in *,high-stakes,*) second_check ;; esac
+
 # The head must not have moved while we checked, and the label is read once more
 # right before the merge, since the label step runs at the end of that check.
 now=$(gh api "$REPO/pulls/$PR" --jq .head.sha)
 [ "$now" = "$sha" ] || refuse "a new commit (${now:0:7}) landed while checking. Wait for its checks, then try again."
 case ",$(labels)," in *,for:david,*) refuse "labeled for:david. It waits for David. Do not merge it." ;; esac
+case ",$(labels)," in *,high-stakes,*) [ "$checked_second" = 1 ] || second_check ;; esac
 
 # sha= makes GitHub refuse the merge if the head changed in the last second.
 if ! out=$(gh api -X PUT "$REPO/pulls/$PR/merge" -f merge_method=squash -f sha="$sha" --jq .sha 2>&1); then
