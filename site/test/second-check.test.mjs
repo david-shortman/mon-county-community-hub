@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { claimsFor, packetMd, parseTable, verdict } from '../src/lib/second-check.mjs';
+import { claimsFor, packetMd, parseTable, verdict, openMismatches } from '../src/lib/second-check.mjs';
 
 const rec = {
   _file: 'resources/x.yaml', title: 'Food pantry', org: 'example-org', hours: 'Tuesdays 10 a.m. to 1 p.m.',
@@ -42,7 +42,7 @@ test('verdict with the packet: every claim needs its own confirmed row', () => {
   assert.equal(verdict(parseTable(table(rows)), expected).ok, true);
   const partial = verdict(parseTable(table(rows.slice(1))), expected);
   assert.equal(partial.ok, false);
-  assert.match(partial.problems.join(' '), /has no row/);
+  assert.match(partial.problems.join(' '), /has no confirmed row/);
 });
 
 test('parseTable reads tables under record headings, as packetMd writes them (#1886)', () => {
@@ -74,4 +74,27 @@ test('a heading in one text does not claim a table in another (#2144)', () => {
   const old = '## Superseded second check\n\n| Field | Claim | Result | URL | Checked |\n|---|---|---|---|---|\n| Phone | 304 | confirmed. see notes | https://example.org | 2026-11-14 |';
   assert.equal([body, old].flatMap((t) => parseTable(t)).length, 0);
   assert.equal(parseTable(`${body}\n\n${old}`).length, 1);
+});
+
+test('a changed row blocks until a later row confirms the same claim (#2141)', () => {
+  const changed = '| Dates and deadlines | Adults: 30 days | changed | https://example.org | 2026-11-29 |';
+  const fixed = '| Dates and deadlines | Adults: 30 days | confirmed | https://example.org | 2026-11-30 |';
+  const other = '| Dates and deadlines | Children: 13 business days | confirmed | https://example.org | 2026-11-30 |';
+  assert.equal(openMismatches(parseTable(table([changed]))).length, 1);
+  assert.equal(openMismatches([table([changed]), table([other])].flatMap((t) => parseTable(t))).length, 1);
+  assert.equal(openMismatches([table([changed]), table([fixed])].flatMap((t) => parseTable(t))).length, 0);
+  assert.equal(openMismatches([table([fixed]), table([changed])].flatMap((t) => parseTable(t))).length, 1);
+  assert.equal(verdict([table([changed]), table([fixed])].flatMap((t) => parseTable(t))).ok, true);
+  assert.equal(verdict(parseTable(table([changed]))).ok, false);
+});
+
+test('the claim packet lists what_to_do (#2141)', () => {
+  const it = claimsFor({ title: 'X', what_to_do: 'Apply by phone.' });
+  assert.ok(it.claims.some((c) => c.field === 'What to do' && c.claim === 'Apply by phone.'));
+});
+
+test('a note after the result word does not hide it (#2141)', () => {
+  const rows = parseTable(table(['| Phone | 304 | changed. The page says 305. | https://example.org | 2026-11-29 |', '| Hours | Tue | confirmed. Same as the page. | https://example.org | 2026-11-29 |']));
+  assert.deepEqual(rows.map((r) => r.result), ['changed', 'confirmed']);
+  assert.equal(openMismatches(rows).length, 1);
 });

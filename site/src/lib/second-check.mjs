@@ -14,6 +14,7 @@ export const FIELDS = [
   { field: 'Cost', from: (r) => r.cost ?? null },
   { field: "Who it's for", from: (r) => r.who_it_is_for ?? r.who_can_use ?? null },
   { field: 'Address', from: (r) => r.contact?.place ?? r.place ?? r.address ?? null },
+  { field: 'What to do', from: (r) => r.what_to_do ?? null },
   { field: 'Dates and deadlines', from: (r) => (r.starts ? [ymd(r.starts), r.ends && ymd(r.ends) !== ymd(r.starts) ? `to ${ymd(r.ends)}` : '', r.start_time ? `at ${r.start_time}` : ''].filter(Boolean).join(' ') : null) },
 ];
 
@@ -67,7 +68,10 @@ export function parseTable(text) {
       // A URL may come wrapped in Markdown code marks or <angle brackets>;
       // they are formatting, not part of the address (#2144).
       const bare = url.replace(/^[`<\s]+|[`>\s]+$/g, '');
-      rows.push({ field, claim, result: result.toLowerCase(), url: bare, checked });
+      // The result is the cell's first words; a note after them ("changed. The
+      // page says ...") does not hide a mismatch (#2141).
+      const res = (result.toLowerCase().match(/^\W*(confirmed|changed|not found)\b/) ?? [null, result.toLowerCase()])[1];
+      rows.push({ field, claim, result: res, url: bare, checked });
     }
   }
   return rows;
@@ -77,23 +81,35 @@ export function parseTable(text) {
 // filled row is confirmed with an owner's URL and a date, and, when the claim
 // packet is given (expected: claimsFor() items), every claim in it has a
 // confirmed row with the same field and claim. Rows with no claim (the
-// template's empty rows) are skipped.
+// template's empty rows) are skipped. A changed or not found row is settled
+// only by a later row (a third look) that confirms the same field and claim.
 const key = (field, claim) => `${String(field).trim().toLowerCase()}|${String(claim).replace(/\|/g, '/').replace(/\s+/g, ' ').trim().toLowerCase()}`;
+const settledLater = (filled, i) => filled.slice(i + 1).some((l) => l.result === 'confirmed' && key(l.field, l.claim) === key(filled[i].field, filled[i].claim));
+
+// Changed or not found rows that no later row has settled. Used on every PR,
+// including one that changes only pages, where no claim packet is expected
+// (#2141): a mismatch a checker posted still blocks the merge.
+export function openMismatches(rows) {
+  const filled = rows.filter((r) => r.claim);
+  return filled.filter((r, i) => (r.result === 'changed' || r.result === 'not found') && !settledLater(filled, i))
+    .map((r) => `${r.field}: "${r.claim.slice(0, 50)}" is ${r.result}; this blocks the merge until a later table confirms the same claim (a third look) or the page is fixed`);
+}
+
 export function verdict(rows, expected = null) {
   const filled = rows.filter((r) => r.claim);
   const problems = [];
   if (!filled.length) problems.push('no filled Second check table');
-  for (const r of filled) {
+  filled.forEach((r, i) => {
     const where = `${r.field}: "${r.claim.slice(0, 50)}"`;
     if (!RESULTS.includes(r.result)) problems.push(`${where} has no result (confirmed, changed or not found)`);
-    else if (r.result !== 'confirmed') problems.push(`${where} is ${r.result}; this blocks the merge until a third look or the owner's page settles it`);
+    else if (r.result !== 'confirmed') { if (!settledLater(filled, i)) problems.push(`${where} is ${r.result}; this blocks the merge until a third look or the owner's page settles it`); }
     if (r.result === 'confirmed' && !/^https?:\/\//.test(r.url)) problems.push(`${where} needs the owner's source URL`);
     if (r.result === 'confirmed' && !/^\d{4}-\d{2}-\d{2}$/.test(r.checked)) problems.push(`${where} needs the checked date (YYYY-MM-DD)`);
-  }
+  });
   if (expected) {
-    const have = new Set(filled.map((r) => key(r.field, r.claim)));
+    const have = new Set(filled.filter((r) => r.result === 'confirmed').map((r) => key(r.field, r.claim)));
     for (const it of expected) for (const c of it.claims) {
-      if (!have.has(key(c.field, c.claim))) problems.push(`${it.name}: ${c.field} "${c.claim.slice(0, 50)}" has no row in the Second check table`);
+      if (!have.has(key(c.field, c.claim))) problems.push(`${it.name}: ${c.field} "${c.claim.slice(0, 50)}" has no confirmed row in the Second check table`);
     }
   }
   return { ok: !problems.length, problems };

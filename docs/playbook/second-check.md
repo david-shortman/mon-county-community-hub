@@ -20,11 +20,13 @@ A PR needs a second check when it adds or changes a record in `content/orgs/`, `
    node scripts/second-check.mjs verdict --pr N
    ```
    It exits 0 when every claim in the PR's packet has a row that is confirmed with a URL and a date, or when the PR changes no top-tier record. A partial table, or a table for another record, does not pass. It exits 1, and says why, when the table is missing, a row has no result, or a row is `changed` or `not found`.
-5. **A mismatch blocks the merge.** Do not average or smooth it over. Either the author fixes the record to match the owner's page and a third look confirms it, or the record is hidden (`hidden.reason: unconfirmed-risky`) until it is settled. A `not found` means the fact comes off.
+5. **A mismatch blocks the merge.** Do not average or smooth it over. Either the author fixes the record to match the owner's page and a third look confirms it, or the record is hidden (`hidden.reason: unconfirmed-risky`) until it is settled. A `not found` means the fact comes off. The verdict lifts the block only when a later table (the third look) marks the same field and claim, word for word, `confirmed`. This holds on every PR, including one that changes only pages (#2141).
 
 One limit: every session posts on GitHub under the same account, so the verdict cannot tell who posted the table. Whoever starts the checker session says so on the PR ("second check by session ..."), and the author never posts the table.
 
 Since 2026-11-28 (#2100), most shelter, housing, food, money and benefits PRs are labeled `high-stakes` instead of `for:david`. They merge after this check, and `scripts/safe-merge.sh` refuses them until a `## Second check` comment is posted after the PR's latest commit and the verdict passes (#2134). Only the narrow list in `docs/COORDINATION.md` still waits for David: crisis line numbers, the crisis strip and tonight's shelter status. `safe-merge.sh` can see that the comment exists, but not who wrote it. So the author never posts the table, and whoever starts the checker session says so on the PR.
+
+A PR that changes only pages (no record in `content/`) gets no packet from `claims`. Its author writes the packet by hand from what the diff asserts, in the same table form. The verdict says "not needed" for such a PR unless a posted table has an open `changed` or `not found` row. The packet from `claims` includes `what_to_do`, since that is where dates and steps usually change.
 
 PRs the High stakes check labeled `for:david` before that date keep the label until the check runs again. Merging `main` into the branch re-runs it: if the PR is not on the narrow list, the check takes back the `for:david` it added (#2139) and adds `high-stakes`. A `for:david` a person or session added by hand stays.
 
