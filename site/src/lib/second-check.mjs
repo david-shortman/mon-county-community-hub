@@ -64,7 +64,10 @@ export function parseTable(text) {
       const cells = line.trim().replace(/^\||\|$/g, '').split('|').map((c) => c.trim());
       if (cells.length < 5) continue;
       const [field, claim, result, url, checked] = cells;
-      rows.push({ field, claim, result: result.toLowerCase(), url, checked });
+      // A URL may come wrapped in Markdown code marks or <angle brackets>;
+      // they are formatting, not part of the address (#2144).
+      const bare = url.replace(/^[`<\s]+|[`>\s]+$/g, '');
+      rows.push({ field, claim, result: result.toLowerCase(), url: bare, checked });
     }
   }
   return rows;
