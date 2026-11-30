@@ -4,7 +4,7 @@ How we know whether the project is helping. The [charter](CHARTER.md#how-we-meas
 
 | Level | Status | Latest |
 |---|---|---|
-| 1. Findability | **Measured** | **76 / 100** on the original 32 questions, 2026-11-22 (weekly run; baseline also 76). All 76 questions: 75. Answer pages on our site: 74 of 76, none in search yet. |
+| 1. Findability | **Measured** | **76 / 100** on the original 32 questions, 2026-11-29 (weekly run; baseline also 76). All 76 questions: 75. Answer pages on our site: 74 of 76, none in search yet. |
 | 2. Use | Waiting for the first monthly totals | A visit counter (GoatCounter) went live on 2026-11-01. No script may read it, so David copies monthly page views into [`content/use/visits.yaml`](../content/use/visits.yaml). The first totals (November 2026) are due in early December. |
 | 3. Action | Not measured yet | None |
 | 4. Recognition | Not measured yet | None |
@@ -14,6 +14,21 @@ How we know whether the project is helping. The [charter](CHARTER.md#how-we-meas
 ### Personas (2026-11-14)
 
 32 of 32 personas pass the path check; 26 of 32 pass every findability question (10 or more of 15, in runs up to 2026-11-08); every top need has a persona and a page. The six below 10: new baby, home from jail, just moved, rural homeowner, reads another language best, looking for their people. Updated monthly by the persona review ([`docs/personas.md`](personas.md#monthly-review-1037), #1037).
+
+### Weekly run: 76 on the original 32, 75 on all 76 questions (2026-11-29)
+
+Seven testers ran all 76 questions with the same search words, rubric and reworded searches as last week. Results: [`content/findability/2026-11-29.yaml`](../content/findability/2026-11-29.yaml), [build log](build-log/2026-11-30-0100-findability-weekly-2026-11-29.md).
+
+- **No change overall: 76 on the original 32 and 75 on all 76.** Four questions rose and none fell, all from other sites:
+  - Which office records a deed (q64) rose 12 to 14: a County Clerk recording page now ranks second and posts this week's holiday hours.
+  - A power outage (q59) rose 10 to 12: FirstEnergy's outage help page now shows up with the outage line, replacing an old news story. It still does not say where to get warm.
+  - A business license (q09) and borrowing a tool (q41) each gained a phone point: the city's pages fit the screen this week.
+- **Leading measure: 74 of 76 questions have an answer page on our site** (no change). Still no page: crime trends (q23, #772) and garden plots (q35).
+- **Our pages are still not in search: 0 of 74** (#89).
+- **Top 3 results with a correct local answer:** 9 of the original 32 (same), 29 of all 76 (was 28).
+- **Site search test** (our own search box): 98.5% of 331 test queries find the right page in the top 3 (326, was 327).
+
+The topic, dimension and worst-gap tables below are from this 2026-11-29 run.
 
 ### Weekly run: 76 on the original 32, 75 on all 76 questions (2026-11-22)
 
@@ -30,8 +45,6 @@ Seven testers ran all 76 questions with the same search words, rubric and reword
 - **A discovery:** the state's reentry planner, now near the top of search for help after prison, still carries another state's ID and housing rules ([discovery](discoveries/2026-11-23-reentry-planner-nebraska-text.md)).
 - **Source benchmark:** our page beats every other source on 8 of 9 urgent needs (was 7) and meets the bar on 7 of 9 (was 6), now that the Legal Aid fact is fixed.
 - **Site search test** (our own search box): 98.8% of 331 test queries find the right page in the top 3, the same as last week.
-
-The topic, dimension and worst-gap tables below are from this 2026-11-22 run.
 
 ### Weekly run: 76 on the original 32, 74 on all 76 questions (2026-11-15)
 
@@ -117,7 +130,7 @@ We asked 32 questions a Mon County resident might have, across 10 topic areas. F
 
 **What the number means.** 76 does not mean things are mostly fine. It scores the *best* answer a determined person could reach, often after rewording a search or digging through a site. The weakest part is the first step: only 5 of 32 questions had a correct local answer in the top 3 search results. In 6 questions, a plain search did not lead to a usable local answer at all.
 
-**Score by topic, original 32 questions** (latest run, 2026-11-22, 0 to 100, lowest first; at baseline local government was 77, small business 73, help with bills and food 78 and civic participation 82):
+**Score by topic, original 32 questions** (latest run, 2026-11-29, 0 to 100, lowest first; at baseline local government was 77, small business 73, help with bills and food 78 and civic participation 82):
 
 | Topic | Score | Questions |
 |---|---|---|
@@ -127,14 +140,14 @@ We asked 32 questions a Mon County resident might have, across 10 topic areas. F
 | Local government | 75 | 4 |
 | Civic participation | 76 | 3 |
 | Philanthropy and volunteering | 76 | 3 |
-| Small business | 78 | 3 |
+| Small business | 80 | 3 |
 | Housing | 82 | 3 |
 | Help with bills and food | 83 | 4 |
 | Medical care | 83 | 4 |
 
-All 76 questions by topic (2026-11-22, lowest first): language 0 (1 question), recycling 60, housing 67, veterans 67, growing 68, community health data 71, family 71, helping others 73, safety 73, transportation 73, civic participation 76, community centers 76, philanthropy and volunteering 76, small business 78, work 78, local government 79, secondhand 79, aging 80, pets 80, medical care 81, help with bills and food 89, moving here 93. Topics with one or two questions move a lot from a single score.
+All 76 questions by topic (2026-11-29, lowest first): language 0 (1 question), recycling 60, housing 67, veterans 67, growing 68, community health data 71, family 71, helping others 73, transportation 73, civic participation 76, community centers 76, philanthropy and volunteering 76, safety 78, work 78, aging 80, local government 80, pets 80, secondhand 80, small business 80, medical care 81, help with bills and food 89, moving here 93. Topics with one or two questions move a lot from a single score.
 
-**Score by dimension** (latest run, original 32, average out of 3): found 2.1, steps 2.5, current 2.2, plain language 2.0, works on a phone 2.5. At baseline found was 2.0, plain language 2.1 and works on a phone 2.7. All 76: found 2.1, steps 2.5, current 2.1, plain 2.0, phone 2.6.
+**Score by dimension** (latest run, original 32, average out of 3): found 2.1, steps 2.5, current 2.2, plain language 2.0, works on a phone 2.6. At baseline found was 2.0, plain language 2.1 and works on a phone 2.7. All 76: found 2.1, steps 2.5, current 2.1, plain 2.0, phone 2.6.
 
 **Patterns we saw:**
 
@@ -235,6 +248,7 @@ Rules for keeping runs comparable: keep question ids and `search` words fixed. A
 | 2026-11-08 | 76 (32 questions); 71 (all 45); 71 (all 62); 71 (all 65) | 65 | v1 | Weekly run. No change on any comparable set. Movers, none from our site: q32 next election -3 (the election passed and no next date is posted), q45 community dinner +7 (a reworded search reached a year-old state food list; tester method, not a site change), q47 diabetes class -2 (newer notice left search), q09 +1, q14 +1, q46 -1, q48 -1, q52 -1. First scores: q63 12, q64 12, q65 14. Our answer pages: 63 of 65 (60 of 62, was 59: new /unemployment/ page); in search results: 0 (#89). Top-3 correct answers: 6 of 32 (was 5), 14 of 65. [Results](../content/findability/2026-11-08.yaml), [build log](build-log/2026-11-09-0035-findability-weekly-2026-11-08.md) |
 | 2026-11-15 | 76 (32 questions); 74 (all 45); 73 (all 62); 73 (all 65); 74 (all 76) | 76 | v1 | Weekly run. Original 32 unchanged; the larger sets rose 2 to 3, almost all from q44 rent a hall 0 to 13 (county parks booking pages now lead search). Other movers, none from our site: q12 speak at council +2 (city rules now rank), q11 +1, q34 +1, q46 +1, q62 +1 (different reworded search), q22 -1, q35 -1. First scores q66 to q76: 77 together. Our answer pages: 74 of 76; in search results: 0 (#89). Top-3 correct answers: 8 of 32 (was 6), 23 of 76. [Results](../content/findability/2026-11-15.yaml), [build log](build-log/2026-11-16-0035-findability-weekly-2026-11-15.md) |
 | 2026-11-22 | 76 (32 questions); 75 (all 45); 74 (all 62); 74 (all 65); 75 (all 76) | 76 | v1 | Weekly run. Original 32 unchanged; all 76 up 1. Movers, none from our site: q38 thrift stores +6 and q42 kids' clothes +4 (a WVU Women's Resource Center clothing page now ranks), q67 stray dog +2, q45 community dinner +2, q26, q52, q54, q63 +1; q35 garden plots -2, q09, q14, q41 -1 (city pages scroll sideways or fail to load on phones). Our answer pages: 74 of 76; in search results: 0 (#89). Top-3 correct answers: 9 of 32 (was 8), 28 of 76 (was 23). [Results](../content/findability/2026-11-22.yaml), [build log](build-log/2026-11-23-0035-findability-weekly-2026-11-22.md) |
+| 2026-11-29 | 76 (32 questions); 75 (all 45); 74 (all 62); 75 (all 65); 75 (all 76) | 76 | v1 | Weekly run. No change on the original 32 or all 76. Movers, all up and none from our site: q64 deeds +2 (County Clerk page now ranks), q59 power outage +2 (FirstEnergy outage page now shows up), q09 +1 and q41 +1 (city pages fit a phone this week). Our answer pages: 74 of 76; in search results: 0 (#89). Top-3 correct answers: 9 of 32, 29 of 76 (was 28). [Results](../content/findability/2026-11-29.yaml), [build log](build-log/2026-11-30-0100-findability-weekly-2026-11-29.md) |
 
 ### Source benchmark
 
@@ -324,6 +338,7 @@ About 72% of residents live outside Morgantown city limits ([who lives here](pla
 | 2026-11-08, by Census place | 203 | 126 (62%) | 64 (32%) | 13 | 114 of 437, 67 of them in the city |
 | 2026-11-15, by Census place | 208 | 128 (62%) | 66 (32%) | 14 | 117 of 447, 69 of them in the city |
 | 2026-11-22, by Census place | 208 | 128 (62%) | 66 (32%) | 14 | 117 of 447, 69 of them in the city |
+| 2026-11-29, by Census place | 209 | 129 (62%) | 66 (32%) | 14 | 118 of 448, 70 of them in the city |
 
 Until 2026-11-01, "Morgantown" meant a Morgantown mailing address, which also covers some close-in places outside city limits, so the share is not directly comparable to the 72%. Most of the rest-of-county listings are community centers and halls (11 of 18). On 2026-11-01 the count more than doubled, mostly in Morgantown, so the rest-of-county share fell from 22% to 16% even though the number of rest-of-county listings grew from 18 to 31 (19 of them community places). Westover has the most outside Morgantown (7).
 
