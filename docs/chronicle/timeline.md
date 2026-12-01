@@ -81,3 +81,13 @@ One line per notable event, oldest first. Times are UTC. Add new lines at the bo
 - Nov 22: Meeting records become open data with past meetings pages ([#2085](https://github.com/david-shortman/mon-county-community-hub/pull/2085))
 - Nov 22: Weekly findability run: 76 on the original 32, 75 on all 76, 74 of 76 have an answer page ([scoreboard](../scoreboard.md))
 - Nov 22: Week four dispatch: 21 PRs merged, 176 items waiting on David ([dispatch](2026-11-22-week.md))
+
+## 2026-11-23 to 2026-11-30
+
+- Nov 24: David's director model is written up: initiatives and samples instead of item-by-item approval ([#2100](https://github.com/david-shortman/mon-county-community-hub/pull/2100))
+- Nov 25: Dec 2 County Commission agenda guide updated to the amended agenda ([#2114](https://github.com/david-shortman/mon-county-community-hub/pull/2114))
+- Nov 28: Google and Bing site verification tags added, search accounts issue closes ([#2125](https://github.com/david-shortman/mon-county-community-hub/pull/2125), [#2129](https://github.com/david-shortman/mon-county-community-hub/pull/2129))
+- Nov 29: Open `for:david` items drop from 179 to 70 as the High stakes check takes back labels ([#2140](https://github.com/david-shortman/mon-county-community-hub/pull/2140))
+- Nov 30: LIEAP card updated after the pre-LIEAP window closed, with a second check ([#2144](https://github.com/david-shortman/mon-county-community-hub/pull/2144))
+- Nov 30: Weekly findability run: 76 on the original 32, 75 on all 76 ([#2143](https://github.com/david-shortman/mon-county-community-hub/pull/2143))
+- Nov 30: Week five dispatch: 29 PRs merged, 68 items waiting on David ([dispatch](2026-11-30-week.md))
