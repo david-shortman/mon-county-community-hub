@@ -18,6 +18,8 @@
 # A PR labeled high-stakes (#2100, #2134) also needs an independent second
 # check: a comment that starts with "## Second check", posted by a different
 # session, and a passing `second-check.mjs verdict` (docs/playbook/second-check.md).
+# It must also sit inside an initiative David approved (docs/COORDINATION.md):
+# its milestone's plan in docs/initiatives/ on main says "Status: approved".
 set -uo pipefail
 PR="${1:?usage: scripts/safe-merge.sh <pr-number>}"
 REPO="${PR_WAIT_REPO:-repos/david-shortman/mon-county-community-hub}"
@@ -66,15 +68,29 @@ second_check() {
   v=$(cd "$(dirname "$0")/../site" && node scripts/second-check.mjs verdict --pr "$PR" 2>&1) || refuse "labeled high-stakes, and the second check does not pass: $(tr '\n' ' ' <<<"$v")"
   checked_second=1
 }
+# High-stakes PRs merge only inside an initiative David approved. The PR's
+# milestone names the initiative; its plan on main must say "Status: approved"
+# (docs/initiatives/README.md). #1829 and #2144 merged before any plan was
+# approved because nothing checked this.
+initiative_check() {
+  ms=$(gh api "$REPO/issues/$PR" --jq '.milestone.title // ""' 2>/dev/null) || refuse "could not read the PR's milestone. Try again."
+  [ -n "$ms" ] || refuse "labeled high-stakes, and it is in no initiative milestone. File it under one (docs/initiatives/README.md)."
+  slug=$(tr 'A-Z ' 'a-z-' <<<"$ms")
+  status=$(gh api "$REPO/contents/docs/initiatives/$slug.md?ref=main" --jq '.content' 2>/dev/null | base64 -d 2>/dev/null | grep -m1 '^Status:')
+  case "$status" in
+    "Status: approved"*) ;;
+    *) refuse "labeled high-stakes, and its initiative \"$ms\" has no approved plan (docs/initiatives/$slug.md says: ${status:-no plan file}). It merges once David approves that plan." ;;
+  esac
+}
 checked_second=0
-case ",$(labels)," in *,high-stakes,*) second_check ;; esac
+case ",$(labels)," in *,high-stakes,*) initiative_check; second_check ;; esac
 
 # The head must not have moved while we checked, and the label is read once more
 # right before the merge, since the label step runs at the end of that check.
 now=$(gh api "$REPO/pulls/$PR" --jq .head.sha)
 [ "$now" = "$sha" ] || refuse "a new commit (${now:0:7}) landed while checking. Wait for its checks, then try again."
 case ",$(labels)," in *,for:david,*) refuse "labeled for:david. It waits for David. Do not merge it." ;; esac
-case ",$(labels)," in *,high-stakes,*) [ "$checked_second" = 1 ] || second_check ;; esac
+case ",$(labels)," in *,high-stakes,*) [ "$checked_second" = 1 ] || { initiative_check; second_check; } ;; esac
 
 # sha= makes GitHub refuse the merge if the head changed in the last second.
 if ! out=$(gh api -X PUT "$REPO/pulls/$PR/merge" -f merge_method=squash -f sha="$sha" --jq .sha 2>&1); then
