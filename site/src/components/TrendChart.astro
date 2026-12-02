@@ -11,10 +11,14 @@ import { roundTop } from '../lib/chart-scale.mjs';
 // The trends file gives whole percents, so the chart shows them that way.
 const whole = (v) => (i.unit === 'percent' ? `${Math.round(v * 100)}%` : showValue(i, v));
 const { i } = Astro.props;
-const series = [
+// Crime counts (#772) chart the two reporting agencies in the same two styles.
+const series = (i.topic === 'safety' ? [
+  { key: 'morgantown_police', label: 'Morgantown PD', cls: 'mon' },
+  { key: 'monongalia_sheriff', label: 'Sheriff', cls: 'wv' },
+] : [
   { key: 'monongalia', label: 'Mon County', cls: 'mon' },
   { key: 'west_virginia', label: 'West Virginia', cls: 'wv' },
-].map((s) => ({ ...s, points: i.history?.[s.key] ?? [] })).filter((s) => s.points.length > 1);
+]).map((s) => ({ ...s, points: i.history?.[s.key] ?? [] })).filter((s) => s.points.length > 1);
 const years = [...new Set(series.flatMap((s) => s.points.map((p) => p.year)))].sort();
 // Other units are rounded the way the card shows them, so an axis never reads 13324.08 (#529).
 const tick = (v) => (i.unit === 'percent' ? `${Math.round(v * 100)}%` : v.toLocaleString('en-US', { maximumFractionDigits: i.digits ?? 0 }));

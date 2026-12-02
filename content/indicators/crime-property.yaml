@@ -1,0 +1,50 @@
+title: Property crimes reported
+slug: crime-property
+topic: safety
+# The definition is the FBI Crime Data Explorer glossary entry, word for word.
+definition: "Includes the offenses of burglary, larceny-theft, motor vehicle theft, and arson. The object of the theft-type offenses is the taking of money or property, but there is no force or threat of force against the victims. The property crime category includes arson because the offense involves the destruction of property; however, arson victims may be subjected to force."
+unit: number
+digits: 0
+data_year: "2025"
+release: FBI Crime Data Explorer, data as of November 15, 2026
+values:
+  morgantown_police: 517
+  monongalia_sheriff: 170
+more: https://cde.ucr.cjis.gov/LATEST/webapp/#/pages/explorer/crime/crime-trend
+sources:
+  # Yearly counts are the sum of the twelve monthly counts the Crime Data Explorer's own
+  # data service gives for each agency (no key needed). Morgantown PD is agency WV0310100;
+  # the Sheriff's Office is WV0310000. The service and the explorer both say data as of
+  # 11/15/2026. The Sheriff's Office shows 0 offenses in April and October 2023.
+  - name: FBI Crime Data Explorer, Morgantown Police Department
+    url: https://cde.ucr.cjis.gov/LATEST/summarized/agency/WV0310100/P?from=01-2021&to=12-2025&type=counts
+    checked: 2026-12-01
+  - name: FBI Crime Data Explorer, Monongalia County Sheriff's Office
+    url: https://cde.ucr.cjis.gov/LATEST/summarized/agency/WV0310000/P?from=01-2021&to=12-2025&type=counts
+    checked: 2026-12-01
+  - name: FBI Crime Data Explorer glossary
+    url: https://cde.ucr.cjis.gov/LATEST/webapp/#/pages/glossary
+    checked: 2026-12-01
+history:
+  morgantown_police:
+    - year: "2021"
+      value: 749
+    - year: "2022"
+      value: 716
+    - year: "2023"
+      value: 672
+    - year: "2024"
+      value: 603
+    - year: "2025"
+      value: 517
+  monongalia_sheriff:
+    - year: "2021"
+      value: 429
+    - year: "2022"
+      value: 366
+    - year: "2023"
+      value: 244
+    - year: "2024"
+      value: 239
+    - year: "2025"
+      value: 170

@@ -1,0 +1,50 @@
+title: Violent crimes reported
+slug: crime-violent
+topic: safety
+# The definition is the FBI Crime Data Explorer glossary entry, word for word.
+definition: "Composed of four offenses: murder and nonnegligent manslaughter, rape, robbery, and aggravated assault. Violent crimes are defined in the UCR Program as those offenses that involve force or threat of force."
+unit: number
+digits: 0
+data_year: "2025"
+release: FBI Crime Data Explorer, data as of November 15, 2026
+values:
+  morgantown_police: 73
+  monongalia_sheriff: 52
+more: https://cde.ucr.cjis.gov/LATEST/webapp/#/pages/explorer/crime/crime-trend
+sources:
+  # Yearly counts are the sum of the twelve monthly counts the Crime Data Explorer's own
+  # data service gives for each agency (no key needed). Morgantown PD is agency WV0310100;
+  # the Sheriff's Office is WV0310000. The service and the explorer both say data as of
+  # 11/15/2026. The Sheriff's Office shows 0 offenses in April and October 2023.
+  - name: FBI Crime Data Explorer, Morgantown Police Department
+    url: https://cde.ucr.cjis.gov/LATEST/summarized/agency/WV0310100/V?from=01-2021&to=12-2025&type=counts
+    checked: 2026-12-01
+  - name: FBI Crime Data Explorer, Monongalia County Sheriff's Office
+    url: https://cde.ucr.cjis.gov/LATEST/summarized/agency/WV0310000/V?from=01-2021&to=12-2025&type=counts
+    checked: 2026-12-01
+  - name: FBI Crime Data Explorer glossary
+    url: https://cde.ucr.cjis.gov/LATEST/webapp/#/pages/glossary
+    checked: 2026-12-01
+history:
+  morgantown_police:
+    - year: "2021"
+      value: 89
+    - year: "2022"
+      value: 85
+    - year: "2023"
+      value: 107
+    - year: "2024"
+      value: 66
+    - year: "2025"
+      value: 73
+  monongalia_sheriff:
+    - year: "2021"
+      value: 47
+    - year: "2022"
+      value: 52
+    - year: "2023"
+      value: 51
+    - year: "2024"
+      value: 47
+    - year: "2025"
+      value: 52

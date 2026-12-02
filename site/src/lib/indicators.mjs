@@ -5,6 +5,9 @@ import { loadDir, ymd } from './content.mjs';
 
 export const INDICATOR_TOPICS = ['health', 'schools', 'safety'];
 export const PLACES = [['monongalia', 'Monongalia County'], ['west_virginia', 'West Virginia'], ['united_states', 'United States']];
+// Crime counts (topic safety, #772) belong to the agency that reported them,
+// not to a place, so they use these keys instead of monongalia.
+export const AGENCIES = [['morgantown_police', 'Morgantown Police Department'], ['monongalia_sheriff', "Monongalia County Sheriff's Office"]];
 
 export function loadIndicators(topic) {
   return loadDir('indicators')
