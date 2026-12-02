@@ -18,7 +18,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import YAML from 'yaml';
 import { isTopTier } from '../src/lib/content.mjs';
-import { claimsFor, packetMd, parseTable, verdict } from '../src/lib/second-check.mjs';
+import { claimsFor, packetMd, parseTable, verdict, openMismatches } from '../src/lib/second-check.mjs';
 
 const REPO = 'david-shortman/mon-county-community-hub';
 const DIRS = ['orgs', 'resources', 'calendar', 'secondhand', 'boards', 'places'];
@@ -87,7 +87,9 @@ if (cmd === 'claims') {
     const comments = ghAll(`repos/${REPO}/issues/${n}/comments`);
     const list = ghAll(`repos/${REPO}/pulls/${n}/files`);
     if (pr == null || comments == null || list == null) { console.error('Could not read the PR from GitHub.'); process.exit(2); }
-    text = [pr.body ?? '', ...comments.map((c) => c.body ?? '')].join('\n\n');
+    // Each comment is read on its own, so a "Second check" heading in one
+    // (or in the PR body) never claims a table posted in another (#2144).
+    text = [pr.body ?? '', ...comments.map((c) => c.body ?? '')];
     // Read each file as it is on the PR's head, not this checkout.
     read = (rel) => {
       const out = tryRun('gh', ['api', '-H', 'Accept: application/vnd.github.raw', `repos/${REPO}/contents/content/${rel}?ref=${pr.head.sha}`]);
@@ -102,10 +104,17 @@ if (cmd === 'claims') {
   } else { console.error('Usage: second-check.mjs verdict --pr N | --file BODY.md'); process.exit(2); }
   const top = topTier(files, read);
   if (top.some((r) => r.unreadable)) { console.log(`Second check: could not read ${top.filter((r) => r.unreadable).map((r) => r._file).join(', ')}, so cannot tell.`); process.exit(1); }
-  if (!top.length) { console.log('Second check: not needed (no top-tier record changed).'); process.exit(0); }
+  const rows = [].concat(text).flatMap((t) => parseTable(t));
+  if (!top.length) {
+    // No record needs a check, but a mismatch a checker posted (for example
+    // on a page-only PR) still blocks the merge (#2141).
+    const open = openMismatches(rows);
+    if (open.length) { console.log('Second check: a posted table has an open mismatch.'); for (const p of open) console.log(`- ${p}`); process.exit(1); }
+    console.log('Second check: not needed (no top-tier record changed).'); process.exit(0);
+  }
   // Every claim in this PR's packet must have a confirmed row, so a partial
   // table, or one for another record, does not pass.
-  const v = verdict(parseTable(text), top.filter((r) => !r.unreadable).map(claimsFor).filter((it) => it.claims.length));
+  const v = verdict(rows, top.filter((r) => !r.unreadable).map(claimsFor).filter((it) => it.claims.length));
   if (v.ok) { console.log(`Second check: confirmed for ${top.length} top-tier record(s).`); process.exit(0); }
   console.log(`Second check: not ready for ${top.map((r) => r._file).join(', ')}`);
   for (const p of v.problems) console.log(`- ${p}`);
