@@ -25,3 +25,7 @@ Cards above grade 9 (`check-reading`): 58 of 404 on this branch's build, from 62
 ## Cost
 
 $0.
+
+## Follow-up
+
+The Claude review on #2166 pointed out that "voter list" dropped the words people search for. The County Clerk card now says "voter registration list" again. It still opens at grade 8.4.
