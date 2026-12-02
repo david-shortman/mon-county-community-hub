@@ -18,7 +18,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import YAML from 'yaml';
 import { isTopTier } from '../src/lib/content.mjs';
-import { claimsFor, packetMd, parseTable, verdict, openMismatches } from '../src/lib/second-check.mjs';
+import { claimsFor, packetMd, parseTable, verdict, openMismatches, currentChecks } from '../src/lib/second-check.mjs';
 
 const REPO = 'david-shortman/mon-county-community-hub';
 const DIRS = ['orgs', 'resources', 'calendar', 'secondhand', 'boards', 'places'];
@@ -88,8 +88,10 @@ if (cmd === 'claims') {
     const list = ghAll(`repos/${REPO}/pulls/${n}/files`);
     if (pr == null || comments == null || list == null) { console.error('Could not read the PR from GitHub.'); process.exit(2); }
     // Each comment is read on its own, so a "Second check" heading in one
-    // (or in the PR body) never claims a table posted in another (#2144).
-    text = [pr.body ?? '', ...comments.map((c) => c.body ?? '')];
+    // never claims a table posted in another (#2144). Only comments posted
+    // after the head commit count, and not the PR body (#1867).
+    const head = gh1(`repos/${REPO}/commits/${pr.head.sha}`);
+    text = currentChecks(comments, head?.commit?.committer?.date);
     // Read each file as it is on the PR's head, not this checkout.
     read = (rel) => {
       const out = tryRun('gh', ['api', '-H', 'Accept: application/vnd.github.raw', `repos/${REPO}/contents/content/${rel}?ref=${pr.head.sha}`]);
