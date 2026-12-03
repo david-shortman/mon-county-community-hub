@@ -103,6 +103,29 @@ export function translationHit(file, text, read) {
   return null;
 }
 
+// Since 2026-11-28 (#2100, #2134) most high-stakes changes merge after a
+// second check, and only this narrow list waits for David
+// (docs/COORDINATION.md, "When a PR waits for David"): changing a crisis line
+// number, the crisis strip or crisis line parts, or tonight's shelter status.
+export const DAVID_PARTS = ['site/src/components/CrisisStrip.astro', 'site/src/components/CrisisLine.astro'];
+export const TONIGHT = /^content\/tonight\//;
+// True when a high-stakes change waits for David. `changed` is the text of the
+// lines the change adds or removes; `translationOf` is a translation's English
+// source path, if the file is a translation.
+export function waitsForDavid(file, changed, translationOf = null) {
+  const plain = withoutLocale(file);
+  if (DAVID_PARTS.includes(plain)) return true;
+  if (translationOf && /(^|\/)parts\/Crisis(Strip|Line)$/.test(translationOf)) return true;
+  if (TONIGHT.test(file)) return true;
+  return mentionsCrisis(changed);
+}
+// A takedown only removes or hides (taking a wrong item down never waits,
+// docs/COORDINATION.md). `added` and `removed` are the changed lines' text.
+// Removing a crisis number is not a takedown: it waits for David.
+export function isTakedown(added, removed) {
+  return added.every((l) => !l.trim()) && !mentionsCrisis(removed.join('\n'));
+}
+
 // The lines a diff adds or removes, without the file headers.
 export function changedLines(diff) {
   return diff.split('\n').filter((l) => /^[+-]/.test(l) && !/^(\+\+\+|---) /.test(l)).map((l) => l.slice(1));
