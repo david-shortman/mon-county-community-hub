@@ -11,3 +11,7 @@ contact:
 sources:
   - url: https://www.animalfriendswv.org/how-you-can-help/
     checked: 2026-11-01
+hidden:
+  reason: unconfirmed-risky
+  since: 2026-12-02
+  note: The How You Can Help page now returns 404, so the volunteer details cannot be confirmed. Re-checking.
