@@ -68,6 +68,16 @@ files:
     saved_copy: https://web.archive.org/web/20261121223739/https://www.boparc.org/uploads/1/1/9/3/11934538/boparc_refund_policies.pdf
     saved_copy_raw: https://web.archive.org/web/20261121223739id_/https://www.boparc.org/uploads/1/1/9/3/11934538/boparc_refund_policies.pdf
     captured: 2026-11-21
+  - url: https://www.monongaliacounty.gov/document_center/Agenda/REGULAR%20MEETINGS/2026/AGENDA%20December%2010,%202026.pdf?t=202612041611530
+    archived_url: https://cms2.revize.com/revize/monongoliacountywv/document_center/Agenda/REGULAR%20MEETINGS/2026/AGENDA%20December%2010,%202026.pdf?t=202612041611530
+    file_name: AGENDA December 10, 2026.pdf
+    bytes: 112345
+    sha256: 6e827eb52adb1c4f9be1b5b1b6f8a6e47cd664da1a4bcb7bb36d62d644156288
+    last_modified: 2026-12-04
+    read: 2026-12-05
+    saved_copy: https://web.archive.org/web/20261205082435/https://cms2.revize.com/revize/monongoliacountywv/document_center/Agenda/REGULAR%20MEETINGS/2026/AGENDA%20December%2010,%202026.pdf?t=202612041611530
+    saved_copy_raw: https://web.archive.org/web/20261205082435id_/https://cms2.revize.com/revize/monongoliacountywv/document_center/Agenda/REGULAR%20MEETINGS/2026/AGENDA%20December%2010,%202026.pdf?t=202612041611530
+    captured: 2026-12-05
   - url: https://www.monongaliacounty.gov/document_center/Agenda/REGULAR%20MEETINGS/2026/AGENDA%20December%202,%202026.pdf?t=202611241632360
     archived_url: https://cms2.revize.com/revize/monongoliacountywv/document_center/Agenda/REGULAR%20MEETINGS/2026/AGENDA%20December%202,%202026.pdf?t=202611241632360
     file_name: AGENDA December 2, 2026.pdf
@@ -108,6 +118,16 @@ files:
     saved_copy: https://web.archive.org/web/20261121224309/https://cms2.revize.com/revize/monongoliacountywv/document_center/Agenda/REGULAR%20MEETINGS/2026/AGENDA%20November%204,%202026.pdf?t=202610291554380
     saved_copy_raw: https://web.archive.org/web/20261121224309id_/https://cms2.revize.com/revize/monongoliacountywv/document_center/Agenda/REGULAR%20MEETINGS/2026/AGENDA%20November%204,%202026.pdf?t=202610291554380
     captured: 2026-11-21
+  - url: https://www.monongaliacounty.gov/document_center/Agenda/WORK%20SESSIONS/2026/WORK%20SESSION%20AGENDA%20December%2010,%202026.pdf?t=202612041612290
+    archived_url: https://cms2.revize.com/revize/monongoliacountywv/document_center/Agenda/WORK%20SESSIONS/2026/WORK%20SESSION%20AGENDA%20December%2010,%202026.pdf?t=202612041612290
+    file_name: WORK SESSION AGENDA December 10, 2026.pdf
+    bytes: 117225
+    sha256: 983d02bbb9230e3a69cfd3564aa66e77c7977d939be85066d2877ef1ed5c8550
+    last_modified: 2026-12-04
+    read: 2026-12-05
+    saved_copy: https://web.archive.org/web/20261205082507/https://cms2.revize.com/revize/monongoliacountywv/document_center/Agenda/WORK%20SESSIONS/2026/WORK%20SESSION%20AGENDA%20December%2010,%202026.pdf?t=202612041612290
+    saved_copy_raw: https://web.archive.org/web/20261205082507id_/https://cms2.revize.com/revize/monongoliacountywv/document_center/Agenda/WORK%20SESSIONS/2026/WORK%20SESSION%20AGENDA%20December%2010,%202026.pdf?t=202612041612290
+    captured: 2026-12-05
   - url: https://www.monongaliacounty.gov/document_center/Agenda/WORK%20SESSIONS/2026/WORK%20SESSION%20AGENDA%20November%2018,%202026.pdf?t=202611131601290
     archived_url: https://cms2.revize.com/revize/monongoliacountywv/document_center/Agenda/WORK%20SESSIONS/2026/WORK%20SESSION%20AGENDA%20November%2018,%202026.pdf?t=202611131601290
     file_name: WORK SESSION AGENDA November 18, 2026.pdf
@@ -252,6 +272,14 @@ files:
     saved_copy: https://web.archive.org/web/20261204080932/https://www.morgantownwv.gov/AgendaCenter/ViewFile/Agenda/_12082026-3951
     saved_copy_raw: https://web.archive.org/web/20261204080932id_/https://www.morgantownwv.gov/AgendaCenter/ViewFile/Agenda/_12082026-3951
     captured: 2026-12-04
+  - url: https://www.morgantownwv.gov/AgendaCenter/ViewFile/Agenda/_12092026-3953
+    file_name: _12092026-3953
+    bytes: 216006
+    sha256: e2ce97f1145faeb888cbcc364aaf79f86170c537231dfef9f7409aa2a3a7cb7c
+    read: 2026-12-05
+    saved_copy: https://web.archive.org/web/20261205082410/https://www.morgantownwv.gov/AgendaCenter/ViewFile/Agenda/_12092026-3953
+    saved_copy_raw: https://web.archive.org/web/20261205082410id_/https://www.morgantownwv.gov/AgendaCenter/ViewFile/Agenda/_12092026-3953
+    captured: 2026-12-05
   - url: https://www.morgantownwv.gov/AgendaCenter/ViewFile/Minutes/_10052026-3895
     file_name: _10052026-3895
     bytes: 310220
