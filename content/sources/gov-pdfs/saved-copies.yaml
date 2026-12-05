@@ -236,6 +236,22 @@ files:
     saved_copy: https://web.archive.org/web/20261121221231/https://www.morgantownwv.gov/AgendaCenter/ViewFile/Agenda/_12012026-3939
     saved_copy_raw: https://web.archive.org/web/20261121221231id_/https://www.morgantownwv.gov/AgendaCenter/ViewFile/Agenda/_12012026-3939
     captured: 2026-11-21
+  - url: https://www.morgantownwv.gov/AgendaCenter/ViewFile/Agenda/_12072026-3950
+    file_name: _12072026-3950
+    bytes: 541051
+    sha256: 747bd6970a0423e441da0497cdd96c88c0be1b97584c452b6e0ac03602b45df3
+    read: 2026-12-04
+    saved_copy: https://web.archive.org/web/20261204080856/https://www.morgantownwv.gov/AgendaCenter/ViewFile/Agenda/_12072026-3950
+    saved_copy_raw: https://web.archive.org/web/20261204080856id_/https://www.morgantownwv.gov/AgendaCenter/ViewFile/Agenda/_12072026-3950
+    captured: 2026-12-04
+  - url: https://www.morgantownwv.gov/AgendaCenter/ViewFile/Agenda/_12082026-3951
+    file_name: _12082026-3951
+    bytes: 130425
+    sha256: 1ed437ff8f1a9d00625312c68c3bdad07fcd1001166b50f67bd8b21dad20ec74
+    read: 2026-12-04
+    saved_copy: https://web.archive.org/web/20261204080932/https://www.morgantownwv.gov/AgendaCenter/ViewFile/Agenda/_12082026-3951
+    saved_copy_raw: https://web.archive.org/web/20261204080932id_/https://www.morgantownwv.gov/AgendaCenter/ViewFile/Agenda/_12082026-3951
+    captured: 2026-12-04
   - url: https://www.morgantownwv.gov/AgendaCenter/ViewFile/Minutes/_10052026-3895
     file_name: _10052026-3895
     bytes: 310220
