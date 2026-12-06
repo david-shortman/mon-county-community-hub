@@ -201,5 +201,27 @@ expect "safe-merge does not ask for a review on paths that only look like site/"
 gate_case "$(files site/src/pages/x.astro)" "$(rv_run completed success)"
 expect "safe-merge merges a site PR once its review is green" 0 "main m9: Site build passed" -- "$HERE/safe-merge.sh" 7
 
+# 8. High-stakes PRs need an approved initiative plan (docs/initiatives/).
+hs_case() { # <issue json> <plan contents json or FAIL>
+  new_case
+  answer pulls/7 '{"state":"open","merged":false,"head":{"sha":"aaa"}}'
+  answer issues/7/labels '[{"name":"high-stakes"}]'
+  answer "actions/workflows/high-stakes.yml/runs?head_sha=aaa&per_page=10" "$(hs_run completed success)"
+  answer "pulls/7/files?per_page=100" "$(files docs/x.md)"
+  answer issues/7 "$1"
+  answer "contents/docs/initiatives/fact-checking.md?ref=main" "$2"
+  answer commits/aaa '{"commit":{"committer":{"date":"2026-12-01T00:00:00Z"}}}'
+  answer "issues/7/comments?per_page=100" '[]'
+}
+plan() { printf '{"content":"%s"}' "$(printf '# Fact checking\n\n%s\n' "$1" | base64 -w0)"; }
+hs_case '{"milestone":null}' FAIL
+expect "safe-merge refuses a high-stakes PR in no initiative" 4 "in no initiative milestone" -- "$HERE/safe-merge.sh" 7
+hs_case '{"milestone":{"title":"Fact checking"}}' "$(plan 'Status: proposed (#2148).')"
+expect "safe-merge refuses a high-stakes PR whose plan is not approved" 4 "has no approved plan" -- "$HERE/safe-merge.sh" 7
+hs_case '{"milestone":{"title":"Fact checking"}}' FAIL
+expect "safe-merge refuses when the plan file is missing" 4 "no plan file" -- "$HERE/safe-merge.sh" 7
+hs_case '{"milestone":{"title":"Fact checking"}}' "$(plan 'Status: approved by David on 2026-12-02.')"
+expect "safe-merge goes on to the second check once the plan is approved" 4 "no \"## Second check\" comment" -- "$HERE/safe-merge.sh" 7
+
 echo "# pass $pass, fail $fail"
 [ "$fail" = 0 ]
