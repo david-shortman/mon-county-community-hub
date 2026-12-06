@@ -1,0 +1,105 @@
+# Plain-language guide to one meeting's agenda (#529). Rules:
+# docs/decisions/2026-10-31-2132-agenda-guide-neutrality.md
+# How to make one: docs/process/agenda-guides.md
+slug: county-commission-2026-12-10
+body: county-commission
+meeting: Regular meeting
+date: 2026-12-10
+time: "10:00"
+place: Monongalia County Courthouse, 243 High Street, Morgantown
+watch: We did not find a live stream. The Commission posts video of past meetings under Commission Videos on its website.
+agenda_url: https://www.monongaliacounty.gov/document_center/Agenda/REGULAR%20MEETINGS/2026/AGENDA%20December%2010,%202026.pdf?t=202612041611530
+read: 2026-12-04
+items:
+  - number: "1"
+    title: Moment of Silent Meditation and Pledge to the Flag
+    kind: opening
+    line: The meeting opens with a moment of silence and the Pledge of Allegiance.
+  - number: "2"
+    title: Call to Order
+    kind: opening
+    line: The meeting is called to order.
+  - number: "3"
+    title: Consent and Approval – County Administrator
+    kind: consent
+    line: Routine business from the County Administrator approved together with one vote. The agenda lists these parts and gives no more detail.
+    parts:
+      - Erroneous Assessments
+      - Minutes
+      - Pay Vouchers
+      - Miscellaneous Bonds, etc.
+      - Budget Revisions
+      - Vacancies for Boards and Authorities
+      - Fiduciary Orders
+  - number: "4"
+    title: Introduction of new employees/personnel changes
+    kind: personnel
+    line: The Commission is introduced to new staff. The agenda lists, by name, one full-time personal property deputy for the Assessor, one full-time recreation manager for Parks, three full-time process transport officers for the Sheriff, and two part-time relief workers for the Youth Services Center.
+  - number: "5"
+    title: "[name] – Grants"
+    kind: presentation
+    line: An item about grants, led by a person the agenda names. The agenda gives no more detail.
+  - number: "6"
+    title: Correspondence
+    kind: correspondence
+    line: Letters the Commission has received. The agenda lists none.
+  - number: "7"
+    title: Unfinished Business
+    kind: other
+    line: Items held over from earlier meetings. The agenda lists none.
+  - number: "8a"
+    title: Consideration to approve a correction to the Maintenance and Support Agreement with Idemia Identity & Security USA, LLC for the period of January 26, 2027 through January 25, 2028 for the LiveScan System at the Monongalia County Justice Center
+    kind: vote
+    line: A vote on a correction to the maintenance and support agreement with Idemia Identity & Security USA for the LiveScan System at the Monongalia County Justice Center, for January 26, 2027 to January 25, 2028. The agenda does not say what the correction is.
+  - number: "8b"
+    title: Consideration to approve Requisition No. 130 for the University Town Centre Excise Tax District Administrative Expense Fund
+    kind: vote
+    line: A vote on Requisition No. 130, a request to pay from the University Town Centre Excise Tax District Administrative Expense Fund. The agenda gives no amount.
+  - number: "8c"
+    title: Consideration to approve Requisition No. 46 for the University Town Centre Series 2023 A Property Tax District Administrative Expense Fund
+    kind: vote
+    line: A vote on Requisition No. 46, a request to pay from the University Town Centre Series 2023 A Property Tax District Administrative Expense Fund. The agenda gives no amount.
+  - number: "8d"
+    title: Consideration of Requisition No. 121 for the University Town Centre Economic Opportunity Development District Subaccount
+    kind: vote
+    line: An item on Requisition No. 121, a request to pay from the University Town Centre Economic Opportunity Development District Subaccount. The agenda gives no amount.
+  - number: "8e"
+    title: Consideration of an appointment to the Monongalia County Board of Health
+    kind: appointments
+    line: An appointment of a resident to the Monongalia County Board of Health. The agenda does not name the person.
+  - number: "8f"
+    title: Consideration and approval of the Monongalia County Commission’s proposed policy governing the submission and handling of requests under the West Virginia Freedom of Information Act (FOIA)
+    kind: vote
+    line: A vote on a proposed Commission policy for how public records requests under the West Virginia Freedom of Information Act are sent in and handled. The agenda does not include the policy.
+  - number: "8g"
+    title: Consideration of the issuance of a Request for Qualifications for an Independent Review of the County’s Flock Camera Program
+    kind: vote
+    line: An item on asking firms to show their qualifications to do an independent review of the county's Flock camera program. The agenda gives no more detail.
+  - number: "8h"
+    title: Consideration of the issuance of a Request for Qualifications for an Independent Review of the County’s Emergency Support Services
+    kind: vote
+    line: An item on asking firms to show their qualifications to do an independent review of the county's emergency support services. The agenda gives no more detail.
+  - number: "9"
+    title: Reports from Elected Officials
+    kind: report
+    line: Updates from elected officials.
+  - number: "10"
+    title: Reports from County Commissioners
+    kind: report
+    line: Updates from the commissioners.
+  - number: "11"
+    title: Comments from the public
+    kind: public-comment
+    line: Time for members of the public to speak to the Commission.
+  - number: "12"
+    title: Adjournment
+    kind: closing
+    line: The meeting ends.
+note: Under New Business, item 8, the agenda lists eight items, shown here as 8a to 8h. The agenda gives the time but not the room. The Commission's page says its meetings are held at the Courthouse. On this agenda, public comment comes near the end, after reports. A separate work session agenda for the same day lists one item at 11:30 a.m. with the Monongalia County Day Report Center.
+sources:
+  - url: https://www.monongaliacounty.gov/document_center/Agenda/REGULAR%20MEETINGS/2026/AGENDA%20December%2010,%202026.pdf?t=202612041611530
+    checked: 2026-12-04
+  - url: https://www.monongaliacounty.gov/document_center/Agenda/WORK%20SESSIONS/2026/WORK%20SESSION%20AGENDA%20December%2010,%202026.pdf?t=202612041612290
+    checked: 2026-12-04
+  - url: https://www.monongaliacounty.gov/commission/meeting_schedule/index.php
+    checked: 2026-12-04
