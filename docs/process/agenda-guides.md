@@ -11,9 +11,9 @@ How to write and refresh the plain-language guides on `/meetings/agendas/` (#529
 | Monongalia County Board of Education | 2nd and 4th Tuesday, 5 p.m. | [BoardDocs](https://go.boarddocs.com/wv/mono/Board.nsf/Public) | No. BoardDocs answers our requests with 403, so a person reads it in a browser. Never work around the block |
 | Morgantown Planning Commission, Board of Zoning Appeals, BOPARC, Morgantown Utility Board, Land Reuse and Preservation Agency | See each agenda | [City AgendaCenter](https://www.morgantownwv.gov/AgendaCenter) | Yes, the meetings list reads it daily, and the Agenda guides check opens issues for them |
 | Morgantown Monongalia MPO Policy Board | See each agenda | [plantogether.org/agendas](https://www.plantogether.org/agendas) | By hand: open the page and its PDF links |
-| Mountain Line Transit Authority Board | See each agenda | [busride.org board meetings](https://www.busride.org/copy-of-board-meetings) | By hand |
+| Mountain Line Transit Authority Board | See each agenda | [busride.org board meetings](https://www.busride.org/copy-of-board-meetings) | By hand. The page is readable, but its agenda PDFs are on irp.cdn-website.com, whose robots.txt answers 403 (checked 2026-12-05), so a person opens the PDF in a browser |
 | Monongalia County Board of Health | Last Thursday of January, March, May, July, September and November, 9 a.m., per [its page](https://www.monchd.org/about) | [monchd.org/about](https://www.monchd.org/about) | By hand. Minutes are one PDF per year |
-| Westover, Star City, Granville and Blacksville councils | See each town's page | Westover: [westoverwv.org](https://www.westoverwv.org/). Star City: [minutes](https://www.starcitywv.com/minutes/). Granville: [agendas and minutes](https://townofgranvillewv.gov/meeting-minutes-agendas) (Word files). Blacksville: no official page found yet | By hand. Most post minutes, not agendas, so these usually get "What was decided" files only |
+| Westover, Star City, Granville and Blacksville councils | See each town's page | Westover: [westoverwv.org](https://www.westoverwv.org/). Star City: [minutes](https://www.starcitywv.com/minutes/). Granville: [agendas and minutes](https://townofgranvillewv.gov/meeting-minutes-agendas) (Word files). Blacksville: no official page found yet | By hand. Most post minutes, not agendas, so these usually get "What was decided" files only. westoverwv.org answers 403 and townofgranvillewv.gov answers its robots.txt with a web page (both checked 2026-12-05), so a person reads those two in a browser |
 
 Dates move. For example, the city calendar (checked 2026-10-31) lists no Council meeting on Tuesday, November 3, 2026, Election Day, and a Council meeting on Tuesday, November 10. Go by the posted agenda, not the usual pattern.
 
@@ -37,6 +37,7 @@ Dates move. For example, the city calendar (checked 2026-10-31) lists no Council
    - `line`: one to three short sentences on what kind of item it is. Use facts from the agenda or packet only (an amount, a street, a date). If the agenda gives no detail, write "The agenda gives no more detail."
 5. Read every line against the rules. Ask: would someone on either side of this item read the line as fair? Would it still be true if the vote went either way? Remove any word that judges, predicts, or says who supports what.
 6. In `site/`, run `npm run check-content` and `npm run build`. The check fails judging words and em dashes, but it cannot catch everything. Step 5 is the real check.
+   - If you can reach web.archive.org, also run `node scripts/save-pdf-copies.mjs run` to save the agenda PDF to the Internet Archive (#2079). If you cannot (cloud sessions), the Save overwritten PDFs check (every six hours) saves it and opens an issue.
 7. Open a PR named "Agenda guide: <body>, <date>", `Closes #<issue>`. Merge with `scripts/safe-merge.sh` once checks pass.
 
 ## Taking guides down
@@ -74,10 +75,10 @@ For meetings in the last 30 days with posted minutes, a file in `content/minutes
    - `vote`: the count as written ("7-0"). If the minutes list only a roll call, count it ("Yes 6, No 1"). Leave it out if the minutes give neither.
 4. Never add what people said, the reasons given, who spoke, or how anyone felt. No adjectives about the result. Replace private people's names with `[name]`.
 5. Set `minutes_status`: `Approved`, `Draft` or `Not marked`. Draft minutes can change, and the page says so.
-6. Run `npm run check-content` and `npm run build` in `site/`, and open a PR named "What was decided: <body>, <date>".
+6. Run `npm run check-content` and `npm run build` in `site/`, and open a PR named "What was decided: <body>, <date>". If you can reach web.archive.org, also run `node scripts/save-pdf-copies.mjs run` to save the minutes PDF to the Internet Archive (#2079); the County Clerk replaces its draft minutes file with each new draft, so this matters most there.
 
 When a board approves minutes that were a draft, re-read them and update the file (actions and `minutes_status`).
 
 ## Hand checks for bodies our tools do not read
 
-Each week, open the pages in the table above for the MPO, Mountain Line, the Board of Health and the towns. Write a guide for any agenda posted for the next two weeks, and a "what was decided" file for any minutes posted for the last 30 days. If a site blocks automated reads, read it in a browser or skip it. Never work around a block.
+Each week, open the pages in the table above for the MPO, Mountain Line, the Board of Health and the towns. Before a session reads any of them, run the shared robots.txt check (`robotsCheck` in `site/src/lib/robots.mjs`) on the page and on each file it links: if a site answers its robots.txt with anything other than the file itself, a 404 or a 410, nothing on it is read (see `docs/operations/automated-reads.md`). Write a guide for any agenda posted for the next two weeks, and a "what was decided" file for any minutes posted for the last 30 days. If a site blocks automated reads, read it in a browser or skip it. Never work around a block.
