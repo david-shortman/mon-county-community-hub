@@ -1,0 +1,54 @@
+# Plain-language guide to one meeting's agenda (#529). Rules:
+# docs/decisions/2026-10-31-2132-agenda-guide-neutrality.md
+# How to make one: docs/process/agenda-guides.md
+slug: boparc-2026-12-09
+body: boparc
+meeting: Regular meeting
+date: 2026-12-09
+time: "15:00"
+place: Wiles Hill School House, 287 Eureka Drive, Morgantown
+watch: The agenda does not name a live stream or an online link.
+agenda_url: https://www.morgantownwv.gov/AgendaCenter/ViewFile/Agenda/_12092026-3953
+read: 2026-12-04
+items:
+  - title: OPENING MATTERS
+    kind: opening
+    line: The meeting is called to order, the board checks it has enough members to act, and it votes on the written record of its October 14 meeting.
+    parts:
+      - Call to Order
+      - Establish Quorum
+      - Minutes of October 14th, 2026, Meeting
+  - title: CORRESPONDENCE- Thank you card
+    kind: correspondence
+    line: A thank you card the board has received. The agenda gives no more detail.
+  - title: ORAL COMMUNICATIONS
+    kind: public-comment
+    line: Time for members of the public to speak to the board. The agenda says each comment is limited to three minutes, a group with one subject picks one speaker, and the board takes no action on comments unless the subject is already an action item.
+    parts:
+      - Public Comment
+  - title: FINANCIAL REPORTS
+    kind: report
+    line: Reports on the board's finances. The agenda gives no more detail.
+  - title: EXECUTIVE DIRECTOR’S REPORT
+    kind: report
+    line: An update from BOPARC's executive director.
+  - title: OLD BUSINESS
+    kind: other
+    line: Items from earlier meetings. The agenda lists none.
+  - title: NEW BUSINESS
+    kind: other
+    line: New items. The agenda lists none.
+  - title: GENERAL BOARD COMMENTS
+    kind: discussion
+    line: Time for board members to raise topics. The agenda lists no vote.
+  - title: EXECUTIVE SESSION
+    kind: executive-session
+    line: A closed session under West Virginia Code 6-9A-4(b)(2)(A), about a personnel matter. The agenda says it is the executive director's annual performance evaluation. No decisions are made in it.
+  - title: ADJOURNMENT
+    kind: closing
+    line: The meeting ends.
+sources:
+  - url: https://www.morgantownwv.gov/AgendaCenter/ViewFile/Agenda/_12092026-3953
+    checked: 2026-12-04
+  - url: https://www.morgantownwv.gov/AgendaCenter
+    checked: 2026-12-04
