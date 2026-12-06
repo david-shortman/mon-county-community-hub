@@ -421,9 +421,6 @@ not_saved:
   - url: https://irp.cdn-website.com/869937e9/files/uploaded/Crown%20Jan%202024.pdf
     reason: irp.cdn-website.com/robots.txt could not be read (HTTP 403), so nothing on that site was read
     checked: 2026-11-21
-  - url: https://irp.cdn-website.com/869937e9/files/uploaded/December+2026+Workshop+Meeting+Agenda.pdf
-    reason: irp.cdn-website.com/robots.txt could not be read (HTTP 403), so nothing on that site was read
-    checked: 2026-12-05
   - url: https://irp.cdn-website.com/869937e9/files/uploaded/DT%20PM%20Mall_2021.pdf
     reason: irp.cdn-website.com/robots.txt could not be read (HTTP 403), so nothing on that site was read
     checked: 2026-11-21
