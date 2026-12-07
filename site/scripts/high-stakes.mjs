@@ -1,6 +1,11 @@
 // Lists the high-stakes files a pull request changes: what residents see about
-// shelter, crisis help, food and benefits. A PR that changes any of them waits
-// for David (docs/COORDINATION.md, "When a PR waits for David").
+// shelter, crisis help, housing, food, money and benefits (docs/COORDINATION.md,
+// "When a PR waits for David"). Since 2026-11-28 (#2100, #2134) there are two
+// kinds. A line that ends in "[waits for David]" is on the narrow list: a crisis
+// line number, the crisis strip or tonight's shelter status. The workflow labels
+// that PR `for:david`. Any other line means the PR is `high-stakes`: it merges
+// after a second check (docs/playbook/second-check.md). A takedown, a change that
+// only removes or hides and removes no crisis number, gets no line.
 // Usage: node scripts/high-stakes.mjs <base-ref>   (run from site/)
 //        node scripts/high-stakes.mjs --self-test (also run by npm run check-content)
 // Prints one line per file with the reason. Exit code is always 0.
@@ -8,7 +13,7 @@ import { execFileSync } from 'node:child_process';
 import YAML from 'yaml';
 // The rules themselves live in scripts/high-stakes-rules.mjs, so the
 // translation check can use them too (#1083).
-import { PAGES, CONTENT, NOT_RESIDENT, contentHit, mentionsCrisis, changedLines, pageHit, translationHit, englishPageFiles, withoutLocale, I18N_FILE, flipsLanguage } from './high-stakes-rules.mjs';
+import { PAGES, CONTENT, NOT_RESIDENT, contentHit, mentionsCrisis, changedLines, pageHit, translationHit, englishPageFiles, withoutLocale, I18N_FILE, flipsLanguage, waitsForDavid, isTakedown } from './high-stakes-rules.mjs';
 import { parseTranslationPath } from '../src/lib/i18n.mjs';
 
 // Other files residents see through the site: code under site/src (lib,
@@ -80,6 +85,17 @@ if (process.argv[2] === '--self-test') {
   expect(mentionsCrisis('Dial 911 or text 988'), 'real numbers with no noise should still count');
   expect(NOT_RESIDENT.test('content/checklists/personas.yaml') && NOT_RESIDENT.test('content/watch/shelter.yaml') && NOT_RESIDENT.test('content/README.md'), 'team-only content files should be skipped');
   expect(!NOT_RESIDENT.test('content/resources/wv-211.yaml') && !NOT_RESIDENT.test('content/tonight/warming-shelter.yaml') && !NOT_RESIDENT.test('content/places/smithtown.yaml'), 'resident content files should still be read');
+  // Which ones wait for David (#2134): only the narrow list.
+  expect(waitsForDavid('site/src/pages/money.astro', '+<p>Call 988</p>'), 'adding a crisis number should wait for David');
+  expect(!waitsForDavid('site/src/pages/money.astro', '<p>Bring your lease.</p>'), 'other edits to a money page should not wait for David');
+  expect(waitsForDavid('site/src/components/CrisisStrip.astro', 'class="x"'), 'any change to the crisis strip should wait for David');
+  expect(waitsForDavid('content/tonight/warming-shelter.yaml', 'status: open'), "tonight's shelter status should wait for David");
+  expect(waitsForDavid('content/translations/es/parts/CrisisStrip.yaml', 'x', 'parts/CrisisStrip'), 'a translation of the crisis strip should wait for David');
+  expect(!waitsForDavid('content/resources/rent-help.yaml', 'hours: Monday 9 to 5'), 'a housing record edit should not wait for David');
+  expect(isTakedown([], ['- Call the old number 304-555-0100']), 'only removing lines is a takedown');
+  expect(isTakedown(['', '  '], ['old line']), 'blank added lines still count as a takedown');
+  expect(!isTakedown(['new fact'], ['old fact']), 'replacing a fact is not a takedown');
+  expect(!isTakedown([], ['Call or text 988']), 'removing a crisis number is not a takedown');
   if (fails.length) { console.error(`high-stakes self-test failed:\n- ${fails.join('\n- ')}`); process.exit(1); }
   console.log('high-stakes self-test passed.');
   process.exit(0);
@@ -113,33 +129,45 @@ function onlyHides(file) {
 
 const diffLines = (file) => changedLines(git('diff', '-U0', `${base}...HEAD`, '--', file));
 
+// One line per high-stakes file, marked when it waits for David (#2134).
+// A takedown prints nothing on stdout, so it gets no label, and a note on stderr.
+function report(file, why) {
+  const lines = git('diff', '-U0', `${base}...HEAD`, '--', file).split('\n').filter((l) => !/^(\+\+\+|---) /.test(l));
+  const added = lines.filter((l) => l.startsWith('+')).map((l) => l.slice(1));
+  const removed = lines.filter((l) => l.startsWith('-')).map((l) => l.slice(1));
+  const t = parseTranslationPath(file);
+  if (waitsForDavid(file, [...added, ...removed].join('\n'), t?.of ?? null)) { console.log(`${file}: ${why} [waits for David]`); return; }
+  if (isTakedown(added, removed)) { console.error(`${file}: ${why}, but the change only removes, so it is a takedown and gets no label`); return; }
+  console.log(`${file}: ${why}`);
+}
+
 for (const file of changed) {
   // Lists and notes for the team that residents never see (NOT_RESIDENT).
   if (NOT_RESIDENT.test(file)) continue;
   // Turning a language on, or allowing machine drafts, changes what
   // residents see (#1067), so it waits for David.
-  if (file === I18N_FILE && flipsLanguage(git('diff', '-U0', `${base}...HEAD`, '--', file))) { console.log(`${file}: turns a language or machine drafts on or off`); continue; }
+  if (file === I18N_FILE && flipsLanguage(git('diff', '-U0', `${base}...HEAD`, '--', file))) { report(file, 'turns a language or machine drafts on or off'); continue; }
   // A translation file counts when its English source does (#1083).
   if (parseTranslationPath(file)) {
     const why = translationHit(file, read(file), read);
-    if (why) console.log(`${file}: ${why}`);
+    if (why) report(file, why);
     continue;
   }
   // Listed pages and parts (the food pages, the crisis strip), in any language.
   const plain = withoutLocale(file);
-  if (PAGES.some((p) => (p.endsWith('/') ? plain.startsWith(p) : plain === p))) { console.log(`${file}: a shelter, crisis, food or benefits page`); continue; }
+  if (PAGES.some((p) => (p.endsWith('/') ? plain.startsWith(p) : plain === p))) { report(file, 'a shelter, crisis, food or benefits page'); continue; }
   if (/^site\/src\/pages\/.+\.astro$/.test(file)) {
     // A page in a language folder also follows the rules of its English page.
     const english = plain !== file ? englishPageFiles(file).map((f) => [f, read(f)]).find(([, t]) => t) : null;
     const why = pageHit(file, read(file)) ?? (english ? pageHit(english[0], english[1]) : null);
-    if (why) console.log(`${file}: ${why}`);
+    if (why) report(file, why);
     continue;
   }
   if (!CONTENT.test(file)) {
-    if (OTHER.test(file) && mentionsCrisis(diffLines(file).join('\n'))) console.log(`${file}: changes a line that names a crisis line`);
+    if (OTHER.test(file) && mentionsCrisis(diffLines(file).join('\n'))) report(file, 'changes a line that names a crisis line');
     continue;
   }
   if (onlyHides(file)) continue;
   const why = contentHit(read(file));
-  if (why) console.log(`${file}: ${why}`);
+  if (why) report(file, why);
 }

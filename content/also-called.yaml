@@ -13,6 +13,7 @@
 # A search that is exactly one entry puts that page first (#1676), so an entry
 # should belong to one page only.
 # Test the effect with `npm run search-test` in site/ (docs/operations/search-test.md).
+/access/: [accessibility, big text, screen reader]
 /accessible-parking-placard/: [handicap placard, handicap parking permit, disability parking]
 /after-you-apply/social-security-disability/: [SSDI appeal, disability denied]
 /after-you-apply/unemployment/: [unemployment appeal, unemployment denied]
@@ -56,6 +57,7 @@
 /medical-rides/: [medical transportation, ride to the doctor]
 /meetings/agendas/: [school board agenda, board of education agenda, meeting agendas]
 /mental-health/: [counseling, therapy, depression]
+/mtec-adult-classes/: [night classes, evening classes, LPN program, practical nursing, welding classes, HVAC classes]
 /no-insurance/: [free clinic, sliding scale, uninsured, health insurance marketplace]
 /noise/: [noise ordinance, loud neighbors, quiet hours, party noise permit]
 /parks/: [swimming pools, pools, playgrounds]
