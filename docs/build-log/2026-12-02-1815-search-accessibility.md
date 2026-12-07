@@ -23,3 +23,5 @@ The search test number above. The Sunday findability run (2026-12-06) reruns it.
 ## Cost
 
 $0.
+
+Checked 2026-12-06: the site search test is 326 of 331 (98.5%), the same as before this change, so the "accessibility" query did not add a hit in this run.
