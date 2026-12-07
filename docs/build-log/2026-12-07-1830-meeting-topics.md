@@ -5,7 +5,7 @@
 - **Shipped:**
   - [`docs/decisions/2026-12-07-1800-agenda-item-topics.md`](../decisions/2026-12-07-1800-agenda-item-topics.md): 11 topics (budget, roads and transit, housing and land, zoning, water and sewer and trash, parks, police and fire, health, appointments, staff, contracts) and the rules: tag only from the item's own words, none on procedural items or items the agenda gives no detail on, no ranking.
   - `TOPICS` and the `topics` field in `site/src/lib/agendas.mjs`. `npm run check-content` rejects any id off the list, an empty list or a repeat. Unit tests in `site/test/agendas.test.mjs`.
-  - Tags on 80 items in 16 of the 18 guides (the two City Council guides from Nov 24 and Dec 1 have one tag between them, because their items give no subject).
+  - Tags on 65 items in 16 of the 18 guides. The City Council guide for December 1 and the Land Reuse guide for November 12 have none, because their items name no subject.
   - `/meetings/topics/` and one page per topic, newest meeting first, linking each item to its guide and the official agenda. Each tagged item in a guide links to its topic page. A link from `/meetings/agendas/`.
   - `topics` on each item in `/api/v1/agenda_guides.json` (schema and contract), the new pages in `llms.txt`, and the tagging step in `docs/process/agenda-guides.md`.
 - **Scoreboard:** no number on the scoreboard tracks this yet. What to check on 2026-12-14: new agenda guides written this week carry topics, and the topic pages have more meetings on them.
