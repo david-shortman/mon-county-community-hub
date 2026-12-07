@@ -2,7 +2,7 @@
 // words and em dashes, and the real guide files pass.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { agendaProblems, wordProblems, clock } from '../src/lib/agendas.mjs';
+import { agendaProblems, wordProblems, clock, itemsForTopic } from '../src/lib/agendas.mjs';
 
 const guide = (items, extra = {}) => ({
   _file: 'agendas/x.yaml', slug: 'x', body: 'city-council', meeting: 'Regular meeting', date: '2026-11-10', time: '19:00',
@@ -27,4 +27,18 @@ test('clock reads like the rest of the site', () => {
   assert.equal(clock('19:00'), '7 p.m.');
   assert.equal(clock('10:00'), '10 a.m.');
   assert.equal(clock('17:30'), '5:30 p.m.');
+});
+
+// Topic tags (#2084): only ids from the fixed list, no repeats, never empty.
+test('topics on the list pass', () => assert.deepEqual(agendaProblems([guide([{ ...item('A vote on a sewer bid.'), topics: ['utilities', 'contracts'] }])]), []));
+test('a topic off the list fails', () => assert.match(agendaProblems([guide([{ ...item('A vote.'), topics: ['wasteful-spending'] }])]).join(), /not on the list/));
+test('an empty or repeated topic list fails', () => {
+  assert.match(agendaProblems([guide([{ ...item('A vote.'), topics: [] }])]).join(), /topics must be a list/);
+  assert.match(agendaProblems([guide([{ ...item('A vote.'), topics: ['parks', 'parks'] }])]).join(), /listed twice/);
+});
+test('itemsForTopic lists newest meeting first, agenda order within one', () => {
+  const a = guide([{ ...item('A.'), number: '1', topics: ['parks'] }, { ...item('B.'), number: '2' }, { ...item('C.'), number: '3', topics: ['parks'] }], { slug: 'a', date: '2026-11-01' });
+  const b = guide([{ ...item('D.'), number: '1', topics: ['parks'] }], { slug: 'b', date: '2026-12-01' });
+  assert.deepEqual(itemsForTopic('parks', [a, b]).map((r) => `${r.g.slug}${r.it.number}`), ['b1', 'a1', 'a3']);
+  assert.deepEqual(itemsForTopic('health', [a, b]), []);
 });

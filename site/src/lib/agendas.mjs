@@ -57,6 +57,24 @@ export const KINDS = {
   closing: 'Closing',
 };
 
+// Neutral topics an item can be tagged with (#2084). The fixed list and the
+// rules for using it: docs/decisions/2026-12-07-1800-agenda-item-topics.md.
+// Tag only from the item's own words; procedural items get none. Each topic
+// has a page at /meetings/topics/<id>/ that lists tagged items by date.
+export const TOPICS = {
+  'budget-and-taxes': 'Budget, taxes and fees',
+  'roads-and-transit': 'Roads, sidewalks and transit',
+  'housing-and-land': 'Housing, land and buildings',
+  'zoning-and-planning': 'Zoning and planning',
+  utilities: 'Water, sewer and trash',
+  parks: 'Parks and recreation',
+  'public-safety': 'Police, fire and emergencies',
+  health: 'Health',
+  appointments: 'Board appointments',
+  staff: 'Staff and pay',
+  contracts: 'Contracts and purchases',
+};
+
 // Words that judge, predict or take a side. A line may not use them (rule 9).
 // Whole words only, any case.
 export const JUDGING_WORDS = [
@@ -76,7 +94,7 @@ export const JUDGING_WORDS = [
 const judging = new RegExp(`\\b(${JUDGING_WORDS.map((w) => w.replace(/[-\s]/g, '[-\\s]')).join('|')})\\b`, 'i');
 
 const FIELDS = ['slug', 'body', 'meeting', 'date', 'time', 'place', 'watch', 'agenda_url', 'packet_url', 'note', 'items', 'read', 'sources'];
-const ITEM_FIELDS = ['number', 'title', 'kind', 'line', 'parts'];
+const ITEM_FIELDS = ['number', 'title', 'kind', 'line', 'parts', 'topics'];
 const isDate = (d) => /^\d{4}-\d{2}-\d{2}$/.test(d ?? '') && !Number.isNaN(Date.parse(`${d}T12:00:00Z`));
 const isUrl = (u) => { try { return new URL(u).protocol === 'https:'; } catch { return false; } };
 const text = (v) => typeof v === 'string' && v.trim().length > 0;
@@ -132,6 +150,13 @@ export function agendaProblems(guides = loadDir('agendas', { withHidden: true })
         if (it.line.split(/[.!?](\s|$)/).filter((x) => x && x.trim()).length > 3) say(`${at}: keep the line to three short sentences or fewer`);
       }
       if (it?.parts != null && (!Array.isArray(it.parts) || it.parts.some((p) => !text(p)))) say(`${at}: parts must be a list of the agenda's sub-item titles`);
+      if (it?.topics != null) {
+        if (!Array.isArray(it.topics) || !it.topics.length) say(`${at}: topics must be a list (leave it out when no topic fits)`);
+        else {
+          for (const t of it.topics) if (!TOPICS[t]) say(`${at}: topic ${t} is not on the list (${Object.keys(TOPICS).join(', ')}); see docs/decisions/2026-12-07-1800-agenda-item-topics.md`);
+          if (new Set(it.topics).size !== it.topics.length) say(`${at}: a topic is listed twice`);
+        }
+      }
     });
   }
   return out;
@@ -207,6 +232,23 @@ export function pastGuides(guides, today, days = 30) {
   d.setUTCDate(d.getUTCDate() - days);
   const from = d.toISOString().slice(0, 10);
   return guides.filter((g) => String(g.date) >= from && String(g.date) < today).reverse();
+}
+
+// Bodies with a past guide or any minutes record: each gets a past meetings
+// page (/meetings/agendas/<body>/past/, #2084).
+export function bodiesWithPast(today, guides = loadAgendas(), decided = loadDecided()) {
+  const has = new Set([...guides.filter((g) => String(g.date) < today), ...decided].map((r) => r.body));
+  return Object.keys(BODIES).filter((b) => has.has(b));
+}
+
+// Every tagged agenda item for one topic (#2084), with its guide, newest
+// meeting first, items in agenda order within a meeting.
+export function itemsForTopic(topic, guides = loadAgendas()) {
+  const out = [];
+  for (const g of [...guides].reverse()) {
+    for (const it of g.items ?? []) if ((it.topics ?? []).includes(topic)) out.push({ g, it });
+  }
+  return out;
 }
 
 // Guides for meetings on or after `today`, soonest first.

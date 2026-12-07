@@ -29,14 +29,17 @@ items:
     title: Bid Acceptance for Whispering Oak Development- Phase II Sanitary Sewer Project.
     kind: bids
     line: An item on accepting a bid for Phase II of a sanitary sewer project at the Whispering Oak development. The agenda gives no more detail.
+    topics: [contracts, utilities]
   - number: "4b"
     title: Acceptance of Bid for 2500 HD Regular Cab w/ Camper Shell
     kind: bids
     line: An item on accepting a bid for a heavy-duty pickup truck with a camper shell. The agenda gives no more detail.
+    topics: [contracts]
   - number: "4c"
     title: Employee Holiday Bonus
     kind: personnel
     line: An item on a holiday bonus for MUB employees. The agenda gives no more detail.
+    topics: [staff]
   - number: "4d"
     title: MUB’s Website
     kind: other
@@ -45,6 +48,7 @@ items:
     title: Right-of-Way condemnation at 420 Brockway Avenue/Clark Street for Sewer Line Extension
     kind: other
     line: An item on using condemnation to get a right-of-way (the right to use a strip of land) at 420 Brockway Avenue and Clark Street for a sewer line extension. Condemnation is a court process that lets a public body take private property, or the right to use it, for public use. The agenda gives no more detail.
+    topics: [utilities, housing-and-land]
   - number: "5"
     title: "Old Business:"
     kind: other
@@ -57,6 +61,7 @@ items:
       - Cobun Creek Interceptor Phase II
       - Lower Popenoe Stormwater Project
       - Morgans Run Waterline Extension Project
+    topics: [utilities]
   - number: "6"
     title: General Manager’s Report.
     kind: report
