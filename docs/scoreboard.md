@@ -5,7 +5,7 @@ How we know whether the project is helping. The [charter](CHARTER.md#how-we-meas
 | Level | Status | Latest |
 |---|---|---|
 | 1. Findability | **Measured** | **77 / 100** on the original 32 questions, 2026-12-06 (weekly run; baseline 76). All 76 questions: 75. Answer pages on our site: 74 of 76, none in search yet. |
-| 2. Use | Waiting for the first monthly totals | A visit counter (GoatCounter) went live on 2026-11-01. No script may read it, so David copies monthly page views into [`content/use/visits.yaml`](../content/use/visits.yaml). The first totals (November 2026) are due in early December. |
+| 2. Use | **Measured** (monthly, by hand) | **697 visits in November 2026**, the first full month ([`content/use/visits.yaml`](../content/use/visits.yaml)). Home page 107, topics 31, calendar 26, where to stay tonight 17. Google search sent 29 clicks from November 28 to December 5 ([console readings](visibility/2026-12-07-consoles.md)). |
 | 3. Action | Not measured yet | None |
 | 4. Recognition | Not measured yet | None |
 
