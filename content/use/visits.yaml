@@ -1,4 +1,5 @@
-# Level 2 (Use): page views from the site's visit counter (#1432).
+# Level 2 (Use): visits from the site's visit counter (#1432). GoatCounter
+# counts a page once per visitor session; the scorecard calls these page views.
 #
 # The counter is GoatCounter (#1352, live since 2026-11-01). Its dashboard
 # needs a login, its robots.txt says no automated reads, and its read API
