@@ -24,4 +24,23 @@
 #       /help/food/: 45
 #       /money/: fewer than 10
 counter: GoatCounter
-periods: []
+periods:
+  # GoatCounter labels its count "visits": a page counts once per visitor
+  # session, so reloads are not counted again. Read from the dashboard's
+  # November view (Pages list and Totals).
+  - start: 2026-11-01
+    end: 2026-11-30
+    read: 2026-12-07
+    total: 697
+    pages:
+      /: 107
+      /topics/: 31
+      /calendar/: 26
+      /stay-tonight/: 17
+      /money/: 10
+      /help/food/: fewer than 10
+      /utility-bills/: fewer than 10
+      /community/: fewer than 10
+      /family/: fewer than 10
+      /living-here/: fewer than 10
+      /care/: fewer than 10
