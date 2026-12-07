@@ -31,6 +31,9 @@ const pscRules = [
   { url: 'https://apps.sos.wv.gov/adlaw/csr/readfile.aspx?DocId=50441&Format=WORD&KeyWord=', checked: '2026-11-02', name: 'PSC rule 150CSR3, electric utilities (2018), rules 4.8.1 and 4.8.2' },
   { url: 'https://apps.sos.wv.gov/adlaw/csr/readfile.aspx?DocId=50440&Format=WORD&KeyWord=', checked: '2026-11-02', name: 'PSC rule 150CSR4, gas utilities (2018), rule 4.8.2' },
 ];
+// MUB's own "Pay My Bill" button (read on mub.org's home page). Many people
+// who reach this page from search want to pay, not to get help paying (#2233).
+const mubPay = { url: 'https://ipn2.paymentus.com/cp/mubw', sources: [{ url: 'https://www.mub.org/', checked: '2026-12-07', name: 'Morgantown Utility Board home page, "Pay My Bill"' }] };
 const wv211 = resource('wv-211');
 // The Lifeline link shows once its record is in (#668, #735).
 const lifeline = loadDir('resources').some((e) => e.slug === 'lifeline-phone-internet-discount');
@@ -44,6 +47,8 @@ const charitySources = [
   <h1>Help paying a utility bill</h1>
   <p class="lede">If you cannot pay a heat, water or electric bill, act before service is shut off. Getting service back usually costs more than keeping it. Where we could not confirm a fact, we say so and give a phone number to call.</p>
 
+  <p>Just want to pay your MUB water bill? Use <a href={mubPay.url}>MUB's Pay My Bill page</a>.</p>
+  <SourceLine sources={mubPay.sources} about="MUB's bill payment link" />
   <Route label="Steps to pay a utility bill">
   <Milepost n={1} title="Call your utility first" when="Today" open id="call-utility">
   <p>Tell them you cannot pay in full. Ask for a payment plan and ask what help they know about. Keep your shutoff notice, because some programs ask for it.</p>
