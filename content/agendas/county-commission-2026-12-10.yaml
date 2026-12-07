@@ -31,10 +31,12 @@ items:
       - Budget Revisions
       - Vacancies for Boards and Authorities
       - Fiduciary Orders
+    topics: [budget-and-taxes, appointments]
   - number: "4"
     title: Introduction of new employees/personnel changes
     kind: personnel
     line: The Commission is introduced to new staff. The agenda lists, by name, one full-time personal property deputy for the Assessor, one full-time recreation manager for Parks, three full-time process transport officers for the Sheriff, and two part-time relief workers for the Youth Services Center.
+    topics: [staff, parks, public-safety]
   - number: "5"
     title: "[name] – Grants"
     kind: presentation
@@ -51,22 +53,27 @@ items:
     title: Consideration to approve a correction to the Maintenance and Support Agreement with Idemia Identity & Security USA, LLC for the period of January 26, 2027 through January 25, 2028 for the LiveScan System at the Monongalia County Justice Center
     kind: vote
     line: A vote on a correction to the maintenance and support agreement with Idemia Identity & Security USA for the LiveScan System at the Monongalia County Justice Center, for January 26, 2027 to January 25, 2028. The agenda does not say what the correction is.
+    topics: [contracts]
   - number: "8b"
     title: Consideration to approve Requisition No. 130 for the University Town Centre Excise Tax District Administrative Expense Fund
     kind: vote
     line: A vote on Requisition No. 130, a request to pay from the University Town Centre Excise Tax District Administrative Expense Fund. The agenda gives no amount.
+    topics: [budget-and-taxes]
   - number: "8c"
     title: Consideration to approve Requisition No. 46 for the University Town Centre Series 2023 A Property Tax District Administrative Expense Fund
     kind: vote
     line: A vote on Requisition No. 46, a request to pay from the University Town Centre Series 2023 A Property Tax District Administrative Expense Fund. The agenda gives no amount.
+    topics: [budget-and-taxes]
   - number: "8d"
     title: Consideration of Requisition No. 121 for the University Town Centre Economic Opportunity Development District Subaccount
     kind: vote
     line: An item on Requisition No. 121, a request to pay from the University Town Centre Economic Opportunity Development District Subaccount. The agenda gives no amount.
+    topics: [budget-and-taxes]
   - number: "8e"
     title: Consideration of an appointment to the Monongalia County Board of Health
     kind: appointments
     line: An appointment of a resident to the Monongalia County Board of Health. The agenda does not name the person.
+    topics: [appointments, health]
   - number: "8f"
     title: Consideration and approval of the Monongalia County Commission’s proposed policy governing the submission and handling of requests under the West Virginia Freedom of Information Act (FOIA)
     kind: vote
@@ -75,10 +82,12 @@ items:
     title: Consideration of the issuance of a Request for Qualifications for an Independent Review of the County’s Flock Camera Program
     kind: vote
     line: An item on asking firms to show their qualifications to do an independent review of the county's Flock camera program. The agenda gives no more detail.
+    topics: [contracts]
   - number: "8h"
     title: Consideration of the issuance of a Request for Qualifications for an Independent Review of the County’s Emergency Support Services
     kind: vote
     line: An item on asking firms to show their qualifications to do an independent review of the county's emergency support services. The agenda gives no more detail.
+    topics: [contracts, public-safety]
   - number: "9"
     title: Reports from Elected Officials
     kind: report

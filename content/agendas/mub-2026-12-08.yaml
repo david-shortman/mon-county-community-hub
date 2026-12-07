@@ -29,6 +29,7 @@ items:
     title: Board Resolution Assignment of Lease to TowerPoint.
     kind: vote
     line: A vote on a board resolution about assigning a lease to TowerPoint. The agenda gives no more detail.
+    topics: [contracts]
   - number: "5"
     title: "Old Business:"
     kind: other
@@ -40,6 +41,7 @@ items:
       - Lower Popenoe Stormwater Project
       - Morgans Run Waterline Extension Project
       - Whispering Oak Development- Phase II Sanitary Sewer Project
+    topics: [utilities]
   - number: "6"
     title: General Manager’s Report.
     kind: report

@@ -29,6 +29,7 @@ items:
   - title: FINANCIAL REPORTS
     kind: report
     line: Reports on the board's finances. The agenda gives no more detail.
+    topics: [budget-and-taxes]
   - title: EXECUTIVE DIRECTOR’S REPORT
     kind: report
     line: An update from BOPARC's executive director.
@@ -44,6 +45,7 @@ items:
   - title: EXECUTIVE SESSION
     kind: executive-session
     line: A closed session under West Virginia Code 6-9A-4(b)(2)(A), about a personnel matter. The agenda says it is the executive director's annual performance evaluation. No decisions are made in it.
+    topics: [staff]
   - title: ADJOURNMENT
     kind: closing
     line: The meeting ends.
