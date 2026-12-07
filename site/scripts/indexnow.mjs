@@ -52,7 +52,10 @@ try {
         headers: { 'Content-Type': 'application/json; charset=utf-8' },
         body: JSON.stringify(payload(list)),
       });
-      console.log(`indexnow: sent ${list.length} pages, HTTP ${res.status}`);
+      const msg = `indexnow: sent ${list.length} pages, HTTP ${res.status}`;
+      // 200 and 202 mean accepted. 403 usually means the key file is not live yet.
+      if (res.ok) console.log(msg);
+      else console.warn(`::warning::${msg} ${(await res.text()).slice(0, 200)}`);
     }
   } else {
     console.error('usage: node scripts/indexnow.mjs changed|live|submit');
