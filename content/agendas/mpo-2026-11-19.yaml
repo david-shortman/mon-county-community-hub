@@ -35,10 +35,12 @@ items:
     title: 2026 November - TIP Amendments and Administrative Adjustments
     kind: other
     line: Proposed changes to the MPO's Transportation Improvement Program (TIP), at the request of the state Division of Highways. The packet lists new phases and amounts for projects that include the Chaplin Hill Road improvements, flyover and trail, the Blue Horizon Bridge and the Harmony Grove interchange, plus schedule and funding changes. The packet says the public comment period on the amendments runs November 4 to 18, 2026.
+    topics: [roads-and-transit]
   - number: "6"
     title: TAM Targets 2027
     kind: vote
     line: A vote on whether to endorse the state's 2027 Transit Asset Management (TAM) targets, which set measures for the useful life of transit vehicles, buildings and equipment. The packet says federal law requires these targets.
+    topics: [roads-and-transit]
   - number: "7"
     title: 2027 Meeting Dates
     kind: other
@@ -47,6 +49,7 @@ items:
     title: Route 19 Study
     kind: other
     line: An item about a study of Route 19. The agenda gives no more detail.
+    topics: [roads-and-transit]
   - number: "9"
     title: Other Business
     kind: other

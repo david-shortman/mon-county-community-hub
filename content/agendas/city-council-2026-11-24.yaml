@@ -23,6 +23,7 @@ items:
     title: "EXECUTIVE SESSION: Pursuant to WV State Code Section 6-9A-4(b) (2) (A) to Discuss Personnel Matters in considering new appointments for Boards and Commissions."
     kind: executive-session
     line: A closed session under West Virginia Code 6-9A-4(b)(2)(A), to discuss new appointments to city boards and commissions. No decisions are made in it.
+    topics: [appointments]
   - number: "4"
     title: "ADJOURNMENT:"
     kind: closing
