@@ -40,7 +40,7 @@ export const bodies = [
   {
     id: 'mpo', name: 'Morgantown Monongalia MPO Policy Board',
     does: 'The decision-making body of the Metropolitan Planning Organization. It approves the long-range transportation plan and the list of transportation projects that set priorities for federal transportation money in the area.',
-    chosen: 'Elected and appointed officials from member local governments, agencies and organizations. Its members include people from Morgantown City Council, the County Commission, Star City, Westover, Granville, the Board of Education, WVU, the state Division of Highways, Mountain Line and the House of Delegates.',
+    chosen: 'Elected and appointed officials from member local governments, agencies and organizations. Members come from Morgantown City Council, the County Commission, Star City, Westover and Granville. Others come from the Board of Education, WVU, the state Division of Highways, Mountain Line and the House of Delegates.',
     meets: 'At City Hall Chambers, 389 Spruce Street. Meetings air on Channel 14 and the MPO\'s YouTube channel, and you can join by phone or online. Call 304-291-9571 for dates.',
     records: [['Agendas and minutes', 'https://www.plantogether.org/agendas']],
     sources: [{ url: 'https://www.plantogether.org/policy-board-1', checked: day }],
