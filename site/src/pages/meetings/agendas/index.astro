@@ -53,6 +53,8 @@ const groups = Object.entries(GROUPS).map(([id, name]) => ({
     </>
   ))}
 
+  <p>Or follow one subject, like water and sewer or zoning, across every board: <a href={`${base}/meetings/topics/`}>meeting topics</a>.</p>
+
   <h2 id="coming">Coming meetings</h2>
   {guides.length ? guides.map((g) => <AgendaGuide g={g} level={3} />) : <p>No guides are up yet for coming meetings. Posted agendas are on the <a href={`${base}/meetings/`}>meetings page</a>.</p>}
 
