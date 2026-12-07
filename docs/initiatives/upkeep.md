@@ -1,6 +1,6 @@
 # Upkeep
 
-Status: proposed (#2148). Milestone: "Upkeep". Lane: Claude Code builds, Duet and the scheduled workflows.
+Status: approved by David on 2026-12-07 (#2152). Milestone: "Upkeep". Lane: Claude Code builds, Duet and the scheduled workflows.
 
 ## Goal and measure
 

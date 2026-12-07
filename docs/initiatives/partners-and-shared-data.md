@@ -1,6 +1,6 @@
 # Partners and shared data
 
-Status: proposed (#2148). Milestone: "Partners and shared data". Lane: David for contact, Duet for research. **Paused.**
+Status: approved by David on 2026-12-07 (#2152). Milestone: "Partners and shared data". Lane: David for contact, Duet for research. **Paused.**
 
 ## Goal and measure
 

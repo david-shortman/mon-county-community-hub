@@ -1,6 +1,6 @@
 # Explore and tools
 
-Status: proposed (#2148). Milestone: "Explore and tools". Lane: Claude Code builds.
+Status: approved by David on 2026-12-07 (#2152). Milestone: "Explore and tools". Lane: Claude Code builds.
 
 ## Goal and measure
 

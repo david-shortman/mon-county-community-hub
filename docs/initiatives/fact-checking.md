@@ -1,6 +1,6 @@
 # Fact checking
 
-Status: proposed (#2148). Milestone: "Fact checking". Lane: Claude Code builds and Duet, with calls by whoever #165 names.
+Status: approved by David on 2026-12-07 (#2152). Milestone: "Fact checking". Lane: Claude Code builds and Duet, with calls by whoever #165 names.
 
 ## Goal and measure
 

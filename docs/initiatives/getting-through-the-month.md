@@ -1,6 +1,6 @@
 # Getting through the month
 
-Status: proposed (#2148). Milestone: "Getting through the month". Lane: Claude Code builds, Duet research.
+Status: approved by David on 2026-12-07 (#2152). Milestone: "Getting through the month". Lane: Claude Code builds, Duet research.
 
 ## Goal and measure
 

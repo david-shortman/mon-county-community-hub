@@ -1,6 +1,6 @@
 # Public voice
 
-Status: proposed (#2148). Milestone: "Public voice". Lane: the Chronicler and Claude Code builds, David as editor.
+Status: approved by David on 2026-12-07 (#2152). Milestone: "Public voice". Lane: the Chronicler and Claude Code builds, David as editor.
 
 ## Goal and measure
 
