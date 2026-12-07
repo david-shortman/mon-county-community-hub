@@ -241,7 +241,7 @@
       "items[].kind",
       "items[].kind_label",
       "items[].line",
-      "items[].parts",
+      "items[].parts", "items[].topics",
       "note",
       "page_url",
       "sources",

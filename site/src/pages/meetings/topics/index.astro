@@ -1,0 +1,20 @@
+---
+// Meeting topics (#2084): the fixed list of neutral topics, each with how
+// many agenda items carry it. Rules:
+// docs/decisions/2026-12-07-1800-agenda-item-topics.md.
+import Base from '../../../layouts/Base.astro';
+import { TOPICS, itemsForTopic, loadAgendas } from '../../../lib/agendas.mjs';
+export const page = { door: "community", topic: "government", label: "Follow a topic across meetings", summary: "Every agenda item on one subject, like water and sewer, zoning or the budget, across City, County, regional and town boards" };
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const guides = loadAgendas();
+const list = Object.entries(TOPICS).map(([k, label]) => ({ k, label, n: itemsForTopic(k, guides).length }));
+---
+<Base title="Meeting agenda topics in Morgantown and Mon County" description="Follow one subject, like water and sewer or zoning, across City, County, regional and town meeting agendas, newest first, with links to each official agenda.">
+  <p class="meta"><a href={`${base}/meetings/agendas/`}>Meeting agendas, explained</a></p>
+  <h1>Follow a topic across meetings</h1>
+  <p class="lede">Pick a subject to see every item about it on the agendas we have explained, from every board, newest first.</p>
+  <ul class="topic-list">
+    {list.map((t) => <li><a href={`${base}/meetings/topics/${t.k}/`}>{t.label}</a> ({t.n} {t.n === 1 ? 'item' : 'items'})</li>)}
+  </ul>
+  <p>The topics are a fixed list. We tag an item only when its own words, or the agenda, name the subject, and an item can have more than one. Opening, minutes, public comment and closing items have none. The counts only say how many items we have tagged; they do not say which subject matters more.</p>
+</Base>
