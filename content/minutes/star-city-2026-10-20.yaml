@@ -14,19 +14,23 @@ actions:
   - item: "Finance Director's Report: Bills to be Paid"
     motion: Motion to pay the bills as presented in the amount of $99,186.07
     result: Motion carried.
+    topics: [budget-and-taxes]
   - item: Springdale, LLC Zoning Map Amendment
     motion: Motion to approve the Springdale, LLC Zoning Map Amendment.
     result: Motion carried.
     vote: "5 (YES)/ 1 (NO)"
+    topics: [zoning-and-planning]
   - item: Approval of Ordinance Replacement Pages as of September 2026 for ordinance changes made during the 2026 fiscal year.
     motion: Motion to approve the Ordinance Replacement Pages.
     result: Motion carried.
   - item: Approval of PD New Hires
     motion: Motion to approve the New PD Hires.
     result: Motion carried.
+    topics: [staff, public-safety]
   - item: Alley Speed Limit Signs
     motion: Motion to review the alleys and add 10 MPH signs where needed.
     result: Motion carried.
+    topics: [roads-and-transit]
   - item: Executive Session
     motion: Motion to ENTER Executive Session at 6:24 PM.
     result: Motion carried.

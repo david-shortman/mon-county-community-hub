@@ -80,6 +80,8 @@ For meetings in the last 30 days with posted minutes, a file in `content/minutes
 
 When a board approves minutes that were a draft, re-read them and update the file (actions and `minutes_status`).
 
+Each action may carry `topics`, from the same fixed list and rules as agenda items ([`docs/decisions/2026-12-07-1800-agenda-item-topics.md`](../decisions/2026-12-07-1800-agenda-item-topics.md)). Leave it out for minutes approval, executive session, adjournment and other procedural motions.
+
 ## Hand checks for bodies our tools do not read
 
 Each week, open the pages in the table above for the MPO, Mountain Line, the Board of Health and the towns. Before a session reads any of them, run the shared robots.txt check (`robotsCheck` in `site/src/lib/robots.mjs`) on the page and on each file it links: if a site answers its robots.txt with anything other than the file itself, a 404 or a 410, nothing on it is read (see `docs/operations/automated-reads.md`). Write a guide for any agenda posted for the next two weeks, and a "what was decided" file for any minutes posted for the last 30 days. If a site blocks automated reads, read it in a browser or skip it. Never work around a block.

@@ -14,12 +14,15 @@ actions:
   - item: "Treasurer's Report: Bills to be Paid"
     motion: Motion to pay the bills as presented in the amount of $60,298.76
     result: Motion carried.
+    topics: [budget-and-taxes]
   - item: Springdale, LLC Zoning Map Amendment
     motion: Motion to TABLE until the next Council Meeting on October 20, 2026.
     result: Motion carried.
+    topics: [zoning-and-planning]
   - item: Right to Enter Agreement, Van Voorhis Road MUB Lift Station Testing
     motion: Motion to approve the Right to Enter Agreement with MUB.
     result: Motion carried.
+    topics: [contracts, utilities]
   - item: Executive Session
     motion: Motion to ENTER Executive Session.
     result: Motion carried.

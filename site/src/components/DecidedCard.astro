@@ -7,10 +7,11 @@ import SourceLine from './SourceLine.astro';
 import SavedCopy from './SavedCopy.astro';
 import { savedCopy } from '../lib/saved-copies.mjs';
 import { prettyDate } from '../lib/content.mjs';
-import { BODIES, MINUTES_STATUS } from '../lib/agendas.mjs';
+import { BODIES, MINUTES_STATUS, TOPICS } from '../lib/agendas.mjs';
 const { r, level = 2 } = Astro.props;
 const b = BODIES[r.body];
 const H = `h${level}`;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 // The County Clerk replaces its draft minutes file with each new draft (#2079).
 const replaced = (r.sources ?? []).some((x) => savedCopy(x.url)?.overwritten);
 ---
@@ -23,6 +24,7 @@ const replaced = (r.sources ?? []).some((x) => savedCopy(x.url)?.overwritten);
         {a.item && <p class="item">{a.item}</p>}
         <p><strong>Motion:</strong>{' '}{a.motion}</p>
         <p><strong>Result:</strong>{' '}{a.result ?? 'The minutes do not record a result.'}{a.vote && <>, <strong>vote:</strong>{' '}{a.vote}</>}</p>
+        {a.topics && <p class="meta">Topic: {a.topics.map((t, k) => <>{k > 0 && ', '}<a href={`${base}/meetings/topics/${t}/`}>{TOPICS[t]}</a></>)}</p>}
       </li>
     ))}
   </ol>

@@ -7,7 +7,7 @@
 import Base from '../../../layouts/Base.astro';
 import { fixFormUrl } from '../../../lib/group-requests.mjs';
 import { prettyDate, todayYmd } from '../../../lib/content.mjs';
-import { BODIES, KINDS, TOPICS, itemsForTopic, loadAgendas } from '../../../lib/agendas.mjs';
+import { BODIES, KINDS, TOPICS, itemsForTopic, actionsForTopic, loadAgendas, loadDecided } from '../../../lib/agendas.mjs';
 
 export function getStaticPaths() {
   return Object.keys(TOPICS).map((topic) => ({ params: { topic } }));
@@ -25,23 +25,33 @@ for (const r of rows) {
   const last = meetings[meetings.length - 1];
   if (last && last.g === r.g) last.items.push(r.it); else meetings.push({ g: r.g, items: [r.it] });
 }
-const bodies = new Set(rows.map((r) => r.g.body)).size;
+// What minutes record was decided on this topic, one list per meeting.
+const acts = actionsForTopic(topic, loadDecided());
+const decided = [];
+for (const x of acts) {
+  const last = decided[decided.length - 1];
+  if (last && last.r === x.r) last.actions.push(x.a); else decided.push({ r: x.r, actions: [x.a] });
+}
+const bodies = new Set([...rows.map((r) => r.g.body), ...acts.map((x) => x.r.body)]).size;
+const n = (k, one, many) => `${k} ${k === 1 ? one : many}`;
 const others = Object.entries(TOPICS).filter(([k]) => k !== topic);
 ---
-<Base title={`${label}: on Mon County meeting agendas`} description={`Every item about ${label.toLowerCase()} on the Morgantown and Mon County meeting agendas we have explained, newest first, with a link to each official agenda.`}>
+<Base title={`${label}: on Mon County meeting agendas`} description={`Every item about ${label.toLowerCase()} on the Morgantown and Mon County meeting agendas we have explained, and what minutes record was decided, newest first, with links to the official records.`}>
   <p class="meta"><a href={`${base}/meetings/topics/`}>Meeting topics</a></p>
   <h1>{label} on meeting agendas</h1>
-  <p class="lede">Every item about {label.toLowerCase()} on the agendas we have explained, from the City, the County, regional boards and towns. Newest meeting first.</p>
-  {rows.length
-    ? <p>{rows.length} {rows.length === 1 ? 'item' : 'items'} from {meetings.length} {meetings.length === 1 ? 'meeting' : 'meetings'} of {bodies} {bodies === 1 ? 'board' : 'boards'}.</p>
-    : <p>No agenda item we have explained is tagged with this topic yet.</p>}
+  <p class="lede">Every item about {label.toLowerCase()} on the agendas we have explained, and what the minutes record was decided, from the City, the County, regional boards and towns. Newest meeting first.</p>
+  {(rows.length || acts.length)
+    ? <p>{n(rows.length, 'agenda item', 'agenda items')} and {n(acts.length, 'recorded decision', 'recorded decisions')}, from {n(bodies, 'board', 'boards')}.</p>
+    : <p>Nothing we have explained is tagged with this topic yet.</p>}
   <div class="note">
     <p>We tag an item only when its own words, or the agenda, name the subject. Items the agenda gives no detail on have no topic, so this list can miss some. We started explaining agendas in October 2026. The order is by date only: it does not say which items matter more. See <a href={`${base}/meetings/how-to-read-an-agenda/`}>how to read a meeting agenda</a>.</p>
   </div>
 
+  <h2 id="agendas">On agendas</h2>
+  {!rows.length && <p>No agenda item we have explained has this topic yet.</p>}
   {meetings.map(({ g, items }) => (
     <section class="meeting" aria-labelledby={`m-${g.slug}`}>
-      <h2 id={`m-${g.slug}`}>{prettyDate(g.date)}: {BODIES[g.body].name}</h2>
+      <h3 id={`m-${g.slug}`}>{prettyDate(g.date)}: {BODIES[g.body].name}</h3>
       <ul class="items">
         {items.map((it) => (
           <li>
@@ -55,10 +65,29 @@ const others = Object.entries(TOPICS).filter(([k]) => k !== topic);
     </section>
   ))}
 
+  <h2 id="decided">What was decided</h2>
+  <p>Each motion as the minutes write it, with the result and vote count as written. Minutes come weeks after a meeting, and many boards do not post them online, so this part is shorter.</p>
+  {!acts.length && <p>No decision we have read in minutes has this topic yet.</p>}
+  {decided.map(({ r, actions }) => (
+    <section class="meeting" aria-labelledby={`d-${r.slug}`}>
+      <h3 id={`d-${r.slug}`}>{prettyDate(r.date)}: {BODIES[r.body].name}</h3>
+      <ul class="items">
+        {actions.map((a) => (
+          <li>
+            {a.item && <p class="item-title">{a.item}</p>}
+            <p><strong>Motion:</strong> {a.motion}</p>
+            <p><strong>Result:</strong> {a.result ?? 'The minutes do not record a result.'}{a.vote && <>, <strong>vote:</strong> {a.vote}</>}</p>
+          </li>
+        ))}
+      </ul>
+      <p class="meta"><a href={`${base}/meetings/agendas/${r.body}/past/#${r.slug}`}>All decisions at this meeting<span class="sr-only">, {BODIES[r.body].name}, {prettyDate(r.date)}</span></a> · <a href={r.minutes_url}>Official minutes<span class="sr-only">, {BODIES[r.body].name}, {prettyDate(r.date)}</span></a>{r.minutes_status === 'Draft' && <> (a draft, which can change)</>}</p>
+    </section>
+  ))}
+
   <h2 id="other-topics">Other topics</h2>
   <ul class="topic-list">{others.map(([k, v]) => <li><a href={`${base}/meetings/topics/${k}/`}>{v}</a></li>)}</ul>
 
-  <p class="meta">These lists are also free data: each item in <a href={`${base}/api/v1/agenda_guides.json`}>agenda_guides.json</a> has its topics. Something tagged wrong? <a href={fixFormUrl({ page: Astro.url.pathname })}>Tell us</a>.</p>
+  <p class="meta">These lists are also free data: each item in <a href={`${base}/api/v1/agenda_guides.json`}>agenda_guides.json</a> and each action in <a href={`${base}/api/v1/meeting_decisions.json`}>meeting_decisions.json</a> has its topics. Something tagged wrong? <a href={fixFormUrl({ page: Astro.url.pathname })}>Tell us</a>.</p>
 </Base>
 
 <style>

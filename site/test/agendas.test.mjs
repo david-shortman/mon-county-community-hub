@@ -2,7 +2,7 @@
 // words and em dashes, and the real guide files pass.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { agendaProblems, wordProblems, clock, itemsForTopic } from '../src/lib/agendas.mjs';
+import { agendaProblems, decidedProblems, wordProblems, clock, itemsForTopic, actionsForTopic } from '../src/lib/agendas.mjs';
 
 const guide = (items, extra = {}) => ({
   _file: 'agendas/x.yaml', slug: 'x', body: 'city-council', meeting: 'Regular meeting', date: '2026-11-10', time: '19:00',
@@ -41,4 +41,17 @@ test('itemsForTopic lists newest meeting first, agenda order within one', () => 
   const b = guide([{ ...item('D.'), number: '1', topics: ['parks'] }], { slug: 'b', date: '2026-12-01' });
   assert.deepEqual(itemsForTopic('parks', [a, b]).map((r) => `${r.g.slug}${r.it.number}`), ['b1', 'a1', 'a3']);
   assert.deepEqual(itemsForTopic('health', [a, b]), []);
+});
+
+// Topics on minutes actions (#2084).
+test('the real minutes files pass', () => assert.deepEqual(decidedProblems(), []));
+test('a minutes action topic off the list fails', () => {
+  const r = { _file: 'minutes/mub-2026-11-01.yaml', slug: 'mub-2026-11-01', body: 'mub', meeting: 'Regular meeting', date: '2026-11-01', minutes_url: 'https://example.gov/m', minutes_status: 'Approved', read: '2026-11-20', sources: [{ url: 'https://example.gov/m', checked: '2026-11-20' }], actions: [{ motion: 'to approve', topics: ['sewer'] }] };
+  assert.match(decidedProblems([r]).join(), /not on the list/);
+  assert.deepEqual(decidedProblems([{ ...r, actions: [{ motion: 'to approve', topics: ['utilities'] }] }]), []);
+});
+test('actionsForTopic keeps record order, actions in minutes order', () => {
+  const a = { slug: 'a', actions: [{ motion: '1', topics: ['parks'] }, { motion: '2' }, { motion: '3', topics: ['parks'] }] };
+  const b = { slug: 'b', actions: [{ motion: '4', topics: ['parks'] }] };
+  assert.deepEqual(actionsForTopic('parks', [b, a]).map((x) => x.a.motion), ['4', '1', '3']);
 });

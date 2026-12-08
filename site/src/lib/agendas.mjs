@@ -75,6 +75,16 @@ export const TOPICS = {
   contracts: 'Contracts and purchases',
 };
 
+// Problems with an item's or action's `topics` (#2084), as messages.
+export function topicProblems(topics) {
+  if (topics == null) return [];
+  if (!Array.isArray(topics) || !topics.length) return ['topics must be a list (leave it out when no topic fits)'];
+  const out = [];
+  for (const t of topics) if (!TOPICS[t]) out.push(`topic ${t} is not on the list (${Object.keys(TOPICS).join(', ')}); see docs/decisions/2026-12-07-1800-agenda-item-topics.md`);
+  if (new Set(topics).size !== topics.length) out.push('a topic is listed twice');
+  return out;
+}
+
 // Words that judge, predict or take a side. A line may not use them (rule 9).
 // Whole words only, any case.
 export const JUDGING_WORDS = [
@@ -150,13 +160,7 @@ export function agendaProblems(guides = loadDir('agendas', { withHidden: true })
         if (it.line.split(/[.!?](\s|$)/).filter((x) => x && x.trim()).length > 3) say(`${at}: keep the line to three short sentences or fewer`);
       }
       if (it?.parts != null && (!Array.isArray(it.parts) || it.parts.some((p) => !text(p)))) say(`${at}: parts must be a list of the agenda's sub-item titles`);
-      if (it?.topics != null) {
-        if (!Array.isArray(it.topics) || !it.topics.length) say(`${at}: topics must be a list (leave it out when no topic fits)`);
-        else {
-          for (const t of it.topics) if (!TOPICS[t]) say(`${at}: topic ${t} is not on the list (${Object.keys(TOPICS).join(', ')}); see docs/decisions/2026-12-07-1800-agenda-item-topics.md`);
-          if (new Set(it.topics).size !== it.topics.length) say(`${at}: a topic is listed twice`);
-        }
-      }
+      for (const m of topicProblems(it?.topics)) say(`${at}: ${m}`);
     });
   }
   return out;
@@ -173,7 +177,7 @@ export const MINUTES_STATUS = {
   'Not marked': 'The minutes file does not say whether the board has approved it.',
 };
 const DECIDED_FIELDS = ['slug', 'body', 'meeting', 'date', 'minutes_url', 'minutes_status', 'read', 'actions', 'note', 'sources'];
-const ACTION_FIELDS = ['item', 'motion', 'result', 'vote'];
+const ACTION_FIELDS = ['item', 'motion', 'result', 'vote', 'topics'];
 
 export function loadDecided() {
   return loadDir('minutes').sort((a, b) => String(b.date).localeCompare(String(a.date)) || String(a.body).localeCompare(String(b.body)));
@@ -212,6 +216,7 @@ export function decidedProblems(records = loadDir('minutes', { withHidden: true 
       for (const k of Object.keys(a ?? {})) if (!ACTION_FIELDS.includes(k)) say(`${at}: unknown field ${k}`);
       if (!text(a?.motion)) say(`${at}: motion must be the minutes' own words`);
       for (const k of ['item', 'result', 'vote']) if (a?.[k] != null && !text(String(a[k]))) say(`${at}: ${k} must be text`);
+      for (const m of topicProblems(a?.topics)) say(`${at}: ${m}`);
     });
   }
   return out;
@@ -248,6 +253,14 @@ export function itemsForTopic(topic, guides = loadAgendas()) {
   for (const g of [...guides].reverse()) {
     for (const it of g.items ?? []) if ((it.topics ?? []).includes(topic)) out.push({ g, it });
   }
+  return out;
+}
+
+// Every tagged action in minutes records for one topic (#2084), newest
+// meeting first, actions in the minutes' order.
+export function actionsForTopic(topic, records = loadDecided()) {
+  const out = [];
+  for (const r of records) for (const a of r.actions ?? []) if ((a.topics ?? []).includes(topic)) out.push({ r, a });
   return out;
 }
 
