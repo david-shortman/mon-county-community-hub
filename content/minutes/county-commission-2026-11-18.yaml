@@ -26,10 +26,12 @@ actions:
     motion: "to approve a Consultant Agreement with MuniCap, Inc. under which MuniCap would complete an updated study of the Harmony Grove TIF District and prepare an updated Revenue Report and debt service coverage calculations in connection with proposed modifications to the terms of TIF Bonds previously issued by the County Commission for the Harmony Grove TIF District."
     result: unanimously carried
     topics: [contracts, budget-and-taxes]
+    matters: [harmony-grove-tif-study]
   - item: "9b. New Business"
     motion: "to approve AIA B253 Agreement for Furniture, Furnishings and Equipment Design Services as a supplement to the Owner-Architect Agreement dated July 14, 2026 with Silling Associates, Inc. for the Monongalia County Health Department Project for a budget of $618,876.00, with Silling Associates Inc. receiving a $30,000.00 fee."
     result: unanimously carried
     topics: [contracts, health]
+    matters: [health-department-renovations]
   - item: "9c. New Business"
     motion: "to approve the additional compensation in the amount of $15,000.00 for the Assessor of Monongalia County as indicated by the letter received from Matthew Irby, WV State Tax Commissioner, that the Assessor has substantially completed the additional duties pursuant to WV Code §7-7-6b."
     result: unanimously carried

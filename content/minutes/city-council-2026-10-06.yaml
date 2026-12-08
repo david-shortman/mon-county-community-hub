@@ -16,11 +16,13 @@ actions:
     result: Motion carried
     vote: "7-0"
     topics: [utilities, budget-and-taxes]
+    matters: [morgans-run-water-extension]
   - item: Consideration of Approval of (Second Reading) of An Ordinance Authorizing the Morgans Run Water Extension Project (First Reading September 15, 2026)
     motion: to approve the above-entitled ordinance
     result: Motion carried
     vote: "7-0"
     topics: [utilities]
+    matters: [morgans-run-water-extension]
   - item: Boards and Commissions
     motion: "to appoint, by acclamation, [name] to the Sister Cities Commission for a three-year term: 6/1/2025-5/31/2028"
     topics: [appointments]

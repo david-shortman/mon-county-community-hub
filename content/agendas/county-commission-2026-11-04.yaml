@@ -51,6 +51,7 @@ items:
     kind: bids
     line: Sealed bids for renovation work for the County Health Department are opened in public. The agenda does not list a vote on these bids.
     topics: [contracts, health]
+    matters: [health-department-renovations]
   - number: "8"
     title: "[name] – Grants"
     kind: presentation

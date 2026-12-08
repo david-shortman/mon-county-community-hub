@@ -1,0 +1,7 @@
+# One matter followed across meetings (#2084, step 3). Rules:
+# docs/decisions/2026-12-08-1100-meeting-matters.md
+slug: whispering-oak-sewer
+name: "Whispering Oak Development Phase II sanitary sewer project"
+line: "A sanitary sewer project at the Whispering Oak development, before the Morgantown Utility Board."
+match:
+  - "Whispering Oak"

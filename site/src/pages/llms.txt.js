@@ -5,7 +5,7 @@ import { ROLES } from '../lib/helper-roles.mjs';
 import { HUBS } from '../lib/town-hubs.mjs';
 import { groupPages } from '../lib/group-pages.mjs';
 import { loadCalendarWithFeeds, todayYmd } from '../lib/content.mjs';
-import { BODIES, TOPICS, bodiesWithPast } from '../lib/agendas.mjs';
+import { BODIES, TOPICS, bodiesWithPast, loadMatters } from '../lib/agendas.mjs';
 import { loadPosts, TYPES } from '../lib/blog.mjs';
 
 export async function GET({ site }) {
@@ -22,6 +22,8 @@ export async function GET({ site }) {
   // Past meetings pages (#2084): every minutes record and past guide we have.
   // Meeting topics (#2084): every tagged agenda item on one subject.
   const topicPages = Object.entries(TOPICS).map(([k, label]) => `- [${label} on meeting agendas](${u(`/meetings/topics/${k}/`)}): every item about ${label.toLowerCase()} on the agendas we have explained, across City, County, regional and town boards, newest meeting first`).join('\n');
+  // Matters followed across meetings (#2084, step 3).
+  const matterPages = loadMatters().map((m) => `- [${m.name}](${u(`/meetings/matters/${m.slug}/`)}): ${m.line} Every agenda item and recorded decision on it, oldest first`).join('\n');
   const pastBodies = bodiesWithPast(todayYmd()).map((slug) => `- [${BODIES[slug].name}: past meetings](${u(`/meetings/agendas/${slug}/past/`)}): every past ${BODIES[slug].name} meeting we have covered, newest first: each motion its minutes record with the result and vote as written, and each agenda in plain words`).join('\n');
   // The blog (#1702): the index, a page per post type that has posts, and each post.
   const posts = await loadPosts();
@@ -181,6 +183,8 @@ ${agendaBodies}
 ${pastBodies}
 - [Follow a topic across meetings](${u('/meetings/topics/')}): the fixed list of neutral topics on agenda items, each with how many items carry it
 ${topicPages}
+- [Follow a matter across meetings](${u('/meetings/matters/')}): cases, projects, contracts and ordinances that more than one agenda or minutes record names, each followed from meeting to meeting
+${matterPages}
 - [About](${u('/about/')}): how the project works and its rules
 - [Corrections](${u('/corrections/')}): every fix to a fact, link or out-of-date detail, newest first
 ${blog}

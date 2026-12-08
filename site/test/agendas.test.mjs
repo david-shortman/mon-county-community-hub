@@ -2,7 +2,7 @@
 // words and em dashes, and the real guide files pass.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { agendaProblems, decidedProblems, wordProblems, clock, itemsForTopic, actionsForTopic } from '../src/lib/agendas.mjs';
+import { agendaProblems, decidedProblems, matterProblems, stepsForMatter, wordProblems, clock, itemsForTopic, actionsForTopic } from '../src/lib/agendas.mjs';
 
 const guide = (items, extra = {}) => ({
   _file: 'agendas/x.yaml', slug: 'x', body: 'city-council', meeting: 'Regular meeting', date: '2026-11-10', time: '19:00',
@@ -54,4 +54,23 @@ test('actionsForTopic keeps record order, actions in minutes order', () => {
   const a = { slug: 'a', actions: [{ motion: '1', topics: ['parks'] }, { motion: '2' }, { motion: '3', topics: ['parks'] }] };
   const b = { slug: 'b', actions: [{ motion: '4', topics: ['parks'] }] };
   assert.deepEqual(actionsForTopic('parks', [b, a]).map((x) => x.a.motion), ['4', '1', '3']);
+});
+
+// Matters followed across meetings (#2084, step 3).
+test('the real matter files and links pass', () => assert.deepEqual(matterProblems(), []));
+test('a matter link fails unless the record uses a match word, and needs two records', () => {
+  const m = { _file: 'matters/oak.yaml', slug: 'oak', name: 'Oak Street paving', line: 'A paving project.', match: ['Oak Street'] };
+  const g1 = guide([{ ...item('A vote on paving Oak Street.'), matters: ['oak'] }], { _file: 'agendas/a.yaml' });
+  const g2 = guide([{ ...item('A vote on a contract.'), matters: ['oak'] }], { _file: 'agendas/b.yaml' });
+  assert.match(matterProblems([m], [g1, g2], []).join(), /none of its match words/);
+  assert.match(matterProblems([m], [g1], []).join(), /at least two linked records/);
+  const g3 = guide([{ ...item('Oak Street bids are opened.'), matters: ['oak'] }], { _file: 'agendas/c.yaml' });
+  assert.deepEqual(matterProblems([m], [g1, g3], []), []);
+  assert.match(matterProblems([m], [guide([{ ...item('Oak Street.'), matters: ['elm'] }]), g1, g3], []).join(), /no matter file/);
+});
+test('stepsForMatter is oldest first, agenda before minutes on the same day', () => {
+  const g = guide([{ ...item('Oak Street.'), matters: ['oak'] }], { slug: 'g', date: '2026-11-04' });
+  const r1 = { slug: 'r1', body: 'mub', date: '2026-11-04', actions: [{ motion: 'Oak Street', matters: ['oak'] }] };
+  const r0 = { slug: 'r0', body: 'mub', date: '2026-10-01', actions: [{ motion: 'Oak Street', matters: ['oak'] }] };
+  assert.deepEqual(stepsForMatter('oak', [g], [r1, r0]).map((s) => `${s.date}${s.type[0]}`), ['2026-10-01d', '2026-11-04a', '2026-11-04d']);
 });

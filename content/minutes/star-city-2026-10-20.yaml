@@ -20,6 +20,7 @@ actions:
     result: Motion carried.
     vote: "5 (YES)/ 1 (NO)"
     topics: [zoning-and-planning]
+    matters: [springdale-zoning-map-amendment]
   - item: Approval of Ordinance Replacement Pages as of September 2026 for ordinance changes made during the 2026 fiscal year.
     motion: Motion to approve the Ordinance Replacement Pages.
     result: Motion carried.

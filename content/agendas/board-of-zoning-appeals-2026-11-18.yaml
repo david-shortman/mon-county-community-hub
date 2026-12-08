@@ -30,11 +30,13 @@ items:
     kind: request
     line: A request for a variance (permission to set aside a zoning rule) at 781 Chestnut Ridge Road, from the city's sign rules on lighting and sign size. The board hears it and decides.
     topics: [zoning-and-planning]
+    matters: [city-neon-usa-sign-variances]
   - number: "III.B"
     title: VAR26-088 / City Neon USA / 781 Chestnut Ridge Rd
     kind: request
     line: A request for a variance (permission to set aside a zoning rule) at 781 Chestnut Ridge Road, from the city's rules on prohibited signs and devices. The board hears it and decides.
     topics: [zoning-and-planning]
+    matters: [city-neon-usa-sign-variances]
   - number: "IV"
     title: "NEW BUSINESS:"
     kind: other
