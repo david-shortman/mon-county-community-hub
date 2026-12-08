@@ -269,6 +269,7 @@
       "actions[].motion",
       "actions[].result",
       "actions[].vote",
+      "actions[].topics",
       "note",
       "page_url",
       "sources",

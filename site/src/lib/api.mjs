@@ -221,6 +221,7 @@ export const TYPES = {
             motion: str('The motion\'s words, as written'),
             result: str('The result, as written. Left out when the minutes record none'),
             vote: str('The vote count, as written or counted from a roll call'),
+            topics: { type: 'array', description: 'Neutral topics from a fixed list, tagged only from the action\'s own words (#2084). Procedural actions have none.', items: { type: 'string', enum: Object.keys(TOPICS) } },
           },
         },
       },
