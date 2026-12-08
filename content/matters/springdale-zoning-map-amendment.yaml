@@ -1,0 +1,7 @@
+# One matter followed across meetings (#2084, step 3). Rules:
+# docs/decisions/2026-12-08-1100-meeting-matters.md
+slug: springdale-zoning-map-amendment
+name: "Springdale, LLC Zoning Map Amendment (Star City)"
+line: "A change to Star City's zoning map, before the Star City Town Council."
+match:
+  - "Springdale, LLC Zoning Map Amendment"

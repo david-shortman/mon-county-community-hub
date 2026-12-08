@@ -24,22 +24,27 @@ actions:
     motion: to hire [name] as the new Director of Finance
     result: Motion carried
     vote: Yes 7 (roll call)
+    topics: [staff]
   - item: Hire New Billing Clerk ([name])
     motion: to hire [name] as the new Billing Clerk
     result: Motion carried
     vote: Yes 7 (roll call)
+    topics: [staff]
   - item: Park Pond Repair Bid Approval
     motion: to award the bid to Blue Gold Development, LLC
     result: Motion carried
     vote: Yes 7 (roll call)
+    topics: [contracts, parks]
   - item: Chrysler Dodge Jeep Repair Invoice
     motion: to approve the $5,888.11 invoice from Chrysler Dodge for the repair of the Code Enforcement Jeep
     result: Motion carried
     vote: Yes 7 (roll call)
+    topics: [contracts]
   - item: Accounts Payable
     motion: to accept Accounts Payable
     result: Motion carried
     vote: Yes 7 (roll call)
+    topics: [budget-and-taxes]
   - item: Adjournment
     motion: to adjourn
     result: All in favor, motion carried.
