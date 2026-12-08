@@ -91,3 +91,16 @@ One line per notable event, oldest first. Times are UTC. Add new lines at the bo
 - Nov 30: LIEAP card updated after the pre-LIEAP window closed, with a second check ([#2144](https://github.com/david-shortman/mon-county-community-hub/pull/2144))
 - Nov 30: Weekly findability run: 76 on the original 32, 75 on all 76 ([#2143](https://github.com/david-shortman/mon-county-community-hub/pull/2143))
 - Nov 30: Week five dispatch: 29 PRs merged, 68 items waiting on David ([dispatch](2026-11-30-week.md))
+
+## 2026-12-01 to 2026-12-07
+
+- Dec 1: safe-merge now requires an approved initiative plan for a high-stakes PR ([#2163](https://github.com/david-shortman/mon-county-community-hub/pull/2163))
+- Dec 2: Animal Friends volunteer listing hidden because its source returned 404, back on Dec 6 ([#2170](https://github.com/david-shortman/mon-county-community-hub/pull/2170), [#2208](https://github.com/david-shortman/mon-county-community-hub/pull/2208))
+- Dec 5: Granville and Mountain Line agenda guides taken down after being read from blocked sites ([#2207](https://github.com/david-shortman/mon-county-community-hub/pull/2207))
+- Dec 7: Eight initiative plans approved ([#2152](https://github.com/david-shortman/mon-county-community-hub/pull/2152))
+- Dec 7: LIEAP regular window (Nov 30 to Dec 11) goes on the utility bills page ([#2215](https://github.com/david-shortman/mon-county-community-hub/pull/2215))
+- Dec 7: First use numbers: 697 visits in November, Google 323 pages indexed, Bing 58 ([#2223](https://github.com/david-shortman/mon-county-community-hub/pull/2223))
+- Dec 7: IndexNow added to tell Bing about changed pages ([#2231](https://github.com/david-shortman/mon-county-community-hub/pull/2231))
+- Dec 7: Topics explorer stack merges ([#2037](https://github.com/david-shortman/mon-county-community-hub/pull/2037), [#2039](https://github.com/david-shortman/mon-county-community-hub/pull/2039))
+- Dec 7: Weekly findability run: 77 on the original 32, 75 on all 76 ([#2214](https://github.com/david-shortman/mon-county-community-hub/pull/2214))
+- Dec 7: Week six dispatch: 55 PRs merged by daily counts, 44 items waiting on David ([dispatch](2026-12-07-week.md))
