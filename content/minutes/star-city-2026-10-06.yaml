@@ -19,6 +19,7 @@ actions:
     motion: Motion to TABLE until the next Council Meeting on October 20, 2026.
     result: Motion carried.
     topics: [zoning-and-planning]
+    matters: [springdale-zoning-map-amendment]
   - item: Right to Enter Agreement, Van Voorhis Road MUB Lift Station Testing
     motion: Motion to approve the Right to Enter Agreement with MUB.
     result: Motion carried.

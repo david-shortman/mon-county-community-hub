@@ -30,6 +30,7 @@ items:
     kind: bids
     line: An item on accepting a bid for Phase II of a sanitary sewer project at the Whispering Oak development. The agenda gives no more detail.
     topics: [contracts, utilities]
+    matters: [whispering-oak-sewer]
   - number: "4b"
     title: Acceptance of Bid for 2500 HD Regular Cab w/ Camper Shell
     kind: bids
@@ -62,6 +63,7 @@ items:
       - Lower Popenoe Stormwater Project
       - Morgans Run Waterline Extension Project
     topics: [utilities]
+    matters: [morgans-run-water-extension]
   - number: "6"
     title: General Manager’s Report.
     kind: report

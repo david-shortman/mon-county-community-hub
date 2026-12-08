@@ -27,6 +27,7 @@ actions:
     result: The vote to table passed unanimously
     vote: "3-0-0"
     topics: [zoning-and-planning]
+    matters: [city-neon-usa-sign-variances]
   - item: "III.C. VAR26-078 / [name] / 3109 University Ave"
     motion: to accept the findings of fact for VAR26-078
     result: Findings of fact were accepted unanimously
