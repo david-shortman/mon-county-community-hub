@@ -41,7 +41,7 @@ items:
   - number: "7A"
     title: Boards and Commissions
     kind: other
-    line: An item held over from an earlier meeting, listed under unfinished business. The agenda gives no more detail.
+    line: An item listed under unfinished business. The agenda gives no more detail.
   - number: "8"
     title: "PUBLIC PORTION WHICH SHALL BE SUBJECT TO RULES ESTABLISHED BY COUNCIL AND ADOPTED BY RESOLUTION:"
     kind: public-comment
