@@ -70,7 +70,7 @@ const others = Object.entries(TOPICS).filter(([k]) => k !== topic);
   {!acts.length && <p>No decision we have read in minutes has this topic yet.</p>}
   {decided.map(({ r, actions }) => (
     <section class="meeting" aria-labelledby={`d-${r.slug}`}>
-      <h3 id={`d-${r.slug}`}>{prettyDate(r.date)}: {BODIES[r.body].name}</h3>
+      <h3 id={`d-${r.slug}`}>{prettyDate(r.date)}: {BODIES[r.body].name}, minutes</h3>
       <ul class="items">
         {actions.map((a) => (
           <li>
