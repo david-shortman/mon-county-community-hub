@@ -1,0 +1,104 @@
+# Plain-language guide to one meeting's agenda (#529). Rules:
+# docs/decisions/2026-10-31-2132-agenda-guide-neutrality.md
+# How to make one: docs/process/agenda-guides.md
+slug: city-council-2026-12-15
+body: city-council
+meeting: Regular Meeting
+date: 2026-12-15
+time: "19:00"
+place: City Hall Council Chambers, 389 Spruce Street, 2nd floor, Morgantown
+watch: The agenda says the meeting will be broadcast live on the City of Morgantown YouTube channel, youtube.com/@CityofMorgantown/streams.
+agenda_url: https://www.morgantownwv.gov/AgendaCenter/ViewFile/Agenda/_12152026-3959
+read: 2026-12-08
+items:
+  - number: "1"
+    title: "PLEDGE:"
+    kind: opening
+    line: The Pledge of Allegiance.
+  - number: "2"
+    title: "CALL TO ORDER:"
+    kind: opening
+    line: The meeting is called to order.
+  - number: "3"
+    title: "ROLL CALL:"
+    kind: opening
+    line: The City Clerk checks which council members are there.
+  - number: "4"
+    title: "APPROVAL OF MINUTES:"
+    kind: minutes
+    line: A vote on the written records of the council's regular and special meetings on December 1, 2026.
+    parts:
+      - December 1, 2026, Regular Meeting Minutes
+      - December 1, 2026, Special Meeting Minutes
+  - number: "5"
+    title: "CORRESPONDENCE:"
+    kind: correspondence
+    line: Letters and messages the council has received. The agenda gives no more detail.
+  - number: "6A"
+    title: An Ordinance Amending Article 103 Wards and Boundaries
+    kind: public-hearing
+    line: A public hearing, a set time for the public to speak about one item, on an ordinance that changes Article 103 of the city code, on wards and boundaries. The same ordinance is up for its second reading in the consent agenda (item 10A).
+  - number: "7A"
+    title: Boards and Commissions
+    kind: other
+    line: An item held over from an earlier meeting, listed under unfinished business. The agenda gives no more detail.
+  - number: "8"
+    title: "PUBLIC PORTION WHICH SHALL BE SUBJECT TO RULES ESTABLISHED BY COUNCIL AND ADOPTED BY RESOLUTION:"
+    kind: public-comment
+    line: Time for members of the public to speak to the council. The agenda says rules the council adopted by resolution apply.
+  - number: "9"
+    title: "SPECIAL COMMITTEE REPORTS:"
+    kind: report
+    line: Reports from the council's special committees. The agenda gives no more detail.
+  - number: "10"
+    title: "CONSENT AGENDA:"
+    kind: consent
+    line: Items approved together with one vote. They are the second reading of the ordinance on wards and boundaries (first reading November 24, 2026), the first reading of an ordinance updating the city code, and a resolution changing the 2026 to 2027 General Fund budget (revision 5).
+    parts:
+      - Consideration of APPROVAL of (Second Reading) of An Ordinance Amending Article 103 Wards and Boundaries (First Reading November 24, 2026)
+      - Consideration of APPROVAL of (First Reading) of An Ordinance Updating the Morgantown City Code
+      - Consideration of APPROVAL of A Resolution Amending the FY 2026–2027 Budget Revision for the Morgantown General Fund (Revision #5)
+    topics: [budget-and-taxes]
+  - number: "11"
+    title: "NEW BUSINESS:"
+    kind: other
+    line: New items. The agenda lists none.
+  - number: "12"
+    title: "REPORT FROM CITY MANAGER:"
+    kind: report
+    line: An update from the city manager.
+  - number: "13"
+    title: "REPORT FROM CITY CLERK:"
+    kind: report
+    line: An update from the City Clerk.
+  - number: "14"
+    title: "REPORT FROM CITY ATTORNEY:"
+    kind: report
+    line: An update from the city attorney.
+  - number: "15"
+    title: "REPORT FROM COUNCIL MEMBERS:"
+    kind: report
+    line: Updates from council members.
+  - number: "16A"
+    title: Discussion of acquisition or development of property in the East End Village Tax Increment Financing District Area (It is anticipated that Council will discuss this item in executive session pursuant to W. Va. Code 6-9A-4(b)(9))
+    kind: executive-session
+    line: A closed session the agenda says is expected, under West Virginia Code 6-9A-4(b)(9), about buying or developing property in the East End Village Tax Increment Financing District area. No decisions are made in it.
+    topics: [housing-and-land]
+  - number: "16B"
+    title: Discussion of acquisition or development of property in the area of Don Knotts Boulevard / the Wharf District (It is anticipated Council may discuss this item in executive session as permitted by W. Va. Code 6-9A-4(b)(9))
+    kind: executive-session
+    line: A closed session the agenda says may happen, under West Virginia Code 6-9A-4(b)(9), about buying or developing property near Don Knotts Boulevard and the Wharf District. No decisions are made in it.
+    topics: [housing-and-land]
+  - number: "16C"
+    title: Discussion of personnel matters regarding the consideration of new appointments to City boards and commissions (It is anticipated that Council may discuss this item in executive session as permitted by W. Va. Code §6-9A-4(b)(2)(A))
+    kind: executive-session
+    line: A closed session the agenda says may happen, under West Virginia Code 6-9A-4(b)(2)(A), to discuss new appointments to city boards and commissions. No decisions are made in it.
+    topics: [appointments]
+  - number: "17"
+    title: "ADJOURNMENT:"
+    kind: closing
+    line: The meeting ends.
+note: A special meeting with a closed session starts at 6:15 p.m. the same night. For accommodations, the agenda says to call or text 304-288-7072.
+sources:
+  - url: https://www.morgantownwv.gov/AgendaCenter/ViewFile/Agenda/_12152026-3959
+    checked: 2026-12-08
