@@ -31,10 +31,12 @@ items:
       - Budget Revisions
       - Vacancies for Boards and Authorities
       - Fiduciary Orders
+    topics: [budget-and-taxes, appointments]
   - number: "4"
     title: Introduction of new employees/personnel changes
     kind: personnel
     line: The Commission is introduced to new staff. The agenda lists, by name, one full-time telecommunicator for MECCA 9-1-1 and five people for the Sheriff's office. They are school safety officers (one full-time, one part-time), two full-time process and transport officers, and one part-time utility officer.
+    topics: [staff, public-safety]
   - number: "5"
     title: "[name] – Grants"
     kind: presentation
@@ -43,6 +45,7 @@ items:
     title: Correspondence
     kind: correspondence
     line: Letters the Commission has received. The agenda lists one, from the WV DHHR Office of Emergency Medical Services, about the county allocation under House Bill 5168.
+    topics: [public-safety]
   - number: "7"
     title: Unfinished Business
     kind: other
@@ -51,22 +54,27 @@ items:
     title: Consideration to approve Requisition No. 14 for the Mon General-Maple Drive Series 2016 C Administrative Expense Fund
     kind: vote
     line: A vote on a request to pay money from the administrative expense fund for the Mon General-Maple Drive Series 2016 C bonds.
+    topics: [budget-and-taxes]
   - number: "8b"
     title: Consideration to approve Requisition No. 26 for the Series 2021 B Harmony Grove Phase 1 Administrative Expense Fund
     kind: vote
     line: A vote on a request to pay money from the administrative expense fund for the Series 2021 B Harmony Grove Phase 1 bonds.
+    topics: [budget-and-taxes]
   - number: "8c"
     title: Consideration to approve Requisition No. 45 for the University Town Centre Series 2023 A Property Tax District Administrative Expense Fund
     kind: vote
     line: A vote on a request to pay money from the administrative expense fund for the University Town Centre Series 2023 A property tax district.
+    topics: [budget-and-taxes]
   - number: "8d"
     title: Consideration to approve Requisition No. 128 for the University Town Centre Excise Tax District Administrative Expense Fund
     kind: vote
     line: A vote on a request to pay money from the administrative expense fund for the University Town Centre excise tax district.
+    topics: [budget-and-taxes]
   - number: "8e"
     title: To consider approval of the University Town Centre Economic Opportunity Development District Annual Statutory Report
     kind: vote
     line: A vote on the yearly report that state law requires for the University Town Centre Economic Opportunity Development District.
+    topics: [budget-and-taxes]
   - number: "8f"
     title: "Consideration to approve the request by the Monongalia County Abandoned & Dilapidated Property Enforcement Agency to move the following properties to the complaint stage in accordance with County Ordinance 2004-01:"
     kind: vote
@@ -74,6 +82,7 @@ items:
     parts:
       - District 08, Map 11F, Parcels 30, 31, 44, 45, 46 – Tyrone Road
       - District 08, Map 11, Parcels 36, 36.1 – Sunrise Village Road
+    topics: [housing-and-land]
   - number: "9"
     title: Reports from Elected Officials
     kind: report

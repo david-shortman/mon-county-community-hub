@@ -11,7 +11,7 @@ import { TOWN_FIELDS, TOWNS, checkTown } from '../src/lib/towns.mjs';
 import { LISTING_FIELDS, checkListing } from '../src/lib/listing.mjs';
 import { longFields, FOLD_WORDS } from '../src/lib/card-text.mjs';
 import { checkPlaces } from './check-places.mjs';
-import { agendaProblems, decidedProblems } from '../src/lib/agendas.mjs';
+import { agendaProblems, decidedProblems, matterProblems } from '../src/lib/agendas.mjs';
 import { duplicateWarnings, missingOrgErrors, movedErrors, venueTownWarnings } from '../src/lib/content-dupes.mjs';
 import { MOVED } from '../src/lib/moved.mjs';
 import { loadWindows, windowProblems } from '../src/lib/fact-windows.mjs';
@@ -492,6 +492,8 @@ for (const p of tonightProblems(loadTonight())) errors.push(`tonight/warming-she
 
 // Plain-language agenda guides (content/agendas, #529).
 for (const p of agendaProblems()) errors.push(p);
+// Matters followed across meetings (#2084, step 3).
+for (const p of matterProblems()) errors.push(p);
 // What was decided: actions from posted minutes (content/minutes, #529).
 for (const p of decidedProblems()) errors.push(p);
 
