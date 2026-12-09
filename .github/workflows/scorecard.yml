@@ -82,13 +82,23 @@ jobs:
           git add docs/scorecard
           git commit -qm "Weekly scorecard $WEEK (#1052)"
           body="The weekly scorecard for $WEEK, made by the Scorecard workflow ($RUN_URL). It only adds docs/scorecard/$WEEK.md and .json, so it does not wait for David. How to read it: docs/scorecard/README.md."
+          url=""
           if git push -q -f origin "$branch" \
             && url=$(gh pr create --base main --head "$branch" --title "Weekly scorecard $WEEK" --body "$body") \
             && gh pr merge "$url" --squash --delete-branch; then
             echo "Merged $url"
+          elif [ -n "$url" ]; then
+            # The PR is open, but a PR opened with the workflow token starts no
+            # other workflows, so its required checks never run and the merge
+            # fails (#2191). A push from a session starts them.
+            title="Weekly scorecard $WEEK: start the checks on its PR"
+            note=$(printf 'The Scorecard workflow opened %s with the two files, but could not merge it (%s). A PR opened with the workflow token starts no other workflows, so its checks never ran (#2191).\n\nA session should:\n1. Merge `main` into `%s` and push it. That push starts the checks. Do not change the two files.\n2. Wait with `scripts/pr-wait.sh <number>`, then merge with `scripts/safe-merge.sh <number>`.\n3. Close this issue.\n\n---\n_Opened by the Scorecard workflow (#1052)._' \
+              "$url" "$RUN_URL" "$branch")
+            gh api "repos/${{ github.repository }}/issues" -f title="$title" -f body="$note" -f "labels[]=for:code" > /dev/null
+            echo "Opened a for:code issue to start the checks on $url."
           else
             title="Weekly scorecard $WEEK: add it by hand"
-            note=$(printf 'The Scorecard workflow could not open or merge its PR (%s). A session should add the two files below to `docs/scorecard/` on a `code/` branch and merge it.\n\n<details><summary>%s.md</summary>\n\n````markdown\n%s\n````\n</details>\n\n<details><summary>%s.json</summary>\n\n```json\n%s\n```\n</details>\n\n---\n_Opened by the Scorecard workflow (#1052)._' \
+            note=$(printf 'The Scorecard workflow could not open its PR (%s). A session should add the two files below to `docs/scorecard/` on a `code/` branch and merge it.\n\n<details><summary>%s.md</summary>\n\n````markdown\n%s\n````\n</details>\n\n<details><summary>%s.json</summary>\n\n```json\n%s\n```\n</details>\n\n---\n_Opened by the Scorecard workflow (#1052)._' \
               "$RUN_URL" "$WEEK" "$(head -c 40000 "docs/scorecard/$WEEK.md")" "$WEEK" "$(cat "docs/scorecard/$WEEK.json")")
             gh api "repos/${{ github.repository }}/issues" -f title="$title" -f body="$note" -f "labels[]=for:code" > /dev/null
             echo "Opened a for:code issue instead."

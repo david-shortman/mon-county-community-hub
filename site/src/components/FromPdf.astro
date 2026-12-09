@@ -12,6 +12,14 @@ import { pdfPageDue } from '../lib/pdf-pages.mjs';
 const { d, level = 2 } = Astro.props;
 const H = `h${level}`;
 const sid = (s, i) => s.id ?? `${d.slug}-${i + 1}`;
+// A long "Stops along the way, in order: A, B, C." line reads better as a
+// numbered list than as one long sentence (#2227). Commas inside () stay put.
+function stopList(l) {
+  const m = /^(.+?, in order): (.+?)\.?$/.exec(l);
+  if (!m) return null;
+  const stops = m[2].split(/, (?![^(]*\))/);
+  return stops.length >= 6 ? { label: m[1], stops } : null;
+}
 ---
 <div class="from-pdf">
   {d.pdf && (
@@ -30,7 +38,7 @@ const sid = (s, i) => s.id ?? `${d.slug}-${i + 1}`;
           it.lines?.length === 1 && !it.links?.length ? <li><strong>{it.name}:</strong>{' '}{it.lines[0]}</li> : <li>
             <strong class="pdf-item-name">{it.name}</strong>
             {it.lines?.length > 0 && (
-              <ul class="pdf-lines">{it.lines.map((l) => <li>{l}</li>)}</ul>
+              <ul class="pdf-lines">{it.lines.map((l) => { const s = stopList(l); return s ? <li>{s.label}:<ol class="pdf-stops">{s.stops.map((x) => <li>{x}</li>)}</ol></li> : <li>{l}</li>; })}</ul>
             )}
             {it.links?.length > 0 && (
               <ul class="pdf-links">{it.links.map((l) => <li><a href={l.url} lang={l.lang}>{l.label}<span class="sr-only"> for {it.name}</span></a>{l.date ? <> (the PDF says: {l.date})</> : l.saved && <> (no date is printed on it; the file was saved {l.saved})</>}<span class="saved-line"><SavedCopy url={l.url} about={`${l.label} for ${it.name}`} /></span></li>)}</ul>
@@ -50,6 +58,7 @@ const sid = (s, i) => s.id ?? `${d.slug}-${i + 1}`;
   .pdf-items > li:last-child { border-bottom: none; }
   .pdf-item-name { display: block; }
   .pdf-lines, .pdf-links { margin: 4px 0 0; padding-left: 1.2em; }
+  .pdf-stops { margin: 4px 0 0; padding-left: 1.6em; columns: 2 12em; column-gap: 1.5em; }
   .pdf-links li { margin: 6px 0; }
   .pdf-links a { display: inline-block; padding: 6px 0; overflow-wrap: anywhere; }
   /* The saved copy link goes on its own line, so the two links never crowd each other on a phone (#2079). */
