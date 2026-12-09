@@ -51,7 +51,7 @@ const others = Object.entries(TOPICS).filter(([k]) => k !== topic);
   {!rows.length && <p>No agenda item we have explained has this topic yet.</p>}
   {meetings.map(({ g, items }) => (
     <section class="meeting" aria-labelledby={`m-${g.slug}`}>
-      <h3 id={`m-${g.slug}`}>{prettyDate(g.date)}: {BODIES[g.body].name}</h3>
+      <h3 id={`m-${g.slug}`}>{prettyDate(g.date)}: {BODIES[g.body].name}, {g.meeting}</h3>
       <ul class="items">
         {items.map((it) => (
           <li>
@@ -70,7 +70,7 @@ const others = Object.entries(TOPICS).filter(([k]) => k !== topic);
   {!acts.length && <p>No decision we have read in minutes has this topic yet.</p>}
   {decided.map(({ r, actions }) => (
     <section class="meeting" aria-labelledby={`d-${r.slug}`}>
-      <h3 id={`d-${r.slug}`}>{prettyDate(r.date)}: {BODIES[r.body].name}</h3>
+      <h3 id={`d-${r.slug}`}>{prettyDate(r.date)}: {BODIES[r.body].name}, minutes</h3>
       <ul class="items">
         {actions.map((a) => (
           <li>

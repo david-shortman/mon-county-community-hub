@@ -10,6 +10,7 @@
 import Base from '../../layouts/Base.astro';
 import ResourceCard from '../../components/ResourceCard.astro';
 import SourceLine from '../../components/SourceLine.astro';
+import WhereYouAre from '../../components/WhereYouAre.astro';
 import { resource } from '../../lib/content.mjs';
 import { fixFormUrl } from '../../lib/group-requests.mjs';
 export const page = { door: 'care', topic: 'health', label: 'After you apply for help with Medicare costs', summary: 'Medicare Savings Programs and Extra Help: how long it takes, when help starts, renewals and appeal deadlines' };
@@ -52,6 +53,12 @@ const ok = (r) => r && !r.hidden;
   </ul>
   <p>Not applied yet? See <a href={`${base}/turning-65/`}>Turning 65 or on Medicare</a>.</p>
   <p class="note">The rules DoHS workers follow are in the state's <a href="https://bfa.wv.gov/income-maintenance-manual">Income Maintenance Manual</a>. When this page says "the manual," it means this book. The Extra Help part quotes the federal rules in <a href="https://www.ecfr.gov/current/title-20/chapter-III/part-418">Title 20, part 418</a> of the Code of Federal Regulations, which Social Security must follow. These are the rules the programs run by, so you can point to them if something seems wrong. DoHS and Social Security decide each case. It is information, not legal advice.</p>
+  <WhereYouAre heading="Where you are: Medicare Savings Programs" label="Steps after you apply for a Medicare Savings Program" steps={[
+    { id: 'msp-next', title: 'The decision', when: 'Within 30 days of applying' },
+    { id: 'msp-start', title: 'When the help starts', when: 'QMB: the month after you are approved' },
+    { id: 'msp-appeal', title: 'If DoHS says no or stops it', when: 'Ask for a hearing within 90 days' },
+    { id: 'msp-renew', title: 'Renewing', when: 'Once a year' },
+  ]} />
   <ul class="topic-list">
     <li><a href="#msp-next">Medicare Savings Programs: what happens next</a></li>
     <li><a href="#msp-start">When the help starts</a></li>
