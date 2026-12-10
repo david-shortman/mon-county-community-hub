@@ -1,0 +1,65 @@
+---
+// One matter followed across meetings (#2084, step 3): every agenda item and
+// recorded decision that names it, oldest first, so a first reading, a vote
+// or a tabled case can be followed to what came next. Only records that use
+// the matter's own words link here (docs/decisions/2026-12-08-1100-meeting-matters.md).
+// The page lists; it never says what will happen next or whether a step was good.
+import Base from '../../../layouts/Base.astro';
+import { fixFormUrl } from '../../../lib/group-requests.mjs';
+import { prettyDate, todayYmd } from '../../../lib/content.mjs';
+import { BODIES, KINDS, loadMatters, stepsForMatter, loadAgendas, loadDecided } from '../../../lib/agendas.mjs';
+
+export function getStaticPaths() {
+  return loadMatters().map((m) => ({ params: { matter: m.slug }, props: { m } }));
+}
+const { m } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const today = todayYmd();
+const steps = stepsForMatter(m.slug, loadAgendas(), loadDecided());
+const bodies = [...new Set(steps.map((s) => BODIES[s.body].name))];
+// Where each step's whole record shows on the site.
+const where = (s) => s.type === 'decided'
+  ? `${base}/meetings/agendas/${s.body}/past/#${s.rec.slug}`
+  : s.date >= today ? `${base}/meetings/agendas/${s.body}/#${s.rec.slug}` : `${base}/meetings/agendas/${s.body}/past/#agenda-${s.rec.slug}`;
+---
+<Base title={`${m.name}: Mon County meetings`} description={`Every agenda item and recorded decision on ${m.name}, oldest first, with links to the official agendas and minutes.`}>
+  <p class="meta"><a href={`${base}/meetings/matters/`}>Follow a matter across meetings</a></p>
+  <h1>{m.name}</h1>
+  <p class="lede">{m.line}</p>
+  <p>{steps.length} steps at {bodies.join(' and ')}, from {prettyDate(steps[0].date)} to {prettyDate(steps[steps.length - 1].date)}. Oldest first.</p>
+  <div class="note">
+    <p>We link a step here only when the agenda or the minutes use the same name or number. A step that used other words, or a meeting we have not covered, is not here, so this list can be missing steps. It shows what was scheduled and what the minutes record, not what will happen next. The official records are the full story.</p>
+  </div>
+
+  <ol class="steps">
+    {steps.map((s) => (
+      <li>
+        <h2>{prettyDate(s.date)}: {BODIES[s.body].name}</h2>
+        {s.type === 'agenda' ? <>
+          <p class="kind">{s.date >= today ? 'On a coming agenda' : 'On the agenda'}: {KINDS[s.x.kind]}</p>
+          <p class="item-title">{s.x.number ? `${s.x.number}. ` : ''}{s.x.title}</p>
+          <p>{s.x.line}</p>
+          {s.x.parts && <ul>{s.x.parts.map((p) => <li>{p}</li>)}</ul>}
+          <p class="meta"><a href={where(s)}>The whole agenda in plain words<span class="sr-only">, {prettyDate(s.date)}</span></a> · <a href={s.rec.agenda_url}>Official agenda<span class="sr-only">, {prettyDate(s.date)}</span></a></p>
+        </> : <>
+          <p class="kind">Recorded in the minutes</p>
+          {s.x.item && <p class="item-title">{s.x.item}</p>}
+          <p><strong>Motion:</strong> {s.x.motion}</p>
+          <p><strong>Result:</strong> {s.x.result ?? 'The minutes do not record a result.'}{s.x.vote && <>, <strong>vote:</strong> {s.x.vote}</>}</p>
+          <p class="meta"><a href={where(s)}>All decisions at this meeting<span class="sr-only">, {prettyDate(s.date)}</span></a> · <a href={s.rec.minutes_url}>Official minutes<span class="sr-only">, {prettyDate(s.date)}</span></a>{s.rec.minutes_status === 'Draft' && <> (a draft, which can change)</>}</p>
+        </>}
+      </li>
+    ))}
+  </ol>
+
+  <p class="meta">Something linked here that should not be, or a step we missed? <a href={fixFormUrl({ page: Astro.url.pathname })}>Tell us</a>.</p>
+</Base>
+
+<style>
+  .steps { padding-left: 1.4rem; }
+  .steps > li { margin-bottom: 1.2rem; }
+  .steps h2 { font-size: 1.15rem; margin: 0 0 0.2rem; }
+  .steps p { margin: 0.2rem 0; }
+  .kind { font-weight: 600; }
+  .item-title { font-weight: 600; }
+</style>
