@@ -7,7 +7,8 @@ import {
   citedPdfs, looksLikePdfUrl, isPdfBytes, sha1Base32, parseCdx, newestMatching,
   timestampFromLocation, tsDate, fileNameOf, lastModifiedDate, rawCaptureUrl,
 } from '../src/lib/wayback.mjs';
-import { readList } from '../scripts/save-pdf-copies.mjs';
+import { readList, watchOne } from '../scripts/save-pdf-copies.mjs';
+import { sha256 } from '../src/lib/wayback.mjs';
 
 const DRAFT = 'https://monongaliacountyclerk.com/myfiles/drafts/draft.pdf';
 
@@ -111,4 +112,43 @@ test('checkReport says where the new entry is when the check proposes it (#2121)
   assert.match(plain, /run --only <url>/);
   assert.doesNotMatch(plain, /wait for this check/);
   assert.doesNotMatch(proposed + plain, /—/);
+});
+
+// The "Save overwritten PDFs" watch, with the network stood in for (#2267).
+test('the watch never reports an Archive outage as a changed file', async () => {
+  const pdf = Buffer.from('%PDF-1.7\nsame file\n');
+  const live = async () => ({ buf: pdf, finalUrl: DRAFT });
+  const calls = [];
+  const deps = (rows) => ({
+    getLive: live,
+    cdxRows: async () => { calls.push('cdx'); return rows; },
+    saveOne: async () => { calls.push('save'); return { not_saved: { reason: 'the capture 1 could not be downloaded' } }; },
+  });
+  const savedList = { files: [{ url: DRAFT, sha256: sha256(pdf), captured: '2026-12-05' }] };
+  const emptyList = { files: [] };
+
+  // Same as the saved copy: unchanged, and the Archive is not asked at all.
+  let r = await watchOne(DRAFT, savedList, deps(null));
+  assert.equal(r.failed, false);
+  assert.match(r.line, /unchanged, same file as the copy saved 2026-12-05/);
+  assert.deepEqual(calls, []);
+
+  // Archive did not answer: not checked, never "changed", no save tried.
+  r = await watchOne(DRAFT, emptyList, deps(null));
+  assert.equal(r.failed, true);
+  assert.equal(r.line, `- ${DRAFT}: not checked (the Internet Archive did not answer)`);
+  assert.deepEqual(calls, ['cdx']);
+
+  // The Archive answered with a matching capture: unchanged.
+  calls.length = 0;
+  r = await watchOne(DRAFT, emptyList, deps([{ timestamp: '20261205082334', digest: sha1Base32(pdf) }]));
+  assert.equal(r.failed, false);
+  assert.match(r.line, /unchanged, already saved 2026-12-05/);
+
+  // The Archive answered with no match: a real change, so it tries to save.
+  calls.length = 0;
+  r = await watchOne(DRAFT, emptyList, deps([{ timestamp: '20261121220510', digest: 'OTHER' }]));
+  assert.equal(r.failed, true);
+  assert.match(r.line, /changed, but not saved/);
+  assert.deepEqual(calls, ['cdx', 'save']);
 });
