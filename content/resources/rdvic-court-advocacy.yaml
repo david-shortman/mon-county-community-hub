@@ -17,7 +17,8 @@ sources:
   - url: https://www.rdvic.org/contact
     checked: 2026-10-31
   - url: https://www.rdvic.org/what-we-do
-    checked: 2026-10-31
+    checked: 2026-12-10
+    quote: "Our services are confidential and free of charge."
   - url: https://legalaidwv.org/legal-information/domestic-violence-protective-orders/
     checked: 2026-10-31
 private_trace: true  # no Text, Print or Share row (#555)
