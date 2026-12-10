@@ -18,7 +18,30 @@ describe('offline', { skip: fullOnly }, () => {
     const page = await ctx.newPage();
     await page.goto(s.origin + '/');
     await page.evaluate(() => navigator.serviceWorker.ready);
-    await page.waitForFunction(async (n) => (await (await caches.open('pages-v1')).keys()).length >= n, HARD.length, { timeout: 30000 });
+    // Wait until every hard-moment page itself is saved, not just a count of
+    // copies: the home page's own copy counts too, so a count can be reached
+    // while one page is still being saved. Then wait until no save has landed
+    // for a moment, so a late save cannot replace a copy a test changes (#2204).
+    await page.waitForFunction(async ({ origin, urls }) => {
+      const cache = await caches.open('pages-v1');
+      for (const u of urls) if (!(await cache.match(origin + u))) return false;
+      return true;
+    }, { origin: s.origin, urls: HARD }, { timeout: 30000 });
+    await page.evaluate(async () => {
+      const stamp = async () => {
+        const cache = await caches.open('pages-v1');
+        const out = [];
+        for (const req of await cache.keys()) out.push(req.url + ' ' + ((await cache.match(req)).headers.get('x-saved-at') || ''));
+        return out.sort().join('|');
+      };
+      let before = await stamp();
+      for (let i = 0; i < 20; i++) {
+        await new Promise((r) => setTimeout(r, 500));
+        const now = await stamp();
+        if (now === before) return;
+        before = now;
+      }
+    });
     return { ctx, page };
   }
 

@@ -27,6 +27,7 @@ items:
     title: "CHIEF OF POLICE REPORT:"
     kind: report
     line: A report from the police chief. The agenda gives no more detail.
+    topics: [public-safety]
   - number: "5"
     title: "DIRECTOR OF PUBLIC WORK'S REPORT:"
     kind: report
@@ -59,18 +60,22 @@ items:
     title: "NEW BUSINESS: GARBAGE TRUCK BIDS"
     kind: bids
     line: An item about bids for a garbage truck. The agenda gives no more detail.
+    topics: [contracts, utilities]
   - number: "13"
     title: "AMEND AND REENACT ORDINANCE 1111.07 GARBAGE, REFUSE & WEEDS, First Reading"
     kind: first-reading
     line: A first reading of an ordinance about garbage, refuse and weeds, section 1111.07. No final vote at this reading.
+    topics: [utilities]
   - number: "14"
     title: "ORDINANCE REZONING 30 NORTH STREET, First Reading"
     kind: first-reading
     line: A first reading of an ordinance about the zoning of 30 North Street. No final vote at this reading.
+    topics: [zoning-and-planning]
   - number: "15"
     title: "ACCOUNTS PAYABLE:"
     kind: vote
     line: A vote on the city's bills to be paid. The agenda gives no more detail.
+    topics: [budget-and-taxes]
   - number: "16"
     title: "CITIZEN'S COMMENTS:"
     kind: public-comment

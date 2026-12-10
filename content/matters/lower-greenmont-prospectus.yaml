@@ -1,0 +1,7 @@
+# One matter followed across meetings (#2084, step 3). Rules:
+# docs/decisions/2026-12-08-1100-meeting-matters.md
+slug: lower-greenmont-prospectus
+name: "Lower Greenmont neighborhood prospectus"
+line: "The Morgantown Land Reuse and Preservation Agency's work on property in the Lower Greenmont neighborhood: an expression of interest, then a prospectus."
+match:
+  - "Lower Greenmont"

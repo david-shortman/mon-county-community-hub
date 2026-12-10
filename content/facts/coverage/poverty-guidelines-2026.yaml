@@ -1,0 +1,10 @@
+slug: poverty-guidelines-2026
+text: "**2026 federal poverty guidelines:** $15,960 a year for 1 person, $21,640 for 2, $27,320 for 3 and $33,000 for 4. Add $5,680 for each extra person. Programs set their income limits as a percent of these numbers."
+quote: "2026 POVERTY GUIDELINES FOR THE 48 CONTIGUOUS STATES AND THE DISTRICT OF COLUMBIA ... 1 $15,960 ... 2 $21,640 ... 3 $27,320 ... 4 $33,000 ... add $5,680 for each additional person."
+sources:
+  - url: https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines
+    name: U.S. Department of Health and Human Services, poverty guidelines
+    checked: 2026-12-09
+recheck_days: 90   # new guidelines each January
+# For the coverage ladder (/coverage-by-income/). Dollars a year.
+limits: { base: 15960, per_person: 5680 }
