@@ -1,0 +1,14 @@
+slug: marketplace-tax-credit-range
+text: "**Marketplace tax credits:** a tax credit lowers what you pay each month for a HealthCare.gov plan. It is for household income from 100% to 400% of the poverty level. From 100% to 250%, silver plans also come with lower deductibles and copays. There is no limit on paying back extra credit you got after 2025, so report income changes."
+quote: "within 100 to 400 percent of the federal poverty level (FPL) ... projected household income between 100 percent and 250 percent of the FPL ... Enroll in a Silver category QHP ... There is no repayment cap for tax years after 2025."
+sources:
+  - url: https://www.cms.gov/files/document/aptc-cost-sharing-reductions-overview.pdf
+    name: Centers for Medicare & Medicaid Services, APTC and CSRs Overview for assisters (PDF, version 5.0, November 2026)
+    checked: 2026-12-09
+  - url: https://www.irs.gov/affordable-care-act/individuals-and-families/eligibility-for-the-premium-tax-credit
+    name: IRS, eligibility for the premium tax credit
+    checked: 2026-12-09
+recheck_days: 90
+# Percents of the poverty guideline. The ladder turns them into dollars with
+# poverty-guidelines-2026.
+limits: { from: 100, upto: 400, silver_savings_upto: 250 }

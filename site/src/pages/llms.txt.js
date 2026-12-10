@@ -5,7 +5,7 @@ import { ROLES } from '../lib/helper-roles.mjs';
 import { HUBS } from '../lib/town-hubs.mjs';
 import { groupPages } from '../lib/group-pages.mjs';
 import { loadCalendarWithFeeds, todayYmd } from '../lib/content.mjs';
-import { BODIES, bodiesWithPast } from '../lib/agendas.mjs';
+import { BODIES, TOPICS, bodiesWithPast, loadMatters } from '../lib/agendas.mjs';
 import { loadPosts, TYPES } from '../lib/blog.mjs';
 
 export async function GET({ site }) {
@@ -20,6 +20,10 @@ export async function GET({ site }) {
   const groups = groupPages(await loadCalendarWithFeeds()).map((g) => `[${g.name}](${u(`/groups/${g.org.slug}/`)})`).join(', ');
   const agendaBodies = Object.entries(BODIES).map(([slug, b]) => `- [${b.name}: agendas in plain language](${u(`/meetings/agendas/${slug}/`)}): coming ${b.name} agenda guides, and the motions recorded in its minutes from the last 30 days, with results and vote counts as written`).join('\n');
   // Past meetings pages (#2084): every minutes record and past guide we have.
+  // Meeting topics (#2084): every tagged agenda item on one subject.
+  const topicPages = Object.entries(TOPICS).map(([k, label]) => `- [${label} on meeting agendas](${u(`/meetings/topics/${k}/`)}): every item about ${label.toLowerCase()} on the agendas we have explained, across City, County, regional and town boards, newest meeting first`).join('\n');
+  // Matters followed across meetings (#2084, step 3).
+  const matterPages = loadMatters().map((m) => `- [${m.name}](${u(`/meetings/matters/${m.slug}/`)}): ${m.line} Every agenda item and recorded decision on it, oldest first`).join('\n');
   const pastBodies = bodiesWithPast(todayYmd()).map((slug) => `- [${BODIES[slug].name}: past meetings](${u(`/meetings/agendas/${slug}/past/`)}): every past ${BODIES[slug].name} meeting we have covered, newest first: each motion its minutes record with the result and vote as written, and each agenda in plain words`).join('\n');
   // The blog (#1702): the index, a page per post type that has posts, and each post.
   const posts = await loadPosts();
@@ -77,6 +81,7 @@ export async function GET({ site }) {
 - [Birth control and testing](${u('/birth-control-and-testing/')}): free or low cost, confidential birth control, pregnancy tests and STI testing at the Monongalia County Health Department, including for teens
 - [After you apply for WIC](${u('/after-you-apply/wic/')}): the clinic visit and what to bring, decisions within 10 or 20 days, keeping WIC, and asking for a fair hearing within 60 days, quoted from West Virginia WIC's policies
 - [No insurance or can't afford a doctor](${u('/no-insurance/')}): the free Milan Puskar Health Right clinic, sliding fee care at Clay-Battelle Community Health Center and the health department, applying for Medicaid, free sign-up help from WV Navigator, and help paying WVU Medicine and Mon Health hospital bills
+- [Health coverage by income](${u('/coverage-by-income/')}): the monthly income limits for WV Medicaid, Medicaid in pregnancy, WVCHIP and HealthCare.gov tax credits by household size, common situations, and adult dental on Medicaid; compares income with published limits and does not decide who qualifies
 - [Mental health help](${u('/mental-health/')}): someone to talk to today (988, Valley HealthCare's 24/7 crisis line and walk-in crisis clinic, HELP4WV, the children's crisis line) and counseling with a sliding fee or free at Health Right
 - [Keep my Medicaid in 2027](${u('/medicaid-2027/')}): West Virginia's new Medicaid work and community rules from January 1, 2027, quoted from the state: who they apply to, who is excluded, what counts toward 80 hours, what to do now, appeals and free help
 - [After you apply for Medicaid or WVCHIP](${u('/after-you-apply/medicaid/')}): no interview, 10 days to send papers, children decided within 13 business days and adults within 30 days, coverage backdated up to 3 months (not WVCHIP), renewals, and how to ask for a fair hearing within 90 days, quoted from the state's manual
@@ -177,6 +182,10 @@ ${centers}
 - [Coming meetings in plain language](${u('/meetings/agendas/')}): guides to posted agendas for coming meetings of Morgantown City Council, the Monongalia County Commission, the Board of Education, city boards, regional boards and town councils: when, where, how to watch and comment, and every item with its exact agenda title and one neutral line on what kind of item it is; plus, from posted minutes, each motion recorded in the last 30 days with its result and vote count as written, on a page for each body
 ${agendaBodies}
 ${pastBodies}
+- [Follow a topic across meetings](${u('/meetings/topics/')}): the fixed list of neutral topics on agenda items, each with how many items carry it
+${topicPages}
+- [Follow a matter across meetings](${u('/meetings/matters/')}): cases, projects, contracts and ordinances that more than one agenda or minutes record names, each followed from meeting to meeting
+${matterPages}
 - [About](${u('/about/')}): how the project works and its rules
 - [Corrections](${u('/corrections/')}): every fix to a fact, link or out-of-date detail, newest first
 ${blog}

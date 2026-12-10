@@ -92,9 +92,15 @@ export function facts(routes) {
 
 // "Ride one route" words for one route: stop count, trip time, and where you
 // can change to other routes.
-export function rideText(routes, r) {
+// rideParts gives the same words in pieces, so the page can show the shared
+// stops as a list instead of one long sentence (#2227).
+export function rideParts(routes, r) {
   const shared = new Map(sharedStops(routes));
-  const changes = [...new Set(r.stops)].filter((s) => shared.has(s)).map((s) => `${s} (${shared.get(s).filter((x) => x !== r.name).map((x) => x.replace(/^Route \d+ /, '')).join(', ')})`);
+  const changes = [...new Set(r.stops)].filter((s) => shared.has(s)).map((s) => ({ stop: s, routes: shared.get(s).filter((x) => x !== r.name).map((x) => x.replace(/^Route \d+ /, '')) }));
   const trip = r.trip ? ` One trip around the route takes about ${r.trip} minutes.` : '';
-  return `${r.name}: ${new Set(r.stops).size} stops.${trip}${changes.length ? ` Other routes also stop at ${changes.join('; ')}.` : ' No other route shares its stops.'}`;
+  return { head: `${r.name}: ${new Set(r.stops).size} stops.${trip}`, changes };
+}
+export function rideText(routes, r) {
+  const { head, changes } = rideParts(routes, r);
+  return `${head}${changes.length ? ` Other routes also stop at ${changes.map((c) => `${c.stop} (${c.routes.join(', ')})`).join('; ')}.` : ' No other route shares its stops.'}`;
 }

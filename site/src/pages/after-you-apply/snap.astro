@@ -38,7 +38,7 @@ const ok = (r) => r && !r.hidden;
   <h1>After you apply for SNAP</h1>
   <p class="lede">Watch your mail and your WV PATH messages, and answer each letter by its date. Here is what comes next, step by step, in the state's own rules.</p>
   <p>Not applied yet? See <a href={`${base}/snap/`}>how to apply for SNAP</a> or <a href={`${base}/file-today/#snap`}>file today</a>. SNAP is run by the West Virginia Department of Human Services (DoHS).</p>
-  <p class="note">This page quotes the state's staff manual and forms. DoHS decides each case. It is information, not legal advice.</p>
+  <p class="note">The rules DoHS workers follow are in the state's <a href="https://bfa.wv.gov/income-maintenance-manual">Income Maintenance Manual</a>. When this page says "the manual," it means this book. This page quotes it and its forms. These are the rules the program runs by, so you can point to them if something seems wrong. DoHS decides each case. It is information, not legal advice.</p>
   <WhereYouAre label="Steps after you apply for SNAP" steps={[
     { id: 'interview', title: 'The interview', when: 'Usually by phone' },
     { id: 'papers', title: 'Papers, if asked', when: 'Due 10 calendar days from the date on the form' },
@@ -79,7 +79,7 @@ const ok = (r) => r && !r.hidden;
 
   <h2 id="decision">3. The decision and your card</h2>
   <ul>
-    <li><strong>Within 30 days.</strong> "If eligible, the client's first SNAP benefits must be available for use within 30 days of the date of application, unless Expedited Service applies."</li>
+    <li><strong>Within 30 days.</strong> If you qualify, your first SNAP benefits must be ready to use within 30 days of the day you applied, unless you get faster help, called Expedited Service. The manual says: "If eligible, the client's first SNAP benefits must be available for use within 30 days of the date of application, unless Expedited Service applies."</li>
     <li><strong>Within 7 days for some homes.</strong> The cases are listed on <a href={`${base}/file-today/#snap`}>File today</a>. If you asked for this and do not qualify, you get a letter called the DFA-FS-19.</li>
     <li><strong>Counted from the day you applied.</strong> If you are approved within the 30 days, benefits are counted from the date DoHS got your application.</li>
     <li><strong>The card.</strong> SNAP goes on an EBT card. The manual says the card "must be activated prior to use," and first benefits "are usually received or are available within three days" after the worker enters the approval.</li>
@@ -110,7 +110,7 @@ const ok = (r) => r && !r.hidden;
   <SourceLine sources={[src.ch9]} org={ORG} about="SNAP letters" />
 
   <h2 id="status">Check where things stand</h2>
-  <p>On WV PATH, sign in and check My Messages. You can also call DoHS customer service at <a href="tel:18777161212">1-877-716-1212</a>, Monday to Friday, 8 a.m. to 5 p.m., or call or visit the Mon County office.</p>
+  <p>On WV PATH, sign in and check My Messages. You can also call DoHS customer service at <a href="tel:18777161212">1-877-716-1212</a> on weekdays, or call or visit the Mon County office.</p>
   <SourceLine sources={[src.messages, src.faq]} org={ORG} about="checking your SNAP status" />
   {ok(office) && <ResourceCard r={office} />}
 

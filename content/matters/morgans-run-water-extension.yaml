@@ -1,0 +1,7 @@
+# One matter followed across meetings (#2084, step 3). Rules:
+# docs/decisions/2026-12-08-1100-meeting-matters.md
+slug: morgans-run-water-extension
+name: "Morgans Run water line extension"
+line: "A water line extension project at Morgans Run: City Council ordinances on the project and its revenue bonds, and a project on the Morgantown Utility Board's list."
+match:
+  - "Morgans Run"

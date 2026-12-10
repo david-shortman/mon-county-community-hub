@@ -11,7 +11,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { CONTENT_DIR, loadCalendarWithFeeds, loadDir, todayYmd, ymd } from './content.mjs';
 import { loadMeetings } from './meetings/index.mjs';
-import { loadAgendas, loadDecided, BODIES, KINDS, MINUTES_STATUS } from './agendas.mjs';
+import { loadAgendas, loadDecided, BODIES, KINDS, TOPICS, MINUTES_STATUS } from './agendas.mjs';
 import { savedCopy } from './saved-copies.mjs';
 
 export const API_VERSION = 'v1';
@@ -187,6 +187,8 @@ export const TYPES = {
             kind_label: str('The kind in words'),
             line: str('One to three plain sentences on what kind of item it is, from facts in the agenda or packet only'),
             parts: list('Short routine sub-items, as the agenda lists them'),
+            topics: { type: 'array', description: 'Neutral topics from a fixed list, tagged only from the item\'s own words (#2084). Procedural items and items the agenda gives no detail on have none.', items: { type: 'string', enum: Object.keys(TOPICS) } },
+            matters: list('Matters this item belongs to, followed across meetings (#2084): slugs of /meetings/matters/<slug>/ pages'),
           },
         },
       },
@@ -220,6 +222,8 @@ export const TYPES = {
             motion: str('The motion\'s words, as written'),
             result: str('The result, as written. Left out when the minutes record none'),
             vote: str('The vote count, as written or counted from a roll call'),
+            topics: { type: 'array', description: 'Neutral topics from a fixed list, tagged only from the action\'s own words (#2084). Procedural actions have none.', items: { type: 'string', enum: Object.keys(TOPICS) } },
+            matters: list('Matters this item belongs to, followed across meetings (#2084): slugs of /meetings/matters/<slug>/ pages'),
           },
         },
       },

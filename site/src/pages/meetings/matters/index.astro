@@ -1,0 +1,25 @@
+---
+// Matters followed across meetings (#2084, step 3): each case, project,
+// contract or ordinance that more than one agenda or minutes record names.
+import Base from '../../../layouts/Base.astro';
+import { prettyDate } from '../../../lib/content.mjs';
+import { BODIES, loadMatters, stepsForMatter, loadAgendas, loadDecided } from '../../../lib/agendas.mjs';
+export const page = { door: "community", topic: "government", label: "Follow a matter across meetings", summary: "A case, project, contract or ordinance followed from one meeting to the next, from agendas and minutes, oldest step first" };
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const guides = loadAgendas();
+const decided = loadDecided();
+// Most recent step first, so what is still moving is near the top.
+const list = loadMatters().map((m) => {
+  const steps = stepsForMatter(m.slug, guides, decided);
+  return { m, steps, last: steps[steps.length - 1]?.date ?? '' };
+}).sort((a, b) => b.last.localeCompare(a.last) || a.m.name.localeCompare(b.m.name));
+---
+<Base title="Follow a matter across Mon County meetings" description="Cases, projects, contracts and ordinances followed from one Morgantown or Mon County meeting to the next, from the agendas and minutes, with links to the official records.">
+  <p class="meta"><a href={`${base}/meetings/agendas/`}>Meeting agendas, explained</a></p>
+  <h1>Follow a matter across meetings</h1>
+  <p class="lede">Some items come back: a case is tabled, an ordinance has two readings, a bid is opened and then awarded. Each page here follows one of them from meeting to meeting.</p>
+  <ul class="matters">
+    {list.map(({ m, steps, last }) => <li><a href={`${base}/meetings/matters/${m.slug}/`}>{m.name}</a>: {steps.length} steps, latest {prettyDate(last)} ({[...new Set(steps.map((s) => BODIES[s.body].name))].join(', ')})</li>)}
+  </ul>
+  <p>We add a matter when two or more records we have read use the same name or number for it. The list is sorted by the latest step, not by importance. To follow a subject instead, like water and sewer, see <a href={`${base}/meetings/topics/`}>meeting topics</a>.</p>
+</Base>
