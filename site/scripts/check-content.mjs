@@ -449,7 +449,7 @@ for (const i of loadDir('indicators')) {
 // Fact records (content/facts/<topic>/, #122, tier 2 of ADR 0007): text,
 // the source's exact words, and sources with checked dates. recheck_days is
 // optional. A page cannot render a fact without them.
-const FACT_FIELDS = ['slug', 'text', 'quote', 'sources', 'recheck_days', 'phone', 'phone_label', 'place', 'rates'];
+const FACT_FIELDS = ['slug', 'text', 'quote', 'sources', 'recheck_days', 'phone', 'phone_label', 'place', 'rates', 'limits'];
 let factCount = 0;
 for (const topic of factTopics()) {
   for (const f of Object.values(loadFacts(topic))) {

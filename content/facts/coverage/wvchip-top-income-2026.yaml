@@ -1,0 +1,12 @@
+slug: wvchip-top-income-2026
+text: "**WVCHIP for children under 19:** for kids who can't get Medicaid, WVCHIP has three plans. Its highest plan, WVCHIP Premium, covers children in families with yearly income up to $64,920 for 2 people, $81,960 for 3 and $99,000 for 4. Lower incomes pay less."
+quote: "Premium Plan ... 2 ... $64,920 ... 3 ... $81,960 ... 4 ... $99,000"
+sources:
+  - url: https://chip.wv.gov/eligibility
+    name: WVCHIP, eligibility
+    checked: 2026-12-09
+  - url: https://chip.wv.gov/media/38887/download?inline=
+    name: WVCHIP income guidelines (PDF, effective March 2026)
+    checked: 2026-12-09
+recheck_days: 90
+limits: { yearly: { 2: 64920, 3: 81960, 4: 99000 } }
