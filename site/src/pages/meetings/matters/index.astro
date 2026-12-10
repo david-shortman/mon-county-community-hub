@@ -22,4 +22,5 @@ const list = loadMatters().map((m) => {
     {list.map(({ m, steps, last }) => <li><a href={`${base}/meetings/matters/${m.slug}/`}>{m.name}</a>: {steps.length} steps, latest {prettyDate(last)} ({[...new Set(steps.map((s) => BODIES[s.body].name))].join(', ')})</li>)}
   </ul>
   <p>We add a matter when two or more records we have read use the same name or number for it. The list is sorted by the latest step, not by importance. To follow a subject instead, like water and sewer, see <a href={`${base}/meetings/topics/`}>meeting topics</a>.</p>
+  <p class="meta">This list is also free data: every matter and its steps are in <a href={`${base}/api/v1/meeting_matters.json`}>meeting_matters.json</a>. See <a href={`${base}/data/`}>open data</a>.</p>
 </Base>
