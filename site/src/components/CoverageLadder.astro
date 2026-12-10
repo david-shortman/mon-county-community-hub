@@ -10,6 +10,7 @@
 // word their own screeners). Every result ends with where to apply.
 import { factsFor } from '../lib/facts.mjs';
 import { SIZES, limitsFor, perMonth, dollars, ladder, LEVEL_WORDS } from '../lib/coverage-ladder.mjs';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const fact = factsFor('coverage');
 const L = {
   pov: fact('poverty-guidelines-2026').limits,
@@ -41,14 +42,14 @@ const worked = SITUATIONS.map((s) => ({ ...s, steps: ladder(L, s.input) }));
     <table>
       <caption id="cl-cap">Monthly income limits, before taxes</caption>
       <thead>
-        <tr><th scope="col">People in household</th><th scope="col">WV Medicaid, adults 19 to 64</th><th scope="col">Medicaid during pregnancy (the baby counts as a person)</th><th scope="col">Lower deductibles on silver plans</th><th scope="col">HealthCare.gov tax credit</th><th scope="col">WVCHIP for kids (highest plan)</th></tr>
+        <tr><th scope="col">People</th><th scope="col">Medicaid, adults</th><th scope="col">Medicaid, pregnant</th><th scope="col">Silver plan savings</th><th scope="col">Tax credit</th><th scope="col">WVCHIP, kids</th></tr>
       </thead>
       <tbody>
         {rows.map((r) => (
           <tr>
             <th scope="row">{r.size}</th>
             <td>{m(r.medicaid)}</td>
-            <td>{r.size === 1 ? 'Not for 1 person (the baby makes 2)' : m(r.pregnancy)}</td>
+            <td>{r.pregnancy == null ? "Ask DoHS (the state's chart stops at 4)" : m(r.pregnancy)}</td>
             <td>{m(r.silver)}</td>
             <td>{m(r.market)}</td>
             <td>{r.size === 1 ? 'Not for 1 person' : m(r.chip)}</td>
@@ -57,6 +58,14 @@ const worked = SITUATIONS.map((s) => ({ ...s, steps: ladder(L, s.input) }));
       </tbody>
     </table>
   </div>
+  <ul class="cl-small">
+    <li><strong>People:</strong> people in your household. Don't count a baby who isn't born yet.</li>
+    <li><strong>Medicaid, adults:</strong> WV Medicaid for adults 19 to 64.</li>
+    <li><strong>Medicaid, pregnant:</strong> Medicaid during pregnancy. The state counts the unborn baby as a person, so this column already adds 1.</li>
+    <li><strong>Silver plan savings:</strong> lower deductibles and copays on HealthCare.gov silver plans.</li>
+    <li><strong>Tax credit:</strong> the HealthCare.gov tax credit that lowers your monthly cost.</li>
+    <li><strong>WVCHIP, kids:</strong> the top WVCHIP plan, for children under 19.</li>
+  </ul>
   <p class="cl-small">The Medicaid, pregnancy and WVCHIP numbers are the state's yearly figures divided by 12. The HealthCare.gov numbers are 250% and 400% of the 2026 federal poverty guideline. Under {m(rows[0].medicaid)} a month for 1 person, Medicaid is the program for that income, and HealthCare.gov tax credits start at {m(rows[0].floor)}.</p>
 
   <h2 id="examples">Common situations</h2>
@@ -77,6 +86,7 @@ const worked = SITUATIONS.map((s) => ({ ...s, steps: ladder(L, s.input) }));
   <div class="cl-tool" hidden>
     <h2 id="try">Try your own numbers</h2>
     <p><strong>Nothing you type is saved or sent.</strong> This only compares your number with the limits above. It is not an application.</p>
+    <p class="cl-small">For people under 65. At 65 or older, see <a href={`${base}/turning-65/`}>Turning 65 or on Medicare</a>.</p>
     <p class="cl-field">
       <label for="cl-size">People in your household</label>
       <select id="cl-size">

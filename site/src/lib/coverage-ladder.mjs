@@ -27,7 +27,9 @@ export const pctYearly = (pov, size, pct) => Math.floor((guideline(pov, size) * 
 export function limitsFor(L, size) {
   return {
     medicaid: L.medicaid.yearly[size] ?? null,
-    pregnancy: L.pregnancy.yearly[Math.max(2, size)] ?? null,
+    // The baby counts as a person (the state's rule), so a pregnant household
+    // of N is checked against the limit for N + 1, the same as ladder() does.
+    pregnancy: L.pregnancy.yearly[size + 1] ?? null,
     chip: L.chip.yearly[size] ?? null,
     silver: pctYearly(L.pov, size, L.market.silver_savings_upto),
     market: pctYearly(L.pov, size, L.market.upto),
