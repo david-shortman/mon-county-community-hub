@@ -16,7 +16,10 @@ const fmt = (d) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { mont
 // One line per contact: what, who, phone, and the source with its checked date.
 // `src` picks the record's source that states this line (for example the
 // town's own page naming its water utility). Without it, the first source.
+// A line with no slug is a note only: no contact, no source (for example
+// "we could not confirm this").
 const line = (what, slug, note = '', src = '') => {
+  if (!slug) return { what, note };
   const e = r(slug);
   if (!e) return null;
   const s = (src && e.sources.find((x) => x.url === src)) || e.sources[0];
@@ -43,7 +46,7 @@ const places = [
   { id: 'granville', name: 'Town of Granville', lines: [
     line('Police', 'granville-police'),
     line('Trash', 'granville-trash'),
-    line('Water and sewer', 'wv-psc-utility-questions', 'We could not confirm who provides water and sewer in Granville. Ask your landlord or the seller. The state utility agency can help if you are not sure.'),
+    line('Water and sewer', null, 'We could not confirm who provides water and sewer in Granville. Ask your landlord or the seller.'),
   ] },
   { id: 'blacksville', name: 'Town of Blacksville', lines: [
     line('Town office', 'blacksville-town-office', 'We could not confirm who provides water or police here. Ask the town office.'),
@@ -75,9 +78,9 @@ const limits = r('morgantown-city-limits-check');
       <ul>
         {p.lines.map((l) => (
           <li>
-            <strong>{l.what}:</strong> {l.title}{l.phone && <>, <a href={tel(l.phone)}>{l.phone}</a></>}.
+            <strong>{l.what}:</strong> {l.title && <>{l.title}{l.phone && <>, <a href={tel(l.phone)}>{l.phone}</a></>}.</>}
             {l.note && <> {l.note}</>}
-            <span class="meta"> <a href={l.src}>Source</a>, checked {l.checked}.</span>
+            {l.src && <span class="meta"> <a href={l.src}>Source</a>, checked {l.checked}.</span>}
           </li>
         ))}
         <li><strong>State roads:</strong> <a href="#roads">ask the state to fix a road</a>.</li>
