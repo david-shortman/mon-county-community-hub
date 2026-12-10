@@ -23,7 +23,7 @@ The program's own office first: WV Department of Human Services and its Bureau f
 
 ## Stays out
 
-- Crisis line numbers, the crisis strip and tonight's shelter status. Those still wait for David.
+- Crisis line numbers and the crisis strip. Those still wait for David. (Tonight's warming shelter status is in scope since 2026-12-10: changes merge after a second check, and a date-only re-check merges on its own. See docs/COORDINATION.md.)
 - Legal advice, and the pages on legal hold (#400, #403, #408).
 - Ranking or recommending one provider over another.
 - Anything that collects a resident's personal information.

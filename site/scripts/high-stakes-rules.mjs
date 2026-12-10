@@ -106,7 +106,9 @@ export function translationHit(file, text, read) {
 // Since 2026-11-28 (#2100, #2134) most high-stakes changes merge after a
 // second check, and only this narrow list waits for David
 // (docs/COORDINATION.md, "When a PR waits for David"): changing a crisis line
-// number, the crisis strip or crisis line parts, or tonight's shelter status.
+// number, the crisis strip or crisis line parts. Tonight's shelter status left
+// this list on 2026-12-10: it merges after a second check like other shelter
+// facts, so a same-day update can go out without waiting for David.
 export const DAVID_PARTS = ['site/src/components/CrisisStrip.astro', 'site/src/components/CrisisLine.astro'];
 export const TONIGHT = /^content\/tonight\//;
 // True when a high-stakes change waits for David. `changed` is the text of the
@@ -116,7 +118,6 @@ export function waitsForDavid(file, changed, translationOf = null) {
   const plain = withoutLocale(file);
   if (DAVID_PARTS.includes(plain)) return true;
   if (translationOf && /(^|\/)parts\/Crisis(Strip|Line)$/.test(translationOf)) return true;
-  if (TONIGHT.test(file)) return true;
   return mentionsCrisis(changed);
 }
 // A takedown only removes or hides (taking a wrong item down never waits,
@@ -127,6 +128,14 @@ export function isTakedown(added, removed) {
 }
 
 // The lines a diff adds or removes, without the file headers.
+// True when every changed line only moves a `checked:` date, which is what the
+// daily re-check does after re-reading a source (#2107). Such a change gets no
+// label, so the dates (and tonight's shelter check) can go out every day.
+export function onlyCheckedDates(lines) {
+  const real = lines.filter((l) => l.trim());
+  return real.length > 0 && real.every((l) => /^\s*(-\s*)?checked:/.test(l));
+}
+
 export function changedLines(diff) {
   return diff.split('\n').filter((l) => /^[+-]/.test(l) && !/^(\+\+\+|---) /.test(l)).map((l) => l.slice(1));
 }
