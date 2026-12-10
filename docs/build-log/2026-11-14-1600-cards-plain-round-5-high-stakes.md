@@ -7,3 +7,5 @@
 **Why it waits for David.** These cards are about money, housing or a crisis line.
 
 Part of #1660, sprint wave 15 (#529).
+
+**Update 2026-12-10:** the PR now changes only 3 cards (CFPB mortgage, weatherization, RDVIC). AARP Tax-Aide, WVU emergency funds, Adult Protective Services and Lifeline went back to their `main` wording. See [the fixes log](2026-12-10-1100-cards-plain-5-hs-fixes.md).
