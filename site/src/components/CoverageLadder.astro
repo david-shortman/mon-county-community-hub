@@ -1,0 +1,163 @@
+---
+// The health coverage ladder (/coverage-by-income/). Three parts, all from
+// the same records and the same math (src/lib/coverage-ladder.mjs):
+// - The ladder table: each program's monthly limit for 1 to 4 people.
+// - Common situations: worked at build time, so they show with no script.
+// - Try your numbers: a household size and a monthly income. Hidden until the
+//   script runs. Nothing typed is saved, sent or put in the web address.
+// Words are "may qualify", "under the limit", "close to the limit", never
+// "you qualify" (the hold on #403, and how WV DoHS, HealthCare.gov and KFF
+// word their own screeners). Every result ends with where to apply.
+import { factsFor } from '../lib/facts.mjs';
+import { SIZES, limitsFor, perMonth, dollars, ladder, LEVEL_WORDS } from '../lib/coverage-ladder.mjs';
+const fact = factsFor('coverage');
+const L = {
+  pov: fact('poverty-guidelines-2026').limits,
+  medicaid: fact('medicaid-adult-income-2026').limits,
+  pregnancy: fact('medicaid-pregnancy-income-2026').limits,
+  chip: fact('wvchip-top-income-2026').limits,
+  market: fact('marketplace-tax-credit-range').limits,
+};
+const m = (y) => (y == null ? 'not listed' : dollars(perMonth(y)));
+const rows = SIZES.map((size) => ({ size, ...limitsFor(L, size) }));
+const APPLY = {
+  state: { href: 'https://www.wvpath.wv.gov/', label: 'Apply at WV PATH' },
+  market: { href: 'https://www.healthcare.gov/', label: 'Apply at HealthCare.gov' },
+};
+const applyFor = (id) => (id === 'market' || id === 'silver' ? APPLY.market : APPLY.state);
+// Common situations. The incomes are round examples, not anyone's real case.
+const SITUATIONS = [
+  { id: 'odd-jobs', title: 'Just me, part-time and odd jobs, about $1,000 a month', input: { size: 1, monthly: 1000 } },
+  { id: 'full-time', title: 'Just me, full time at $15 an hour (about $2,600 a month), no insurance at work', input: { size: 1, monthly: 2600 } },
+  { id: 'family', title: 'Two parents and two kids, about $4,000 a month together', input: { size: 4, monthly: 4000, kids: true } },
+  { id: 'pregnant', title: 'Pregnant, living with a partner, about $3,000 a month together', input: { size: 2, monthly: 3000, pregnant: true } },
+];
+const worked = SITUATIONS.map((s) => ({ ...s, steps: ladder(L, s.input) }));
+---
+<div class="cl" id="cl" data-limits={JSON.stringify(L)}>
+  <h2 id="ladder">The ladder: limits for each program</h2>
+  <p>Find how many people are in your household. Then read across. Each number is the most a household can make in a month and still be under that program's published limit. Your household is usually you, your spouse, and anyone you claim on your taxes.</p>
+  <div class="cl-scroll" tabindex="0" role="region" aria-labelledby="cl-cap">
+    <table>
+      <caption id="cl-cap">Monthly income limits, before taxes</caption>
+      <thead>
+        <tr><th scope="col">People in household</th><th scope="col">WV Medicaid, adults 19 to 64</th><th scope="col">Medicaid during pregnancy (the baby counts as a person)</th><th scope="col">Lower deductibles on silver plans</th><th scope="col">HealthCare.gov tax credit</th><th scope="col">WVCHIP for kids (highest plan)</th></tr>
+      </thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr>
+            <th scope="row">{r.size}</th>
+            <td>{m(r.medicaid)}</td>
+            <td>{r.size === 1 ? 'Not for 1 person (the baby makes 2)' : m(r.pregnancy)}</td>
+            <td>{m(r.silver)}</td>
+            <td>{m(r.market)}</td>
+            <td>{r.size === 1 ? 'Not for 1 person' : m(r.chip)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="cl-small">The Medicaid, pregnancy and WVCHIP numbers are the state's yearly figures divided by 12. The HealthCare.gov numbers are 250% and 400% of the 2026 federal poverty guideline. Under {m(rows[0].medicaid)} a month for 1 person, Medicaid is the program for that income, and HealthCare.gov tax credits start at {m(rows[0].floor)}.</p>
+
+  <h2 id="examples">Common situations</h2>
+  <p>Tap one to see where it lands. These are examples with round numbers.</p>
+  {worked.map((s) => (
+    <details class="cl-sit" id={`ex-${s.id}`}>
+      <summary>{s.title}</summary>
+      <ul class="cl-steps">
+        {s.steps.map((st) => (
+          <li class={`cl-step is-${st.level}`}>
+            <strong>{st.title}.</strong> {LEVEL_WORDS[st.level]} {st.why} <a href={applyFor(st.id).href}>{applyFor(st.id).label}</a>.
+          </li>
+        ))}
+      </ul>
+    </details>
+  ))}
+
+  <div class="cl-tool" hidden>
+    <h2 id="try">Try your own numbers</h2>
+    <p><strong>Nothing you type is saved or sent.</strong> This only compares your number with the limits above. It is not an application.</p>
+    <p class="cl-field">
+      <label for="cl-size">People in your household</label>
+      <select id="cl-size">
+        {SIZES.map((n) => <option value={n}>{n}</option>)}
+        <option value="5">5 or more</option>
+      </select>
+    </p>
+    <p class="cl-field">
+      <label for="cl-income">Household income before taxes, dollars a month</label>
+      <input id="cl-income" type="text" inputmode="numeric" autocomplete="off" placeholder="For example, 1500" />
+      <span class="cl-small">Paid by the hour? Hours a week, times pay per hour, times 4.3. Uneven work? Use your best guess of the monthly average.</span>
+    </p>
+    <p class="cl-field"><label class="cl-opt"><input id="cl-preg" type="checkbox" /> Someone in the household is pregnant (we add the baby to the count)</label></p>
+    <p class="cl-field"><label class="cl-opt"><input id="cl-kids" type="checkbox" /> There are children under 19 in the household</label></p>
+    <div id="cl-out" role="status" aria-live="polite"></div>
+  </div>
+</div>
+
+<script>
+  import { ladder, LEVEL_WORDS } from '../lib/coverage-ladder.mjs';
+  const root = document.getElementById('cl');
+  const tool = root?.querySelector<HTMLElement>('.cl-tool');
+  if (root && tool) {
+    const L = JSON.parse(root.dataset.limits ?? '{}');
+    const size = tool.querySelector<HTMLSelectElement>('#cl-size')!;
+    const income = tool.querySelector<HTMLInputElement>('#cl-income')!;
+    const preg = tool.querySelector<HTMLInputElement>('#cl-preg')!;
+    const kids = tool.querySelector<HTMLInputElement>('#cl-kids')!;
+    const out = tool.querySelector<HTMLElement>('#cl-out')!;
+    const state = { href: 'https://www.wvpath.wv.gov/', label: 'Apply at WV PATH' };
+    const market = { href: 'https://www.healthcare.gov/', label: 'Apply at HealthCare.gov' };
+    const el = (tag: string, cls: string, text = '') => { const e = document.createElement(tag); if (cls) e.className = cls; e.textContent = text; return e; };
+    const update = () => {
+      out.replaceChildren();
+      const n = Number(size.value);
+      kids.disabled = n < 2;
+      if (n < 2) kids.checked = false;
+      if (n > 4) {
+        out.append(el('p', 'cl-step is-near', "The state's Medicaid chart stops at 4 people, so this page does too. Call DoHS at 1-877-716-1212 or WV Navigator at 304-356-5834 for free help."));
+        return;
+      }
+      const raw = income.value.replace(/[^\d.]/g, '');
+      if (!raw) return;
+      const steps = ladder(L, { size: n, monthly: Number(raw), pregnant: preg.checked, kids: kids.checked });
+      const ul = el('ul', 'cl-steps');
+      for (const st of steps) {
+        const li = el('li', `cl-step is-${st.level}`);
+        li.append(el('strong', '', st.title + '. '), `${LEVEL_WORDS[st.level as keyof typeof LEVEL_WORDS]} ${st.why} `);
+        const go = st.id === 'market' || st.id === 'silver' ? market : state;
+        const a = el('a', '', go.label) as HTMLAnchorElement; a.href = go.href;
+        li.append(a, '.');
+        ul.append(li);
+      }
+      out.append(ul, el('p', 'cl-small', 'Only the agency that runs each program can decide. Free help applying: WV Navigator, 304-356-5834.'));
+    };
+    [size, preg, kids].forEach((x) => x.addEventListener('change', update));
+    income.addEventListener('input', update);
+    tool.hidden = false;
+    update();
+  }
+</script>
+
+<style>
+  .cl-scroll { overflow-x: auto; margin: var(--s3) 0; }
+  .cl table { border-collapse: collapse; min-width: 36rem; font-variant-numeric: tabular-nums; }
+  .cl caption { text-align: left; font-weight: 700; padding-bottom: var(--s2); }
+  .cl th, .cl td { border: 1px solid var(--line); padding: var(--s2) var(--s3); text-align: left; vertical-align: top; }
+  .cl thead th { font-size: 0.9rem; }
+  .cl-small { font-size: 0.9rem; color: var(--muted); }
+  .cl-sit { border: 1px solid var(--line); border-radius: 4px; margin: var(--s2) 0; background: var(--card); }
+  .cl-sit summary { cursor: pointer; padding: var(--s3); min-height: 44px; font-weight: 700; }
+  .cl-steps { margin: 0; padding: 0 var(--s3) var(--s3); list-style: none; display: grid; gap: var(--s2); }
+  .cl-step { padding: var(--s2) var(--s3); border-left: 4px solid var(--line); }
+  .cl-step.is-under { border-left-color: var(--accent); }
+  .cl-step.is-near { border-left-color: var(--brick); }
+  .cl-tool { margin: var(--s5) 0; padding: var(--s4); background: var(--card); border: 1px solid var(--line); border-top: 2px solid var(--fg); }
+  .cl-field { margin: 0 0 var(--s4); }
+  .cl-field label[for] { display: block; font-weight: 700; margin-bottom: var(--s2); }
+  #cl-income, #cl-size { font: inherit; min-height: 44px; padding: 0 var(--s3); border: 1px solid var(--fg); border-radius: 3px; background: var(--card); color: var(--fg); }
+  #cl-income { width: 100%; max-width: 14rem; }
+  .cl-opt { display: flex; gap: var(--s2); align-items: flex-start; min-height: 44px; padding-block: var(--s2); }
+  .cl-opt input { width: 22px; height: 22px; margin-top: 2px; flex: none; accent-color: var(--accent); }
+  .cl-tool .cl-steps { padding: 0; }
+</style>

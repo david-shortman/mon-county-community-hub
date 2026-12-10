@@ -1,0 +1,71 @@
+---
+// Health coverage by income: the ladder (David's request, 2026-12-09). The
+// official income limits for WV Medicaid, Medicaid in pregnancy, WVCHIP and
+// HealthCare.gov tax credits side by side, common situations, and a try-it
+// tool. Every number is a fact record in content/facts/coverage/, read
+// 2026-12-09. This page compares an income with published limits; it never
+// says who qualifies. It sits under the hold on #403 (`hold: legal`): the PR
+// waits for David, with the disclaimer research in its description.
+import Base from '../layouts/Base.astro';
+import CoverageLadder from '../components/CoverageLadder.astro';
+import DateChip from '../components/DateChip.astro';
+import Fact from '../components/Fact.astro';
+import ResourceCard from '../components/ResourceCard.astro';
+import { loadDir } from '../lib/content.mjs';
+import { factsFor } from '../lib/facts.mjs';
+import { fixFormUrl } from '../lib/group-requests.mjs';
+export const page = { door: "care", topic: "health", label: "Health coverage by income", summary: "Medicaid, HealthCare.gov and WVCHIP income limits side by side, with common situations" };
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const all = loadDir('resources');
+const r = (slug) => all.find((e) => e.slug === slug);
+const fact = factsFor('coverage');
+---
+<Base help title="Health coverage by income in Mon County, WV: Medicaid, HealthCare.gov and WVCHIP limits" description="Which health coverage program matches your income in WV: Medicaid, HealthCare.gov tax credits, WVCHIP for kids and Medicaid in pregnancy, with monthly limits by household size.">
+  <h1>Health coverage by income</h1>
+  <p class="lede">In West Virginia, your household income is the first thing that sorts you into a health coverage program. Low income: Medicaid, which includes some dental care. Higher income: a HealthCare.gov plan, where a tax credit can lower the monthly cost. Kids and pregnant people have higher limits.</p>
+
+  <p class="note"><strong>This is not an application, and it does not decide if you qualify.</strong> It compares an income with the limits each program publishes. Only the agency that runs each program can decide. Limits change, so check the date and source under each one. Nothing you type here is saved or sent. This is general information, not legal advice.</p>
+
+  <h2 id="steps">The steps, from lowest income up</h2>
+  <ol>
+    <li><strong>Medicaid.</strong> For adults 19 to 64 with income up to 138% of the poverty level. There is no sign-up season. It includes some dental care.</li>
+    <li><strong>A HealthCare.gov plan with a tax credit.</strong> For income from 100% to 400% of the poverty level. Up to 250%, silver plans also have lower deductibles and copays.</li>
+    <li><strong>A HealthCare.gov plan at full price, or a plan through work.</strong> Above 400%, there is no tax credit.</li>
+  </ol>
+  <p>Children and pregnant people have their own, higher limits. Uninsured, or can't afford your care right now? A <a href={`${base}/no-insurance/`}>free or sliding fee clinic</a> can help while you apply.</p>
+
+  <CoverageLadder />
+
+  <h2 id="when">When to apply</h2>
+  <Fact f={fact('medicaid-any-time')} about="applying for Medicaid any time" />
+  <DateChip slug="marketplace-deadline-jan-1-coverage-2027" label="Last day for a HealthCare.gov plan that starts January 1" />
+  <DateChip slug="marketplace-open-enrollment-2027" label="HealthCare.gov sign-up" />
+  <p>On Medicaid, or applying in 2027? Some adults must show work or other activities, or income of at least $580 a month. See <a href={`${base}/medicaid-2027/`}>Keep your Medicaid in 2027</a>.</p>
+
+  <h2 id="dental">Dental care</h2>
+  <Fact f={fact('medicaid-adult-dental')} about="adult dental on Medicaid" />
+  {r('monchd-dentistry') && <ResourceCard r={r('monchd-dentistry')} showCost lead="Takes WV Medicaid, and lists prices if you have no dental insurance." />}
+  <p>More options: <a href={`${base}/dental-and-prescriptions/`}>dentist and prescription help</a>.</p>
+
+  <h2 id="help">Free help applying</h2>
+  {r('wv-navigator') && <ResourceCard r={r('wv-navigator')} />}
+  {r('apply-for-medicaid-wv') && <ResourceCard r={r('apply-for-medicaid-wv')} />}
+
+  <h2 id="leaves-out">What this page leaves out</h2>
+  <ul>
+    <li><strong>How income is counted.</strong> Programs use your expected income and household as the tax rules count them. Some income, like child support, does not count for Medicaid.</li>
+    <li><strong>Immigration status.</strong> It can change which programs you can get. A Navigator can help you check.</li>
+    <li><strong>Disability, long-term care and Medicare.</strong> These have their own rules. See <a href={`${base}/turning-65/`}>Turning 65 or on Medicare</a> and <a href={`${base}/disability-and-aging/`}>disability and aging</a>.</li>
+    <li><strong>Exact prices.</strong> HealthCare.gov shows plan prices and your tax credit when you apply.</li>
+    <li><strong>Households of 5 or more.</strong> The state's Medicaid chart stops at 4 people, so this page does too.</li>
+  </ul>
+
+  <h2 id="sources">Where the numbers come from</h2>
+  <Fact f={fact('poverty-guidelines-2026')} about="the 2026 poverty guidelines" />
+  <Fact f={fact('medicaid-adult-income-2026')} about="the Medicaid income limit for adults" />
+  <Fact f={fact('medicaid-pregnancy-income-2026')} about="the Medicaid income limit in pregnancy" />
+  <Fact f={fact('marketplace-tax-credit-range')} about="HealthCare.gov tax credits" />
+  <Fact f={fact('wvchip-top-income-2026')} about="the WVCHIP income limit" />
+
+  <p class="meta">Sources checked December 9, 2026. We describe these programs; each agency decides who qualifies. Something out of date? <a href={fixFormUrl({ page: Astro.url.pathname })}>Tell us</a>.</p>
+</Base>
