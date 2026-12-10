@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { claimsFor, packetMd, parseTable, verdict, openMismatches } from '../src/lib/second-check.mjs';
+import { claimsFor, packetMd, parseTable, verdict, openMismatches, currentChecks } from '../src/lib/second-check.mjs';
 
 const rec = {
   _file: 'resources/x.yaml', title: 'Food pantry', org: 'example-org', hours: 'Tuesdays 10 a.m. to 1 p.m.',
@@ -97,4 +97,13 @@ test('a note after the result word does not hide it (#2141)', () => {
   const rows = parseTable(table(['| Phone | 304 | changed. The page says 305. | https://example.org | 2026-11-29 |', '| Hours | Tue | confirmed. Same as the page. | https://example.org | 2026-11-29 |']));
   assert.deepEqual(rows.map((r) => r.result), ['changed', 'confirmed']);
   assert.equal(openMismatches(rows).length, 1);
+});
+
+test('only checks posted after the head commit count (#1867)', () => {
+  const comments = [
+    { created_at: '2026-12-02T10:00:00Z', body: 'old' },
+    { created_at: '2026-12-02T12:00:00Z', body: 'new' },
+  ];
+  assert.deepEqual(currentChecks(comments, '2026-12-02T11:00:00Z'), ['new']);
+  assert.deepEqual(currentChecks(comments, null), ['old', 'new']);
 });

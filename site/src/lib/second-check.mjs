@@ -50,6 +50,14 @@ export function packetMd(items) {
 
 const RESULTS = ['confirmed', 'changed', 'not found'];
 
+// The texts that count for a PR's verdict (#1867): only comments posted after
+// the head commit, the same rule scripts/safe-merge.sh uses. A table posted
+// before a fix was pushed checked an older version, and the PR body holds the
+// template table, which the author fills in, not a checker.
+export function currentChecks(comments, since) {
+  return (comments ?? []).filter((c) => !since || String(c.created_at) > String(since)).map((c) => c.body ?? '');
+}
+
 // Rows from every "Second check" table in the text (a PR body or comment).
 export function parseTable(text) {
   const rows = [];

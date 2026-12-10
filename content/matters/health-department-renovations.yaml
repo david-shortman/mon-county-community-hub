@@ -1,0 +1,7 @@
+# One matter followed across meetings (#2084, step 3). Rules:
+# docs/decisions/2026-12-08-1100-meeting-matters.md
+slug: health-department-renovations
+name: "Monongalia County Health Department renovations"
+line: "The County Commission's work on renovating the future home of the Monongalia County Health Department: bids, the construction award and design agreements."
+match:
+  - "Health Department"

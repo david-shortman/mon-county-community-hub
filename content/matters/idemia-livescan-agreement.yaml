@@ -1,0 +1,7 @@
+# One matter followed across meetings (#2084, step 3). Rules:
+# docs/decisions/2026-12-08-1100-meeting-matters.md
+slug: idemia-livescan-agreement
+name: "Idemia LiveScan maintenance and support agreement"
+line: "A maintenance and support agreement with Idemia Identity & Security USA for the LiveScan System at the Monongalia County Justice Center, before the County Commission."
+match:
+  - "Idemia"
