@@ -4,10 +4,18 @@
 # confirmed today", on the build and again on the phone. Rules come before
 # any count, and there is no bed count. Schema: content/README.md.
 status: not-announced   # not-announced | open | closed-tonight | season-over
-checked: "2026-11-20 15:16"   # Morgantown date and time the source was read
-note: No opening date or hours have been announced for this winter yet. In August, local news reported that Catholic Charities West Virginia plans to run it on the first floor of Hazel's House of Hope on Scott Avenue in Morgantown, with money from the city and a funding request to the county.
+checked: "2026-12-11 15:15"   # Morgantown date and time the source was read
+note: It has not opened yet. On December 4, The Dominion Post reported that the Winter Haven warming shelter, run by Catholic Charities West Virginia with Hazel's House of Hope, opens December 15 at 20 Scott Ave, Morgantown, with doors open 8 p.m. to 8 a.m. through March 15 and the entrance on the pavilion side of the building.
 sources:
+  - url: https://www.dominionpost.com/2026/12/04/a-warm-place-to-land-warming-shelter-opens-dec-15/
+    checked: 2026-12-11
+    quote: "Doors are open 8 p.m. to 8 a.m. from Dec. 15 to March 15 at 20 Scott Ave, Morgantown, WV 26508"
+    name: a Dominion Post news report from December 4, 2026
+  - url: https://wajr.com/2026/12/01/catholic-charities-present-plans-for-2026-27-emergency-shelter-to-morgantown-city-council/
+    checked: 2026-12-11
+    quote: "The goal is to have the shelter open by December 15."
+    name: a WAJR news report from December 1, 2026
   - url: https://wajr.com/2026/08/24/catholic-charities-west-virginia-makes-request-to-mon-county-commission-for-warming-shelter-funding/
-    checked: 2026-11-20
+    checked: 2026-12-11
     quote: "a warming shelter inside of Hazel’s House of Hope on Scott Avenue"
     name: a WAJR news report from August 24, 2026
