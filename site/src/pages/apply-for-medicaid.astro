@@ -1,0 +1,44 @@
+---
+// How to apply for Medicaid or WVCHIP from Mon County (#2236, from Search
+// Console searches like "how to apply for medicaid in west virginia"). The
+// ways to apply come from the Bureau for Medical Services' "Applying for
+// Healthcare" page, and the office from its DoHS page, both read 2026-12-11.
+// Who qualifies lives on /coverage-by-income/; what happens after you apply
+// on /after-you-apply/medicaid/.
+import Base from '../layouts/Base.astro';
+import ResourceCard from '../components/ResourceCard.astro';
+import OnThisPage from '../components/OnThisPage.astro';
+import { resource } from '../lib/content.mjs';
+import { fixFormUrl } from '../lib/group-requests.mjs';
+export const page = { door: "care", topic: "health", label: "Apply for Medicaid", summary: "The ways to apply for Medicaid or WVCHIP in West Virginia from Mon County: online at WV PATH, at the DoHS office, by phone, by mail or at HealthCare.gov" };
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const bms = 'https://bms.wv.gov/members/applying-healthcare';
+---
+<Base title="How to apply for Medicaid in West Virginia, from Mon County" description="Apply for West Virginia Medicaid or WVCHIP online at WV PATH, at the Mon County DoHS office, by phone, by mail or at HealthCare.gov, and what to have ready.">
+  <h1>How to apply for Medicaid in West Virginia</h1>
+  <p class="lede">You can apply for Medicaid or WVCHIP (health coverage for children) online at WV PATH, at the DoHS office in Morgantown, by mail, or at HealthCare.gov. The state says WV PATH is the recommended way for most types of coverage.</p>
+
+  <p>Not sure if you qualify? See <a href={`${base}/coverage-by-income/`}>health coverage by income</a>. Already applied? See <a href={`${base}/after-you-apply/medicaid/`}>what happens after you apply</a>.</p>
+
+  <OnThisPage items={[['#online', 'Apply online or by phone'], ['#office', 'Apply in person or by mail'], ['#ssi', 'If you get SSI'], ['#more', 'More help']]} />
+
+  <h2 id="online">Apply online or by phone</h2>
+  <ResourceCard r={resource('apply-for-medicaid-wv')} showCost />
+
+  <h2 id="office">Apply in person or by mail</h2>
+  <p>The state says applications are taken on weekdays at your local DoHS office. You can also print an application and mail it to the county office. The forms are on the <a href={bms}>state's Applying for Healthcare page</a>.</p>
+  <ResourceCard r={resource('monongalia-county-dohs-office')} showCost />
+
+  <h2 id="ssi">If you get SSI</h2>
+  <p>The state says if you get a Supplemental Security Income (SSI) check, you are automatically eligible for Medicaid and should get a medical card from DoHS.</p>
+
+  <h2 id="more">More help</h2>
+  <ul>
+    <li><a href={`${base}/pregnant-or-new-baby/`}>Pregnant or a new baby</a>: Medicaid or WVCHIP for pregnancy and the year after.</li>
+    <li><a href={`${base}/medicaid-2027/`}>Medicaid work and community rules in 2027</a>.</li>
+    <li><a href={`${base}/after-you-apply/medicare-savings/`}>Help paying Medicare costs</a> (Medicare Savings Programs).</li>
+    <li><a href={`${base}/no-insurance/`}>No insurance right now</a>: low cost clinics while you wait.</li>
+  </ul>
+
+  <p class="meta">Sources checked December 11, 2026: the <a href={bms}>Bureau for Medical Services' Applying for Healthcare page</a> and the cards above. Something out of date? <a href={fixFormUrl({ page: Astro.url.pathname })}>Tell us</a>.</p>
+</Base>
