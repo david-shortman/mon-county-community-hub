@@ -74,6 +74,18 @@ try {
   expect(cc.count > 0 && cc.results.every((r) => r.body === 'county-commission' && r.type === 'decisions' && r.minutes_status), 'meeting_records: body and what filters');
   const adj = await run('meeting_records', { query: 'adjourn', what: 'decisions' });
   expect(adj.count > 0 && adj.results.every((r) => r.actions.length <= r.actions_total && r.actions.every((x) => /adjourn/i.test(`${x.item} ${x.motion}`))), 'meeting_records: query returns only matching actions');
+  // Topic and matter filters (#2084). The tool's topic list must cover every
+  // topic the records use (the list lives in site/src/lib/agendas.mjs).
+  const enumTopics = list.result?.tools?.find((t) => t.name === 'meeting_records')?.inputSchema?.properties?.topic?.enum ?? [];
+  const all = await run('meeting_records', { limit: 30 });
+  const rows = (all.results ?? []).flatMap((r) => r.items ?? r.actions ?? []);
+  const used = [...new Set(rows.flatMap((x) => x.topics ?? []))];
+  expect(used.length && used.every((t) => enumTopics.includes(t)), `meeting_records: topic list is missing ${used.filter((t) => !enumTopics.includes(t)).join(', ')}`);
+  const tp = await run('meeting_records', { topic: used[0], limit: 30 });
+  expect(tp.count > 0 && tp.results.every((r) => (r.items ?? r.actions).every((x) => x.topics?.includes(used[0]))), 'meeting_records: topic filter returns untagged items');
+  const slug = rows.flatMap((x) => x.matters ?? [])[0];
+  const mt = await run('meeting_records', { matter: slug, limit: 30 });
+  expect(slug && mt.count > 0 && mt.matter_page?.endsWith(`/meetings/matters/${slug}/`) && mt.results.every((r) => (r.items ?? r.actions).every((x) => x.matters?.includes(slug))), 'meeting_records: matter filter');
   // MCP Apps view: linked from the tool, readable as a resource, plain text fallback.
   const view = list.result?.tools?.find((t) => t.name === 'upcoming_dates')?._meta?.ui?.resourceUri;
   expect(view?.startsWith('ui://'), 'upcoming_dates: no MCP Apps view linked');
