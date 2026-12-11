@@ -2,10 +2,14 @@ name: Monongalia County Health Department
 slug: monongalia-county-health-department
 kind: government
 website: https://www.monchd.org/
+phone: "304-598-5100"
 summary: The county's public health office. Its clinic gives shots, health screenings, and other care, and takes most insurance and WV Medicaid.
 topics: [health]
 area: monongalia-county
 sources:
+  - url: https://www.monchd.org/
+    checked: 2026-12-11
+    quote: "Monongalia County Health Department (304) 598-5100 For after-hours emergencies, call 304-598-5100, option 4 453 Van Voorhis Road Morgantown, WV 26505"
   - url: https://health.wv.gov/offices/monongalia-county-health-department
     checked: 2026-11-20
     quote: "453 Van Voorhis Road Morgantown"

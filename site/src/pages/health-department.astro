@@ -1,0 +1,80 @@
+---
+// The Monongalia County Health Department in one place (#2238, from Search
+// Console searches for "morgantown health department" and "mon county health
+// department"). The address and phone numbers were read on www.monchd.org on
+// 2026-12-11. Each service links to the page that already has its card, so
+// this page stays light. Left off: office hours, which no department page
+// states (ask by phone).
+import Base from '../layouts/Base.astro';
+import Actions from '../components/Actions.astro';
+import SourceLine from '../components/SourceLine.astro';
+import OnThisPage from '../components/OnThisPage.astro';
+import { org } from '../lib/content.mjs';
+import { fixFormUrl } from '../lib/group-requests.mjs';
+export const page = { door: "care", topic: "health", label: "Health Department", summary: "The Monongalia County Health Department: address, phone numbers for each department, and links to its clinic, dental, WIC, permits and other services" };
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const hd = org('monongalia-county-health-department');
+const site = { url: 'https://www.monchd.org/', checked: '2026-12-11', name: 'Monongalia County Health Department' };
+// Department lines, as the department's home page lists them (2026-12-11).
+const lines = [
+  ['Clinical Services', '304-598-5119'],
+  ['Dentistry', '304-598-5108'],
+  ['WIC', '304-598-5181'],
+  ['Environmental Health (permits, wells, septic, restaurants)', '304-598-5131'],
+  ['Threat Preparedness', '304-225-0262'],
+];
+const tel = (p) => `tel:${p.replace(/[^0-9]/g, '')}`;
+---
+<Base title="Monongalia County Health Department, Morgantown WV: phone, address, services" description="The Monongalia County Health Department on Van Voorhis Road in Morgantown: main and department phone numbers, and its clinic, shots, dental, WIC and permits.">
+  <h1>Monongalia County Health Department</h1>
+  <p class="lede">{hd.summary} It is at 453 Van Voorhis Road in Morgantown. The main number is <a href={tel(hd.phone)}>{hd.phone}</a>.</p>
+
+  <OnThisPage items={[['#contact', 'Phone numbers and address'], ['#clinic', 'Clinic, shots and dental'], ['#families', 'WIC and families'], ['#permits', 'Permits, wells and food businesses'], ['#more', 'More services']]} />
+
+  <h2 id="contact">Phone numbers and address</h2>
+  <article class="card">
+    <h3>{hd.name}</h3>
+    <p>453 Van Voorhis Road, Morgantown, WV 26505. Main number {hd.phone}. The department says to call that number and choose option 4 for after-hours emergencies.</p>
+    <ul>
+      {lines.map(([what, phone]) => <li>{what}: <a href={tel(phone)}>{phone}</a></li>)}
+    </ul>
+    <p>We could not find office hours on the department's website, so call before you go.</p>
+    <Actions callFirst phone={hd.phone} phoneLabel={hd.name} link={hd.website} linkLabel="Health Department website" place="453 Van Voorhis Road, Morgantown, WV 26505" about={hd.name} />
+    <SourceLine sources={[site]} about={hd.name} />
+  </article>
+
+  <h2 id="clinic">Clinic, shots and dental</h2>
+  <ul>
+    <li><a href={`${base}/no-insurance/`}>No insurance</a>: the department's low cost clinic.</li>
+    <li><a href={`${base}/staying-well/`}>Staying well</a>: flu and COVID shots.</li>
+    <li><a href={`${base}/dental-and-prescriptions/`}>Dental care and prescriptions</a>: dental care at the department.</li>
+    <li><a href={`${base}/birth-control-and-testing/`}>Birth control and testing</a>: birth control, pregnancy tests and STI testing.</li>
+    <li><a href={`${base}/lead/#test`}>Lead</a>: a finger stick lead test.</li>
+    <li><a href={`${base}/diabetes-and-weight/#diet`}>Diabetes and weight</a>: diet help from the department's dietitians.</li>
+    <li><a href={`${base}/help-in-your-language/#doctor`}>Help in your language</a>: interpreters at the department.</li>
+  </ul>
+
+  <h2 id="families">WIC and families</h2>
+  <ul>
+    <li><a href={`${base}/families-and-kids/#feeding`}>Families and kids</a>: WIC, and free breastfeeding classes and help.</li>
+    <li><a href={`${base}/after-you-apply/wic/`}>After you apply for WIC</a>: what happens next.</li>
+  </ul>
+
+  <h2 id="permits">Permits, wells and food businesses</h2>
+  <ul>
+    <li><a href={`${base}/septic-and-wells/`}>Septic and wells</a>: septic and well permits, testing well water, and the check when a home is sold.</li>
+    <li><a href={`${base}/selling-food/`}>Selling food</a>: opening a restaurant or food truck, event permits and farmers market permits.</li>
+    <li><a href={`${base}/health-department-fees/`}>Health Department fees</a>: what permits and services cost.</li>
+  </ul>
+
+  <h2 id="more">More services</h2>
+  <ul>
+    <li><a href={`${base}/drugs-and-alcohol/`}>Drugs and alcohol</a>: free naloxone (Narcan) and training.</li>
+    <li><a href={`${base}/pets/#bite`}>Bitten or scratched by an animal</a>: what to do next.</li>
+    <li><a href={`${base}/pets/#rules`}>Rabies shots for dogs and cats</a>.</li>
+    <li><a href={`${base}/volunteer/#emergency`}>Volunteer</a>: CPR and Stop the Bleed classes.</li>
+    <li><a href={`${base}/groups/monongalia-county-health-department/`}>Every Health Department listing</a> on one page.</li>
+  </ul>
+
+  <p class="meta">Phone numbers and address checked December 11, 2026. Each linked page shows its own sources and checked dates. Something out of date? <a href={fixFormUrl({ page: Astro.url.pathname })}>Tell us</a>.</p>
+</Base>

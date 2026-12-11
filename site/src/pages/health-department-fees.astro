@@ -17,6 +17,7 @@ const phone = '304-598-5131';
   <h1>Health department permit fees</h1>
   <p class="lede">The Monongalia County Health Department charges these fees for permits and some services. They come from its fee form for fiscal year 2026-2027. That form is a scanned PDF that is hard to read on a phone, so we copied each fee here. Questions about which fee fits you: call Environmental Health at <a href={telHref(phone)}>{phone}</a>.</p>
 
+  <p>For the department's other services and phone numbers, see <a href={`${base}/health-department/`}>Monongalia County Health Department</a>.</p>
   <nav aria-label="On this page">
     <ul>
       {d.sections.map((s) => <li><a href={`#${s.id}`}>{s.heading}</a></li>)}
