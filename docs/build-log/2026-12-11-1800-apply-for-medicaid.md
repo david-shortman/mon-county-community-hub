@@ -15,7 +15,7 @@ An `/apply-for-medicaid/` page built on the two cards we already have (applying,
 
 - `/apply-for-medicaid/`: the ways to apply (WV PATH, the DoHS hotline for some types, HealthCare.gov, the county office, paper forms by mail), the note that people on SSI are automatically eligible, and links to who qualifies, after you apply, pregnancy coverage, the 2027 rules, Medicare cost help and low cost clinics.
 - Re-read 2026-12-11: the Bureau for Medical Services' Applying for Healthcare page, its short health care application, and the Monongalia County DoHS office page.
-- `cost: free` came off the apply card and the DoHS office card. Neither cited page says what applying costs (the only "free" is "toll free"). Two correction entries record it.
+- `cost: free` came off the apply card and the DoHS office card. Neither cited page says what applying costs (the only "free" is "toll free"). Two correction entries record it. The blind check also found the office card said "most of these programs" can be applied for at WV PATH; the cited pages name only Medicaid, WVCHIP and SNAP, so the card now says that.
 - `llms.txt` lists the page.
 
 ## Scoreboard
