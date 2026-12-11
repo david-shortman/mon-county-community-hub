@@ -1,0 +1,15 @@
+title: Pay Magistrate Court fines and costs online
+slug: wv-magistrate-court-payments
+org: wv-supreme-court-of-appeals
+topics: [legal, government]
+who_it_is_for: People who owe costs, fines or fees on a West Virginia Magistrate Court case.
+what_to_do: Pay by credit card on the state's Magistrate Court Payment System. You need your Case ID number, Citation ID number or Payment Plan ID number. If you do not have one, call the Magistrate Clerk's office where your case is filed. In Monongalia County, that is 304-291-7296.
+contact:
+  url: https://apps.wv.gov/Courts/MFP
+  url_label: Magistrate Court Payment System
+cost: The state's payment site adds $2 to each payment.
+sources:
+  - url: https://apps.wv.gov/Courts/MFP
+    checked: 2026-12-10
+  - url: https://www.courtswv.gov/public-resources/court-information-county/monongalia_county
+    checked: 2026-12-10

@@ -1,0 +1,51 @@
+---
+// Magistrate Court in Mon County (#2237, from Search Console searches for
+// "morgantown magistrate" and "magistrate court morgantown wv"). Facts come
+// from the records, each read on a WV Judiciary page on 2026-12-10. Left off:
+// the clerk's office hours and the civil filing fee, which no current official
+// page states (ask the clerk).
+import Base from '../layouts/Base.astro';
+import ResourceCard from '../components/ResourceCard.astro';
+import OnThisPage from '../components/OnThisPage.astro';
+import Actions from '../components/Actions.astro';
+import SourceLine from '../components/SourceLine.astro';
+import { resource, org } from '../lib/content.mjs';
+import { fixFormUrl } from '../lib/group-requests.mjs';
+export const page = { door: "community", topic: "government", label: "Magistrate Court", summary: "Where Mon County Magistrate Court is, what cases it hears, how to look up a case or pay a fine online, and filing or answering a civil case" };
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+// The court itself is its org record (address, phone, what it hears), shown
+// here rather than as a resource card, so the org's own page does not repeat it.
+const court = org('monongalia-county-magistrate-court');
+---
+<Base title="Magistrate Court in Morgantown, Mon County WV: where it is, cases, payments" description="Monongalia County Magistrate Court: the clerk's address and phone, what cases it hears, how to look up a case or pay a fine online, and small civil cases.">
+  <h1>Magistrate Court in Mon County</h1>
+  <p class="lede">Magistrate Court handles civil cases worth $20,000 or less, misdemeanors, and emergency protective orders. The clerk's office is in the Justice Center on High Street in Morgantown. You can look up a case and pay fines online. This page says where to go. It is not legal advice.</p>
+
+  <p>Need protection from abuse? See <a href={`${base}/protective-orders/`}>protective orders</a>.</p>
+
+  <OnThisPage items={[['#court', 'Where it is and what it hears'], ['#online', 'Look up a case or pay online'], ['#file', 'File a civil case'], ['#sued', 'If you are sued over a debt']]} />
+
+  <h2 id="court">Where it is and what it hears</h2>
+  <article class="card">
+    <h3>{court.name}</h3>
+    <p>{court.summary}</p>
+    <p>Magistrates also set bail and issue warrants. Circuit Court hears appeals of their cases.</p>
+    <p>Call before you go. We could not find the clerk's office hours on a current official page.</p>
+    <Actions callFirst phone={court.phone} phoneLabel={court.name} link={court.website} linkLabel="Court contacts for Monongalia County" place="75 High Street, Suite 25, Morgantown, WV 26505" about={court.name} />
+    <SourceLine sources={court.sources} about={court.name} />
+  </article>
+
+  <h2 id="online">Look up a case or pay online</h2>
+  <ResourceCard r={resource('wv-magistrate-record-search')} showCost />
+  <ResourceCard r={resource('wv-magistrate-court-payments')} showCost />
+
+  <h2 id="file">File a civil case</h2>
+  <ResourceCard r={resource('mon-magistrate-court-civil-claims')} showCost />
+  <ResourceCard r={resource('court-fee-waiver-wv')} showCost />
+
+  <h2 id="sued">If you are sued over a debt</h2>
+  <ResourceCard r={resource('mon-magistrate-answer-debt-lawsuit')} showCost />
+  <p>For free or low cost legal help, see <a href={`${base}/legal-help/#free-help`}>courts and legal help</a>.</p>
+
+  <p class="meta">Sources checked November 1 to December 10, 2026. Court fees and rules change, so check with the Magistrate Clerk before you go. We could not find the clerk's office hours or the civil filing fee on a current official page, so call and ask. Something out of date? <a href={fixFormUrl({ page: Astro.url.pathname })}>Tell us</a>.</p>
+</Base>
