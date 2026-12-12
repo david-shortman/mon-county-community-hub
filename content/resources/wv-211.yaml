@@ -12,6 +12,7 @@ contact:
 sources:
   - url: https://bfa.wv.gov/page/west-virginia-211
     checked: 2026-11-20
+    name: WV Bureau for Family Assistance
     quote: "West Virginia 211 can be accessed in several different ways and is operational 24 hours a day, 7 days a week."
   - url: https://wv211.org/
     checked: 2026-11-20
