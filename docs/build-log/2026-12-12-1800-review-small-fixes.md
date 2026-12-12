@@ -14,7 +14,7 @@ The parts of both issues that fix wrong or confusing text on live pages. #2229 i
 
 ## What shipped
 
-- **The 211 box names its source.** On every door page, `/money/`, the 404 page and more, the first source read as a cut-off address ("bfa.wv.gov/page"). The source now carries its name, so it reads "WV Bureau for Family Assistance: bfa.wv.gov". The 211 record is in a high-stakes topic, so this goes through a blind second check.
+- **The 211 box names its source.** On every door page, `/money/`, the 404 page and more, the first source read as a cut-off address ("bfa.wv.gov/page"). The source now carries its name, so it reads "WV Bureau for Family Assistance: bfa.wv.gov". The 211 record is in a high-stakes topic, so this goes through a blind second check. That check found the card's "Who it's for" line ("anyone in West Virginia who is not sure where to start") on no owner page, so it now says what the state's 211 page says, with a correction entry.
 - **Door "On this page" labels read naturally.** "Every Get through this month page" is now "All pages in Get through this month", in the jump list and the heading.
 - **`/work-and-learning/` links the GED steps page and the free adult classes page.**
 - **`/internet/` links `/internet-service-map/`.**
