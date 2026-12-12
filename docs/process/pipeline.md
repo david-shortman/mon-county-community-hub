@@ -210,6 +210,7 @@ The author merges with a squash merge once the review passes and the PR checklis
 - Every build log entry names the scoreboard row or findability question it should move and a check date.
 - On the check date, the measuring agent re-runs that test and adds a line to that entry's file: "Checked YYYY-MM-DD: moved from X to Y" or "no change."
 - Measurement follows the charter: aggregate counts only, no tracking of individuals.
+- **Dated corrections do not wait for a plan** (proposed 2026-12-07; the rule itself lives in `docs/COORDINATION.md`, so David edits it there). A high-stakes PR that only corrects a dated fact so the page matches its own cited official source (a deadline, an opening or closing date, a window that opened or closed) may merge after a passing second check, even when its initiative's plan is not approved yet. It still shows up in David's weekly spot-check sample. In week 6, the fix telling residents that regular LIEAP is open until December 11 (#2215) had a passing second check but could not merge without an approved plan.
 
 ### 8. Weekly retrospective
 
