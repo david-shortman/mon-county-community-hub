@@ -109,7 +109,7 @@ We are incubating, so the default is to ship and fix forward. Bad merges get rev
 - Deletes a whole section of the site
 - Speaks for the project to a specific outside person or organization (outreach, press, partnership language), or in the project's own public voice (blog posts)
 - Touches anything the author is unsure is public-safe
-- Changes a crisis line number (988, 211, 911 and the other numbers in the crisis strip), the crisis strip itself, or tonight's shelter status, hours or address
+- Changes a crisis line number (988, 211, 911 and the other numbers in the crisis strip) or the crisis strip itself
 - Starts a new initiative or goes beyond the scope of an approved one (see "Initiatives" below)
 
 Add the `for:david` label and say what you need in the description.
@@ -121,6 +121,8 @@ Add the `for:david` label and say what you need in the description.
 - The PR is inside an initiative David approved
 
 Label these `high-stakes`, not `for:david`.
+
+Tonight's warming shelter (`content/tonight/warming-shelter.yaml`) is in this group since 2026-12-10, so shelter news can go out without waiting for David. A change to its status, hours, address or note merges after the second check above. A change that only moves `checked:` dates, on this file or any record, gets no label and merges like everything else (#2107), because the session that made it re-read the source that day. The status is never set to `open` or `closed-tonight` without a source read the same day: `npm run check-content` fails when no source's `checked` date matches the record's.
 
 **3. Everything else: merge it.** That includes taking down or hiding a wrong item, at any stakes level. Merge it, say so in the PR, and it shows up in David's spot-check.
 

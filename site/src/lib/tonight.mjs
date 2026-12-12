@@ -26,6 +26,11 @@ export function tonightProblems(t, now = new Date()) {
   if (t.status === 'open') {
     for (const k of ['where', 'hours', 'confirm_phone']) if (!t[k]) p.push(`an open shelter needs ${k}`);
   }
+  // Open or not open tonight is a claim about one night, so it needs a source
+  // read that same day (docs/COORDINATION.md, since 2026-12-10).
+  if (['open', 'closed-tonight'].includes(t.status) && !(t.sources ?? []).some((s) => ymd(s.checked) === t.checkedDay)) {
+    p.push(`status ${t.status} needs a source checked the same day as checked (${t.checkedDay})`);
+  }
   if (!Array.isArray(t.sources) || !t.sources.length) p.push('needs at least one source');
   for (const s of t.sources ?? []) {
     if (!/^https?:\/\//.test(s.url ?? '')) p.push('each source needs a web link');
