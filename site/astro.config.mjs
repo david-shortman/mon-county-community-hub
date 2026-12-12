@@ -3,6 +3,9 @@ import sitemap from '@astrojs/sitemap';
 import { astroI18n, sitemapI18n, inUnpublishedLocale } from './src/lib/i18n.mjs';
 import { isMoved } from './src/lib/moved.mjs';
 import { pruneCssIntegration } from './src/lib/prune-css.mjs';
+import { inlineCssIntegration } from './src/lib/inline-css.mjs';
+import { isUrgentFile } from './src/lib/urgent-pages.mjs';
+import { loadDoors } from './src/lib/content.mjs';
 import { keepPhonesIntegration } from './src/lib/keep-phones.mjs';
 import { newestChecked } from './src/lib/site-meta.mjs';
 import fs from 'node:fs';
@@ -20,12 +23,26 @@ function withLastmod(item) {
   return date ? { ...item, lastmod: date } : item;
 }
 
+// Pages that keep their CSS inline (#2228): urgent pages and pages with the
+// crisis strip, the pages the service worker saves in the background (home,
+// door pages, Dates), and embeds.
+// Every other page shares the cached /_astro/*.css files.
+const doors = loadDoors();
+const savedPages = new Set(['index.html', ...[...doors.doors.map((d) => d.page), doors.bySlug.dates?.page, doors.bySlug['help-now']?.page]
+  .filter(Boolean).map((p) => `${p.replace(/^\/+|\/+$/g, '')}/index.html`.replace(/^\/index\.html$/, 'index.html'))]);
+// A page with the crisis strip counts as urgent too (scripts/check-weight.mjs).
+const keepCssInline = (where, html) => isUrgentFile(where) || savedPages.has(where) || where.startsWith('embed/') || html.includes('class="crisis-strip"');
+
 // Served from GitHub Pages at the custom domain everythingmorgantown.org (#89).
 export default defineConfig({
   site: 'https://everythingmorgantown.org',
   trailingSlash: 'ignore',
-  // Inline the CSS so a phone on a slow connection paints in one request.
-  build: { inlineStylesheets: 'always' },
+  // Shared CSS ships as cached files; a few pages keep it inline (#2228,
+  // inlineCssIntegration below). It was 'always', which sent the same 70 KB
+  // with every page.
+  build: { inlineStylesheets: 'never' },
+  // One shared CSS file for the whole site, not one per component.
+  vite: { build: { cssCodeSplit: false } },
   // Other languages (#1067, #1083): English stays at the root and never gets
   // a prefix. A language gets /<lang>/ pages only once it is in PUBLISHED in
   // src/lib/i18n.mjs. Until then this is English only and nothing changes.
@@ -39,7 +56,9 @@ export default defineConfig({
     ...(sitemapI18n() ? { i18n: sitemapI18n() } : {}),
     serialize: withLastmod,
   }),
-  // Drop inlined CSS a page cannot use (slow phones, wave 8). See the file.
+  // Put the CSS back inline on the pages that need it, then drop inlined
+  // CSS a page cannot use (slow phones, wave 8). See the files.
+  inlineCssIntegration(keepCssInline),
   pruneCssIntegration(),
   // Keep phone numbers in sentences on one line on phones. See the file.
   keepPhonesIntegration()],
