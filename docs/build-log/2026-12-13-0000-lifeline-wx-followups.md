@@ -12,7 +12,7 @@
 
 - **Lifeline:** "Who it's for" is now three short sentences: benefits like SNAP, Medicaid or SSI, or low income; survivors of domestic violence, human trafficking or related crimes can also qualify; one discount per household. The benefit list, the income limits and the survivor rules (a line separation request, money trouble, and the wider 200% income, WIC, school meals or Pell Grant path) moved to notes. Re-read on USAC's How to Qualify page, 2026-12-12.
 - **Weatherization:** a note for renters from the application's Rental Release and Agreement form: the landlord agrees not to raise the rent for two years because of the work, and unless the owner also qualifies, is expected to pay 25% of the cost. The PDF is a scan; the page was read as an image on 2026-12-12, and the source now carries the quote.
-- Both cards are high stakes, so the PR goes through a blind second check. The first check found the Lifeline benefits note left out public housing and other programs USAC lists (it now says "include" and points to the full list), and that no owner page says the Westover office hands out the weatherization application (the card now says to call it, with a correction entry).
+- Both cards are high stakes, so the PR goes through a blind second check. The first check found the Lifeline benefits note left out public housing and other programs USAC lists (it now says "include" and points to the full list), and that no owner page says the Westover office hands out the weatherization application (the card now gives the questions line printed on the application, 304-457-3420, extension 1302 or 1312, with a correction entry).
 
 ## Scoreboard
 
