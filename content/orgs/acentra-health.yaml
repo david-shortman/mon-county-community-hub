@@ -1,0 +1,12 @@
+name: Acentra Health
+slug: acentra-health
+kind: business
+website: https://tbiwprogram.wv.gov
+phone: "1-866-385-8920"
+summary: For some West Virginia Medicaid waiver programs, a doctor or other provider sends it the Medical Necessity Evaluation Request (MNER) form.
+topics: [health]
+area: statewide
+sources:
+  - url: https://tbiwprogram.wv.gov
+    checked: 2026-12-13
+    quote: "Acentra Health 1007 Bullitt Street, Suite 200 Charleston, WV 25301 Phone: 1-866-385-8920"

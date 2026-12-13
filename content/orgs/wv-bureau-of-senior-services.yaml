@@ -2,9 +2,13 @@ name: West Virginia Bureau of Senior Services
 slug: wv-bureau-of-senior-services
 kind: government
 website: https://www.wvship.org
+phone: "1-866-767-1575"
 summary: The state office for older adults. It runs WV SHIP, which gives free help with Medicare questions.
 topics: [health, money]
 area: statewide
 sources:
   - url: https://www.cms.gov/about-cms/contact/directory/west-virginia-state-health-insurance-assistance-program-wv-ship/1562251
     checked: 2026-10-31
+  - url: https://adwprogram.wv.gov
+    checked: 2026-12-13
+    quote: "If you have questions about the application, please call the West Virginia Bureau of Senior Services at 1-866-767-1575"
