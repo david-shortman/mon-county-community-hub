@@ -1,0 +1,11 @@
+slug: medicaid-adult-income-2026
+text: "**WV Medicaid for adults 19 to 64:** yearly income up to 138% of the poverty level. The state's 2026 chart lists $22,032 a year for 1 person, $29,868 for 2, $37,704 for 3 and $45,540 for 4. The state calls the chart \"general guidance\" and says to check with your county DoHS office."
+quote: "The chart below provides general guidance for 2026 on whether you and/or your family may qualify for Medicaid based on MAGI. Check with your county DoHS office to determine if you meet the income guidelines. ... Adults Ages 19 to 65 ... Yearly Income up to 138% FPL ... 1 ... $22,032 ... 2 ... $29,868 ... 3 ... $37,704 ... 4 ... $45,540"
+sources:
+  - url: https://bms.wv.gov/media/41130/download?inline=
+    name: WV Bureau for Medical Services, Your Guide to Medicaid 2026 (PDF, effective April 1, 2026), page 4
+    checked: 2026-12-09
+recheck_days: 90
+# Dollars a year by household size, exactly as the state's chart prints them.
+# The chart stops at 4 people, so the ladder does too.
+limits: { percent: 138, yearly: { 1: 22032, 2: 29868, 3: 37704, 4: 45540 } }

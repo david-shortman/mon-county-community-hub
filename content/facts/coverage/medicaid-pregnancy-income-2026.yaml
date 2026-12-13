@@ -1,0 +1,9 @@
+slug: medicaid-pregnancy-income-2026
+text: "**WV Medicaid during pregnancy:** yearly income up to 190% of the poverty level. The unborn baby counts in the household, so the smallest household is 2. The state's 2026 chart lists $41,124 a year for 2 people, $51,912 for 3 and $62,700 for 4."
+quote: "Pregnant Women and their Newborns ... Yearly Income up to 190% FPL ... *Minimum family size of 2, including unborn baby(ies) ... 2 ... $41,124 ... 3 ... $51,912 ... 4 ... $62,700"
+sources:
+  - url: https://bms.wv.gov/media/41130/download?inline=
+    name: WV Bureau for Medical Services, Your Guide to Medicaid 2026 (PDF, effective April 1, 2026), page 4
+    checked: 2026-12-09
+recheck_days: 90
+limits: { percent: 190, yearly: { 2: 41124, 3: 51912, 4: 62700 } }

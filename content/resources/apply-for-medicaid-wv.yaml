@@ -11,7 +11,6 @@ contact:
   phone: "1-877-716-1212"
   url: https://www.wvpath.wv.gov/
   url_label: Apply online
-cost: free
 what_to_bring:
   - Your Social Security number (or your immigration papers, if you are a legal immigrant)
   - Information about your job and income, such as pay stubs
@@ -19,7 +18,7 @@ what_happens: If you don't have all the information the paper form asks for, the
 if_you_want_help: [wv-navigator, monongalia-county-dohs-office]
 sources:
   - url: https://bms.wv.gov/members/applying-healthcare
-    checked: 2026-11-01
+    checked: 2026-12-11
   - url: https://bms.wv.gov/media/40622/download?inline
-    checked: 2026-11-01
+    checked: 2026-12-11
     name: Health care application for one person (short form)

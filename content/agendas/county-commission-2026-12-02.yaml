@@ -59,6 +59,7 @@ items:
     kind: vote
     line: A vote on a one-year maintenance and support agreement with Idemia Identity & Security USA for the LiveScan System at the Monongalia County Justice Center. It would run from January 26, 2027 to January 25, 2028.
     topics: [contracts]
+    matters: [idemia-livescan-agreement]
   - number: "9b"
     title: To consider for approval Foundant Technologies Subscription Contract Renewal for Grant Lifecycle Manager (GLM) Basic Two-year Licensed Subscription
     kind: vote

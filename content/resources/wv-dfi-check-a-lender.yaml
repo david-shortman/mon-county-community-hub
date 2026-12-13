@@ -1,13 +1,16 @@
-title: Check a lender before you borrow
+title: Payday loans, and problems with a lender
 slug: wv-dfi-check-a-lender
 org: wv-division-of-financial-institutions
 topics: [money]
-who_it_is_for: "Anyone thinking about a payday loan or another quick loan. The Division says traditional payday lenders are generally not allowed in West Virginia."
-what_to_do: Before you borrow from anyone, call the Division at 304-558-2294 and ask if the lender is allowed to lend in West Virginia.
+who_it_is_for: "Anyone thinking about a payday loan or another fast loan. The Division says the usual kind of payday lender is generally not allowed in West Virginia."
+what_to_do: The Division says it regulates only state chartered and licensed financial institutions. If you have a problem with a lender, it asks you to try the lender first. If that does not help, call the Division at 1-800-642-9056 or email consumer@wvdob.org.
 contact:
-  phone: "304-558-2294"
+  phone: "1-800-642-9056"
   url: https://dfi.wv.gov/consumers
-cost: free
 sources:
   - url: https://dfi.wv.gov/consumers
-    checked: 2026-10-31
+    checked: 2026-12-08
+    quote: 'Traditional "Payday Lenders" are generally prohibited within this state.'
+  - url: https://dfi.wv.gov/faq
+    checked: 2026-12-08
+    quote: "If you do not get a satisfactory response, call us at 1-800-642-9056 or E-mail to consumer@wvdob.org."

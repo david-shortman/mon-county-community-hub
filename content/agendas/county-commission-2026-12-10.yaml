@@ -54,6 +54,7 @@ items:
     kind: vote
     line: A vote on a correction to the maintenance and support agreement with Idemia Identity & Security USA for the LiveScan System at the Monongalia County Justice Center, for January 26, 2027 to January 25, 2028. The agenda does not say what the correction is.
     topics: [contracts]
+    matters: [idemia-livescan-agreement]
   - number: "8b"
     title: Consideration to approve Requisition No. 130 for the University Town Centre Excise Tax District Administrative Expense Fund
     kind: vote

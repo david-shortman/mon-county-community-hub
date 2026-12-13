@@ -42,6 +42,7 @@ items:
       - Morgans Run Waterline Extension Project
       - Whispering Oak Development- Phase II Sanitary Sewer Project
     topics: [utilities]
+    matters: [morgans-run-water-extension, whispering-oak-sewer]
   - number: "6"
     title: General Manager’s Report.
     kind: report
