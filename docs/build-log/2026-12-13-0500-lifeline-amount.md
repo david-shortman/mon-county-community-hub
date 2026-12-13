@@ -15,6 +15,7 @@ Read the owner's rules. The FCC's site refuses our robots check, so nothing ther
 
 - The Lifeline card's cost now says up to $9.25 a month off internet service, or off a phone and internet bundle that meets the internet standard, and up to $5.25 for phone-only service, which USAC says stays through November 30, 2027. Source: https://www.usac.org/lifeline/rules-and-requirements/minimum-service-standards/, read 2026-12-12, with the quote.
 - A correction entry, and the discovery file now says the difference is explained.
+- The blind check also found the online application is not on lifelinesupport.org itself: its Apply Now button opens the National Verifier at getinternet.gov. The "What to do" line now says so.
 - High stakes (money), so a blind second check, and the merge lands after midnight Eastern so the correction date is right.
 
 ## Scoreboard
