@@ -671,6 +671,10 @@ One file per coming meeting with a posted agenda, for any body listed in `BODIES
 
 One file per past meeting with posted minutes, shown on the body's page under `/meetings/agendas/<body>/` for 30 days after the meeting. It lists every motion the official minutes record, in order: `motion` and `result` copied as written, `vote` as the minutes give it, and `item` (the agenda number or title) when the minutes give one. `minutes_status` is `Approved`, `Draft` or `Not marked`, as the minutes or the posting page say. Never a summary of debate, comments or reasons. Steps: "What was decided" in [`docs/process/agenda-guides.md`](../docs/process/agenda-guides.md). `npm run check-content` checks the fields (`decidedProblems` in `site/src/lib/agendas.mjs`).
 
+## `matters/<slug>.yaml`: one matter followed across meetings (#2084)
+
+One file per case, project, contract or ordinance that two or more agenda or minutes records name. Fields: `slug` (the file name), `name` (the records' own name or number), `line` (one neutral sentence on what it is and which body handles it) and `match` (words that appear, word for word, in every linked record). Agenda items and minutes actions link to it with `matters: [slug]`, and it gets a page at `/meetings/matters/<slug>/`. `npm run check-content` fails a link whose record does not use any `match` word, and a matter with fewer than two linked records (`matterProblems` in `site/src/lib/agendas.mjs`). Rules: [`docs/decisions/2026-12-08-1100-meeting-matters.md`](../docs/decisions/2026-12-08-1100-meeting-matters.md).
+
 ## `use/visits.yaml`: page views copied by hand (#1432)
 
 Level 2 (Use) on the [scoreboard](../docs/scoreboard.md#level-2-use-waiting-for-the-first-monthly-totals). Once a month David copies aggregate page views from the visit counter: a date range, the whole-site total, and the main guides and doors. Counts from 1 to 9 are written "fewer than 10". `site/scripts/check-use.mjs` checks it on every build. Not shown on the site.

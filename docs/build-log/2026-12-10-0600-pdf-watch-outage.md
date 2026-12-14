@@ -1,0 +1,8 @@
+# 2026-12-10: Save overwritten PDFs, an Archive outage is no longer a "change" (#2267)
+
+- **Considered:** run 48469906871 (2026-12-10 04:10 UTC) failed with "draft.pdf: changed, but not saved". The County Clerk's draft minutes file had not changed: its live SHA-256 (8ad75b242ac2) matched the copy the Archive saved on 2026-12-05. The Wayback Machine was answering 503 and 429 and timing out. `cdxRows()` turned "the Archive did not answer" into an empty list, which `watch()` read as "no capture of this file", so it called the file changed and tried to save it.
+- **Chose:** two guards in a new `watchOne()`. First, if the live file has the same SHA-256 as the entry in `content/sources/gov-pdfs/saved-copies.yaml`, it is unchanged and the Archive is not asked. Second, `cdxRows()` now returns null when the Archive does not answer, and the watch reports "not checked (the Internet Archive did not answer)". That still fails the run, the same as when the County Clerk's site is unreachable, so a long outage gets noticed. Only a real CDX answer with no matching capture counts as a change.
+- **Note:** the list's entry for draft.pdf is from 2026-11-21, older than the live file, because the watch writes nothing to the repo. So today the first guard does not apply to that file; the second one is what stops the false alarm. It helps once the entry is refreshed (for example from the "Record new saved copies" issue).
+- **Shipped:** `site/scripts/save-pdf-copies.mjs`, a test in `site/test/gov-pdf-saved-copies.test.mjs` that stands in for the network.
+- **Scoreboard:** none directly. Fewer false failure emails and Health FAILs.
+- **Cost:** $0.

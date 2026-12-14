@@ -5,7 +5,7 @@ import { ROLES } from '../lib/helper-roles.mjs';
 import { HUBS } from '../lib/town-hubs.mjs';
 import { groupPages } from '../lib/group-pages.mjs';
 import { loadCalendarWithFeeds, todayYmd } from '../lib/content.mjs';
-import { BODIES, TOPICS, bodiesWithPast } from '../lib/agendas.mjs';
+import { BODIES, TOPICS, bodiesWithPast, loadMatters } from '../lib/agendas.mjs';
 import { loadChips } from '../lib/explore.mjs';
 import { loadPosts, TYPES } from '../lib/blog.mjs';
 
@@ -23,6 +23,8 @@ export async function GET({ site }) {
   // Past meetings pages (#2084): every minutes record and past guide we have.
   // Meeting topics (#2084): every tagged agenda item on one subject.
   const topicPages = Object.entries(TOPICS).map(([k, label]) => `- [${label} on meeting agendas](${u(`/meetings/topics/${k}/`)}): every item about ${label.toLowerCase()} on the agendas we have explained, across City, County, regional and town boards, newest meeting first`).join('\n');
+  // Matters followed across meetings (#2084, step 3).
+  const matterPages = loadMatters().map((m) => `- [${m.name}](${u(`/meetings/matters/${m.slug}/`)}): ${m.line} Every agenda item and recorded decision on it, oldest first`).join('\n');
   const pastBodies = bodiesWithPast(todayYmd()).map((slug) => `- [${BODIES[slug].name}: past meetings](${u(`/meetings/agendas/${slug}/past/`)}): every past ${BODIES[slug].name} meeting we have covered, newest first: each motion its minutes record with the result and vote as written, and each agenda in plain words`).join('\n');
   // The blog (#1702): the index, a page per post type that has posts, and each post.
   const posts = await loadPosts();
@@ -83,7 +85,9 @@ ${picks}
 - [Birth control and testing](${u('/birth-control-and-testing/')}): free or low cost, confidential birth control, pregnancy tests and STI testing at the Monongalia County Health Department, including for teens
 - [After you apply for WIC](${u('/after-you-apply/wic/')}): the clinic visit and what to bring, decisions within 10 or 20 days, keeping WIC, and asking for a fair hearing within 60 days, quoted from West Virginia WIC's policies
 - [No insurance or can't afford a doctor](${u('/no-insurance/')}): the free Milan Puskar Health Right clinic, sliding fee care at Clay-Battelle Community Health Center and the health department, applying for Medicaid, free sign-up help from WV Navigator, and help paying WVU Medicine and Mon Health hospital bills
+- [Health coverage by income](${u('/coverage-by-income/')}): the monthly income limits for WV Medicaid, Medicaid in pregnancy, WVCHIP and HealthCare.gov tax credits by household size, common situations, and adult dental on Medicaid; compares income with published limits and does not decide who qualifies
 - [Mental health help](${u('/mental-health/')}): someone to talk to today (988, Valley HealthCare's 24/7 crisis line and walk-in crisis clinic, HELP4WV, the children's crisis line) and counseling with a sliding fee or free at Health Right
+- [How to apply for Medicaid](${u('/apply-for-medicaid/')}): the ways to apply for West Virginia Medicaid or WVCHIP from Mon County, from the state's Applying for Healthcare page: online at WV PATH (the state's recommended way for most types), the DoHS hotline 1-877-716-1212 for some types, HealthCare.gov, the Monongalia County DoHS office at 114 South High Street (weekdays 8:30 a.m. to 5 p.m., 304-285-3175), or a paper application by mail; what to have ready; and that people who get SSI are automatically eligible
 - [Keep my Medicaid in 2027](${u('/medicaid-2027/')}): West Virginia's new Medicaid work and community rules from January 1, 2027, quoted from the state: who they apply to, who is excluded, what counts toward 80 hours, what to do now, appeals and free help
 - [After you apply for Medicaid or WVCHIP](${u('/after-you-apply/medicaid/')}): no interview, 10 days to send papers, children decided within 13 business days and adults within 30 days, coverage backdated up to 3 months (not WVCHIP), renewals, and how to ask for a fair hearing within 90 days, quoted from the state's manual
 - [Diabetes, blood pressure or weight](${u('/diabetes-and-weight/')}): health department dietitians with a sliding fee, and free diabetes and heart clinics for Health Right patients
@@ -155,6 +159,7 @@ ${towns}
 - [Do I need a building permit?](${u('/permits/')}): city or county first (the Morgantown Zoning Viewer), then who issues permits in Morgantown (online portal only), Star City, Westover and Granville, and what can apply outside town limits: West Run land use permits, floodplain, state road driveways, septic and well permits, and the Assessor's Form 12:75
 - [Septic systems and well water](${u('/septic-and-wells/')}): Monongalia County Health Department permits for a new, changed or failing septic system or a water well (start with a certified installer or driller), bacteria testing for well water, the home sale septic and well check, and fees
 - [Septic and well check when a home is sold](${u('/home-sale-septic-check/')}): the Monongalia County Health Department's home loan evaluation of a well and septic system, quoted from its PDF: what it covers, $225 ($325 with a radon test), about two weeks, the 30 days a home must be lived in first, and the well, septic and home aeration unit rules a system must meet
+- [Monongalia County Health Department](${u('/health-department/')}): the county health department at 453 Van Voorhis Road, Morgantown: main number 304-598-5100 (option 4 for after-hours emergencies), phone numbers for Clinical Services, Dentistry, WIC, Environmental Health and Threat Preparedness, and links to its clinic, shots, dental care, WIC, permits, wells, septic and food business services
 - [Health department permit fees](${u('/health-department-fees/')}): every fee on the Monongalia County Health Department's scanned 2026-2027 environmental health fee form, as short lists: septic and well permits, well water tests, home loan evaluations, radon tests, and permits for food places, food trucks, child care centers, hotels, pools, campgrounds, tattoo shops and tanning
 - [Holding a bake sale](${u('/bake-sale-rules/')}): the Monongalia County Health Department's bake sale requirements, quoted: register each sale, which baked goods are allowed, pre-wrapping, food worker training and the sign to post
 - [Trash, recycling and drop-off](${u('/recycling/')}): pickup days, what goes in the curbside bin, and where to take hard items
@@ -185,6 +190,8 @@ ${agendaBodies}
 ${pastBodies}
 - [Follow a topic across meetings](${u('/meetings/topics/')}): the fixed list of neutral topics on agenda items, each with how many items carry it
 ${topicPages}
+- [Follow a matter across meetings](${u('/meetings/matters/')}): cases, projects, contracts and ordinances that more than one agenda or minutes record names, each followed from meeting to meeting
+${matterPages}
 - [About](${u('/about/')}): how the project works and its rules
 - [Corrections](${u('/corrections/')}): every fix to a fact, link or out-of-date detail, newest first
 ${blog}
@@ -210,6 +217,7 @@ ${roleCards}
 - [Adopt a street, spot, stream or trail](${u('/make-it-better/adopt/')}): Morgantown's Adopt-A-Street, the state's Adopt-A-Highway, Adopt-A-Spot and Adopt-A-Stream, and BOPARC trail cleanups compared: what you adopt, how long, how often you clean, what you get, and how to start
 - [Pets and animals](${u('/pets/')}): Monongalia County animal control for stray or found dogs (Morgantown included), the county Canine Adoption Center's found pets list and reclaim fees, adopting from the shelter or Animal Friends, low cost spay and neuter (M-SNAP vouchers, Animal Friends, SNIP WV prices), rabies shot rules, county dog tags and the leash law, and options before giving up a pet
 - [Courts and legal help](${u('/legal-help/')}): free civil legal help from Legal Aid of West Virginia, free online answers, the Tuesday night lawyer line and lawyer referral, filing a civil case for $20,000 or less in Monongalia County Magistrate Court, fee waivers, expungement forms, changing your name, jury duty, court forms and case search, and finding a notary
+- [Magistrate Court](${u('/magistrate-court/')}): where Monongalia County Magistrate Court is (Justice Center, 75 High Street, Suite 25, Morgantown, 304-291-7296), what cases it hears (civil cases of $20,000 or less, misdemeanors, emergency protective orders), the state's free Magistrate Record Search, paying fines and costs online ($2 fee per payment), filing a civil case, fee waivers, and answering a debt lawsuit
 - [After you apply](${u('/after-you-apply/')}): appeal deadlines side by side for SNAP, Medicaid and WVCHIP, WV WORKS (90 days), LIEAP and WIC (60 days), unemployment (8 days) and Social Security disability (60 days plus 5), with a step by step page for each
 - [Behind on your mortgage](${u('/behind-on-mortgage/')}): for homeowners who missed a payment or got a foreclosure notice: the CFPB's first steps and scam warning signs, foreclosure prevention counseling at the Fairmont-Morgantown Housing Authority, HUD-approved housing counselors, free legal help with foreclosure from Mountain State Justice, and help for WV Housing Development Fund and VA loans
 - [Family court, custody and child support](${u('/family-court/')}): Monongalia County Family Court and where to file, the $135 divorce fee, free state divorce and custody forms, Legal Aid's free guided forms, parenting plans and mediation, the $25 parent education class, and applying for, paying or changing child support through the state Bureau for Child Support Enforcement

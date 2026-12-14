@@ -5,3 +5,5 @@
 - **Shipped:** the one-line rule in `search-plan.mjs` (used by both the search page and the test), and a unit test in `site/test/search-plan.test.mjs`.
 - **Scoreboard:** site search test (`npm run search-test`): **328 of 331** in the top 3, up from 327. No query that passed before fails. The 3 left are "snap benefits stolen" and "AA meetings" (pages wait in #1823 and #1836) and "abuse" (crisis words, David). Check on the next findability run, 2026-12-13.
 - **Cost:** $0.
+
+Checked 2026-12-13: the site search test is 327 of 331 (98.8%) on main, not 328. One of the expected wins is not on main yet or another query slipped.

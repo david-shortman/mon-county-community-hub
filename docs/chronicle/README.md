@@ -18,6 +18,7 @@ Dispatches so far:
 - [2026-11-08: Week two](2026-11-08-week.md)
 - [2026-11-22: Week four](2026-11-22-week.md) (no dispatch was written for the week ending Nov 15)
 - [2026-11-30: Week five](2026-11-30-week.md)
+- [2026-12-07: Week six](2026-12-07-week.md)
 
 ### A daily snapshot
 

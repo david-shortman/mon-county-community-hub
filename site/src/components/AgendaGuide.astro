@@ -5,7 +5,8 @@
 import SourceLine from './SourceLine.astro';
 import SavedCopy from './SavedCopy.astro';
 import { prettyDate } from '../lib/content.mjs';
-import { BODIES, KINDS, TOPICS, clock } from '../lib/agendas.mjs';
+import { BODIES, KINDS, TOPICS, clock, loadMatters } from '../lib/agendas.mjs';
+const MATTERS = Object.fromEntries(loadMatters().map((m) => [m.slug, m.name]));
 // past: the meeting is over, so leave out how to watch and comment (#2084).
 // idPrefix: when a guide shares a page with a minutes card of the same slug.
 const { g, level = 2, past = false, idPrefix = '' } = Astro.props;
@@ -35,6 +36,7 @@ const TERM = { consent: 'consent', 'public-comment': 'comment', 'public-hearing'
         <p class="item-title">{it.number}. {it.title}</p>
         <p><span class="kind">{TERM[it.kind] ? <a href={`${base}/meetings/how-to-read-an-agenda/#${TERM[it.kind]}`}>{KINDS[it.kind]}</a> : KINDS[it.kind]}:</span> {it.line}</p>
         {it.parts && <ul>{it.parts.map((p) => <li>{p}</li>)}</ul>}
+        {it.matters && <p class="meta">Follow it across meetings: {it.matters.map((t, k) => <>{k > 0 && ', '}<a href={`${base}/meetings/matters/${t}/`}>{MATTERS[t]}</a></>)}</p>}
         {it.topics && <p class="topics meta">Topic: {it.topics.map((t, k) => <>{k > 0 && ', '}<a href={`${base}/meetings/topics/${t}/`}>{TOPICS[t]}</a></>)}</p>}
       </li>
     ))}
