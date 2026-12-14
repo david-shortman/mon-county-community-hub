@@ -51,3 +51,40 @@ test('chipProblems catches each rule', () => {
   has([{ ...ok, name: 'A name that is too long' }], /more than 3 words/);
   has([ok], /crisis line/, ['/a/', '/b/', '/c/', '/crisis/']);
 });
+
+// The source scan above misses crisis text that comes from components or data,
+// like the "Can't wait" box DoorPage puts on /care/ (#2307). So also read each
+// chip page as built. Shared furniture is left out first: the crisis strip on
+// every page, the "listings may be out of date" notice, and a door page's
+// "Rather talk to a person? Call 211" and no-match notes. What is left is the
+// page's own text, and it must name no crisis line. The word "crisis" alone
+// does not count here ("a home for boys in crisis" names no line).
+const LINE = /\b(988|211|911)\b|crisis (line|text|center|hotline|clinic)|898-211|838255|304-292-5100|877-424-3838/i;
+const DIST = new URL('../dist/', import.meta.url);
+export function ownText(html) {
+  const main = html.match(/<main[^>]*>([\s\S]*)<\/main>/)?.[1] ?? html;
+  return main
+    .replace(/<template[\s\S]*?<\/template>/g, ' ')
+    .replace(/<script[\s\S]*?<\/script>/g, ' ')
+    .replace(/<p class="crisis-line">[\s\S]*?<\/p>/g, ' ')
+    .replace(/<section class="note" aria-labelledby="person-h">[\s\S]*?<\/section>/g, ' ')
+    .replace(/<p class="note" id="door-nomatch"[\s\S]*?<\/p>/g, ' ')
+    .replace(/<[^>]+>/g, ' ');
+}
+test('no chip page names a crisis line in its own built text', { skip: !fs.existsSync(DIST) && 'no build yet' }, () => {
+  const { chips, starter } = loadChips();
+  const paths = [...new Set([...chips.flatMap((c) => c.pages), ...starter])];
+  const bad = paths.filter((p) => {
+    const f = new URL(`.${p}index.html`, DIST);
+    return fs.existsSync(f) && LINE.test(ownText(fs.readFileSync(f, 'utf8')));
+  });
+  assert.deepEqual(bad, []);
+});
+
+test('ownText drops shared furniture but keeps a page\'s own crisis box', () => {
+  const strip = '<main><p class="crisis-line">Danger? Call 911.</p><section class="note" aria-labelledby="person-h"><p>Call 211.</p></section><p>Parks and trails.</p></main>';
+  assert.equal(LINE.test(ownText(strip)), false);
+  assert.equal(LINE.test('A home for boys in crisis.'), false);
+  const own = '<main><section class="right-now cant-wait"><p>Call or text 988, any hour.</p></section></main>';
+  assert.equal(LINE.test(ownText(own)), true);
+});

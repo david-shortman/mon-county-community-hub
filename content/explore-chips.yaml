@@ -12,6 +12,12 @@
 #   or the starter list (crisis help never goes in the explorer, #2025).
 #   That is why /mental-health/, /staying-well/, /utility-bills/ and a few
 #   others from the first draft are left out: their pages name a crisis line.
+#   Since 2026-12-14 (#2307) the test also reads each chip page as built, so
+#   text from components counts too. Shared furniture does not count: the
+#   crisis strip on every page, the "listings may be out of date" notice, and
+#   a door page's "Rather talk to a person? Call 211" and no-match notes. So
+#   /care/, /help/what-help/, /no-insurance/ and /choosing-a-care-home/ are
+#   out: their own text names 988, 211 or 911.
 #
 # Chips show in this order. `starter` is what Flip through shows when no chip
 # is picked (#2028).
@@ -33,7 +39,7 @@ chips:
     pages: [/find-your-people/, /meet-people/, /community-centers/, /start-a-group/, /volunteer/, /pulse/]
   - id: help
     name: Help a neighbor
-    pages: [/for/people-who-want-to-help/, /volunteer/, /check-a-charity/, /borrow-or-get-free/, /make-it-better/report/, /caregivers/, /help/what-help/]
+    pages: [/for/people-who-want-to-help/, /volunteer/, /check-a-charity/, /borrow-or-get-free/, /make-it-better/report/, /caregivers/]
   - id: say
     name: Have a say
     pages: [/who-decides/, /have-your-say/, /meetings/agendas/, /make-it-better/boards/, /state-lawmakers/, /vote/, /make-it-better/when-it-gets-decided/, /public-records/]
@@ -42,7 +48,7 @@ chips:
     pages: [/make-it-better/, /make-it-better/adopt/, /make-it-better/report/, /make-it-better/grants/, /make-it-better/what-other-towns-did/]
   - id: save
     name: Save money
-    pages: [/help/what-help/, /borrow-or-get-free/, /free-tax-help/, /bus-passes/, /thrift-shops/, /property-tax/, /credit-and-debt/]
+    pages: [/borrow-or-get-free/, /free-tax-help/, /bus-passes/, /thrift-shops/, /property-tax/, /credit-and-debt/]
   - id: reuse
     name: Thrift and reuse
     pages: [/thrift-shops/, /sell-or-donate/, /start-something/, /borrow-or-get-free/, /markets/]
@@ -69,10 +75,10 @@ chips:
     pages: [/getting-around/, /bus-routes/, /bus-passes/, /parking/, /medical-rides/, /snow-and-ice/]
   - id: well
     name: Stay well
-    pages: [/care/, /flu-shots/, /diabetes-and-weight/, /no-insurance/, /staying-active/]
+    pages: [/flu-shots/, /diabetes-and-weight/, /health-department/, /staying-active/, /medical-rides/]
   - id: older
     name: Getting older
-    pages: [/for/older-adults/, /turning-65/, /help-at-home/, /staying-active/, /choosing-a-care-home/, /advance-directives/]
+    pages: [/for/older-adults/, /turning-65/, /help-at-home/, /staying-active/, /advance-directives/]
   - id: doing
     name: How we're doing
     pages: [/how-we-are-doing/, /county-budget/, /pulse/, /make-it-better/what-other-towns-did/]
