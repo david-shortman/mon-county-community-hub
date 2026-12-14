@@ -375,7 +375,7 @@ Once a month we ask AI answer tools 10 persona questions and the site's name, an
 |---|---|---|---|---|
 | [2026-11-14](visibility/2026-11-14-ai-answers.md) | Claude with web search | 0 of 11 | 7 of 10 | 0 |
 
-## Level 2: Use (waiting for the first monthly totals)
+## Level 2: Use (measured monthly, by hand)
 
 Whether people use what we build, as aggregate page views only, never anything about a person. The visit counter is GoatCounter (#1352): free, no cookies, live since 2026-11-01.
 
@@ -390,7 +390,9 @@ Whether people use what we build, as aggregate page views only, never anything a
 
 | Month | Page views, whole site | Main guides and doors | Copied |
 |---|---|---|---|
-| November 2026 | not entered yet | not entered yet | due early December |
+| November 2026 | 697 visits | Home 107, topics 31, calendar 26, where to stay tonight 17, money 10; help with food, utility bills, community, family, living here and care each fewer than 10 | 2026-12-07 |
+
+GoatCounter labels its count "visits": a page counts once per visitor session, so reloads are not counted again ([`content/use/visits.yaml`](../content/use/visits.yaml)). The total is under 1,000 and most guides are under 10, so treat single pages as small numbers that could be chance.
 
 Still not measured: calendar feed subscriptions, tool uses, searches on the site, and API or MCP calls.
 
