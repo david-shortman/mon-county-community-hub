@@ -16,3 +16,7 @@ sources:
     checked: 2026-10-31
   - url: https://mountaineerfoodbank.org/
     checked: 2026-10-31
+hidden:
+  reason: unconfirmed-risky
+  since: 2026-12-14
+  note: A second check could not find the pickup place on the food bank's own pages, and its FAQ says households must meet income guidelines.
