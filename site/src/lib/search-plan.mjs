@@ -172,6 +172,8 @@ export function makeSearch(SPELLING, SAME, FILLER, CRISIS, PIN) {
   // same with only small words dropped, keeping place words like "county":
   // "where do my county taxes go" matches "where county taxes go", while a
   // short "county taxes" keeps its usual order (#529, wave 20).
+  // An entry that is word for word what was typed always counts, place words
+  // and all, so "county commission" finds /who-decides/ (#1676).
   var PLACE = ['morgantown', 'wv', 'west', 'virginia', 'mon', 'monongalia', 'county'];
   function small(w) { return FILLER.indexOf(w) >= 0 && PLACE.indexOf(w) < 0; }
   function alsoHit(d, q) {
@@ -181,10 +183,11 @@ export function makeSearch(SPELLING, SAME, FILLER, CRISIS, PIN) {
     var ours = plain(q);
     var typed = (mine + ' ' + ours).split(' ');
     var asked = raw(q).length >= 4 ? words(q).filter(function (w) { return !small(w); }).join(' ') : '';
+    var exact = raw(q).join(' ');
     return also.split(',').some(function (e) {
       var entry = raw(e).join(' ');
       if (!entry) return false;
-      if (entry === mine || entry === ours) return true;
+      if (entry === mine || entry === ours || entry === exact) return true;
       if (asked) {
         var kept = raw(e).filter(function (w) { return !small(w); }).join(' ');
         if (kept.indexOf(' ') > 0 && kept === asked) return true;

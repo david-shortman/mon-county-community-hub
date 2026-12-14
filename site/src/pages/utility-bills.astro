@@ -31,6 +31,9 @@ const pscRules = [
   { url: 'https://apps.sos.wv.gov/adlaw/csr/readfile.aspx?DocId=50441&Format=WORD&KeyWord=', checked: '2026-11-02', name: 'PSC rule 150CSR3, electric utilities (2018), rules 4.8.1 and 4.8.2' },
   { url: 'https://apps.sos.wv.gov/adlaw/csr/readfile.aspx?DocId=50440&Format=WORD&KeyWord=', checked: '2026-11-02', name: 'PSC rule 150CSR4, gas utilities (2018), rule 4.8.2' },
 ];
+// MUB's own "Pay My Bill" button (read on mub.org's home page). Many people
+// who reach this page from search want to pay, not to get help paying (#2233).
+const mubPay = { url: 'https://ipn2.paymentus.com/cp/mubw', sources: [{ url: 'https://www.mub.org/', checked: '2026-12-07', name: 'Morgantown Utility Board home page, "Pay My Bill"' }] };
 const wv211 = resource('wv-211');
 // The Lifeline link shows once its record is in (#668, #735).
 const lifeline = loadDir('resources').some((e) => e.slug === 'lifeline-phone-internet-discount');
@@ -44,6 +47,8 @@ const charitySources = [
   <h1>Help paying a utility bill</h1>
   <p class="lede">If you cannot pay a heat, water or electric bill, act before service is shut off. Getting service back usually costs more than keeping it. Where we could not confirm a fact, we say so and give a phone number to call.</p>
 
+  <p>Just want to pay your water bill from the Morgantown Utility Board (MUB)? Use <a href={mubPay.url}>MUB's Pay My Bill page</a>. It is the link on MUB's website, and it opens a payment site run by a payment company for MUB.</p>
+  <SourceLine sources={mubPay.sources} about="MUB's bill payment link" />
   <Route label="Steps to pay a utility bill">
   <Milepost n={1} title="Call your utility first" when="Today" open id="call-utility">
   <p>Tell them you cannot pay in full. Ask for a payment plan and ask what help they know about. Keep your shutoff notice, because some programs ask for it.</p>
@@ -89,7 +94,7 @@ const charitySources = [
     <li><strong>Emergency help:</strong> Mon Power's page says LIEAP includes one emergency payment per heating season. It can stop a shutoff or turn service back on. It is for customers who got a termination notice (a notice that service will be shut off) after they qualified for LIEAP.</li>
   </ul>
   <SourceLine sources={lieap.sources} org={lieap.org} about="LIEAP" />
-  <DateChip slug="lieap-pre-application-2026-27" label="Pre-LIEAP applications" />
+  <DateChip slug="lieap-regular-2026-27" label="Regular LIEAP applications" />
   <p>Not sure where to start? Call 211 or text your ZIP code to 898211. They can point you to programs near you.</p>
   <p>Already applied? <a href={`${base}/after-you-apply/lieap/`}>After you apply for LIEAP heating help</a> says when a decision comes and how to appeal.</p>
 
@@ -113,7 +118,7 @@ const charitySources = [
   </ul>
   <SourceLine sources={charitySources} about="local charities" />
   <div class="actions">
-    <a class="btn" href={lieap.contact.url}><Icon name="open" /><span>LIEAP: apply when it opens</span></a>
+    <a class="btn" href={lieap.contact.url}><Icon name="open" /><span>LIEAP: apply online at WV PATH</span></a>
     <a class="btn" href={telHref(emergency.contact.phone)}><Icon name="phone" /><span>Emergency Assistance: call</span></a>
     <a class="btn" href={def.contact.url}><Icon name="open" /><span>Dollar Energy Fund: find an agency</span></a>
   </div>

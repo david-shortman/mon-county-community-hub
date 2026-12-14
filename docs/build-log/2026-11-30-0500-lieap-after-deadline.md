@@ -31,3 +31,5 @@ Source benchmark and findability need q01 (help paying a heating bill). At the n
 ## Cost
 
 $0.
+
+Checked 2026-12-06: q01's note no longer flags the passed pre-LIEAP deadline, but the page is out of date again: DoHS opened regular LIEAP on November 30, through December 11, and the page still says no date is posted (#2213).

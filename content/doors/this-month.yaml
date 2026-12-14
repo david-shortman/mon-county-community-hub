@@ -24,7 +24,7 @@ steps:
   check-lender:
     when: today
     resource: wv-dfi-check-a-lender
-    text: Before you borrow from anyone, call the West Virginia Division of Financial Institutions and ask if the lender is allowed to lend here.
+    text: Payday lenders are generally not allowed in West Virginia. If you have a problem with a lender, try the lender first, then call the West Virginia Division of Financial Institutions.
   call-211:
     when: today
     resource: wv-211

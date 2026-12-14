@@ -5,7 +5,8 @@ area: morgantown
 community: Morgantown
 run_by:
   kind: volunteer-association
-  text: Community Newcomers Club, Inc.
+  org: community-newcomers-club
+  text: Morgantown Community Newcomers Club
 story: A social club where new and longtime residents meet, make friends, and join interest groups.
 regular:
   - Coffee on the first Wednesday of each month, September to May
@@ -24,6 +25,9 @@ notes:
 sources:
   - url: https://www.morgantownnewcomers.org
     checked: 2026-11-01
+  - url: https://morgantownnewcomers.org/about/
+    checked: 2026-12-09
+    quote: "Morgantown Community Newcomers Club Formed 1976"
   - url: https://morgantownnewcomers.org/contact/
     checked: 2026-11-01
   - url: https://morgantownnewcomers.org/join/
