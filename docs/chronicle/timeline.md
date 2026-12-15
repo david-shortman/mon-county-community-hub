@@ -104,3 +104,14 @@ One line per notable event, oldest first. Times are UTC. Add new lines at the bo
 - Dec 7: Topics explorer stack merges ([#2037](https://github.com/david-shortman/mon-county-community-hub/pull/2037), [#2039](https://github.com/david-shortman/mon-county-community-hub/pull/2039))
 - Dec 7: Weekly findability run: 77 on the original 32, 75 on all 76 ([#2214](https://github.com/david-shortman/mon-county-community-hub/pull/2214))
 - Dec 7: Week six dispatch: 55 PRs merged by daily counts, 44 items waiting on David ([dispatch](2026-12-07-week.md))
+
+## 2026-12-08 to 2026-12-14
+
+- Dec 8: Meeting matters: follow one case or project across board meetings ([#2251](https://github.com/david-shortman/mon-county-community-hub/pull/2251), [decision](../decisions/2026-12-08-1100-meeting-matters.md))
+- Dec 10: Who serves my address: every row cites a page, Granville water row taken down ([#2012](https://github.com/david-shortman/mon-county-community-hub/pull/2012))
+- Dec 11: How to apply for Medicaid, Health Department and Magistrate Court pages go live ([#2277](https://github.com/david-shortman/mon-county-community-hub/pull/2277), [#2276](https://github.com/david-shortman/mon-county-community-hub/pull/2276), [#2274](https://github.com/david-shortman/mon-county-community-hub/pull/2274))
+- Dec 12: LIEAP card says the regular window has closed ([#2279](https://github.com/david-shortman/mon-county-community-hub/pull/2279))
+- Dec 14: My list on /topics/ merges ([#2040](https://github.com/david-shortman/mon-county-community-hub/pull/2040))
+- Dec 14: Open `high-stakes` items drop from 16 to 3 over the week, 26 merged ([#2305](https://github.com/david-shortman/mon-county-community-hub/issues/2305))
+- Dec 14: Weekly findability run: 76 on the original 32, 75 on all 76 ([#2297](https://github.com/david-shortman/mon-county-community-hub/pull/2297))
+- Dec 14: Week seven dispatch: 44 PRs merged, 47 items waiting on David ([dispatch](2026-12-14-week.md))
