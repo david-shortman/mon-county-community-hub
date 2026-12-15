@@ -138,7 +138,8 @@ entries:
     url: https://mountaineerfoodbank.org/food-pantries/
     start: Monongalia County
     end: Monroe County
-    checked: 2026-10-31
+    quote: There are no upcoming mobile food pantry dates at this time.
+    checked: 2026-12-15
     note: Changes after every pantry date, as expected. The dates are also read from the food bank's feed every build.
 
   # ---------- Lists that cover many groups ----------
