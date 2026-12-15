@@ -2,10 +2,11 @@
 // shelter, crisis help, housing, food, money and benefits (docs/COORDINATION.md,
 // "When a PR waits for David"). Since 2026-11-28 (#2100, #2134) there are two
 // kinds. A line that ends in "[waits for David]" is on the narrow list: a crisis
-// line number, the crisis strip or tonight's shelter status. The workflow labels
-// that PR `for:david`. Any other line means the PR is `high-stakes`: it merges
+// line number or the crisis strip. The workflow labels that PR `for:david`. Any other line means the PR is `high-stakes`: it merges
 // after a second check (docs/playbook/second-check.md). A takedown, a change that
-// only removes or hides and removes no crisis number, gets no line.
+// only removes or hides and removes no crisis number, gets no line, and so does
+// a change that only moves `checked:` dates (#2107). Tonight's shelter record
+// is high stakes: it merges after a second check (since 2026-12-10).
 // Usage: node scripts/high-stakes.mjs <base-ref>   (run from site/)
 //        node scripts/high-stakes.mjs --self-test (also run by npm run check-content)
 // Prints one line per file with the reason. Exit code is always 0.
@@ -13,7 +14,7 @@ import { execFileSync } from 'node:child_process';
 import YAML from 'yaml';
 // The rules themselves live in scripts/high-stakes-rules.mjs, so the
 // translation check can use them too (#1083).
-import { PAGES, CONTENT, NOT_RESIDENT, contentHit, mentionsCrisis, changedLines, pageHit, translationHit, englishPageFiles, withoutLocale, I18N_FILE, flipsLanguage, waitsForDavid, isTakedown } from './high-stakes-rules.mjs';
+import { PAGES, CONTENT, NOT_RESIDENT, contentHit, mentionsCrisis, changedLines, pageHit, translationHit, englishPageFiles, withoutLocale, I18N_FILE, flipsLanguage, waitsForDavid, isTakedown, TONIGHT, onlyCheckedDates } from './high-stakes-rules.mjs';
 import { parseTranslationPath } from '../src/lib/i18n.mjs';
 
 // Other files residents see through the site: code under site/src (lib,
@@ -89,7 +90,12 @@ if (process.argv[2] === '--self-test') {
   expect(waitsForDavid('site/src/pages/money.astro', '+<p>Call 988</p>'), 'adding a crisis number should wait for David');
   expect(!waitsForDavid('site/src/pages/money.astro', '<p>Bring your lease.</p>'), 'other edits to a money page should not wait for David');
   expect(waitsForDavid('site/src/components/CrisisStrip.astro', 'class="x"'), 'any change to the crisis strip should wait for David');
-  expect(waitsForDavid('content/tonight/warming-shelter.yaml', 'status: open'), "tonight's shelter status should wait for David");
+  expect(!waitsForDavid('content/tonight/warming-shelter.yaml', 'status: open'), "tonight's shelter status merges after a second check, not waiting for David");
+  expect(onlyCheckedDates(['checked: "2026-12-07 15:16"', '    checked: 2026-12-07', 'checked: "2026-12-06 15:16"']), 'a date-only bump gets no label');
+  expect(onlyCheckedDates(['  - checked: 2026-12-07', '']), 'a date-only bump on a list item gets no label');
+  expect(!onlyCheckedDates(['checked: "2026-12-07 15:16"', 'note: It opens December 15.']), 'a date bump with a note change is still high stakes');
+  expect(!onlyCheckedDates(['status: open']), 'a shelter status change is still high stakes');
+  expect(!onlyCheckedDates([]), 'no changed lines is not a date-only bump');
   expect(waitsForDavid('content/translations/es/parts/CrisisStrip.yaml', 'x', 'parts/CrisisStrip'), 'a translation of the crisis strip should wait for David');
   expect(!waitsForDavid('content/resources/rent-help.yaml', 'hours: Monday 9 to 5'), 'a housing record edit should not wait for David');
   expect(isTakedown([], ['- Call the old number 304-555-0100']), 'only removing lines is a takedown');
@@ -163,11 +169,20 @@ for (const file of changed) {
     if (why) report(file, why);
     continue;
   }
+  // Tonight's shelter record (#401) is not a listing record, so the CONTENT
+  // match below never read it and shelter changes got no label at all. Any
+  // change to it is high stakes, except one that only moves `checked:` dates.
+  if (TONIGHT.test(file)) {
+    if (!onlyCheckedDates(diffLines(file))) report(file, "tonight's warming shelter status, hours, address or note");
+    continue;
+  }
   if (!CONTENT.test(file)) {
     if (OTHER.test(file) && mentionsCrisis(diffLines(file).join('\n'))) report(file, 'changes a line that names a crisis line');
     continue;
   }
   if (onlyHides(file)) continue;
+  // A re-check that only moves `checked:` dates is not a new fact (#2107).
+  if (onlyCheckedDates(diffLines(file))) continue;
   const why = contentHit(read(file));
   if (why) report(file, why);
 }

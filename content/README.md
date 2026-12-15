@@ -418,7 +418,7 @@ sources:
     checked: 2026-12-05
 ```
 
-The page says "open" only when `checked` is today in Morgantown, both when the site builds and again on the phone, so a page saved from an earlier day reads "Not confirmed for today." There is never a bed count. `npm run check-content` checks the status, the `checked` format, and that an open shelter has `where`, `hours` and `confirm_phone`.
+The page says "open" only when `checked` is today in Morgantown, both when the site builds and again on the phone, so a page saved from an earlier day reads "Not confirmed for today." There is never a bed count. `npm run check-content` checks the status, the `checked` format, that an open shelter has `where`, `hours` and `confirm_phone`, and that `open` or `closed-tonight` has a source checked the same day as `checked`. Changes to this file merge after a second check; a change that only moves `checked:` dates merges on its own (docs/COORDINATION.md).
 
 ## `doors.yaml`: the five doors
 
