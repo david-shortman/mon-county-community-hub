@@ -139,8 +139,8 @@ entries:
     start: Monongalia County
     end: Monroe County
     quote: There are no upcoming mobile food pantry dates at this time.
-    checked: 2026-12-15
-    note: Changes after every pantry date, as expected. The dates are also read from the food bank's feed every build.
+    checked: 2026-12-16
+    note: Changes after every pantry date, as expected. The dates are also read from the food bank's feed every build. On 2026-12-16 the page briefly showed the past December 12 date again, then went back to this text (#2325).
 
   # ---------- Lists that cover many groups ----------
   - name: United Way FRN food list (page with the current PDF)
