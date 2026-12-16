@@ -237,6 +237,9 @@ describe('topics explorer', () => {
     await page.locator('#fd-list').click();
     assert.equal(await page.locator('#flip-deck').isVisible(), false);
     assert.equal(await page.locator('#ml-items li').count(), 1);
+    // The deck moves focus in its dialog's close event, which the browser fires
+    // in a later task, so wait for it instead of reading focus right away.
+    await page.waitForFunction(() => document.activeElement?.id === 'my-list-h', null, { timeout: 3000 }).catch(() => {});
     assert.equal(await page.evaluate(() => document.activeElement?.id), 'my-list-h', 'focus lands on My list');
     await ctx.close();
   });
