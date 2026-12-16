@@ -96,6 +96,10 @@ const footerLinks = [
   { href: '/privacy/', label: 'Privacy' },
 ];
 const disclaimer = 'We check every listing and show when we last checked it, but hours, rules and deadlines change. Call or check the source before you go. This site shares general information. It is not legal, medical or money advice. In an emergency, call 911. In a crisis, call or text 988.';
+// Crisis and Help now pages show one short line above the title, taken from
+// the disclaimer's own words, and the full disclaimer below the page, so the
+// title and choices come first on a phone (#2226). The footer keeps it too.
+const disclaimerShort = 'Hours, rules and deadlines change. Call or check the source before you go.';
 // Dateline: the place, today's date and the forecast, in Eastern time. The
 // page script keeps the date current between rebuilds.
 const today = todayYmd();
@@ -445,8 +449,9 @@ const fullTitle = !title ? SITE_NAME : `${title} | ${SITE_NAME}`.length <= 60 ? 
       {help && !crisis && <CrisisLine />}
       {searchable && tagDoor && <p hidden data-pagefind-filter="door">{tagDoor.name}</p>}
       {searchable && tagTopic && <p hidden data-pagefind-filter="topic">{tagTopic}</p>}
-      {(crisis || tags?.door === 'help-now') && <p class="disclaimer meta">{disclaimer}</p>}
+      {(crisis || tags?.door === 'help-now') && <p class="disclaimer meta">{disclaimerShort}</p>}
       <slot />
+      {(crisis || tags?.door === 'help-now') && <p class="disclaimer meta">{disclaimer}</p>}
       {searchable && <AlsoCalled route={route} />}
       {crisis && <LeaveNote />}
       {shareable && <ShareThis label={tags.label} summary={tags.summary} route={route} image={ownCard ? cardPath(route) : PLAIN_CARD} />}
