@@ -40,7 +40,8 @@ function assets(html, pageDir) {
   };
   for (const m of html.matchAll(/<link\b[^>]*>/g)) {
     const rel = m[0].match(/rel="([^"]*)"/)?.[1] ?? '';
-    if (/\b(stylesheet|preload|modulepreload|icon)\b/.test(rel)) add(m[0].match(/href="([^"]*)"/)?.[1]);
+    // apple-touch-icon is fetched only when someone adds the page to a home screen, not on a first visit.
+    if (/\b(stylesheet|preload|modulepreload)\b/.test(rel) || /^(shortcut )?icon$/.test(rel.trim())) add(m[0].match(/href="([^"]*)"/)?.[1]);
   }
   for (const m of html.matchAll(/<(?:script|img)\b[^>]*\ssrc="([^"]*)"/g)) add(m[1]);
   for (const m of html.matchAll(/\ssrcset="([^"]*)"/g)) m[1].split(',').forEach((s) => add(s.trim().split(/\s+/)[0]));
