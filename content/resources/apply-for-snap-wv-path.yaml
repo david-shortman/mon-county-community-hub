@@ -15,10 +15,10 @@ what_happens: A worker from the state Department of Human Services (DoHS) interv
 if_you_want_help: [monongalia-county-dohs-office, mpls-digital-navigator]
 sources:
   - url: https://www.wvpath.wv.gov/
-    checked: 2026-12-17
+    checked: 2026-12-18
     quote: "provides individuals the ability to apply for Medicaid, WVCHIP (Children's Health Insurance Program), SNAP"
   - url: https://learning-public.wvpath.wv.gov/SubmitanApplication.html
-    checked: 2026-12-16
+    checked: 2026-12-18
     quote: "To submit the application, select the “Submit” button."
   - url: https://bfa.wv.gov/frequently-asked-questions-faq
     checked: 2026-12-17
