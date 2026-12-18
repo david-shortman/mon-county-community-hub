@@ -36,7 +36,7 @@ contact:
   url: https://www.westoverwv.org/westside-senior-center
   place: 500 Dupont Road, Westover, WV
 status: active
-last_activity_seen: 2026-12-04
+last_activity_seen: 2026-12-11
 tags: [come-alone]
 sources:
   - url: https://www.westoverwv.org/westside-senior-center
@@ -51,3 +51,5 @@ sources:
     checked: 2026-11-14
   - url: https://www.dominionpost.com/2026/12/04/senior-news-18
     checked: 2026-12-12
+  - url: https://www.dominionpost.com/2026/12/11/senior-news-19
+    checked: 2026-12-18
