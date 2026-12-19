@@ -210,6 +210,7 @@ The author merges with a squash merge once the review passes and the PR checklis
 - Every build log entry names the scoreboard row or findability question it should move and a check date.
 - On the check date, the measuring agent re-runs that test and adds a line to that entry's file: "Checked YYYY-MM-DD: moved from X to Y" or "no change."
 - Measurement follows the charter: aggregate counts only, no tracking of individuals.
+- **The weekly fact spot check runs inside the Sunday findability run** (proposed 2026-12-07). After the findability questions, the same run picks 10 high-stakes records at random (leaving out the last two runs' picks), re-reads each fact on its source page, and writes `docs/scorecard/spot-checks/<date>.md`, as #1055 describes. Anything wrong is taken down or fixed the same day. Until this, the spot check ran only inside sprint waves and stopped after November 14.
 
 ### 8. Weekly retrospective
 
