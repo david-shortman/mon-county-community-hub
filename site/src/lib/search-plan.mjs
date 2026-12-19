@@ -174,6 +174,8 @@ export function makeSearch(SPELLING, SAME, FILLER, CRISIS, PIN) {
   // short "county taxes" keeps its usual order (#529, wave 20).
   // An entry that is word for word what was typed always counts, place words
   // and all, so "county commission" finds /who-decides/ (#1676).
+  // How many results' data to load and return (the page shows 10 at a time).
+  var LOAD = 40;
   var PLACE = ['morgantown', 'wv', 'west', 'virginia', 'mon', 'monongalia', 'county'];
   function small(w) { return FILLER.indexOf(w) >= 0 && PLACE.indexOf(w) < 0; }
   function alsoHit(d, q) {
@@ -196,8 +198,21 @@ export function makeSearch(SPELLING, SAME, FILLER, CRISIS, PIN) {
       return topic.length >= 3 && topic.every(function (w) { return typed.indexOf(w) >= 0; });
     });
   }
-  // Search with a loaded Pagefind module. Resolves to { items, some, fixed, crisis }:
-  // up to 10 results' data in order, `some` when no page had every word (so
+  // The start of a word, long enough to stand for it: Pagefind matches word
+  // forms ("taxes" finds "tax"), so a page's text is checked for this start.
+  function stem(w) { return w.length <= 3 ? w : w.slice(0, Math.max(3, w.length - 3)); }
+  // True when the page's text has the start of one of the reader's words.
+  // Pagefind can match a nonsense word on a single letter ("xqzvv" found
+  // "{ X .0200 }"); those pages have none of the words, so they drop (#2225).
+  function hasWord(d, stems) {
+    // No text to check (not loaded): keep the page.
+    if (typeof d.content !== 'string') return true;
+    var text = String(d.content || '').toLowerCase() + ' ' + String((d.meta && d.meta.title) || '').toLowerCase();
+    return stems.some(function (s) { return text.indexOf(s) >= 0; });
+  }
+  // Search with a loaded Pagefind module. Resolves to { items, total, some, fixed, crisis }:
+  // up to 40 results' data in order (the page shows 10 at a time), `total`
+  // the number of pages that matched, `some` when no page had every word (so
   // pages with some of them are shown), the fixed words if any, and whether
   // the words had a crisis word. A pinned page goes first.
   // Pages with more of the reader's words come first. Pagefind's own order
@@ -237,18 +252,29 @@ export function makeSearch(SPELLING, SAME, FILLER, CRISIS, PIN) {
       });
       var ids = Object.keys(byId).sort(function (x, y) { return score[y] - score[x]; });
       var some = units.length > 1 && !ids.some(function (id) { return has[id] && Object.keys(has[id]).length === units.length; });
+      var stems = [];
+      units.forEach(function (alts) { alts.forEach(function (w) { String(w).split(' ').forEach(function (x) { if (x) stems.push(stem(x)); }); }); });
       return Promise.all([
-        Promise.all(ids.slice(0, 20).map(function (id) { return byId[id].data(); })),
+        Promise.all(ids.slice(0, LOAD).map(function (id) { return byId[id].data(); })),
         Promise.all(pinned.map(function (r) { return r.data(); })),
       ]).then(function (got) {
-        var items = got[0].map(function (d, i) { return { d: d, i: i }; })
+        var loaded = got[0];
+        var keep = loaded.map(function (d) { return !stems.length || hasWord(d, stems) || alsoHit(d, q); });
+        var kept = loaded.filter(function (d, i) { return keep[i]; });
+        // The count says how many pages have every word (all pages when some
+        // is set, or when one word was typed). Pages past the ones loaded are
+        // counted as Pagefind found them.
+        var full = function (id) { return some || units.length <= 1 || (has[id] && Object.keys(has[id]).length === units.length); };
+        var total = 0;
+        ids.forEach(function (id, i) { if (full(id) && (i >= LOAD || keep[i])) total += 1; });
+        var items = kept.map(function (d, i) { return { d: d, i: i }; })
           .sort(function (x, y) { return (alsoHit(y.d, q) - alsoHit(x.d, q)) || later(x.d, q) - later(y.d, q) || x.i - y.i; })
           .map(function (x) { return x.d; });
         if (pin) {
           var top = got[1].filter(function (d) { return isPage(d, pin.page); })[0];
           if (top) items = [top].concat(items.filter(function (d) { return !isPage(d, pin.page); }));
         }
-        return { items: items.slice(0, 10), some: some, fixed: fixed, crisis: crisis(q) };
+        return { items: items.slice(0, LOAD), total: total, some: some, fixed: fixed, crisis: crisis(q) };
       });
     });
   }

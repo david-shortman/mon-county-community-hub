@@ -21,6 +21,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   <template id="search-crisis-box"><CrisisLine /></template>
   <p id="search-status" class="search-status" role="status" aria-live="polite"></p>
   <ol id="search-results" class="search-results" hidden></ol>
+  <p><button id="search-more" class="btn" type="button" hidden>Show more results</button></p>
   <noscript><CrisisLine /><p>Search needs JavaScript, which is off on this browser. Pick what is going on below, see <a href={`${base}/topics/`}>all topics</a>, or call or text 211.</p></noscript>
   <DoorCards heading="Or pick what is going on" id="browse" />
   <p class="meta">The search runs on your phone. Your words are never sent to us or to the site’s host, and we never store them. Like any visit, the host can see which files your phone loads, including the search files for the pages that match.</p>
@@ -33,6 +34,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       var list = document.getElementById('search-results');
       var crisisBox = document.getElementById('search-crisis');
       var crisisTpl = document.getElementById('search-crisis-box');
+      var more = document.getElementById('search-more');
+      var PAGE = 10;
+      var state = null; // { items, total, shown, prefix, words }
       var pagefind;
       function current() {
         var h = location.hash.match(/^#q=(.*)$/);
@@ -48,7 +52,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       var find = SearchPlan.find;
       function run(q) {
         input.value = q;
-        list.hidden = true; list.innerHTML = '';
+        list.hidden = true; list.innerHTML = ''; more.hidden = true; state = null;
         // Show the 988 box before the search loads, so it shows even if search fails.
         var danger = SearchPlan.crisis(q);
         if (!danger) crisisBox.innerHTML = '';
@@ -61,23 +65,40 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
             status.textContent = 'No pages match "' + q + '". Try fewer words, pick from the list below, or call or text 211.';
             return;
           }
-          items.forEach(function (d) {
-            var li = document.createElement('li');
-            var a = document.createElement('a');
-            a.href = d.url; a.textContent = (d.meta && d.meta.title) || d.url;
-            var p = document.createElement('p');
-            p.innerHTML = d.excerpt; // Pagefind escapes page text and marks matches with <mark>.
-            li.append(a, p); list.append(li);
-          });
+          var said = found.fixed || q;
+          state = { items: items, total: Math.max(found.total || 0, items.length), shown: 0, some: found.some, said: said,
+            prefix: found.fixed ? 'Showing results for "' + found.fixed + '". ' : '' };
           list.hidden = false;
-          var shown = found.fixed || q;
-          status.textContent = (found.fixed ? 'Showing results for "' + found.fixed + '". ' : '') + (found.some
-            ? 'No page has all of "' + shown + '". These pages have some of your words.'
-            : items.length + (items.length === 1 ? ' page matches "' : ' pages match "') + shown + '".');
+          showMore();
         }).catch(function () {
           status.textContent = 'Search could not load. Pick from the list below, or call or text 211.';
         });
       }
+      // Add the next 10 results and say how many of how many are showing.
+      function showMore() {
+        var s = state;
+        var next = s.items.slice(s.shown, s.shown + PAGE);
+        next.forEach(function (d) {
+          var li = document.createElement('li');
+          var a = document.createElement('a');
+          a.href = d.url; a.textContent = (d.meta && d.meta.title) || d.url;
+          var p = document.createElement('p');
+          p.innerHTML = d.excerpt; // Pagefind escapes page text and marks matches with <mark>.
+          li.append(a, p); list.append(li);
+        });
+        var first = s.shown === 0 ? null : list.children[s.shown].querySelector('a');
+        s.shown += next.length;
+        var count;
+        if (s.some) count = 'No page has all of "' + s.said + '". These pages have some of your words.';
+        else if (s.total <= s.shown) count = s.total + (s.total === 1 ? ' page matches "' : ' pages match "') + s.said + '".';
+        else count = 'Showing ' + s.shown + ' of ' + s.total + ' pages that match "' + s.said + '".';
+        if (s.shown >= s.items.length && s.total > s.shown) count += ' Add a word to narrow it down.';
+        status.textContent = s.prefix + count;
+        more.hidden = s.shown >= s.items.length;
+        // Move focus to the first new result, so keyboard and screen reader users land there.
+        if (first) first.focus();
+      }
+      more.addEventListener('click', function () { if (state) showMore(); });
       window.addEventListener('hashchange', function () { run(current()); });
       run(current());
     })();
