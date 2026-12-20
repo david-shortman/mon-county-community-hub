@@ -4,6 +4,9 @@ org: wv-department-of-human-services
 topics: [health]
 who_it_is_for: People on West Virginia Medicaid, and people applying for it, who have questions about the new community engagement rules. These rules start January 1, 2027. The state says they apply only to some adults ages 19 to 64 in the Adult Expansion Group.
 what_to_do: Call the DoHS Customer Service Reporting Center at 1-877-716-1212, or email osacsrc@wv.gov. To update your address, phone or email, sign in to WV PATH or call the same number. The state's site wvmedicaidhelp.org has the full rules, a short screener that is not an application, and answers to common questions.
+notes:
+  - "People already on Medicaid face the rules at their regular 2027 renewal, starting with renewals due in March 2027."
+  - "People applying may have to meet the rules in the month before they apply. Someone applying in January 2027 may have to meet them in December 2026."
 contact:
   phone: "1-877-716-1212"
   email: osacsrc@wv.gov
@@ -12,8 +15,14 @@ contact:
 cost: free
 sources:
   - url: https://wvmedicaidhelp.org/
-    checked: 2026-10-31
+    checked: 2026-12-20
+    quote: "These are adults between the ages of 19 and 64 who have a low income"
   - url: https://wvmedicaidhelp.org/contact/
-    checked: 2026-10-31
+    checked: 2026-12-20
+    quote: "By phone: 1-877-716-1212 By e-mail: osacsrc@wv.gov"
   - url: https://bms.wv.gov/new-medicaid-rules-are-coming
-    checked: 2026-10-31
+    checked: 2026-12-20
+    quote: "beginning with those due in March 2027."
+  - url: https://wvmedicaidhelp.org/will-this-apply-to-you/
+    checked: 2026-12-20
+    quote: "This tool is not an application or renewal."
