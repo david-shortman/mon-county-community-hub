@@ -2,12 +2,14 @@ name: West Virginia Housing Development Fund (WVHDF)
 slug: wv-housing-development-fund
 kind: government
 website: https://www.wvhdf.com/
-phone: "800-933-1272"
+phone: "800-933-9843"
 summary: The state's housing finance agency. It makes home loans and helps its own borrowers try to avoid foreclosure.
 topics: [housing]
 area: statewide
 sources:
   - url: https://www.wvhdf.com/
     checked: 2026-12-19
+    quote: "Contact Us 5710 MacCorkle Ave. SE Charleston, WV 25304 (304) 391-8600 (800) 933-9843"
   - url: https://www.wvhdf.com/current-customers/help-for-homeowners/
     checked: 2026-12-19
+    quote: "can contact us for assistance in avoid foreclosure."
