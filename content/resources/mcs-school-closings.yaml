@@ -9,6 +9,7 @@ contact:
   url_label: School closings page
 sources:
   - url: https://boe.mono.k12.wv.us/page/closings
-    checked: 2026-10-31
+    checked: 2026-12-20
+    quote: "families will receive an email, text message and voice message via our Apptegy platform to announce school closures."
   - url: https://wveis.k12.wv.us/closings/
     checked: 2026-10-31

@@ -17,5 +17,7 @@ cost: Takes Medicare, WV CHIP, traditional Medicaid and some Medicaid plans. A s
 sources:
   - url: https://www.valleyhealthcare.org/faqs
     checked: 2026-12-19
+    quote: "You may call 304-296-1731, ext. 0 to talk to the Operator to schedule an appointment."
   - url: https://www.valleyhealthcare.org/
     checked: 2026-12-19
+    quote: "Serving four counties in North Central West Virginia"
