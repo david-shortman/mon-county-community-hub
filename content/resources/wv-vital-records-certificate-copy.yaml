@@ -23,10 +23,14 @@ what_to_bring:
   - Proof of how you are related, if the certificate is not your own
 sources:
   - url: https://dhhr.wv.gov/HSC/VR/CR/Pages/default.aspx
-    checked: 2026-10-31
+    checked: 2026-12-20
+    quote: "The cost of a certificate is $12 per copy. The fee includes a non-refundable search fee."
   - url: https://dhhr.wv.gov/HSC/about/contactinformation/Pages/default.aspx
-    checked: 2026-10-31
+    checked: 2026-12-20
+    quote: "The office is open Monday through Friday from 8:30AM - 5:00PM, except State holidays ."
   - url: https://dhhr.wv.gov/HSC/forms/Documents/birthfm26.pdf
-    checked: 2026-10-31
+    checked: 2026-12-20
+    quote: "Birth records are confidential and not open to the general public, except for those that are at least 100 years old."
   - url: https://dhhr.wv.gov/HSC/forms/Documents/deathfm26.pdf
-    checked: 2026-10-31
+    checked: 2026-12-20
+    quote: "Informant listed on the death certificate;"
