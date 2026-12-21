@@ -14,8 +14,11 @@ cost: "The forms are free. The courts say parents pay for mediation by the hour,
 if_you_want_help: [legal-aid-wv-civil-legal-help]
 sources:
   - url: https://www.courtswv.gov/sites/default/pubfilesmnt/2026-02/SCA-FC-120.pdf
-    checked: 2026-10-31
+    checked: 2026-12-20
+    quote: "The Family Court requires a Parenting Plan in all cases involving minor children."
   - url: https://www.courtswv.gov/lower-courts/family-courts/mediation
-    checked: 2026-10-31
+    checked: 2026-12-20
+    quote: "Parents must pay for mediation at an hourly rate based on their combined annual incomes."
   - url: https://www.courtswv.gov/public-resources/court-forms
-    checked: 2026-10-31
+    checked: 2026-12-20
+    quote: "Parental Relocation Parenting Plan Personal Safety"
