@@ -10,6 +10,7 @@ The same thing happened November 10 to 19 (#1824), and the fix then was a short 
 
 - The eviction help card and the civil legal help card now say online applications are closed December 18, 2026 to January 4, 2027, and to apply by phone at 866-255-4370 until then. The eviction card keeps "after that, you can also apply online."
 - Both cards quote the page's notice, with a December 21 checked date. A correction entry is added.
+- The blind second check found that the "court date in the next 10 days, call instead of applying online" sentence is on no Legal Aid page today (it likely sat in the online screening questions, which are hidden while the form is closed). Both cards dropped it; they already say to apply by phone.
 - A follow-up issue asks for the note to come out once January 4 has passed.
 
 ## Scoreboard
