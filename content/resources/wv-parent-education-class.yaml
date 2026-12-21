@@ -20,8 +20,11 @@ cost: "$25 per class, paid to the Circuit Clerk. The courts say the cost is waiv
 if_you_want_help: [court-fee-waiver-wv]
 sources:
   - url: https://www.courtswv.gov/lower-courts/family-courts/parent-education
-    checked: 2026-10-31
+    checked: 2026-12-20
+    quote: "The cost of the class is waived if participant qualifies for a fee waiver."
   - url: https://www.courtswv.gov/sites/default/pubfilesmnt/2026-04/ChildrenInBetweenCard_R.pdf
-    checked: 2026-10-31
+    checked: 2026-12-20
+    quote: "You will receive an email with login instructions within 48 hours."
   - url: https://www.courtswv.gov/sites/default/pubfilesmnt/2026-02/SCA-FC-100.pdf
-    checked: 2026-10-31
+    checked: 2026-12-20
+    quote: "You should attempt to complete a Parent Education Class before your first hearing."
