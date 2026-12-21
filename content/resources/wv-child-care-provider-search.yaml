@@ -9,6 +9,8 @@ contact:
   url_label: State child care search
 sources:
   - url: https://bfa.wv.gov/find-childcare-provider
-    checked: 2026-10-31
+    checked: 2026-12-20
+    quote: "Home Find a Childcare Provider 350 Capitol Street Room 730"
   - url: https://www.wvdhhr.org/bfa/ece-locator/
-    checked: 2026-10-31
+    checked: 2026-12-20
+    quote: "Out Of School Time Child Care Center Registered Family Child Care Relative Child Care"
