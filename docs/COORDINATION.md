@@ -122,7 +122,9 @@ Add the `for:david` label and say what you need in the description.
 
 Label these `high-stakes`, not `for:david`.
 
-Tonight's warming shelter (`content/tonight/warming-shelter.yaml`) is in this group since 2026-12-10, so shelter news can go out without waiting for David. A change to its status, hours, address or note merges after the second check above. A change that only moves `checked:` dates, on this file or any record, gets no label and merges like everything else (#2107), because the session that made it re-read the source that day. The status is never set to `open` or `closed-tonight` without a source read the same day: `npm run check-content` fails when no source's `checked` date matches the record's.
+Tonight's warming shelter (`content/tonight/warming-shelter.yaml`) is in this group since 2026-12-10, so shelter news can go out without waiting for David. A change to its status, hours, address or note merges after the second check above. A change that only moves `checked:` dates, on this file or any record, gets no label and merges like everything else (#2107), because the session that made it re-read the source that day. The status is never set to `open` or `closed-tonight` without a source read the same day: `npm run check-content` fails when no source's `checked` date matches the record's. A dated report of the season's nightly schedule may set `season-open`, which says who reported it, through what date, and a number to confirm.
+
+**News can be enough.** A fact that passes the test in [`docs/playbook/when-news-is-enough.md`](playbook/when-news-is-enough.md) does not wait for David. It names the outlet and the date, and it expires.
 
 **3. Everything else: merge it.** That includes taking down or hiding a wrong item, at any stakes level. Merge it, say so in the PR, and it shows up in David's spot-check.
 

@@ -13,7 +13,7 @@ export const LOWER_TIERS = ['news', 'directory'];
 export function loadSourceTiers(file = path.join(CONTENT_DIR, 'source-tiers.yaml')) {
   const raw = YAML.parse(fs.readFileSync(file, 'utf8')) || {};
   const out = [];
-  for (const tier of LOWER_TIERS) for (const s of raw[tier] ?? []) out.push({ tier, host: String(s.host).toLowerCase().replace(/^www\./, ''), name: s.name, note: s.note, ownerOf: s.owner_of ?? [] });
+  for (const tier of LOWER_TIERS) for (const s of raw[tier] ?? []) out.push({ tier, host: String(s.host).toLowerCase().replace(/^www\./, ''), name: s.name, note: s.note, trusted: s.trusted === true, ownerOf: s.owner_of ?? [] });
   return out;
 }
 
@@ -39,7 +39,9 @@ export function tierListProblems(file = path.join(CONTENT_DIR, 'source-tiers.yam
       else if (seen.has(s.host)) out.push(`source-tiers.yaml: ${s.host} is listed twice`);
       else seen.add(s.host);
       if (!s?.name) out.push(`source-tiers.yaml: ${s?.host ?? tier}: needs a name`);
-      for (const k of Object.keys(s ?? {})) if (!['host', 'name', 'note', 'owner_of'].includes(k)) out.push(`source-tiers.yaml: ${s.host}: unknown field ${k}`);
+      for (const k of Object.keys(s ?? {})) if (!['host', 'name', 'note', 'owner_of', 'trusted', 'misses'].includes(k)) out.push(`source-tiers.yaml: ${s.host}: unknown field ${k}`);
+      if (s?.trusted != null && (s.trusted !== true || tier !== 'news')) out.push(`source-tiers.yaml: ${s.host}: trusted is true on a news outlet, or left out`);
+      if (s?.misses != null && !Array.isArray(s.misses)) out.push(`source-tiers.yaml: ${s.host}: misses must be a list of dated notes`);
       if (s?.owner_of != null && !Array.isArray(s.owner_of)) out.push(`source-tiers.yaml: ${s.host}: owner_of must be a list of files like secondhand/example.yaml`);
     }
   }
