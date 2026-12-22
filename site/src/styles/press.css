@@ -150,8 +150,8 @@ html:root .dateline a { color: var(--fg); }
   html:root .dateline .wx-sky {
     position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
   }
-  /* Tab bar: same layout, only a firmer top edge. */
-  html:root nav.main { border-top: 2px solid var(--fg); }
+  /* Tab bar: same layout, only a firmer edge all around. */
+  html:root nav.main { border: 2px solid var(--fg); }
 }
 
 /* ---------- Corners: one radius ---------- */

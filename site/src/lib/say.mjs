@@ -40,13 +40,13 @@ export function blendSay(q, found, hits) {
 
 // What can be shown before the word search arrives, which takes 10 seconds or
 // more on a weak signal. `pin` is the page a crisis search puts first, if any.
-//   - A crisis search: that page.
+//   - A crisis search: that page, then the pages in `also` that fit with it.
 //   - A sentence with one clear match: the closest pages.
 //   - Otherwise nothing yet. When `late` says the person has waited a while, a
 //     fairly good match shows even if a second page is close. A weak match never
 //     does: a wrong page first is worse than a longer wait.
-export function earlySay(q, hits, pin, page, late) {
-  if (pin) return [page(pin)].concat(hits.filter(function (h) { return h.page !== pin; }).slice(0, 2));
+export function earlySay(q, hits, pin, page, late, also) {
+  if (pin) return [pin].concat(also || []).map(page);
   var n = (String(q).match(/[a-z0-9]+/gi) || []).length;
   var near = hits.filter(function (h) { return h.score >= 0.12; }).slice(0, 3);
   var clear = n > 3 && hits[0] && hits[0].score >= 0.22 && hits[0].score - (hits[1] ? hits[1].score : 0) >= 0.06;
@@ -55,6 +55,16 @@ export function earlySay(q, hits, pin, page, late) {
 
 // Adds the full results under what is already on the screen, so nothing a
 // person is reading or about to tap moves.
+// Whether the first page has earned the big "Start here" block. A crisis search
+// has. Anything else needs a strong match: at 0.40 and up every first page in
+// the exam was right, while "my medicaid got cut off" once matched the SNAP page
+// at 0.38. When unsure, a plain list.
+export function sureSay(q, hits, pin) {
+  if (pin) return true;
+  var n = (String(q).match(/[a-z0-9]+/gi) || []).length;
+  return !!(n > 3 && hits[0] && hits[0].score >= 0.4 && hits[0].score - (hits[1] ? hits[1].score : 0) >= 0.06);
+}
+
 export function addUnder(shown, items) {
   var route = function (d) { return String(d.url).split('#')[0].replace(/index\.html$/, ''); };
   var have = shown.map(route);
@@ -80,4 +90,4 @@ export function countLine(typed, shown, found, early) {
 }
 
 // For the search page: the same code as an inline script.
-export const inlineSay = () => 'var Say = { make: ' + makeSay.toString() + ', blend: ' + blendSay.toString() + ', early: ' + earlySay.toString() + ', under: ' + addUnder.toString() + ', rest: ' + restOf.toString() + ', count: ' + countLine.toString() + ' };\n';
+export const inlineSay = () => 'var Say = { make: ' + makeSay.toString() + ', blend: ' + blendSay.toString() + ', early: ' + earlySay.toString() + ', sure: ' + sureSay.toString() + ', under: ' + addUnder.toString() + ', rest: ' + restOf.toString() + ', count: ' + countLine.toString() + ' };\n';

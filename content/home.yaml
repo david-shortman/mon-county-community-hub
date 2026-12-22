@@ -1,0 +1,25 @@
+# The rows on the home page. Each row opens a page we already have; a row
+# whose page is missing is left out. Rows state no facts of their own: the
+# pages they open carry the sources and checked dates.
+# `this_week` rows show only between `from` and `until` (MM-DD).
+hand:
+  title: Get a hand
+  rows:
+    - { text: "Heat, water or power bill", href: /utility-bills/ }
+    - { text: Rent, href: "/money/?pick=rent" }
+    - { text: Food, href: /help/food/ }
+    - { text: A doctor or someone to talk to, href: /care/ }
+    - { text: See what help I might get, href: /help/what-help/ }
+season:
+  - { from: "04-01", until: "09-30", label: Storm season, text: "Storm damage, flooding or power out", href: /after-a-storm/ }
+  - { from: "11-01", until: "12-31", label: Holiday season, text: "Toys, coats, meals and holiday hours", href: /holidays/ }
+  - { from: "11-01", until: "03-31", label: Winter, text: "Is the warming shelter open?", href: /tonight/ }
+live:
+  title: Live here
+  rows:
+    - { text: Just moved, href: /moving-here/ }
+    - { text: Trash and recycling, href: /recycling/ }
+    - { text: Buses and getting around, href: /getting-around/ }
+    - { text: "Jobs, kids, aging and veterans", href: /family/ }
+    - { text: Find your people, href: /find-your-people/ }
+    - { text: Who decides what, href: /who-decides/ }

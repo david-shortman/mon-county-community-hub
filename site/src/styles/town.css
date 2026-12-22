@@ -1,0 +1,86 @@
+/* The town look (December 2026): the home page, search and answer pages.
+   David picked it on December 22, 2026. White page, heavy Fraunces headings,
+   plain rows, and one teal block where there is one thing to do.
+   Only pages that pass look="town" to src/layouts/Base.astro get this file,
+   after press.css. Same colors as explain.css. Text stays on the system face
+   so these pages stay under 50 KB.
+   Notes: docs/design/town-look.md. Contrast: test/explain-look.test.mjs. */
+html:root {
+  --bg: #ffffff; --fg: #20242b; --muted: #4a515c; --line: #c9ced6;
+  --accent: #0f4c5c; --accent-bg: #eef2f4; --sand: #eef2f4; --card: #ffffff;
+  --ask: #0f4c5c; --ask-text: #ffffff; --go: #ffd166; --go-text: #0b3440;
+  --display: "Fraunces", Georgia, "Times New Roman", serif; --serif: var(--display);
+  --kicker: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+@media screen and (prefers-color-scheme: dark) {
+  html:root {
+    --bg: #14181b; --fg: #eceff1; --muted: #bcc4ca; --line: #3b434a;
+    --accent: #93d3df; --accent-bg: #1f272c; --sand: #1f272c; --card: #1a2024;
+  }
+}
+html:root main :is(h1, h2, h3) { font-family: var(--display); font-weight: 800; letter-spacing: 0; font-size-adjust: none; text-wrap: balance; }
+html:root main h1 { font-size: 2.1rem; line-height: 1.08; margin: 0 0 var(--s3); }
+html:root main > h2, html:root main > section:not(.note, .card, .right-now, .tn-ask) > h2:first-child, html:root .doors > h2 { font-size: 1.65rem; line-height: 1.12; margin: var(--s6) 0 var(--s2); padding: 0; border: 0; }
+html:root main h3 { font-size: 1.2rem; line-height: 1.25; }
+html:root main .lede { font-family: inherit; font-weight: 400; font-size: 1.15rem; line-height: 1.45; color: var(--fg); margin: 0 0 var(--s4); font-size-adjust: none; }
+html:root main :is(.btn, .rn-h, .search label) { font-family: inherit; }
+html:root main#main .rn-h { font-family: inherit; font-size: 1.05rem; font-weight: 700; margin: 0; }
+html:root main#main .rn-top { margin: 0; flex-wrap: nowrap; }
+html:root main#main .rn-top .tonight { margin: 0; }
+@container page (max-width: 18em) { html:root main#main .rn-top { flex-wrap: wrap; } }
+/* Full width on a phone, the width of the column on a wide screen. */
+html:root :is(.tn-photo, .tn-ask, #search-results.sure > li:first-child) { margin-inline: -16px; }
+html:root main#main > .tn-photo { margin-top: calc(-1 * var(--s6)); margin-bottom: var(--s4); }
+html:root .tn-photo img { display: block; width: 100%; height: 7rem; object-fit: cover; }
+@media (min-width: 40.01rem) { html:root .tn-photo img { height: auto; } }
+/* Search: big, first. */
+html:root main .search { margin: 0 0 var(--s4); }
+html:root main .search label { font-size: 1.2rem; font-weight: 700; }
+html:root main .search input { min-height: 56px; border-radius: 12px; }
+html:root main .btn-search { min-height: 56px; border-radius: 12px; background: var(--fg); color: var(--bg); border-color: var(--fg); font-weight: 700; }
+/* Rows that lead to another page. */
+html:root ul.tn-rows { list-style: none; margin: 0; padding: 0; }
+html:root .tn-rows li { margin: 0; border-bottom: 1px solid var(--line); }
+html:root .tn-rows a { display: flex; align-items: center; gap: 0.75rem; min-height: 58px; padding: 0.6rem 0; color: var(--fg); text-decoration: none; font-size: 1.15rem; line-height: 1.3; }
+html:root .tn-rows a:hover { text-decoration: underline; }
+html:root .tn-rows a::after { content: ""; flex: none; margin-left: auto; margin-right: 4px; width: 9px; height: 9px; border: solid var(--accent); border-width: 2.5px 2.5px 0 0; transform: rotate(45deg); }
+html:root .tn-rows strong { display: block; font-size: 1rem; }
+/* The one thing to do. */
+html:root .tn-ask { margin-block: var(--s5); padding: 1.5rem 16px; background: var(--ask); color: var(--ask-text); }
+html:root main#main > .tn-ask > h2:first-child { font-size: 1.65rem; line-height: 1.12; margin: 0 0 var(--s2); padding: 0; border: 0; }
+html:root .tn-ask a:not(.tn-go) { color: var(--ask-text); }
+html:root main#main .tn-ask :is(a, summary):focus-visible, html:root main#main #search-results.sure > li:first-child a:focus-visible { outline: 3px solid var(--go); outline-color: var(--go); outline-offset: 3px; }
+html:root .tn-ask > :last-child { margin-bottom: 0; }
+html:root main#main a.tn-go { display: flex; width: 100%; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1rem; min-height: 60px; margin: 0 0 10px; padding: 0.6rem 1rem; border-radius: 12px; background: var(--go); color: var(--go-text); font-weight: 700; font-size: 1.2rem; line-height: 1.2; text-decoration: none; }
+html:root a.tn-go:hover { text-decoration: underline; }
+html:root .tn-ask .call-script-panel > summary { color: var(--ask-text); }
+html:root .tn-ask .call-script-panel .meta { color: var(--ask-text); }
+/* Help tonight and the crisis numbers on the home page. */
+html:root .right-now { background: var(--accent-bg); border: 0; border-radius: 12px; padding: var(--s3) 14px; margin: 0; }
+/* Search results: plain rows, no numbers. */
+html:root main #search-results { list-style: none; padding: 0; }
+/* The clear answer gets the teal block. */
+html:root #search-results.sure > li:first-child { list-style: none; margin-block: var(--s2) var(--s4); padding: 1.25rem 16px; border: 0; background: var(--ask); color: var(--ask-text); }
+html:root #search-results.sure > li:first-child::before { content: "Start here"; display: block; }
+html:root #search-results.sure > li:first-child a { display: inline-block; min-height: 44px; color: var(--ask-text); font-family: var(--display); font-weight: 800; font-size: 1.65rem; line-height: 1.15; }
+html:root #search-results.sure > li:first-child p { margin: 0; color: var(--ask-text); }
+html:root #search-results.sure > li:first-child mark { background: none; color: inherit; font-weight: 700; }
+html:root main #search-results .rest-h { margin: var(--s4) 0 var(--s3); padding-top: var(--s4); border-top: 1px solid var(--line); color: var(--fg); font-weight: 700; }
+/* When the words sound like danger, the numbers get big. */
+html:root #search-crisis.now .crisis-line { padding: var(--s3) 14px; border: 3px solid var(--fg); border-radius: 12px; background: var(--card); font-size: 1.35rem; font-weight: 700; line-height: 1.9; }
+/* Folded questions: details.fold from Base, flat. */
+html:root main details.fold { margin: 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none; }
+html:root main details.fold:last-of-type { border-bottom: 1px solid var(--line); }
+html:root main details.fold > summary { padding: 0.9rem 2.4rem 0.9rem 0; border-radius: 0; }
+html:root main details.fold > summary::after { right: 6px; }
+html:root main details.fold > summary :is(h2, h3) { font-family: inherit; font-weight: 600; font-size: 1.15rem; line-height: 1.3; color: var(--fg); margin: 0; padding: 0; border: 0; }
+html:root main .fold-body { border: 0; padding: 0 0 var(--s3); }
+/* Big text on a small screen (see "Big text" in press.css). */
+@container page (max-width: 14em) {
+  html:root main h1 { font-size: min(1.75rem, 13cqi); hyphens: auto; -webkit-hyphens: auto; }
+  html:root main :is(h2, .tn-ask h2) { font-size: min(1.3rem, 13cqi); hyphens: auto; -webkit-hyphens: auto; }
+  html:root main#main a.tn-go, html:root main#main a.tn-go .nowrap { white-space: normal; overflow-wrap: anywhere; min-width: 0; font-size: min(1.2rem, 11cqi); }
+  html:root main .search-row { flex-wrap: wrap; }
+  html:root main .search input { flex: 1 1 100%; }
+}
+@media print { html:root .tn-ask { background: none; color: inherit; border: 2px solid; } html:root .tn-ask :is(a, .meta, summary) { color: inherit !important; } html:root .tn-photo { display: none; } }

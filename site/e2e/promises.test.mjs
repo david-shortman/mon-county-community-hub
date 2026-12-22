@@ -179,7 +179,7 @@ describe('access promises in a browser', { skip: fullOnly }, () => {
   after(async () => { await s?.close(); });
 
   // Pages that use the most moving parts: the scroll story, the calendar, a door page, Help now.
-  const SAMPLE = ['/', '/how-it-works/', '/stay-tonight/', '/calendar/', '/help/food/', '/recycling/', '/how-we-are-doing/'].filter((p) => ALL.includes(p));
+  const SAMPLE = ['/', '/how-it-works/', '/make-it-better/when-it-gets-decided/', '/stay-tonight/', '/calendar/', '/help/food/', '/recycling/', '/how-we-are-doing/'].filter((p) => ALL.includes(p));
 
   async function context(opts = {}) {
     const ctx = await s.browser.newContext({ ...PHONE, ...opts });
@@ -222,46 +222,46 @@ describe('access promises in a browser', { skip: fullOnly }, () => {
   test('the scroll story reads as a plain numbered list with scripts off', async () => {
     const { ctx } = await context({ javaScriptEnabled: false });
     const page = await ctx.newPage();
-    await page.goto(s.origin + '/how-it-works/');
+    await page.goto(s.origin + '/make-it-better/when-it-gets-decided/');
     const r = await page.evaluate(() => {
-      const sec = document.getElementById('flow-explainer');
-      const steps = [...sec.querySelectorAll('ol.flow > li')];
+      const sec = document.getElementById('dc-explainer');
+      const steps = [...sec.querySelectorAll('ol.dc-steps > li')];
       return {
         live: sec.classList.contains('is-live'),
-        stage: getComputedStyle(sec.querySelector('.stage')).display,
+        stage: getComputedStyle(sec.querySelector('.dc-stage')).display,
         steps: steps.length,
-        headings: steps.filter((li) => li.querySelector('h3')?.offsetHeight > 0).length,
-        drawings: steps.filter((li) => li.querySelector('.snap')?.offsetHeight > 0).length,
+        headings: steps.filter((li) => li.querySelector('h2, h3')?.offsetHeight > 0).length,
+        drawings: steps.filter((li) => li.querySelector('.dc-snap')?.offsetHeight > 0).length,
       };
     });
     assert.equal(r.live, false);
     assert.equal(r.stage, 'none', 'the moving drawing should be hidden without script');
-    assert.equal(r.steps, 7);
-    assert.equal(r.headings, 7, 'every step heading shows');
-    assert.equal(r.drawings, 7, 'every step shows its own still drawing');
+    assert.ok(r.steps >= 3, "the story has its steps");
+    assert.equal(r.headings, r.steps, 'every step heading shows');
+    assert.equal(r.drawings, r.steps, 'every step shows its own still drawing');
     await ctx.close();
   });
 
   test('"Turn off motion" stops the scroll story', async () => {
     const { ctx } = await context();
     const page = await ctx.newPage();
-    await page.goto(s.origin + '/how-it-works/');
-    const btn = page.locator('#flow-explainer .motion-toggle');
-    assert.equal(await page.locator('#flow-explainer.is-live').count(), 1, 'the story moves before the switch');
+    await page.goto(s.origin + '/make-it-better/when-it-gets-decided/');
+    const btn = page.locator('#dc-explainer .motion-toggle');
+    assert.equal(await page.locator('#dc-explainer.is-live').count(), 1, 'the story moves before the switch');
     await btn.click();
     assert.equal(await btn.innerText(), 'Turn on motion');
     const r = await page.evaluate(() => {
-      const sec = document.getElementById('flow-explainer');
+      const sec = document.getElementById('dc-explainer');
       return {
         live: sec.classList.contains('is-live'),
         off: document.documentElement.hasAttribute('data-motion-off'),
-        stage: getComputedStyle(sec.querySelector('.stage')).display,
+        stage: getComputedStyle(sec.querySelector('.dc-stage')).display,
       };
     });
     assert.deepEqual(r, { live: false, off: true, stage: 'none' });
     // Remembered on this phone only: a reload keeps it off.
     await page.reload();
-    assert.equal(await page.locator('#flow-explainer.is-live').count(), 0);
+    assert.equal(await page.locator('#dc-explainer.is-live').count(), 0);
     await ctx.close();
   });
 });

@@ -12,9 +12,9 @@ import { inlineSay } from '../lib/say.mjs';
 const searchCode = inlineSource() + inlineSay();
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
-<Base searchable={false} title="Search Mon County help" description="Search plain-language help pages for Morgantown and Monongalia County, WV. The search runs on your phone, and we never collect what you search for.">
+<Base look="town" searchable={false} title="Search Mon County help" description="Search plain-language help pages for Morgantown and Monongalia County, WV. The search runs on your phone, and we never collect what you search for.">
   <h1>Search</h1>
-  <SearchBox id="search-q" />
+  <SearchBox id="search-q" label="Say what's going on" placeholder="my heat got shut off" button="Go" />
   {/* The 911 and 988 line always shows here. Until December 2026 it showed only
       for crisis words, but people say these things in too many ways for any list
       to catch (in a test of 80 unseen sentences the list missed most). The words
@@ -59,7 +59,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       }
       function run(q) {
         input.value = q;
-        list.hidden = true; list.innerHTML = ''; more.hidden = true; showMore = null;
+        list.hidden = true; list.innerHTML = ''; list.classList.remove('sure'); more.hidden = true; showMore = null;
+        // Words that sound like danger make the 911 and 988 line big (town.css).
+        document.getElementById('search-crisis').classList.toggle('now', !!SearchPlan.pinned(q));
         // A link that already has words about being hurt by someone: take them out
         // of the address. (The browser may have saved that visit before this ran.
         // Words typed in our own box never get that far; see SearchBox.astro.)
@@ -83,7 +85,10 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         }
         function early(late) {
           if (turn !== turns || !sayer || shown.length) return;
-          add(Say.early(q, sayer.find(q), SearchPlan.pinned(q), sayer.page, late));
+          var first = Say.early(q, sayer.find(q), SearchPlan.pinned(q), sayer.page, late, SearchPlan.beside(q));
+          // Only a strong match gets the teal block.
+          if (first.length && Say.sure(q, sayer.find(q), SearchPlan.pinned(q))) list.classList.add('sure');
+          add(first);
           if (shown.length) status.textContent = 'Closest to "' + q + '". Looking for more…';
         }
         var ready = sentences().then(function (x) { sayer = x; if (turn === turns) early(turn === lateTurn); return x; });
@@ -93,6 +98,12 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           var found = got[0], before = shown.length;
           var items = Say.blend(q, found, got[1] ? got[1].find(q) : []);
           add(before ? Say.under(shown, items) : items);
+          // Under a crisis answer, the chance matches get their own heading.
+          if (before && SearchPlan.pinned(q) && list.children[before]) {
+            var head = document.createElement('p');
+            head.className = 'rest-h'; head.textContent = 'Other pages with some of these words';
+            list.children[before].prepend(head);
+          }
           if (!shown.length) {
             status.textContent = 'No pages match "' + q + '". Try fewer words, pick from the list below, or call or text 211.';
             return;

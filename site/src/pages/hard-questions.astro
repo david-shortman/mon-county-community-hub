@@ -1,136 +1,135 @@
 ---
-// Hard questions (#490): straight answers to what a fair critic would ask.
-// Answers only from what the site and repo show today. "Not yet" marks a gap,
-// never a promise. Speaks for the project, so changes wait for David (for:david).
+// Hard questions (#490): straight answers to what a fair critic would ask. The
+// short answer shows; tap for the rest. Answers only from what the site and
+// repo show. "Not yet" marks a gap, never a promise. Numbers come from the data
+// files. Speaks for the project, so changes wait for David (for:david).
+import fs from 'node:fs';
+import path from 'node:path';
+import YAML from 'yaml';
+import ExplainPage from '../layouts/ExplainPage.astro';
+import SourceLine from '../components/SourceLine.astro';
 import { UPKEEP_NOTICE_DAYS } from '../lib/upkeep.mjs';
-import Base from '../layouts/Base.astro';
-import { fixFormUrl, FIX_EMAIL } from '../lib/group-requests.mjs';
-export const page = { door: "about", label: "Hard questions", summary: "Who runs it, why AI, how facts get checked, and where we fall short" };
+import { CONTENT_DIR, loadDir, resource, telHref, todayYmd, ymd } from '../lib/content.mjs';
+import { fixFormUrl } from '../lib/group-requests.mjs';
+import { loadDraws, summarize } from '../lib/accuracy.mjs';
+export const page = { door: "about", label: "Hard questions", summary: "Who checks, what goes wrong, what we don't know, and where we fall short" };
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const tellUs = fixFormUrl({ page: Astro.url.pathname });
-const googleEnergy = 'https://cloud.google.com/blog/products/infrastructure/measuring-the-environmental-impact-of-ai-inference';
-const ghPages = 'https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection';
-const epoch = 'https://epoch.ai/gradient-updates/how-much-energy-does-chatgpt-use';
-const eia = 'https://www.eia.gov/tools/faqs/faq.php?id=97&t=3';
-const wdtv = 'https://www.wdtv.com/2026/08/27/west-virginia-data-center-lands-reported-45-billion-ai-agreement-morrisey-says/';
+const doc = (p) => `https://github.com/david-shortman/mon-county-community-hub/blob/main/${p}`;
+const wv211 = resource('wv-211');
+const fixes = loadDir('corrections');
+const outside = fixes.filter((f) => f.found_by !== 'our-check').length;
+const acc = summarize(loadDraws());
+const visits = YAML.parse(fs.readFileSync(path.join(CONTENT_DIR, 'use/visits.yaml'), 'utf8')).periods.at(-1);
+const month = new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${ymd(visits.start)}T12:00:00Z`));
+const src = {
+  inform: { url: 'https://assets-002.noviams.com/novi-file-uploads/airs/Inform_USA_Standards_for_Professional_Information_and_Referral_-_Version_10_0.pdf', checked: '2026-10-30', name: 'Inform USA Standards, Version 10.0 (standard 10.2)' },
+  wdtv: { url: 'https://www.wdtv.com/2026/08/27/west-virginia-data-center-lands-reported-45-billion-ai-agreement-morrisey-says/', checked: '2026-10-30', name: 'WDTV' },
+  pages: { url: 'https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection', checked: '2026-11-02', name: 'GitHub' },
+};
 ---
-<Base title="Hard questions about Everything Morgantown" description="Straight answers about who runs Everything Morgantown, why it uses AI, how facts get checked, and where it falls short today.">
-  <h1>Hard questions about this site</h1>
-  <p class="lede">People should ask hard questions about any site that tells them where to get help. Here are straight answers. Where we fall short today, we say so.</p>
+<ExplainPage title="Hard questions about Everything Morgantown" description="Straight answers about who checks Everything Morgantown, what the AI gets wrong, what we don't know, and where it falls short."
+  askTitle="Did we dodge one?" askHref={fixFormUrl({ page: Astro.url.pathname })} askLabel="Tell us">
+  <h1>Hard questions</h1>
+  <p class="lede">The short answers are right here. Tap one for more.</p>
 
-  <nav aria-label="Questions on this page">
-    <ul class="jump">
-      <li><a href="#who-runs-this-site">Who runs this site?</a></li>
-      <li><a href="#is-david-from-west-virginia">Is David from West Virginia?</a></li>
-      <li><a href="#why-use-ai-at-all">Why use AI at all?</a></li>
-      <li><a href="#which-ai-who-makes-it">Which AI? Who makes it?</a></li>
-      <li><a href="#isnt-anthropic-tied-to-the-data-center-in-mason-county">Isn't Anthropic tied to the data center in Mason County?</a></li>
-      <li><a href="#does-a-person-check-every-page-before-it-goes-up">Does a person check every page before it goes up?</a></li>
-      <li><a href="#how-do-you-check-facts">How do you check facts?</a></li>
-      <li><a href="#what-happens-when-something-is-wrong">What happens when something is wrong?</a></li>
-      <li><a href="#how-do-i-tell-you-something-is-wrong">How do I tell you something is wrong?</a></li>
-      <li><a href="#does-this-replace-211-or-local-groups">Does this replace 211 or local groups?</a></li>
-      <li><a href="#does-it-take-anyones-job">Does it take anyone's job?</a></li>
-      <li><a href="#can-my-group-fix-or-remove-its-listing">Can my group fix or remove its listing?</a></li>
-      <li><a href="#who-pays-for-it">Who pays for it?</a></li>
-      <li><a href="#what-happens-if-david-stops">What happens if David stops?</a></li>
-      <li><a href="#what-do-you-know-about-me">What do you know about me?</a></li>
-      <li><a href="#is-this-political">Is this political?</a></li>
-      <li><a href="#is-this-a-government-site">Is this a government site?</a></li>
-      <li><a href="#who-wrote-this-page">Who wrote this page?</a></li>
-    </ul>
-  </nav>
+  <details class="fold" id="does-a-person-check-every-page-before-it-goes-up">
+    <summary><h2><span class="xp-q">Does a person check every page?</span> <span class="xp-a">No.</span></h2></summary>
+    <div class="fold-body">
+      <p>AI publishes most changes on its own. Most changes about shelter, housing, food, money and benefits get a second AI check against the sources first. David doesn't regularly review those, even after they're up. As of December 22, 2026, he is starting to read a weekly list of the most important items.</p>
+      <p>These always wait for him: crisis line numbers, the rules, anything about money, passwords or outside accounts, anything that speaks for the project, and taking down a whole section or starting a new kind of project.</p>
+      <p><strong>Not yet:</strong> a person who regularly reviews the AI's changes.</p>
+    </div>
+  </details>
 
-  <h2 id="who-runs-this-site">Who runs this site?</h2>
-  <p>David McCoy. He is a software developer who has lived in West Virginia since 2022. This is a volunteer project. He is the person responsible for it. AI does most of the research and writing.</p>
+  <details class="fold" id="does-the-ai-get-things-wrong">
+    <summary><h2><span class="xp-q">Does the AI get things wrong?</span> <span class="xp-a">Yes.</span></h2></summary>
+    <div class="fold-body">
+      <p>Our public list has {fixes.length} fixes so far. {outside === 0 ? "Our own checks found every one. That may just mean nobody outside has told us yet." : `People outside the project told us about ${outside < 10 ? 'fewer than 10' : outside} of them.`}</p>
+      {acc.ready
+        ? <p>Each week, AI re-checks a random sample of our listings against the owner's own page. So far, <strong>{acc.misses} of {acc.checked} listings ({acc.percent}%) had at least one detail wrong or not backed up</strong>. The true share is likely between {acc.range.low}% and {acc.range.high}%. Another {acc.couldMislead} were right but could still trip someone up, and {acc.couldNotCheck} couldn't be checked. This is AI checking AI, and it can't catch a mistake on a group's own page. <a href={doc('docs/playbook/accuracy-check.md')}>How we measure it</a>.</p>
+        : <p><strong>Not yet:</strong> we can't tell you how often the site is wrong. Between November 1 and December 19, 2026, a random check read about 50 listings again, most about food, money and housing. It found one out of date, and two with a detail no page backed up. Our other checks found more problems in those same listings, so it missed some. We're starting a stricter one. <a href={doc('docs/playbook/accuracy-check.md')}>How we'll measure it</a>.</p>}
+      <p><a class="xp-line" href={`${base}/corrections/`}>See the list of fixes</a></p>
+    </div>
+  </details>
 
-  <h2 id="is-david-from-west-virginia">Is David from West Virginia?</h2>
-  <p>Not originally. David moved to West Virginia in 2022 and lives in Mon County. A newcomer can miss things that people who grew up here know. So the site sends you to the local groups doing the work and does not speak for them.</p>
-  <p class="gap"><strong>Not yet:</strong> no one who grew up in Mon County reviews the pages yet.</p>
+  <details class="fold" id="what-happens-when-something-is-wrong">
+    <summary><h2><span class="xp-q">What happens when something is wrong?</span> <span class="xp-a">We fix it and list it.</span></h2></summary>
+    <div class="fold-body">
+      <p>If it could hurt someone, like a wrong shelter, deadline or benefit rule, it comes down until it's checked again. The crisis lines stay up, so a wrong one gets fixed the same day.</p>
+      <p>We fix wrong facts, broken links, old details and wording that takes a side. We need a source we can check. We don't act on opinions about which groups to list, and we don't add private details about people.</p>
+    </div>
+  </details>
 
-  <h2 id="why-use-ai-at-all">Why use AI at all?</h2>
-  <p>There is a lot of good help in Morgantown and Monongalia County, but the details are spread across many sites, PDFs and phone lines, and they change often. One volunteer can't keep up with all of it. AI can reread sources every day. This site is a test of whether that can help people in Mon County.</p>
+  <details class="fold" id="has-it-helped-anyone">
+    <summary><h2><span class="xp-q">Has it helped anyone?</span> <span class="xp-a">We don't know.</span></h2></summary>
+    <div class="fold-body">
+      <p>We count visits, not what happens after. There were {visits.total} in {month}.</p>
+      <p><strong>Not yet:</strong> nobody has tested the site with the people it's for, or asked local groups what they think.</p>
+      <p><a class="xp-line" href={doc('docs/scoreboard.md')}>See our scoreboard</a></p>
+    </div>
+  </details>
 
-  <h2 id="which-ai-who-makes-it">Which AI? Who makes it?</h2>
-  <p>Claude, made by a company called Anthropic.</p>
+  <details class="fold" id="does-this-replace-211-or-local-groups">
+    <summary><h2><span class="xp-q">Does it replace 211 or local groups?</span> <span class="xp-a">No.</span></h2></summary>
+    <div class="fold-body">
+      <p>It sends people to them. You sign up, apply or pay with the group, never with us.</p>
+      <p>211 does some of this better. A 211 that follows the national standards checks each listing with the group once a year. We check links every day, but we only read what groups post. If you want a person, call <a href={telHref(wv211.contact.phone)}>{wv211.contact.phone}</a>.</p>
+      <SourceLine sources={[src.inform]} about="211 standards" />
+    </div>
+  </details>
 
-  <h2 id="isnt-anthropic-tied-to-the-data-center-in-mason-county">Isn't Anthropic tied to the data center in Mason County?</h2>
-  <p>Yes, by news reports. In August 2026, <a href={wdtv}>WDTV reported</a> (we last checked the story on October 30, 2026), citing Bloomberg, that Anthropic agreed to buy computing at a data center campus in Mason County. Many people in West Virginia have real concerns about data centers: power, water, noise, and who gets a say. We think those concerns are fair. We are telling you up front so you can decide for yourself.</p>
+  <details class="fold" id="what-can-the-ai-never-do">
+    <summary><h2><span class="xp-q">What can't the AI do on its own?</span> <span class="xp-a">Contact you, spend money or change its own rules.</span></h2></summary>
+    <div class="fold-body">
+      <p>It also can't send alerts, handle passwords, take sides in politics or collect personal details it doesn't need. These are rules we wrote for it, in <a href={doc('docs/CHARTER.md')}>our public charter</a>.</p>
+      <p>We don't use AI-made pictures of real places or people.</p>
+    </div>
+  </details>
 
-  <h2 id="how-much-energy-does-the-ai-behind-this-site-use">How much energy does the AI behind this site use?</h2>
-  <p>We don't know, and we can't measure it yet. Anthropic has not published how much energy, water or carbon its AI uses, for one question or in total. We looked in its filings, model reports and transparency pages on October 31, 2026.</p>
-  <p>Other companies have published numbers for one chat question about their own AI. <a href={googleEnergy}>Google says</a> a typical text question to its Gemini app uses 0.24 watt-hours, and says outside groups have not checked that. <a href={epoch}>Epoch AI</a>, an independent research group, estimates about 0.3 watt-hours for a typical ChatGPT question on its GPT-4o model. These are not numbers for Claude. For scale, the average U.S. home uses about 899,000 watt-hours of electricity a month (<a href={eia}>U.S. Energy Information Administration</a>, 2022 data).</p>
-  <p>The work behind this site is bigger than one question. An AI that reads sources and writes pages runs for many minutes at a time, and outside estimates for that kind of work differ by more than ten times. We will not call this site green or low impact. What we know, what we don't, and ways to use less are in <a href="https://github.com/david-shortman/mon-county-community-hub/blob/main/docs/research/ai-energy-use.md">our research note</a>.</p>
-  <p class="gap"><strong>Not yet:</strong> a count of how much AI work this site uses, or any energy figure for it.</p>
+  <details class="fold" id="what-do-you-know-about-me">
+    <summary><h2><span class="xp-q">Do you track people who use it?</span> <span class="xp-a">No.</span></h2></summary>
+    <div class="fold-body">
+      <p>No accounts, no cookies, no ads. We count visits and a few kinds of taps, never who made them. We never count taps on crisis pages.</p>
+      <p>GitHub hosts the site, and says it logs visitors' internet addresses for security. We don't see those.</p>
+      <SourceLine sources={[src.pages]} about="visitor logs" />
+      <p><a class="xp-line" href={`${base}/privacy/`}>Read about privacy</a></p>
+    </div>
+  </details>
 
-  <h2 id="does-a-person-check-every-page-before-it-goes-up">Does a person check every page before it goes up?</h2>
-  <p>No, not today. The AI publishes most changes on its own. Before each change goes live, another AI run checks it against our rules for sources, plain words, fairness and privacy. Some changes always wait for David to check them first:</p>
-  <ul>
-    <li>crisis line numbers</li>
-    <li>changes to the rules</li>
-    <li>anything about money, passwords or outside accounts</li>
-    <li>anything that speaks for the project</li>
-    <li>taking down a whole section, or starting a new kind of project</li>
+  <details class="fold" id="isnt-anthropic-tied-to-the-data-center-in-mason-county">
+    <summary><h2><span class="xp-q">Is this AI tied to the Mason County data center?</span> <span class="xp-a">Yes, by news reports.</span></h2></summary>
+    <div class="fold-body">
+      <p>We use Claude, made by a company called Anthropic. In August 2026, WDTV reported, citing Bloomberg, that Anthropic agreed to buy computing at a data center campus there. We think people's worries about power, water, noise and who gets a say are fair.</p>
+      <SourceLine sources={[src.wdtv]} about="the data center" />
+    </div>
+  </details>
+
+  <details class="fold" id="how-much-energy-does-the-ai-behind-this-site-use">
+    <summary><h2><span class="xp-q">How much energy does it use?</span> <span class="xp-a">We don't know.</span></h2></summary>
+    <div class="fold-body">
+      <p>Anthropic had not published a number when we looked on October 31, 2026. We won't call this site green.</p>
+      <p><a class="xp-line" href={doc('docs/research/ai-energy-use.md')}>Read what we found</a></p>
+    </div>
+  </details>
+
+  <details class="fold" id="what-happens-if-david-stops">
+    <summary><h2><span class="xp-q">What if David stops?</span> <span class="xp-a">It goes stale, and says so.</span></h2></summary>
+    <div class="fold-body">
+      <p>Old listings say they may be out of date. After {UPKEEP_NOTICE_DAYS} days with no checks, every page says so and points to 211. The list and the code are free for anyone to pick up.</p>
+      <p><strong>Not yet:</strong> nobody has agreed to take it over.</p>
+    </div>
+  </details>
+
+  <details class="fold" id="is-this-political">
+    <summary><h2><span class="xp-q">Is it political, or run by the government?</span> <span class="xp-a">Neither.</span></h2></summary>
+    <div class="fold-body">
+      <p>No candidates, parties or favorite businesses. Voting information points to the West Virginia Secretary of State. It doesn't speak for any office or group.</p>
+    </div>
+  </details>
+
+  <p slot="ask">You don't need an account, and we don't post what you send.</p>
+  <ul class="xp-rows" slot="after">
+    <li><a href={`${base}/how-it-works/`}>How it works, step by step</a></li>
+    <li><a href={`${base}/about/`}>Who does what on this site</a></li>
   </ul>
-  <p>Most other changes about shelter, housing, food, money and benefits don't wait for David. Our rule is that a second AI run checks them against the sources first. David has not been reviewing those changes regularly, even after they are up. As of December 22, 2026, he is starting to read a weekly list of the most important items.</p>
-  <p class="gap"><strong>Not yet:</strong> a person who regularly reviews these changes.</p>
-
-  <h2 id="how-do-you-check-facts">How do you check facts?</h2>
-  <ul>
-    <li>Every fact must be on a public page that the AI opened and read that same day. Most are the group's own page or a government page.</li>
-    <li>Every listing links to that page and shows the date we last checked it.</li>
-    <li>If we can't find a source, the fact stays off the site.</li>
-    <li>We copy rules about who can get help as closely as we can. We never tell you that you qualify. The office that runs the program decides.</li>
-    <li>A listing that has not been rechecked in 6 months gets flagged. Listings about health, money, housing, family, taxes or voting, and dates and deadlines, get flagged after 90 days.</li>
-  </ul>
-
-  <h2 id="what-happens-when-something-is-wrong">What happens when something is wrong?</h2>
-  <p>We fix it in the open and list the fix on our <a href={`${base}/corrections/`}>Corrections</a> page.</p>
-  <p>AI can still get things wrong. Please check details with the group before you go, especially hours.</p>
-
-  <h2 id="how-do-i-tell-you-something-is-wrong">How do I tell you something is wrong?</h2>
-  <p>Use our <a href={fixFormUrl({ page: Astro.url.pathname })}>fix or removal form</a>, or email <a href={`mailto:${FIX_EMAIL}`}>{FIX_EMAIL}</a>. You don't need an account, and what you send is not posted.</p>
-  <p>The <a href={tellUs}>"Tell us"</a> and "Report a problem" links on our pages open the same form.</p>
-
-  <h2 id="does-this-replace-211-or-local-groups">Does this replace 211 or local groups?</h2>
-  <p>No. We send you to them. Our home page lists 211 first. You never sign up, apply or pay through us. You deal with the group directly. We don't ask any group to keep another list up to date for us.</p>
-  <p class="gap"><strong>Not yet:</strong> we have not asked local groups or the people they serve what they think of the site. We plan to wait until the site is further along.</p>
-
-  <h2 id="does-it-take-anyones-job">Does it take anyone's job?</h2>
-  <p>It is not meant to. It does not do what 211 staff, librarians or pantry volunteers do. It sends people to them.</p>
-
-  <h2 id="can-my-group-fix-or-remove-its-listing">Can my group fix or remove its listing?</h2>
-  <p>Yes. Use our <a href={fixFormUrl({ page: Astro.url.pathname })}>fix or removal form</a>, or email <a href={`mailto:${FIX_EMAIL}`}>{FIX_EMAIL}</a>. You don't need an account. We only post what your group has already made public, like your own website. A listing does not mean you work with us or approve of the site.</p>
-
-  <h2 id="who-pays-for-it">Who pays for it?</h2>
-  <p>David does. The web address costs about $10 to $20 a year. The AI runs on David's own Claude plan, which he already pays for. Hosting and the code tools are free. There are no ads, no donations and no funding.</p>
-
-  <h2 id="what-happens-if-david-stops">What happens if David stops?</h2>
-  <p>The site stays up, and the calendar feeds keep updating. New pages and rechecks stop. After about 90 days, listings about health, money and housing start showing as past due for a recheck, and after about 6 months the rest do too. If nobody rechecks any listing for {UPKEEP_NOTICE_DAYS} days, a notice on every page says the site is not being kept up and to check with the group or call 211. All the data and code are free for anyone to reuse.</p>
-  <p class="gap"><strong>Not yet:</strong> no one else has agreed to take it over.</p>
-
-  <h2 id="what-do-you-know-about-me">What do you know about me?</h2>
-  <ul>
-    <li>No sign-ups, no accounts, no ads.</li>
-    <li>We have one form, for asking us to fix or remove something. A company called Tally runs it and stores what you send. We never post it. Your email is optional.</li>
-    <li>If you email {FIX_EMAIL}, our domain company, Porkbun, passes your message on to a private inbox. We never post it.</li>
-    <li>We count page visits and a few kinds of taps, like calls and directions, with GoatCounter, a counter that uses no cookies and does not store your IP address. We never track a person. The full list is on our <a href={`${base}/privacy/`}>Privacy</a> page.</li>
-    <li>Map buttons open Google Maps. Nothing goes to Google unless you tap one.</li>
-  </ul>
-  <p>The site is hosted on GitHub Pages. <a href={ghPages}>GitHub says</a> it logs and stores the IP address of each visitor to a GitHub Pages site, for security (we checked on November 2, 2026). We don't see those records.</p>
-
-  <h2 id="is-this-political">Is this political?</h2>
-  <p>No. No candidates, no parties, no favorite businesses. Voting information points to the West Virginia Secretary of State. We describe problems and point to help. We don't take sides on policy.</p>
-
-  <h2 id="is-this-a-government-site">Is this a government site?</h2>
-  <p>No. It does not speak for any office or group.</p>
-
-  <h2 id="who-wrote-this-page">Who wrote this page?</h2>
-  <p>AI drafted it. David reviewed it before it went up.</p>
-
-  <style>
-    .jump { list-style: none; padding: 0; margin: 16px 0; }
-    .jump a { display: inline-flex; align-items: center; min-height: 44px; }
-    .gap { padding: var(--s3) var(--s4); border-top: 2px solid var(--fg); background: var(--sand); border-radius: 2px; }
-  </style>
-</Base>
+</ExplainPage>

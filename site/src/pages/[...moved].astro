@@ -14,5 +14,5 @@ const href = `${base}${to}`;
 <Base title={`Everything Morgantown page moved: ${from}`} description={`This Everything Morgantown page moved to ${to}.`} noindex searchable={false}>
   <meta http-equiv="refresh" content={`0; url=${href}`} />
   <h1>This page moved</h1>
-  <p>Two listings for the same group were merged into one. Go to <a href={href}>{to}</a>.</p>
+  <p>{from.startsWith('/groups/') ? 'Two listings for the same group were merged into one.' : 'It is part of another page.'} Go to <a href={href}>{to}</a>.</p>
 </Base>

@@ -681,6 +681,10 @@ One file per case, project, contract or ordinance that two or more agenda or min
 
 Level 2 (Use) on the [scoreboard](../docs/scoreboard.md#level-2-use-waiting-for-the-first-monthly-totals). Once a month David copies aggregate page views from the visit counter: a date range, the whole-site total, and the main guides and doors. Counts from 1 to 9 are written "fewer than 10". `site/scripts/check-use.mjs` checks it on every build. Not shown on the site.
 
+## `accuracy/<date>.yaml`: the weekly accuracy sample (#1055)
+
+One file per draw, written by `site/scripts/accuracy.mjs draw` and never redrawn. Fields: `date`, `pool_size` (live listings that could be picked), `practice` (optional, `true` for a tryout that never counts), `checked_by`, and `listings`, each with `file`, `name` and `claims`. A claim has `field`, `claim` (what the site said that day, never edited), `result` (`matches`, `wrong`, `not-backed-up` or `could-not-check`), `url`, `checked`, `note` (for anything but a match) `second_look: agrees` for a miss, and `could_mislead: true` for a match that could still trip someone up. How to run it: [accuracy check](../docs/playbook/accuracy-check.md).
+
 ## `progress/<YYYY-MM>.yaml`: monthly snapshots of our checks (#1057)
 
 One file a month, shown newest first on `/progress/`. Every number belongs to the snapshot's `checked` date and is never updated; a new month gets a new file. Fields: `month`, `title`, `checked`, `summary` (one sentence: better where, not yet where), `story` (`need`, `before`, `after`: compare formats, not organizations), `comparisons` (`what`, `plain`), `corrections` (`count`, `text`), `short` (what still falls short), `check` (`label`, `url` of the run files). No visitor counts until they are measured. These speak for the project, so their PRs wait for David.

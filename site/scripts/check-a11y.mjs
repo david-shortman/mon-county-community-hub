@@ -56,6 +56,14 @@ const SAMPLE = 3;
   urls.length = 0;
   urls.push(...keep);
 }
+// Pages that only forward to a new address (src/lib/moved.mjs) leave before axe
+// can read them. The page they lead to is scanned instead.
+{
+  const stay = urls.filter((u) => !/http-equiv="refresh"/.test(fs.readFileSync(path.join(dist, u, 'index.html'), 'utf8')));
+  if (stay.length < urls.length) console.log(`Skipped ${urls.length - stay.length} page(s) that only forward to another page.`);
+  urls.length = 0;
+  urls.push(...stay);
+}
 if (!urls.length) { console.error('check-a11y: no pages in dist/ (run npm run build first)'); process.exit(1); }
 
 // Cloud sessions have a matching Chromium preinstalled at /opt/pw-browsers; CI installs its own.

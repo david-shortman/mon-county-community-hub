@@ -46,5 +46,5 @@ When the phone is online, a copy is replaced long before it expires (weekly for 
 
 ## Changing it
 
-- Adding a page to the saved lists: edit `HARD` in `sw.js.js`. The build fails if a listed page does not exist. Keep the About page's "Saved copies stay on your phone" note accurate.
+- Adding a page to the saved lists: edit `HARD` in `sw.js.js`. The build fails if a listed page does not exist. Keep the saved copies notes on `/privacy/` and `/access/` accurate.
 - Changing what the note says, or what Help now shows offline, changes what residents see about crisis help, so the PR waits for David.

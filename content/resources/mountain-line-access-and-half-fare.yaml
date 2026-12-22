@@ -3,8 +3,9 @@ slug: mountain-line-access-and-half-fare
 org: mountain-line-transit-authority
 topics: [disability]
 who_it_is_for: Every Mountain Line bus has a wheelchair lift or ramp, and drivers help with lifts and securing wheelchairs. Service animals and portable oxygen are allowed. People with disabilities and Medicare cardholders can sign up for half fare.
-what_to_do: "For half fare, fill out the form on Mountain Line's Persons with Disabilities page and mail it to 420 DuPont Road, Morgantown, WV 26501. Medicare cardholders can also sign up at the Westover office or by calling 304-291-RIDE (304-291-7433)."
+what_to_do: "Call 304-291-RIDE (304-291-7433) first and ask where to take or mail your form, since Mountain Line's pages give two addresses. Fill out the half fare form on its Persons with Disabilities page. Medicare cardholders can also sign up at the Westover office or by phone."
 options:
+  - "Two addresses for the form: the web page says to mail it to 420 DuPont Road, Morgantown, WV 26501. The form says to turn it in at 691 Fairmont Road, with a photo ID and your Medicare card if you have one. It says they take your picture there."
   - "Changes to how the service works for you: contact Mountain Line's ADA Compliance Officer at 304-296-3680 (TDD 304-291-7467) or ADAOfficer@busride.org."
   - "Free travel training: Mountain Line teaches you to ride the bus on your own. You pay only your bus fare. It is for ages 18 and up, or younger with a parent's or guardian's OK. Call 304-296-3680, Monday to Friday, 8 a.m. to 4:30 p.m., or email mobility@busride.org."
 contact:
@@ -17,7 +18,12 @@ sources:
   - url: https://www.busride.org/accessibility
     checked: 2026-10-31
   - url: https://www.busride.org/persons-with-disabilities
-    checked: 2026-10-31
+    checked: 2026-12-22
+    quote: "you can mail it to our Westover Facility at 420 DuPont Road, Morgantown WV 26501"
+  - url: https://irp.cdn-website.com/869937e9/files/uploaded/MedicareDisabledCardApplication2021.pdf
+    checked: 2026-12-22
+    name: Mountain Line's half fare form
+    quote: "Please bring a valid photo ID and Medicare Card, if applicable."
   - url: https://www.busride.org/accessible-services
     checked: 2026-10-31
   - url: https://www.busride.org/how-to-pay

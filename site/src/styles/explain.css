@@ -1,0 +1,100 @@
+/* The explaining pages' look (December 2026): About, How it works, One
+   mistake, For groups, Hard questions and Who is David. Only pages that pass
+   look="explain" to src/layouts/Base.astro get this file, after press.css.
+   Mostly white, heavy Fraunces headings, Atkinson text, and one teal block
+   with one yellow button where the page asks for something.
+   Notes: docs/design/explaining-pages.md. Contrast: test/explain-look.test.mjs. */
+html:root {
+  --bg: #ffffff; --fg: #20242b; --muted: #4a515c; --line: #c9ced6;
+  --accent: #0f4c5c; --accent-bg: #eef2f4; --sand: #eef2f4; --card: #ffffff;
+  --ask: #0f4c5c; --ask-text: #ffffff; --go: #ffd166; --go-text: #0b3440;
+}
+@media screen and (prefers-color-scheme: dark) {
+  html:root {
+    --bg: #14181b; --fg: #eceff1; --muted: #bcc4ca; --line: #3b434a;
+    --accent: #93d3df; --accent-bg: #1f272c; --sand: #1f272c; --card: #1a2024;
+  }
+}
+html:root .xp { font-family: "Atkinson Hyperlegible Next", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.5; }
+html:root .xp :is(h1, h2, .xp-n, .xp-big, .xp-date, .xp-a) { font-family: "Fraunces", Georgia, "Times New Roman", serif; font-weight: 800; letter-spacing: 0; font-size-adjust: none; text-wrap: balance; }
+html:root .xp h1 { font-size: 2.3rem; line-height: 1.07; margin: 0 0 var(--s3); }
+html:root .xp h2 { font-size: 1.75rem; line-height: 1.12; margin: 0 0 var(--s3); padding: 0; border: 0; }
+html:root .xp h3 { font-family: inherit; font-weight: 800; font-size: 1.15rem; line-height: 1.3; letter-spacing: 0; font-size-adjust: none; margin: 0 0 2px; }
+html:root .xp .lede { font-family: inherit; font-weight: 400; font-size: 1.15rem; line-height: 1.45; color: var(--fg); margin: 0 0 var(--s3); font-size-adjust: none; }
+html:root .xp strong { font-weight: 800; }
+html:root .xp p { margin: 0 0 var(--s3); }
+html:root .xp a { overflow-wrap: anywhere; }
+html:root .xp section { padding-top: var(--s6); }
+/* Full width on a phone, the width of the column on a wide screen. */
+html:root .xp :is(.xp-photo, .xp-band, .xp-ask) { margin-inline: -16px; }
+html:root .xp :is(.xp-band, .xp-ask) { padding: 1.75rem 16px; }
+html:root .xp .xp-band.alt { background: var(--accent-bg); }
+html:root .xp .xp-photo { margin-top: calc(-1 * var(--s6)); margin-bottom: 1.25rem; }
+html:root .xp .xp-photo img { display: block; width: 100%; height: auto; }
+/* Lists with a rule above each line. */
+html:root .xp ul.xp-list, html:root .xp ol.xp-list { list-style: none; margin: 0; padding: 0; }
+html:root .xp .xp-list > li { padding: 0.7rem 0; border-top: 1px solid var(--line); margin: 0; }
+html:root .xp .xp-list > li > :last-child { margin-bottom: 0; }
+/* A link on its own line: a 44px tap area. */
+html:root .xp a.xp-line { display: inline-flex; align-items: center; min-height: 44px; }
+/* Rows that lead to another page. */
+html:root .xp ul.xp-rows, html:root .xp ol.xp-rows { list-style: none; margin: 0; padding: 0; }
+html:root .xp .xp-rows li { margin: 0; border-bottom: 1px solid var(--line); }
+html:root .xp .xp-rows a { display: flex; align-items: center; gap: 0.75rem; min-height: 60px; padding: 0.6rem 0; color: var(--fg); text-decoration: none; font-size: 1.1rem; line-height: 1.3; }
+html:root .xp .xp-rows a:hover { text-decoration: underline; }
+html:root .xp .xp-rows a::after { content: ""; flex: none; margin-left: auto; margin-right: 4px; width: 9px; height: 9px; border: solid var(--accent); border-width: 2.5px 2.5px 0 0; transform: rotate(45deg); }
+html:root .xp .xp-rows small { display: block; font-size: 0.95rem; color: var(--muted); }
+/* The one thing to do. */
+html:root .xp .xp-ask { margin-top: var(--s6); background: var(--ask); color: var(--ask-text); }
+html:root .xp .xp-ask a { color: var(--ask-text); }
+html:root .xp .xp-ask a.xp-go { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 60px; padding: 0.6rem 1rem; border-radius: 12px; background: var(--go); color: var(--go-text); font-weight: 800; font-size: 1.2rem; line-height: 1.2; text-decoration: none; }
+html:root .xp .xp-ask a:focus-visible { outline-color: var(--go); outline-offset: 3px; }
+html:root .xp .xp-ask > :last-child { margin-bottom: 0; }
+/* A quoted line or a small example, in a box. */
+html:root .xp .xp-slip { border: 2px solid var(--fg); border-radius: 4px; background: var(--card); padding: 0.75rem 0.9rem; margin: var(--s3) 0; }
+html:root .xp .xp-slip > :last-child { margin-bottom: 0; }
+html:root .xp .xp-tag { font-size: 0.9rem; font-weight: 800; line-height: 1.35; color: var(--muted); margin: 0 0 4px; }
+html:root .xp s { color: var(--muted); text-decoration-thickness: 2px; }
+html:root .xp .xp-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5em), 1fr)); gap: 10px; margin: var(--s4) 0; }
+html:root .xp .xp-two .xp-slip { margin: 0; }
+html:root .xp .xp-big { font-size: 1.75rem; line-height: 1.1; margin: 0 0 4px; }
+/* The story, by date. */
+html:root .xp ol.xp-story { list-style: none; margin: var(--s4) 0 0; padding: 0; }
+html:root .xp .xp-story > li { display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: 0 0.8rem; margin: 0; padding-bottom: 1.6rem; position: relative; }
+html:root .xp .xp-story > li:not(:last-child)::before { content: ""; position: absolute; left: calc(1.5rem - 1px); top: 3.4rem; bottom: 0.3rem; width: 3px; background: var(--fg); }
+html:root .xp .xp-date { text-align: center; line-height: 1; margin: 0; font-size: 0.95rem; }
+html:root .xp .xp-date b { display: block; font-weight: 800; font-size: 1.8rem; }
+html:root .xp .xp-story h2.xp-h { font-family: inherit; font-size: 1.15rem; line-height: 1.3; margin: 0 0 2px; }
+/* Steps. */
+html:root .xp .xp-step { display: flex; align-items: baseline; gap: 0.7rem; }
+html:root .xp .xp-n { flex: none; font-size: 2.3rem; line-height: 1; color: var(--accent); }
+html:root .xp .xp-rows .xp-n { width: 1.4rem; font-size: 1.5rem; }
+html:root .xp .xp-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 var(--s3); }
+html:root .xp .xp-chips span { padding: 2px 9px; border: 1.5px solid var(--fg); border-radius: 4px; font-size: 0.95rem; font-weight: 800; }
+html:root .xp dl.xp-when { margin: var(--s4) 0; }
+html:root .xp .xp-when div { display: flex; flex-wrap: wrap; gap: 0 0.8rem; padding: 0.6rem 0; border-top: 1px solid var(--line); }
+html:root .xp .xp-when dt { flex: 0 0 7.5rem; font-weight: 800; }
+html:root .xp .xp-when dd { flex: 1 1 11rem; margin: 0; }
+html:root .xp .xp-found { margin-top: var(--s3); padding-top: var(--s3); border-top: 1px solid var(--line); }
+/* Folded parts and questions: details.fold from Base, flat. */
+html:root .xp details.fold { margin: 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none; }
+html:root .xp details.fold > summary { padding: 0.8rem 2.4rem 0.8rem 0; border-radius: 0; }
+html:root .xp details.fold > summary::after { right: 6px; }
+html:root .xp .fold-body { border: 0; padding: 0 0 0.6rem; }
+html:root .xp .xp-q, html:root .xp .xp-a { display: block; }
+html:root .xp .xp-q { font-family: "Atkinson Hyperlegible Next", system-ui, sans-serif; font-weight: 400; font-size: 1.125rem; line-height: 1.35; text-wrap: wrap; }
+html:root .xp .xp-a { font-size: 1.45rem; line-height: 1.2; margin-top: 2px; }
+html:root .xp summary h2 { font: inherit; margin: 0; color: var(--fg); }
+html:root .xp .xp-src { font-size: 0.95rem; color: var(--muted); }
+/* Drawn screens in "Step back and look". */
+html:root .xp .xp-screens { display: flex; align-items: flex-end; gap: 16px; margin: var(--s4) 0 var(--s2); }
+html:root .xp .xp-screens i { display: block; border: 2.5px solid var(--fg); border-radius: 5px; background: linear-gradient(90deg, #ffffff 50%, #20242b 50%); }
+/* Big text on a small screen (see "Big text" in press.css). */
+@container page (max-width: 14em) {
+  html:root .xp h1 { font-size: min(1.75rem, 15cqi); hyphens: auto; -webkit-hyphens: auto; }
+  html:root .xp h2, html:root .xp .xp-a, html:root .xp .xp-big { font-size: min(1.3rem, 13cqi); hyphens: auto; -webkit-hyphens: auto; }
+  html:root .xp .xp-story > li { grid-template-columns: minmax(0, 1fr); }
+  html:root .xp .xp-story > li:not(:last-child)::before { display: none; }
+  html:root .xp .xp-date { text-align: left; }
+}
+@media print { html:root .xp .xp-ask { background: none; color: inherit; border: 2px solid; } html:root .xp .xp-ask a { color: inherit; } }

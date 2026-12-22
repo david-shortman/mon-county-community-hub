@@ -192,11 +192,12 @@ ${pastBodies}
 ${topicPages}
 - [Follow a matter across meetings](${u('/meetings/matters/')}): cases, projects, contracts and ordinances that more than one agenda or minutes record names, each followed from meeting to meeting
 ${matterPages}
-- [About](${u('/about/')}): how the project works and its rules
+- [About](${u('/about/')}): what AI does on this site, what one neighbor does, and what nobody does yet
+- [Who is David?](${u('/who-is-david/')}): the resident who sets the rules and answers for the site, in his own words
+- [One mistake, start to finish](${u('/one-mistake/')}): a real wrong line from December 2026, how it was caught, checked and fixed, with the proof
 - [Corrections](${u('/corrections/')}): every fix to a fact, link or out-of-date detail, newest first
 ${blog}
-- [The idea](${u('/the-idea/')}): what the project is trying to do, in four parts, each with a before, an after, and links to check it
-- [For groups and helpers](${u('/partners/')}): how a group can fix or remove its listing, how to reuse the data (CC BY 4.0 content, MIT code, calendar feed), and what the project will and won't do
+- [For groups and helpers](${u('/partners/')}): how a group can see, fix or remove its listing, reuse the list for free, and what the project won't do
 - [Printouts](${u('/print/')}): printable sheets of places and phone numbers, made from the listings every morning. Sheets: ${printSheets().map((s) => `[${s.name}](${u(`/print/${s.slug}/`)})`).join(', ')}
 - [Cards and posters to print](${u('/print/cards/')}): wallet cards and half-page posters with a QR code and a short web address
 - [Terms](${u('/terms/')}): what the site is, that information can change, and how to ask for a fix or removal
@@ -204,10 +205,9 @@ ${blog}
 - [Make a list for someone](${u('/make-a-list/')}): a helper picks up to 6 places and adds a note, then prints or texts a one-page list; picks live only in the web address
 - [Cards for helpers](${u('/for/helpers/')}): one-page cards for teachers, pastors, librarians, nurses, landlords and bus drivers: if someone tells you about a problem, the first steps with local numbers
 ${roleCards}
-- [Hard questions](${u('/hard-questions/')}): straight answers about who runs the site, why it uses AI, how facts get checked, who pays, and where it falls short today
-- [How this site works](${u('/how-it-works/')}): the path a listing takes from a public page to the site, who does what (a person, two AI helpers, automatic programs), how pages are sorted and kept, the checks that run on their own, and current limits
+- [Hard questions](${u('/hard-questions/')}): short answers about who checks the AI's work, what it gets wrong, whether it has helped anyone, how it compares with 211, privacy, the data center, energy, and what happens if David stops
+- [How this site works](${u('/how-it-works/')}): six steps from a public page to the site and back, who does each, how often, something real it caught, and what it can miss
 - [How this site compares with other sources](${u('/progress/')}): monthly, dated scores for this site's pages against printed guides and official websites used in Mon County, with what this site got wrong and what still falls short
-- [How we check](${u('/how-we-check/')}): what counts as a source, how often listings are rechecked, who does the checking, and how that compares with 211
 - [Built for any phone and every reader](${u('/access/')}): the site's promises about small pages, contrast, big text, no signal and privacy, each with the check that holds it and today's numbers
 - [Make it better](${u('/make-it-better/')}): ways to improve Morgantown and Mon County, from reporting a problem to serving on a city board
 - [Fix what you see: who to tell](${u('/make-it-better/report/')}): the office that handles graffiti, illegal dumping, litter, potholes (city street or state road), broken sidewalks, trees and run-down buildings, inside or outside city limits
