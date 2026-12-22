@@ -1,0 +1,37 @@
+---
+// Who is David? His own words, moved here unchanged from the old About page
+// (December 2026). Only David changes them: never write first-person words for
+// him. Changes wait for David (for:david).
+import ExplainPage from '../layouts/ExplainPage.astro';
+import { FIX_EMAIL, fixFormUrl } from '../lib/group-requests.mjs';
+export const page = { door: "about", label: "Who is David?", summary: "The neighbor who sets the rules and answers for this site, in his own words" };
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<ExplainPage title="Who is David? The neighbor behind Everything Morgantown" description="David McCoy, the Mon County resident who sets the rules and answers for Everything Morgantown, in his own words."
+  askTitle="Want to reach him?" askHref={fixFormUrl({ page: Astro.url.pathname })} askLabel="Send David a note">
+  <h1>Who is David?</h1>
+  <p class="lede">The one person who answers for this site. This is his page, in his words.</p>
+  <section>
+    <p>I'm David McCoy. I moved to West Virginia in 2022, and I married my wild and wonderful wife in 2024, which keeps me here. I'm a software developer, and I've built software for nonprofits and businesses.</p>
+    <p>This is a volunteer project. It has no funding and makes no money. There are no ads, and it doesn't ask for donations. I'm not looking for attention. My name is here only so you know a real person is behind it.</p>
+    <p>Here's why I'm doing it. Some groups are using technology to leave people behind. AI tools can now work around the clock: looking things up, checking facts, and keeping a lot of work moving. Scammers and shady outfits are already using that. I think it should be working for us instead, and for the people and groups already doing good work here.</p>
+    <p>So this site is a test of how far that can go for one community. I want to see people's lives get better, and see people own more of their own time. I'd love for local leaders to say they could help more people, and for more things to become simple, easy, even boring. If it works, I hope local leaders or other towns take the idea and run with it.</p>
+  </section>
+  <section>
+    <p>My part: I guide the project at the top. Some changes always wait for me to check them before they go live:</p>
+    <ul class="xp-list">
+      <li>crisis line numbers</li>
+      <li>changes to the rules</li>
+      <li>anything about money, passwords or outside accounts</li>
+      <li>anything that speaks for the project</li>
+      <li>taking down a whole section, or starting a new kind of project</li>
+    </ul>
+    <p>Most other changes about shelter, housing, food, money and benefits don't wait for me. Our rule is that a second AI run checks them against the sources first. I have not been reviewing those changes regularly, even after they are up. I am starting to read a weekly list of the most important items.</p>
+  </section>
+  <p slot="ask">Our form goes to David. You don't need an account, and what you send is not posted. Add your email if you want a reply.</p>
+  <p slot="ask-more">Or email <a href={`mailto:${FIX_EMAIL}`}>{FIX_EMAIL}</a>.</p>
+  <ul class="xp-rows" slot="after">
+    <li><a href={`${base}/about/`}>Who does what on this site</a></li>
+    <li><a href={`${base}/hard-questions/`}>Hard questions</a></li>
+  </ul>
+</ExplainPage>

@@ -21,9 +21,11 @@ import { PLAIN_CARD, cardAlt, cardDoor, cardPath, hasCard } from '../lib/share-c
 import nameFont from '../fonts/fraunces-name-800.woff2?inline';
 import tileSvg from '../../public/favicon.svg?raw';
 import pressCss from '../styles/press.css?raw';
+import explainCss from '../styles/explain.css?raw';
 import { isUrgentPath } from '../lib/urgent-pages.mjs';
 // noindex: print copies and the 404 page stay out of search results; they get no canonical link (#89).
-const { crisis = false, help = false, searchable = true, noindex = false, title, description = 'Local help for life in Morgantown and Monongalia County, WV.' } = Astro.props;
+// look="explain": the explaining pages' own look (src/styles/explain.css), through ExplainPage.astro only.
+const { look, crisis = false, help = false, searchable = true, noindex = false, title, description = 'Local help for life in Morgantown and Monongalia County, WV.' } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const canonical = new URL(/\.\w+$/.test(Astro.url.pathname) ? Astro.url.pathname : Astro.url.pathname.replace(/\/?$/, '/'), Astro.site).href;
 const here = Astro.url.pathname.replace(/\/$/, '') || '/';
@@ -41,10 +43,16 @@ const nameFontFace = `@font-face { font-family: "Fraunces Name"; font-weight: 80
 // weight 600, optical size 48, Latin only, 14.3 KB. Urgent pages (the home
 // page, Help now, food help, crisis pages) keep Atkinson headings and never
 // load it, so they stay under 50 KB (docs/design/identity.md "Type").
-const serif = !crisis && !isUrgentPath(Astro.url.pathname);
+const explain = look === 'explain';
+const serif = !explain && !crisis && !isUrgentPath(Astro.url.pathname);
 const serifFont = `${base}/fonts/newsreader-600.woff2`;
 const serifFace = serif ? `@font-face { font-family: "Newsreader"; font-weight: 600; font-style: normal; font-display: optional; src: url("${serifFont}") format("woff2"); }` : '';
 const fontFace = `@font-face { font-family: "Atkinson Hyperlegible Next"; font-weight: 800; font-style: normal; font-display: optional; src: url("${headingFont}") format("woff2"); }${nameFontFace}${serifFace}html { --serif: ${serif ? '"Newsreader", Georgia, "Times New Roman", serif' : 'var(--display); --serif-lede: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; --serif-lede-weight: 400'}; }`;
+// Explaining pages: Fraunces 800 for headings and Atkinson 400 for text (SIL
+// Open Font License, public/fonts/), basic Latin only, about 23 KB together.
+const headFace = `${base}/fonts/fraunces-800.woff2`;
+const explainFace = explain ? [['Fraunces', 800, headFace], ['Atkinson Hyperlegible Next', 400, `${base}/fonts/atkinson-hyperlegible-next-400.woff2`]]
+  .map(([n, w, u]) => `@font-face { font-family: "${n}"; font-weight: ${w}; font-style: normal; font-display: swap; src: url("${u}") format("woff2"); }`).join('') : '';
 // The logo's tile is the site icon (public/favicon.svg, #390), drawn inline.
 const brandMark = tileSvg.replace(/<!--[\s\S]*?-->\s*/, '').replace(/id="r"/, 'id="brand-clip"').replace('url(#r)', 'url(#brand-clip)')
   .replace('<svg ', '<svg class="brand-mark" aria-hidden="true" focusable="false" ');
@@ -158,6 +166,7 @@ const fullTitle = !title ? SITE_NAME : `${title} | ${SITE_NAME}`.length <= 60 ? 
     <AppShell />
     <link rel="preload" href={headingFont} as="font" type="font/woff2" crossorigin />
     {serif && <link rel="preload" href={serifFont} as="font" type="font/woff2" crossorigin />}
+    {explain && <link rel="preload" href={headFace} as="font" type="font/woff2" crossorigin />}
     <style set:html={fontFace}></style>
     <style is:global>
       /* Local identity tokens. Source of truth and contrast ratios: docs/design/identity.md */
@@ -424,6 +433,7 @@ const fullTitle = !title ? SITE_NAME : `${title} | ${SITE_NAME}`.length <= 60 ? 
     </style>
     {/* The Press look (#396): src/styles/press.css, after the base styles so it wins where they overlap. */}
     <style set:html={pressCss}></style>
+    {explain && <style set:html={explainFace + explainCss}></style>}
     {/* Visit counter (#1352, David chose GoatCounter on 2026-11-01): free, no cookies, stores no IP addresses or personal data. The widgets in embed/ use Embed.astro and stay script-free. */}
     {/* The design lab previews (#396) ended when Press became the site's look. This clears a preview choice a browser may still hold. Remove after December 2026. */}
     <script is:inline>try{localStorage.removeItem('em-look')}catch(e){}</script>

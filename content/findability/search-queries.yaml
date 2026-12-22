@@ -333,7 +333,7 @@ queries:
   - {q: someone opened a credit card in my name, expect: [/identity-theft/], kind: question}
   - {q: which office do I call about my property, expect: [/which-office/, /property-tax/], kind: question}
   - {q: when should I plant my garden, expect: [/home-calendar/, /grow/], kind: question}
-  - {q: is this website accurate, expect: [/progress/, /how-we-check/], kind: question}
+  - {q: is this website accurate, expect: [/progress/, /how-it-works/, /hard-questions/], kind: question}
   - {q: how do I pick a nursing home for my mom, expect: [/choosing-a-care-home/], kind: question}
   - {q: can seniors take college classes for less, expect: [/keep-learning/], kind: question}
   - {q: where can I find a grief group, expect: [/grief/], kind: question}

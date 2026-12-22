@@ -1,0 +1,21 @@
+---
+// The explaining pages (About, How it works, One mistake, For groups, Hard
+// questions, Who is David): Base with their own look (src/styles/explain.css).
+// Every page has one place that asks for something, in the "ask" slot.
+// Notes: docs/design/explaining-pages.md. These pages speak for the project,
+// so changes wait for David (for:david).
+import Base from './Base.astro';
+const { title, description, askTitle, askHref, askLabel } = Astro.props;
+---
+<Base title={title} description={description} look="explain">
+  <div class="xp">
+    <slot />
+    <section class="xp-ask" id="next">
+      <h2>{askTitle}</h2>
+      <slot name="ask" />
+      <p><a class="xp-go" href={askHref}>{askLabel}</a></p>
+      <slot name="ask-more" />
+    </section>
+    <slot name="after" />
+  </div>
+</Base>

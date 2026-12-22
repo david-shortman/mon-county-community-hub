@@ -4,7 +4,7 @@ The Privacy, About and How this site works pages, and [`docs/accessibility.md`](
 
 The public version of this list is `/access/`, "Built for any phone and every reader" (#1419). When you add a promise to a public page, add a check here first. If no check is possible, word the promise as a fact with a date or a source, not as a guarantee.
 
-## Privacy (`/privacy/`, `/about/`, `/how-it-works/`)
+## Privacy (`/privacy/`, `/hard-questions/`)
 
 | Promise | Held by |
 |---|---|
@@ -28,7 +28,7 @@ The public version of this list is `/access/`, "Built for any phone and every re
 | Text contrast at least 7 to 1 in light and dark | `scripts/check-contrast.mjs`, after every build |
 | No serious axe problems at 390 px in light and dark; no sideways scroll at 320 px with text at 100% and 200% | `scripts/check-a11y.mjs`, on every PR |
 | With reduced motion on, nothing animates | `e2e/promises.test.mjs`: "with reduced motion on, nothing animates" on a sample of the pages with the most moving parts (full suite). The full sweep of every page is the hand-run `scripts/a11y-deep.mjs` |
-| The scroll story on How this site works reads as a plain numbered list without script, and Turn off motion stops it | `e2e/promises.test.mjs`: the two scroll story tests (full suite) |
+| The scroll story on When it gets decided (`/make-it-better/when-it-gets-decided/`) reads as a plain numbered list without script, and Turn off motion stops it | `e2e/promises.test.mjs`: the two scroll story tests (full suite) |
 | "Skip to main content" is the first thing on every page | `e2e/promises.test.mjs`: "Skip to main content is the first thing in every page" |
 | 911 and 988 on every page, dialing the right number | `e2e/crisis.test.mjs` |
 | A listing not rechecked in 6 months says it may be out of date | `test/data.test.mjs` and `scripts/check-content.mjs` (`isStale` in `src/lib/content.mjs`) |

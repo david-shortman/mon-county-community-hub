@@ -1,0 +1,19 @@
+# Every photo on the site that is not our own, with its credit. Rules:
+# docs/design/images.md. The page shows title, author, license and changes from
+# here, so a redesign can't drop a credit. Photos keep their own license (see
+# LICENSE.md). `checked` is the day the license was read on the source page.
+photos:
+  - slug: high-street-morgantown
+    file: /photos/high-street-morgantown.webp
+    width: 640
+    height: 345
+    alt: Old stone and brick buildings along High Street in downtown Morgantown.
+    title: Commercial buildings on High Street in Morgantown, West Virginia
+    author: Cutlass
+    license: CC0
+    license_url: https://creativecommons.org/publicdomain/zero/1.0/
+    source: https://commons.wikimedia.org/wiki/File:Commercial_buildings_on_High_Street_in_Morgantown,_West_Virginia,_08-23-2026.jpg
+    changes: cropped and made smaller
+    taken: 2026-08-23
+    checked: 2026-12-22
+    added: 2026-12-22

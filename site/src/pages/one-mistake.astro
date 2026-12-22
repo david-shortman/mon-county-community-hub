@@ -1,0 +1,73 @@
+---
+// One mistake, start to finish: a real correction, from the closed form to the
+// public list. Everything here happened (issue 2372, pull request 2384), so
+// dates and words stay as they were. It is a story from December 2026, not
+// Legal Aid's current hours: the listing on /renting/ has those.
+// Speaks for the project, so changes wait for David (for:david).
+import ExplainPage from '../layouts/ExplainPage.astro';
+import SourceLine from '../components/SourceLine.astro';
+export const page = { door: "about", label: "One mistake, start to finish", summary: "How a wrong line on our site got caught, checked and fixed" };
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const repo = 'https://github.com/david-shortman/mon-county-community-hub';
+const sources = [{ url: 'https://legalaidwv.org/get-help/apply-for-help/', checked: '2026-12-22', name: 'Legal Aid of West Virginia' }];
+---
+<ExplainPage title="How one mistake on Everything Morgantown got fixed" description="A real mistake on this Morgantown site, from a closed form at Legal Aid of West Virginia to the fix, with the proof."
+  askTitle="See the rest of our mistakes" askHref={`${base}/corrections/`} askLabel="Read our mistakes">
+  <h1>One mistake, start to finish</h1>
+  <p class="lede">In December 2026, our page sent people to a closed form for about three days. Here's how it got fixed.</p>
+  <ol class="xp-story">
+    <li>
+      <p class="xp-date">Dec. <b>18</b></p>
+      <div>
+        <h2 class="xp-h">A form closes</h2>
+        <p>Legal Aid of West Virginia stops taking online applications for the holidays.</p>
+        <div class="xp-slip"><p class="xp-tag">Our page still said</p><p>You can also apply online.</p></div>
+        <p><strong>Now our page is wrong.</strong></p>
+      </div>
+    </li>
+    <li>
+      <p class="xp-date">Dec. <b>20</b></p>
+      <div>
+        <h2 class="xp-h">Our weekly check finds it</h2>
+        <p>The AI reads Legal Aid's page again and sees the notice.</p>
+      </div>
+    </li>
+    <li>
+      <p class="xp-date">Dec. <b>21</b></p>
+      <div>
+        <h2 class="xp-h">A second AI checks the fix</h2>
+        <p>It reads Legal Aid's site for itself. The dates are right. But another line of ours isn't on their site at all, so it goes.</p>
+        <div class="xp-slip"><p class="xp-tag">Taken out</p><p><s>Court in the next 10 days? Call instead of using the online form.</s></p></div>
+      </div>
+    </li>
+    <li>
+      <p class="xp-date">Dec. <b>21</b></p>
+      <div>
+        <h2 class="xp-h">The page is fixed</h2>
+        <p>We add the mistake to our public list.</p>
+        <div class="xp-slip"><p class="xp-tag">Our page then said</p><p>Online applications are closed December 18 to January 4. Until then, apply by phone.</p></div>
+      </div>
+    </li>
+  </ol>
+  <details class="fold">
+    <summary><strong>See the proof</strong></summary>
+    <div class="fold-body">
+      <p>The lines above are shortened. Here are the originals.</p>
+      <ul class="xp-rows">
+        <li><a href={`${repo}/issues/2372`}>Where we logged it</a></li>
+        <li><a href={`${repo}/pull/2384`}>The fix and the second check</a></li>
+        <li><a href={`${base}/corrections/`}>Our list of mistakes</a></li>
+      </ul>
+      <SourceLine sources={sources} about="the holiday notice" />
+    </div>
+  </details>
+  <section>
+    <p><strong>By our rules, no person had to look first.</strong> A second AI checked it instead. David doesn't regularly review these changes, even after they're up.</p>
+    <p>Need Legal Aid? The <a href={`${base}/renting/`}>renting page</a> has how to reach them.</p>
+  </section>
+  <p slot="ask">Every wrong fact we fix goes on a public list, newest first.</p>
+  <ul class="xp-rows" slot="after">
+    <li><a href={`${base}/how-it-works/`}>How it works, step by step</a></li>
+    <li><a href={`${base}/about/`}>Who does what on this site</a></li>
+  </ul>
+</ExplainPage>

@@ -33,7 +33,7 @@ Real places get real photos. Paper, screens and ideas get drawings. The county m
 - **Decoration.** No drawn motifs, borders, mascots or mood photos (decision [2026-10-30-1000-no-drawn-motif](../decisions/2026-10-30-1000-no-drawn-motif.md)).
 - **Screenshots of other sites.** State forms and map tools change and go stale. Draw a simplified version with a "Last checked" date instead.
 - **Embedded maps, videos and feeds.** The weight rules ban them. Link out and say where the link goes. The one exception is the bus planner's street map, made from Census data and loaded only on a tap ([decision](../decisions/2026-11-04-1500-street-map-on-tap.md)).
-- **When it would push the answer down.** The first phone screen keeps the page's main message and action (presentation rule 1). A picture goes after them.
+- **When it would push the answer down.** The first phone screen keeps the page's main message and action (presentation rule 1). A picture goes after them. **One exception, proposed to David on December 22, 2026:** the main explaining page (`/about/`) may open with one real photo of the town, because its question is "who is behind this?" and not "where do I get help?" The photo is at most 60% as tall as the phone screen is wide, and the headline still shows on the first screen. No other page gets this without David's yes. See [`explaining-pages.md`](explaining-pages.md).
 
 **Open question for David (Q4): the never-picture list.** Proposed: the pages in the first bullet above, plus anything that shows where a safe place is, plus the home page. Is anything missing, or anything you want to allow?
 
@@ -77,6 +77,7 @@ Follow the W3C [alt decision tree](https://www.w3.org/WAI/tutorials/images/decis
 Creative Commons asks for four things: title, author, source and license, plus a note when the picture was changed ([CC recommended practices](https://wiki.creativecommons.org/Best_practices_for_attribution)).
 
 - **Before the first photo from someone else:** the content license note must say that photos keep their own license, since everything in `content/` is CC BY 4.0. The same change adds a credits record, so a redesign cannot drop a credit. Both are in the photo sourcing issue drafts. Add no third-party photo until they land.
+- **Where the record is:** [`content/photos.yaml`](../../content/photos.yaml). Pages get a photo and its credit from there (`photo()` in `site/src/lib/photos.mjs`), and `site/test/photos.test.mjs` fails if a field is missing, a license is not allowed, the file still carries camera data, or a photo in `site/public/photos/` has no record.
 - **Record every picture:** file, title, author, license, license link, source link, changes made ("cropped"), date added. Our own drawings and David's own photos are recorded as "own."
 - **CC BY-SA:** an edited copy stays CC BY-SA. Say so in the credit line.
 - **Public domain and CC0:** no credit is required, but give one as thanks. Library of Congress photos use the credit line on their own record.
@@ -116,8 +117,9 @@ The [weight budget](presentation.md#weight-budget) counts images: under 50 KB fo
 | Labeled drawing or diagram | Inline SVG in the page, with a `viewBox` and no fixed width | Under 5 KB on urgent pages, under 10 KB elsewhere |
 | County map | Inline SVG, simplified at build time | A few KB |
 | Photo | WebP, about 600 px wide, with `width`, `height`, `loading="lazy"` and `decoding="async"` | 15 to 30 KB |
+| The town photo at the top of `/about/` | WebP, 640 px wide, with `width`, `height` and `decoding="async"`, and no lazy loading since it shows first | Up to 40 KB |
 
-- **Drawings:** color with classes that use the site's tokens (`--fg`, `--card`, `--line`, `--muted`, `--accent`), the way `FollowOneListing.astro` does. The tokens change with the Press look (#1425), so never hard-code a color. Use `currentColor` where a shape should match the text.
+- **Drawings:** color with classes that use the site's tokens (`--fg`, `--card`, `--line`, `--muted`, `--accent`), the way `DecideStrip.astro` does. The tokens change with the Press look (#1425), so never hard-code a color. Use `currentColor` where a shape should match the text.
 - **Photos:** one size only, no `srcset`, since every candidate counts toward the budget. No PNG or JPEG photos, no GIFs.
 - **Print:** pictures do not break across pages (`break-inside: avoid`, as `LabeledPicture` does).
 
