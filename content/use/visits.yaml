@@ -24,6 +24,14 @@
 #       /: 300
 #       /help/food/: 45
 #       /money/: fewer than 10
+#
+# `taps` (optional, since December 2026): the counter's events, added up by
+# kind across the whole site: call, text, directions, calendar, website, print,
+# share. Events are named like "call-this-month" (site/src/lib/count-taps.mjs).
+#     taps:
+#       call: 14
+#       directions: fewer than 10
+# When you copy `total`, leave the events out if the dashboard adds them in.
 counter: GoatCounter
 periods:
   # GoatCounter labels its count "visits": a page counts once per visitor

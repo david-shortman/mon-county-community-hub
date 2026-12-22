@@ -2,9 +2,10 @@ name: West Virginia State University (WVSU)
 slug: west-virginia-state-university
 kind: school
 website: https://wvstateu.edu/
-summary: A public university in Institute, WV. Its Department of Social Work and Extension Service run WVSU Healthy Grandfamilies, a free statewide program for grandparents raising grandchildren.
+summary: A West Virginia university. Its Department of Social Work and Extension Service run WVSU Healthy Grandfamilies, a free resource for grandparents raising grandchildren, through coalition offices in West Virginia counties.
 topics: [family]
 area: statewide
 sources:
   - url: https://healthygrandfamilies.com/
-    checked: 2026-10-31
+    checked: 2026-12-20
+    quote: "Brought to you by the West Virginia State University Department of Social Work and WVSU Extension Service."

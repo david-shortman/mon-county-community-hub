@@ -7,6 +7,10 @@
 # npm run check-content warns when every source of a listing is on this list.
 # node scripts/check-source-tiers.mjs (from site/) lists them all.
 #
+# trusted marks an outlet whose reporting can be enough to publish some facts
+# without David (docs/playbook/when-news-is-enough.md). misses lists dated notes
+# of facts we published from it that turned out wrong.
+#
 # host matches that host and any subdomain (wboy.com matches
 # digital-release.wboy.com). owner_of lists records that are about that site
 # itself, where it is the owner (the Nextdoor listing). Add a site here when
@@ -14,6 +18,7 @@
 news:
   - host: dominionpost.com
     name: The Dominion Post
+    trusted: true
   - host: enews.wvu.edu
     name: WVU Today
     note: WVU's own news site. Counts as the owner for WVU's own programs; news for anyone else's.
@@ -21,16 +26,22 @@ news:
     name: Morgantown Magazine
   - host: thedaonline.com
     name: The Daily Athenaeum
+    trusted: true
   - host: wajr.com
     name: WAJR
+    trusted: true
   - host: wboy.com
     name: WBOY 12 News
+    trusted: true
   - host: wdtv.com
     name: WDTV 5 News
+    trusted: true
   - host: wvmetronews.com
     name: MetroNews
+    trusted: true
   - host: wvpublic.org
     name: West Virginia Public Broadcasting
+    trusted: true
 directory:
   - host: festivalnet.com
     name: FestivalNet (event listings)

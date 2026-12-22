@@ -101,7 +101,52 @@ const SUICIDE = [
   'self harm', 'selfharm', 'sucide', 'suicde', 'suicidal', 'suicide', 'suiside', 'take my life',
   'wanna die', 'want to die',
 ];
-export const CRISIS = SUICIDE.concat(['overdose', 'overdosed', 'overdosing']);
+// How people say it in a sentence, which a list of words misses ("i cant take
+// it anymore" used to find the high school page). Each is a pattern matched on
+// the typed words: lower case, no apostrophes, "can not" read as "cant".
+// Lean toward showing help: a wrong match costs one extra box and one extra
+// link, and a miss can cost far more. Look-alikes that must not match are in
+// test/search-danger.test.mjs. Add a phrase there first, then here.
+const SUICIDE_SAID = [
+  '(cant|dont want to) (take|do|keep doing|deal with) (it|this|life|living) (anymore|any more|any longer|no more)',
+  'cant (go on|keep going|keep living|do life)( anymore| like this| any longer|$)',
+  '(dont|do not) (want|wanna)( to)? (live|be alive|exist|wake up|be here)( anymore| any more|$)',
+  '(no|any) (reason|point) (to live|to go on|to keep going|in living|in going on|living|going on)',
+  '(better off|be better) (dead|without me|if i was gone|if i were gone|if i wasnt here)',
+  'wish i (was|were) (dead|gone|never born)', 'wish i wasnt (here|alive|born)', 'wish i (could )?(just )?(not wake up|never wake up|disappear)',
+  '(tired of|sick of|done with) (living|being alive|life)( anymore|$)', '(give|giving|gave) up on life',
+  '(thinking|thoughts|think) (about|of) (ending it|dying|death|hurting myself|killing myself)', 'end it all', '(going to|gonna|want to|wanna|ready to|about to) end it( tonight| today| now|$)',
+  '(hes|shes|theyre|son|daughter|friend|husband|wife|brother|sister|mom|dad|kid) (is |keeps |was )?(talking|talks|talked|saying|says|said|threatening|threatened) (about |hes |shes |to |he |she |wants |want )*(dying|die|end it|ending it|(kill|killing|hurt|hurting|cutting) (him|her|them)sel(f|ves))',
+  '(cutting|cuts) (myself|himself|herself|themselves)', '(daughter|son|friend|sister|brother|kid|teenager|child) (is |has been |keeps |started )+(cutting|self harming)( again|$)',
+];
+const WHO = '(he|she|they|(my |the )?(ex|husband|wife|boyfriend|girlfriend|bf|gf|partner|spouse|fiance|stepdad|stepmom|dad|father|mom|mother|son|daughter|brother|sister|uncle|roommate|baby daddy|kids dad|man|old man)( husband| wife| boyfriend| girlfriend)?)';
+const VIOLENCE_SAID = [
+  WHO + ' (is |has |just |keeps |kept |always |was |been |started )*(hit|hits|hitting|beat|beats|beating|choked|chokes|choking|strangled|strangles|strangling|slapped|slaps|slapping|punched|punches|punching|shoved|shoves|pushes|pushed|grabbed|grabs|attacked|abuses|abused|abusing) (on )?(me|us|my kids|the kids|my son|my daughter|my mom|her|him)',
+  // "kicked me off medicaid" and "my mom kicked me out" are not this.
+  WHO + ' (is |has |just |keeps |kept |always |was |been |started )*(kicked|kicks|kicking) (me|us|my kids|the kids|my son|my daughter|my mom|her|him)(?! (out|off)( |$))',
+  // "she hurt her back" is not this.
+  WHO + ' (is |has |just |keeps |kept |always |was |been |started )*(hurt|hurts|hurting) (me|us|my kids|the kids|my son|my daughter|my mom|(her|him)(?! (back|knee|arm|leg|foot|ankle|hand|head|shoulder|hip|neck|wrist|finger|toe)( |$)))',
+  // "threatened me with eviction" is not this.
+  WHO + ' (is |has |just |keeps |kept |always |was |been |started )*(threatens|threatened|threatening) (me|us|my kids|the kids|my son|my daughter|my mom|her|him)(?! with (an |a |the )?(eviction|evicting|court|lawsuit|suing|shutoff|shutting|jail|fine|fines|collections|late|disconnect|cutting (off )?(my|our|the) (power|water|gas|lights|electric|service))( |$))',
+  WHO + ' (is |keeps |keep |says |said |threatened |threatens )+(hell |shell |hes gonna |shes gonna |going to |gonna |to )*(kill|hurt) (me|us|the kids|my kids)',
+  WHO + ' (wont|doesnt|never) let me (leave|go|out|see anyone|see my family|have my phone|have money|have any money)',
+  '(afraid|scared|terrified) (of|for) (my |the |what )?(ex|husband|wife|boyfriend|girlfriend|bf|gf|partner|spouse|fiance|stepdad|stepmom|dad|father|mom|mother|him|her|he|she|my life|our lives)( |$)',
+  '(afraid|scared|terrified) (to|of) (go|going|be|being) (back )?(home|at home)', '(not|dont feel|didnt feel|never feel) safe (at home|in my (own )?(home|house)|with (him|her|my))', 'unsafe at home',
+  '(get|getting|got|run|running) away from (him|her|my (ex|husband|wife|boyfriend|girlfriend|partner|stepdad|dad|mom))',
+  '(leave|leaving|left) (my )?(an )?(abusive|violent|abuser)( |$)', '(abusive|violent) (ex|husband|wife|boyfriend|girlfriend|partner|relationship|marriage|home|dad|mom|parent)',
+  'being abused', 'is (it|this|that) (abuse|abusive)', '(he|she|they|someone|somebody|guy|man|boy|coworker|boss|friend|ex|husband|boyfriend) (just )?raped (me|her|him|my \\w+)', '(was|been|got|i was|she was|he was) (raped|molested|sexually assaulted|sexually abused)',
+  '(forced|forces|forcing|made|makes|making) me (to )?(have sex|do things)( |$)', '(touched|touches|touching) me (and|when|without|at night|down)',
+  '(is |keeps |kept )?(stalking|stalks) me',
+];
+const OVERDOSE_SAID = [
+  '(took|taken|take|swallowed|ate|drank) (a )?(too many|too much|whole bottle|all|bunch of|lot of) ?(of )?(his |her |my |their |the )?(pills|meds|medicine|medication|tylenol|bleach|cleaner)',
+  '(he|she|they|him|her|son|daughter|friend|husband|wife|boyfriend|girlfriend|mom|dad|brother|sister|baby|kid|roommate) (is |just |still )*(wont wake up|wont wake|isnt breathing|not breathing|stopped breathing|barely breathing|turning blue|passed out and wont wake up)',
+  '(kid|son|daughter|baby|toddler|child|grandson|granddaughter|grandbaby|niece|nephew|boy|girl) (just |has |mightve |may have |might have )*(swallowed|ate|drank|got into) (\\w+ ){0,3}(pill|pills|medicine|meds|bleach|cleaner|battery|batteries|detergent|antifreeze|poison|gummies|edibles)',
+  'cant (wake|get) (him|her|them|my (son|daughter|friend|husband|wife|boyfriend|girlfriend|mom|dad|brother|sister)) (up|to wake up)',
+];
+const OVERDOSE = ['overdose', 'overdosed', 'overdosing', 'od on', 'oded', 'oding'];
+export const CRISIS = SUICIDE.concat(OVERDOSE);
+export const CRISIS_SAID = SUICIDE_SAID.concat(VIOLENCE_SAID, OVERDOSE_SAID);
 
 // Pins (#1647): for these words, this page goes first, ahead of the usual
 // order. A new kind of rule, so keep it to crisis words and get David's yes
@@ -110,12 +155,16 @@ export const CRISIS = SUICIDE.concat(['overdose', 'overdosed', 'overdosing']);
 // Overdose is not pinned: Drugs and alcohol (Narcan, overdose help) already
 // comes first for it, and the 988 box still shows.
 export const PIN = [
-  { page: '/mental-health/', search: 'mental health', words: SUICIDE },
+  // Violence first: someone can be both hurt and hopeless, and this page has
+  // Quick exit, a hotline and 988.
+  { page: '/life-events/leaving-an-unsafe-home/', search: 'unsafe home', words: [], said: VIOLENCE_SAID, hush: true },
+  { page: '/drugs-and-alcohol/', search: 'narcan', words: OVERDOSE, said: OVERDOSE_SAID },
+  { page: '/mental-health/', search: 'mental health', words: SUICIDE, said: SUICIDE_SAID },
 ];
 
 // The search code, given the lists. Old-style JavaScript on purpose:
 // it runs as is on older phones.
-export function makeSearch(SPELLING, SAME, FILLER, CRISIS, PIN) {
+export function makeSearch(SPELLING, SAME, FILLER, CRISIS, PIN, SAID) {
   var WHOLE_WEIGHT = 0.3;
   function own(map, w) { return Object.prototype.hasOwnProperty.call(map, w) ? map[w] : null; }
   // The typed words, lower case, without apostrophes.
@@ -136,16 +185,24 @@ export function makeSearch(SPELLING, SAME, FILLER, CRISIS, PIN) {
   function plain(q) {
     return words(q).filter(function (w) { return FILLER.indexOf(w) < 0; }).map(function (w) { return own(SAME, w) || w; }).join(' ');
   }
-  // True when the typed words have one of `list` (CRISIS by default).
-  function crisis(q, list) {
+  // True when the typed words have one of `list`, or read like one of the
+  // `said` patterns (CRISIS and CRISIS_SAID by default).
+  function crisis(q, list, said) {
     var typed = ' ' + raw(q).join(' ') + ' ';
-    return (list || CRISIS).some(function (c) { return typed.indexOf(' ' + c + ' ') >= 0; });
+    if ((list || CRISIS).some(function (c) { return typed.indexOf(' ' + c + ' ') >= 0; })) return true;
+    var line = typed.replace(/ (can not|cannot) /g, ' cant ').replace(/ do not /g, ' dont ').replace(/ will not /g, ' wont ').replace(/ is not /g, ' isnt ').replace(/ (cnt|cudnt|couldnt) /g, ' cant ').trim();
+    return (list ? said || [] : SAID || []).some(function (p) { return new RegExp('(^| )(' + p + ')( |$)').test(line); });
   }
   // The pin for these words, or null.
   function pinFor(q) {
-    for (var i = 0; i < PIN.length; i++) if (crisis(q, PIN[i].words)) return PIN[i];
+    for (var i = 0; i < PIN.length; i++) if (crisis(q, PIN[i].words, PIN[i].said)) return PIN[i];
     return null;
   }
+  // True when the words could put someone at risk if another person saw them in
+  // the address bar or history. The search page then takes them out of both.
+  function hush(q) { var p = pinFor(q); return !!(p && p.hush); }
+  // The page a crisis search puts first, or null.
+  function pinned(q) { var p = pinFor(q); return p ? p.page : null; }
   // True when a result's address is this page (with or without index.html).
   function isPage(d, page) {
     var u = String(d.url || '').split('#')[0].replace(/index\.html$/, '');
@@ -174,8 +231,6 @@ export function makeSearch(SPELLING, SAME, FILLER, CRISIS, PIN) {
   // short "county taxes" keeps its usual order (#529, wave 20).
   // An entry that is word for word what was typed always counts, place words
   // and all, so "county commission" finds /who-decides/ (#1676).
-  // How many results' data to load and return (the page shows 10 at a time).
-  var LOAD = 40;
   var PLACE = ['morgantown', 'wv', 'west', 'virginia', 'mon', 'monongalia', 'county'];
   function small(w) { return FILLER.indexOf(w) >= 0 && PLACE.indexOf(w) < 0; }
   function alsoHit(d, q) {
@@ -210,8 +265,11 @@ export function makeSearch(SPELLING, SAME, FILLER, CRISIS, PIN) {
     var text = String(d.content || '').toLowerCase() + ' ' + String((d.meta && d.meta.title) || '').toLowerCase();
     return stems.some(function (s) { return text.indexOf(s) >= 0; });
   }
+  // How many results' data to load and return. The page shows 10 at a time. Each
+  // one is a download, so more than 20 would slow the first answer on a weak signal.
+  var LOAD = 20;
   // Search with a loaded Pagefind module. Resolves to { items, total, some, fixed, crisis }:
-  // up to 40 results' data in order (the page shows 10 at a time), `total`
+  // up to 20 results' data in order (the page shows 10 at a time), `total`
   // the number of pages that matched, `some` when no page had every word (so
   // pages with some of them are shown), the fixed words if any, and whether
   // the words had a crisis word. A pinned page goes first.
@@ -279,15 +337,15 @@ export function makeSearch(SPELLING, SAME, FILLER, CRISIS, PIN) {
     });
   }
   find.alsoHit = alsoHit;
-  return { raw: raw, words: words, fixedText: fixedText, plain: plain, crisis: crisis, later: later, find: find };
+  return { raw: raw, words: words, fixedText: fixedText, plain: plain, crisis: crisis, hush: hush, pinned: pinned, later: later, find: find };
 }
 
-export const { raw, words, fixedText, plain, crisis, later, find } = makeSearch(SPELLING, SAME, FILLER, CRISIS, PIN);
+export const { raw, words, fixedText, plain, crisis, hush, pinned, later, find } = makeSearch(SPELLING, SAME, FILLER, CRISIS, PIN, CRISIS_SAID);
 // For tests (#1676).
 export const alsoHit = find.alsoHit;
 
 // The search code for the search page's inline script: defines one global,
 // SearchPlan, with the functions above.
 export function inlineSource() {
-  return 'var SearchPlan = (' + makeSearch.toString() + ')(' + JSON.stringify(SPELLING) + ', ' + JSON.stringify(SAME) + ', ' + JSON.stringify(FILLER) + ', ' + JSON.stringify(CRISIS) + ', ' + JSON.stringify(PIN) + ');\n';
+  return 'var SearchPlan = (' + makeSearch.toString() + ')(' + JSON.stringify(SPELLING) + ', ' + JSON.stringify(SAME) + ', ' + JSON.stringify(FILLER) + ', ' + JSON.stringify(CRISIS) + ', ' + JSON.stringify(PIN) + ', ' + JSON.stringify(CRISIS_SAID) + ');\n';
 }

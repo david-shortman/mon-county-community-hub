@@ -62,7 +62,7 @@ for (const item of queries) {
     top = await Promise.all(r.results.slice(0, 10).map((x) => x.data()));
   } else {
     const found = await find(pf, item.q);
-    top = found.items;
+    top = found.items.slice(0, 10);
     if (found.fixed) searched = found.fixed;
     loose = found.some;
   }

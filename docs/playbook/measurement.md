@@ -83,7 +83,7 @@ This page covers how we measure what the site does without fooling ourselves or 
 
 **Why it matters here.** Level 2 (Use) had no data until November 2026. GitHub Pages logs visitor IP addresses for its own security, but its docs do not describe giving site owners logs or visitor stats.
 
-**How we apply it.** Any hosted service needs an account, and self-hosting needs a server, so adoption was a `for:david` issue comparing the three. David chose GoatCounter on November 1, 2026 (#1352), and it is live on every page except the embeds. Outbound clicks are not counted yet, so partner numbers, Findability tests and Recognition still carry Levels 1, 3 and 4. Whatever is chosen, collect page views and outbound click events only. No session recording, no cross-site tracking, no custom user IDs. Publish the dashboard or monthly totals.
+**How we apply it.** Any hosted service needs an account, and self-hosting needs a server, so adoption was a `for:david` issue comparing the three. David chose GoatCounter on November 1, 2026 (#1352), and it is live on every page except the embeds. Taps to call, text, get directions, save a date, open a group's website, print and share are counted by kind and part of the site only (`site/src/lib/count-taps.mjs`), never on crisis pages. A tap is not an action completed, so partner numbers, Findability tests and Recognition still carry Levels 1, 3 and 4. Whatever is chosen, collect page views and outbound click events only. No session recording, no cross-site tracking, no custom user IDs. Publish the dashboard or monthly totals.
 
 **Sources:**
 - [GoatCounter home](https://www.goatcounter.com/) and [how sessions work](https://www.goatcounter.com/help/sessions)

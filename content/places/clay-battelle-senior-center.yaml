@@ -19,7 +19,7 @@ contact:
   phone: "304-432-8177"
   place: 5977 Mason-Dixon Highway, Blacksville, WV
 status: active
-last_activity_seen: 2026-11-13
+last_activity_seen: 2026-12-18
 tags: [come-alone]
 notes:
   - The center has no website we could find. Its news runs in the Dominion Post's weekly senior news column.
@@ -32,3 +32,9 @@ sources:
     checked: 2026-10-31
   - url: https://www.dominionpost.com/2026/11/13/senior-news-15
     checked: 2026-11-14
+  - url: https://www.dominionpost.com/2026/12/04/senior-news-18
+    checked: 2026-12-12
+  - url: https://www.dominionpost.com/2026/12/11/senior-news-19
+    checked: 2026-12-18
+  - url: https://www.dominionpost.com/2026/12/18/senior-news-20
+    checked: 2026-12-21

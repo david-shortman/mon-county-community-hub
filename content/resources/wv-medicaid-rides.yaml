@@ -10,8 +10,11 @@ contact:
   url: https://bms.wv.gov/non-emergency-medical-transportation-nemt-information-members
 sources:
   - url: https://bms.wv.gov/non-emergency-medical-transportation-nemt-information-members
-    checked: 2026-10-31
+    checked: 2026-12-20
+    quote: "All non-ambulance transportation is managed and scheduled through the statewide Broker, Modivcare."
   - url: https://bms.wv.gov/media/41428/download?inline
-    checked: 2026-10-31
+    checked: 2026-12-20
+    quote: "Routine reservations require a 5-business day notice."
   - url: https://bms.wv.gov/members/transportation
-    checked: 2026-10-31
+    checked: 2026-12-20
+    quote: "became the new non-emergency medical transportation (NEMT) manager for West Virginia."
