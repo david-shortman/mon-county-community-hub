@@ -4,7 +4,7 @@ David asked if we can measure it. We can, for part of the question.
 
 ## What I considered
 
-- **Using the old spot checks (#1055).** Five runs found one listing out of date in about 50. But they covered only about 80 listings, showed the checker our sources, and scored a detail no page backed up as confirmed. The number would have flattered us.
+- **Using the old spot checks (#1055).** Five runs marked one listing out of date in about 50. But they covered only about 80 listings, showed the checker our sources, and scored a detail no page backed up as confirmed. The second check on this PR found at least five more problems in those same listings that the runs missed. The number would have flattered us.
 - **Checking everything once.** That is 757 listings and about 2,700 entries to check. A random sample answers the question for far less.
 - **Showing a rate now.** Too few listings. Hard questions says so, and shows a rate on its own at 60.
 
