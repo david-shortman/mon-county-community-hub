@@ -4,7 +4,7 @@ Several pages about the site still said David checks shelter, crisis, food and b
 
 ## What I considered
 
-- **Saying David "checks a sample".** The Monday decision lists do pick the sample (#2150, #2305 and #2381; #2217 had none to pick). But the boxes on them are not ticked, and no comment says he looked. So the pages say a list is made for him, and Hard questions says there is no public record yet of which ones he looked at.
+- **Saying David "checks a sample".** The Monday decision lists do pick the sample (#2150, #2305 and #2381; #2217 had none to pick). But the boxes on them are not ticked, and no comment says he looked. David confirmed on December 22 that he has not been reviewing anything regularly, and that he will start reading the weekly reminders for the highest priority items. So the pages say that, and no page claims a sample gets checked.
 - **Fixing it in the redesign of these pages.** David chose to correct it now, on its own.
 
 ## What shipped
