@@ -49,7 +49,7 @@ html:root .tn-rows strong { display: block; font-size: 1rem; }
 html:root .tn-ask { margin-block: var(--s5); padding: 1.5rem 16px; background: var(--ask); color: var(--ask-text); }
 html:root main#main > .tn-ask > h2:first-child { font-size: 1.65rem; line-height: 1.12; margin: 0 0 var(--s2); padding: 0; border: 0; }
 html:root .tn-ask a:not(.tn-go) { color: var(--ask-text); }
-html:root .tn-ask a:focus-visible { outline-color: var(--go); outline-offset: 3px; }
+html:root main#main .tn-ask :is(a, summary):focus-visible, html:root main#main #search-results.sure > li:first-child a:focus-visible { outline: 3px solid var(--go); outline-color: var(--go); outline-offset: 3px; }
 html:root .tn-ask > :last-child { margin-bottom: 0; }
 html:root main#main a.tn-go { display: flex; width: 100%; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1rem; min-height: 60px; margin: 0 0 10px; padding: 0.6rem 1rem; border-radius: 12px; background: var(--go); color: var(--go-text); font-weight: 700; font-size: 1.2rem; line-height: 1.2; text-decoration: none; }
 html:root a.tn-go:hover { text-decoration: underline; }
@@ -65,6 +65,7 @@ html:root #search-results.sure > li:first-child::before { content: "Start here";
 html:root #search-results.sure > li:first-child a { display: inline-block; min-height: 44px; color: var(--ask-text); font-family: var(--display); font-weight: 800; font-size: 1.65rem; line-height: 1.15; }
 html:root #search-results.sure > li:first-child p { margin: 0; color: var(--ask-text); }
 html:root #search-results.sure > li:first-child mark { background: none; color: inherit; font-weight: 700; }
+html:root main #search-results .rest-h { margin: var(--s4) 0 var(--s3); padding-top: var(--s4); border-top: 1px solid var(--line); color: var(--fg); font-weight: 700; }
 /* When the words sound like danger, the numbers get big. */
 html:root #search-crisis.now .crisis-line { padding: var(--s3) 14px; border: 3px solid var(--fg); border-radius: 12px; background: var(--card); font-size: 1.35rem; font-weight: 700; line-height: 1.9; }
 /* Folded questions: details.fold from Base, flat. */

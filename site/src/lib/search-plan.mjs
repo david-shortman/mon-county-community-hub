@@ -117,6 +117,7 @@ const SUICIDE_SAID = [
   '(tired of|sick of|done with) (living|being alive|life)( anymore|$)', '(give|giving|gave) up on life',
   '(thinking|thoughts|think) (about|of) (ending it|dying|death|hurting myself|killing myself)', 'end it all', '(going to|gonna|want to|wanna|ready to|about to) end it( tonight| today| now|$)',
   '(hes|shes|theyre|son|daughter|friend|husband|wife|brother|sister|mom|dad|kid) (is |keeps |was )?(talking|talks|talked|saying|says|said|threatening|threatened) (about |hes |shes |to |he |she |wants |want )*(dying|die|end it|ending it|(kill|killing|hurt|hurting|cutting) (him|her|them)sel(f|ves))',
+  '(jump|jumping) off (the |a |that )?bridge', '(dont|cant) see (the |a |any )?point (in|of) (anything|it|life|living|going on|any of this)( anymore|$)', '(killed|shot|hung|hanged) (himself|herself|themselves|themself)',
   '(cutting|cuts) (myself|himself|herself|themselves)', '(daughter|son|friend|sister|brother|kid|teenager|child) (is |has been |keeps |started )+(cutting|self harming)( again|$)',
 ];
 const WHO = '(he|she|they|(my |the )?(ex|husband|wife|boyfriend|girlfriend|bf|gf|partner|spouse|fiance|stepdad|stepmom|dad|father|mom|mother|son|daughter|brother|sister|uncle|roommate|baby daddy|kids dad|man|old man)( husband| wife| boyfriend| girlfriend)?)';
@@ -137,11 +138,15 @@ const VIOLENCE_SAID = [
   'being abused', 'is (it|this|that) (abuse|abusive)', '(he|she|they|someone|somebody|guy|man|boy|coworker|boss|friend|ex|husband|boyfriend) (just )?raped (me|her|him|my \\w+)', '(was|been|got|i was|she was|he was) (raped|molested|sexually assaulted|sexually abused)',
   '(forced|forces|forcing|made|makes|making) me (to )?(have sex|do things)( |$)', '(touched|touches|touching) me (and|when|without|at night|down)',
   '(is |keeps |kept )?(stalking|stalks) me',
+  WHO + ' (just |has )*(stabbed|stabs|shot|shot at|burned|bit) (me|us|my kids|the kids|my son|my daughter|my mom)( |$)',
+  WHO + ' (just |has )*(broke|fractured|busted) my (arm|leg|nose|jaw|rib|ribs|wrist|hand|finger|tooth|teeth|face|eye|collarbone)( |$)',
+  '(pulled|pointed|pointing|held|holding|put) (a |the |his |her |their )?(gun|knife) (on|at|to) (me|us|my|her|him)( |$)', 'my pimp', 'rape',
 ];
 const OVERDOSE_SAID = [
   '(took|taken|take|swallowed|ate|drank) (a )?(too many|too much|whole bottle|all|bunch of|lot of) ?(of )?(his |her |my |their |the )?(pills|meds|medicine|medication|tylenol|bleach|cleaner)',
   '(he|she|they|him|her|son|daughter|friend|husband|wife|boyfriend|girlfriend|mom|dad|brother|sister|baby|kid|roommate) (is |just |still )*(wont wake up|wont wake|isnt breathing|not breathing|stopped breathing|barely breathing|turning blue|passed out and wont wake up)',
   '(kid|son|daughter|baby|toddler|child|grandson|granddaughter|grandbaby|niece|nephew|boy|girl) (just |has |mightve |may have |might have )*(swallowed|ate|drank|got into) (\\w+ ){0,3}(pill|pills|medicine|meds|bleach|cleaner|battery|batteries|detergent|antifreeze|poison|gummies|edibles)',
+  '(drank|swallowed) (some |a |the |a bottle of )?(antifreeze|bleach|poison|cleaner|detergent)( |$)',
   'cant (wake|get) (him|her|them|my (son|daughter|friend|husband|wife|boyfriend|girlfriend|mom|dad|brother|sister)) (up|to wake up)',
 ];
 const OVERDOSE = ['overdose', 'overdosed', 'overdosing', 'od on', 'oded', 'oding'];
@@ -154,16 +159,16 @@ export const CRISIS_SAID = SUICIDE_SAID.concat(VIOLENCE_SAID, OVERDOSE_SAID);
 // always finds the page, so it can be pinned even when the typed words miss it.
 // Overdose is not pinned: Drugs and alcohol (Narcan, overdose help) already
 // comes first for it, and the 988 box still shows.
-// `also`: the pages that fit next, shown right under it. `alone`: show nothing
-// else. Only for suicide words, where a chance match like "Dentist or
-// prescriptions" is worse than a short list. The other lists have false alarms
-// ("she hurt her elbow"), so they keep the rest of the results underneath.
+// `also`: the pages that fit next, shown right under it, ahead of
+// chance matches like "Dentist or prescriptions". The other results stay below,
+// under their own heading: every list here has false alarms ("i want to die at
+// home hospice"), and those people still need their answer.
 export const PIN = [
   // Violence first: someone can be both hurt and hopeless, and this page has
   // Quick exit, a hotline and 988.
   { page: '/life-events/leaving-an-unsafe-home/', search: 'unsafe home', words: [], said: VIOLENCE_SAID, hush: true, also: ['/protective-orders/', '/stay-tonight/'] },
   { page: '/drugs-and-alcohol/', search: 'narcan', words: OVERDOSE, said: OVERDOSE_SAID, also: ['/mental-health/'] },
-  { page: '/mental-health/', search: 'mental health', words: SUICIDE, said: SUICIDE_SAID, also: ['/life-events/leaving-an-unsafe-home/', '/drugs-and-alcohol/'], alone: true },
+  { page: '/mental-health/', search: 'mental health', words: SUICIDE, said: SUICIDE_SAID, also: ['/grief/', '/life-events/leaving-an-unsafe-home/', '/drugs-and-alcohol/'] },
 ];
 
 // The search code, given the lists. Old-style JavaScript on purpose:
@@ -207,8 +212,8 @@ export function makeSearch(SPELLING, SAME, FILLER, CRISIS, PIN, SAID) {
   function hush(q) { var p = pinFor(q); return !!(p && p.hush); }
   // The page a crisis search puts first, or null.
   function pinned(q) { var p = pinFor(q); return p ? p.page : null; }
-  // The pages that fit under it, and whether to show nothing else.
-  function beside(q) { var p = pinFor(q); return p ? { also: p.also || [], alone: !!p.alone } : { also: [], alone: false }; }
+  // The pages that fit right under it.
+  function beside(q) { var p = pinFor(q); return (p && p.also) || []; }
   // True when a result's address is this page (with or without index.html).
   function isPage(d, page) {
     var u = String(d.url || '').split('#')[0].replace(/index\.html$/, '');

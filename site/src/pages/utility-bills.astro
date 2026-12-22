@@ -55,8 +55,11 @@ const charitySources = [
     <a class="tn-go" href={telHref(mub.contact.phone)}><span>Water and sewer: MUB</span><span class="nowrap">{mub.contact.phone}</span></a>
     <a class="tn-go" href={telHref(hopeGas.contact.phone)}><span>Gas: Hope Gas</span><span class="nowrap">{hopeGas.contact.phone}</span></a>
     <CallScript id="utility" service="calling your utility about a bill" />
-    <p>MUB is the Morgantown Utility Board. Another gas company, propane or oil? Call your supplier and ask about payment plans.</p>
+    <p>MUB is the Morgantown Utility Board. It takes calls Monday to Friday, 8 a.m. to 4:30 p.m., and Hope Gas Monday to Friday, 8 a.m. to 5 p.m. Another gas company, propane or oil? Call your supplier and ask about payment plans.</p>
   </section>
+
+  <SourceLine sources={[...monPower.sources, ...mub.sources, ...hopeGas.sources]} about="the phone numbers and hours above" />
+  <p>Where we could not confirm a fact, we say so and give a phone number to call.</p>
 
   <h2 id="shutoff-rules">Can they shut me off today?</h2>
   <p>The Public Service Commission's rules for electric and gas companies say:</p>
@@ -72,9 +75,16 @@ const charitySources = [
 
   <p><strong>Does someone at home need electric medical equipment to stay alive?</strong> Tell Mon Power, and ask about its Critical Care program. Mon Power says it helps these customers get ready for power outages.</p>
   <h2 id="programs">Already have a shutoff notice?</h2>
-  <p>Ask about <strong>Emergency Assistance</strong> from the state.</p>
+  <h3>Emergency LIEAP</h3>
+  <p>Mon Power's page says LIEAP includes one emergency payment per heating season. It can stop a shutoff or turn service back on. It is for customers who got a termination notice (a notice that service will be shut off) after they qualified for LIEAP.</p>
+  <SourceLine sources={lieap.sources} org={lieap.org} about="Emergency LIEAP" />
+  <h3>Emergency Assistance (state)</h3>
   <p>Mon Power's page lists a one-time payment, open year-round, for customers at risk of shutoff. Bring your disconnect notice to your county DoHS office, or call <a href={telHref(emergency.contact.phone)}>{emergency.contact.phone}</a>. The state's own page gives no phone number. It says to contact your local DoHS office, and that this help is limited to one 30-day period in any 12 months. The Mon County DoHS office is at 114 South High Street, Morgantown: <a href="tel:3042853175">304-285-3175</a>.</p>
   <SourceLine sources={emergency.sources} org={emergency.org} about="Emergency Assistance" />
+  <div class="actions"><a class="btn" href={telHref(emergency.contact.phone)}><span>Emergency Assistance: call</span></a></div>
+  <h3>Water already off?</h3>
+  <p>Call MUB at <a href={telHref(mub.contact.phone)}>{mub.contact.phone}</a> and ask what you need to do to get it back on. MUB answers the phone around the clock for emergencies.</p>
+  <SourceLine sources={mub.sources} org={mub.org} about="getting water back on" />
 
 
   <h2 id="call-211">Still short? Call 211</h2>
@@ -88,7 +98,6 @@ const charitySources = [
   <ul>
     <li><strong>This season:</strong> {lieap.what_to_do}</li>
     <li><strong>How regular LIEAP took applications:</strong> online at <a href="https://www.wvpath.wv.gov">wvpath.wv.gov</a>, or on paper at your local DoHS office, a West Virginia Community Action Agency or a West Virginia Senior Center. Bring a heating bill and an electric bill, or your fuel supplier's information and most recent receipt if you heat with bulk fuel (like propane or oil).</li>
-    <li><strong>Emergency help:</strong> Mon Power's page says LIEAP includes one emergency payment per heating season. It can stop a shutoff or turn service back on. It is for customers who got a termination notice (a notice that service will be shut off) after they qualified for LIEAP.</li>
   </ul>
   <SourceLine sources={lieap.sources} org={lieap.org} about="LIEAP" />
   <DateChip slug="lieap-regular-2026-27" label="Regular LIEAP applications" />

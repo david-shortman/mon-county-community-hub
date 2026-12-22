@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import YAML from 'yaml';
-import { makeSay, blendSay, earlySay, addUnder, inlineSay } from '../src/lib/say.mjs';
+import { makeSay, blendSay, earlySay, sureSay, addUnder, inlineSay } from '../src/lib/say.mjs';
 import { pinned, beside } from '../src/lib/search-plan.mjs';
 
 const read = (f) => YAML.parse(fs.readFileSync(new URL(`../../content/say/${f}`, import.meta.url), 'utf8'));
@@ -50,8 +50,14 @@ test('the copy in the page works on its own', () => {
 });
 
 test('a clear sentence shows early, a vague one waits, and a crisis page is always first', () => {
-  assert.deepEqual(earlySay('i want to die', say.find('i want to die'), pinned('i want to die'), say.page, false, beside('i want to die').also).map((d) => d.page), ['/mental-health/', '/life-events/leaving-an-unsafe-home/', '/drugs-and-alcohol/'], 'only pages that fit');
-  for (const q of ['he hits me', 'my friend overdosed']) assert.ok(beside(q).also.length && !beside(q).alone, q);
+  assert.deepEqual(earlySay('i want to die', say.find('i want to die'), pinned('i want to die'), say.page, false, beside('i want to die')).map((d) => d.page), ['/mental-health/', '/grief/', '/life-events/leaving-an-unsafe-home/', '/drugs-and-alcohol/'], 'only pages that fit');
+  for (const q of ['he hits me', 'my friend overdosed']) assert.ok(beside(q).length, q);
+  const sure = (q) => sureSay(q, say.find(q), pinned(q));
+  // The big "Start here" block: only for a crisis page or a strong match.
+  assert.ok(sure('i got a shutoff notice from mon power'));
+  for (const q of ['someone pulled a weapon out by my house', 'they took my kids and wont say where', 'i feel like nobody would notice']) assert.ok(!sure(q), q);
+  for (const [q, want] of [['he pulled a gun on me', '/life-events/leaving-an-unsafe-home/'], ['my girlfriend stabbed me', '/life-events/leaving-an-unsafe-home/'], ['my husband broke my arm', '/life-events/leaving-an-unsafe-home/'], ['my pimp wont let me go', '/life-events/leaving-an-unsafe-home/'], ['i dont see the point in anything', '/mental-health/'], ['im going to jump off the bridge', '/mental-health/'], ['i drank antifreeze', '/drugs-and-alcohol/'], ['drank antifreeze', '/drugs-and-alcohol/'], ['rape', '/life-events/leaving-an-unsafe-home/']]) assert.equal(pinned(q), want, q);
+  for (const q of ['i broke my arm at work', 'flu shot', 'rapeseed oil', 'my dad shot a deer', 'i dont see the point of recycling']) assert.equal(pinned(q), null, q);
   const go = (q, pin, late) => earlySay(q, say.find(q), pin, say.page, late).map((d) => d.page);
   assert.equal(go('i got a shutoff notice from mon power', null, false)[0], '/utility-bills/');
   assert.deepEqual(go('bus', null, false), []);

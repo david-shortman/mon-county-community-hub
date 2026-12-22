@@ -54,6 +54,16 @@ export function earlySay(q, hits, pin, page, late, also) {
 
 // Adds the full results under what is already on the screen, so nothing a
 // person is reading or about to tap moves.
+// Whether the first page has earned the big "Start here" block. A crisis search
+// has. Anything else needs a strong match: at 0.36 and up all 35 first pages in
+// the exam were right, while "he pulled a gun on me" once matched the dentist
+// page at 0.24. When unsure, a plain list.
+export function sureSay(q, hits, pin) {
+  if (pin) return true;
+  var n = (String(q).match(/[a-z0-9]+/gi) || []).length;
+  return !!(n > 3 && hits[0] && hits[0].score >= 0.36 && hits[0].score - (hits[1] ? hits[1].score : 0) >= 0.06);
+}
+
 export function addUnder(shown, items) {
   var route = function (d) { return String(d.url).split('#')[0].replace(/index\.html$/, ''); };
   var have = shown.map(route);
@@ -61,4 +71,4 @@ export function addUnder(shown, items) {
 }
 
 // For the search page: the same code as an inline script.
-export const inlineSay = () => 'var Say = { make: ' + makeSay.toString() + ', blend: ' + blendSay.toString() + ', early: ' + earlySay.toString() + ', under: ' + addUnder.toString() + ' };\n';
+export const inlineSay = () => 'var Say = { make: ' + makeSay.toString() + ', blend: ' + blendSay.toString() + ', early: ' + earlySay.toString() + ', sure: ' + sureSay.toString() + ', under: ' + addUnder.toString() + ' };\n';
