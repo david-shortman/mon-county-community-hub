@@ -32,7 +32,11 @@ import { loadPages, doorTopics } from '../lib/pages.mjs';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 // A topic guide (like /grow/, #437) uses the same layout from
 // content/guides/<guide>.yaml: it names its door, topic and page.
-const { slug, guide, jump = [] } = Astro.props;
+// focus: the town look (docs/design/town-look.md). The page is asking one
+// question, so the picker sits in the teal block, right under "can't wait".
+const { slug, guide, jump = [], focus = false } = Astro.props;
+// Other door pages keep the picker unwrapped, so press.css still finds its heading.
+const Pick = focus ? 'div' : Fragment;
 const data = guide ? loadDoorPage(guide, 'guides') : loadDoorPage(slug);
 const door = loadDoors().bySlug[guide ? data.door : slug];
 const home = guide ? data.page : door.page;
@@ -76,6 +80,7 @@ const online = steps.map((st) => resource(st.resource)).filter((r, i, a) => r?.c
 
 <slot name="top" />
 
+{!focus && <Fragment>
 <OnThisPage items={[
   ['#pick-h', 'Pick what is going on'],
   ...(inDoor.length > 0 ? [['#every-page', guide ? `All pages in ${door.topics[data.topic]}` : `All pages in ${door.name}`]] : []),
@@ -85,7 +90,9 @@ const online = steps.map((st) => resource(st.resource)).filter((r, i, a) => r?.c
 ]} />
 
 {helpDoor && <AfterHours online={online} />}
+</Fragment>}
 
+<Pick {...(focus ? { class: 'tn-ask' } : {})}>
 <h2 id="pick-h">{ask}</h2>
 <ul class="topic-list sit-links" id="door-links">
   {situations.map((s) => <li><a href={`${base}${s.page}`}>{s.label}</a></li>)}
@@ -101,6 +108,8 @@ const online = steps.map((st) => resource(st.resource)).filter((r, i, a) => r?.c
   </fieldset>
   <button class="btn btn-primary" type="submit">Show my steps</button>
 </form>
+</Pick>
+{focus && helpDoor && <AfterHours online={online} />}
 <p class="note" id="door-nomatch" hidden>We could not find steps for that link. Pick what is going on above, or call or text 211.</p>
 
 <section class="door-plan" id="door-plan" hidden aria-labelledby="door-plan-h">

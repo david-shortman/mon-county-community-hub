@@ -1,12 +1,70 @@
 ---
+// Food help: an answer page in the town look (docs/design/town-look.md).
+// Until December 2026 this was a two-question quiz. Now the call and the
+// walk-in meals come first, and the old answers are rows. The quiz's second
+// question still works at its old address.
+// Every phone, time and place comes from its record.
 import Base from '../../../layouts/Base.astro';
-import Question from '../../../components/Question.astro';
+import SourceLine from '../../../components/SourceLine.astro';
+import { resource, org, telHref, loadDir } from '../../../lib/content.mjs';
 export const page = { door: "this-month", topic: "food", label: "Food help", summary: "Food today or this week, or help buying groceries every month" };
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const wv211 = resource('wv-211');
+const pantry = resource('christian-help-food-pantry');
+const srsh = org('scotts-run-settlement-house');
+const MEALS = ['morgantown-community-kitchen-weekday-lunch', 'salvation-army-morgantown-family-dinner'];
+const meals = loadDir('places').filter((p) => MEALS.includes(p.slug));
+const rows = [
+  { label: 'Open today, and each day this week', text: 'Free meals and food pantries by day', href: '/help/food/by-day/' },
+  { label: 'WVU students', text: 'The Rack, a free food pantry just for you', href: '/help/food/today/student/' },
+  { label: 'Every month', text: 'SNAP (food stamps), and WIC for young kids', href: '/help/food/monthly/' },
+  { label: 'Coming up', text: 'Free food dates, and more places to call', href: '/help/food/today/other/' },
+];
 ---
-<Base help title="Food help in Mon County: when do you need it?" description="Two quick questions to find food help in Morgantown and Mon County: food today or this week, or help buying groceries every month.">
-  <h1>When do you need food?</h1>
-  <Question step={1} back="/" choices={[
-    { label: 'Today or this week', hint: 'Free food dates, local help, and someone to call now', href: '/help/food/today/' },
-    { label: 'Help buying groceries every month', hint: 'SNAP (food stamps), WIC for young kids, and how to apply', href: '/help/food/monthly/' },
-  ]} />
+<Base help look="town" title="Need food today? Food help in Morgantown and Mon County" description="Food help in Morgantown and Mon County, WV: who to call now, free meals you can walk in for, food pantries by day, and help buying groceries every month.">
+  <h1>Need food today? Make a call, or walk in for a free meal.</h1>
+  <p class="lede">Hours change, most of all around holidays. Call before you go if you can.</p>
+
+  <section class="tn-ask" id="now" aria-labelledby="now-h">
+    <h2 id="now-h">Do this now</h2>
+    <p>Say: "I need food today." They can tell you what is near you.</p>
+    <a class="tn-go" href={telHref(wv211.contact.phone)}><span>Call, any hour</span><span class="nowrap">{wv211.contact.phone}</span></a>
+    <a class="tn-go" href={`sms:${wv211.contact.text.replace(/[^\d]/g, '')}`}><span>Or text your ZIP code</span><span class="nowrap">{wv211.contact.text}</span></a>
+    {srsh && <a class="tn-go" href={telHref(srsh.phone)}><span>{srsh.name}</span><span class="nowrap">{srsh.phone}</span></a>}
+  </section>
+  <SourceLine sources={wv211.sources} org={wv211.org} about="211" />
+
+  {meals.length > 0 && <h2 id="meals">Meals you can walk in for</h2>}
+  {meals.map((m) => (
+    <div class="tn-item">
+      <h3>{m.name}</h3>
+      <p><strong>{m.regular.join('; ')}</strong><br /><span translate="no">{m.contact.place}</span></p>
+      {m.cost && <p>Cost: {m.cost}</p>}
+      {(m.notes || []).map((n) => <p>{n}</p>)}
+      {m.contact.phone && <p>Call: <a href={telHref(m.contact.phone)}>{m.contact.phone}</a></p>}
+      <SourceLine sources={m.sources} about={m.name} />
+    </div>
+  ))}
+
+  {(srsh || pantry) && <h2 id="take-home">Food to take home</h2>}
+  {pantry && (
+    <div class="tn-item">
+      <h3>{pantry.title}</h3>
+      <p>{pantry.who_it_is_for}</p>
+      <p>{pantry.what_to_do}</p>
+      <p><strong>{pantry.hours}</strong></p>
+      <SourceLine sources={pantry.sources} org={pantry.org} about={pantry.title} />
+    </div>
+  )}
+  {srsh && (
+    <div class="tn-item">
+      <h3>{srsh.name}</h3>
+      <p>{srsh.summary}</p>
+      <p>Call: <a href={telHref(srsh.phone)}>{srsh.phone}</a></p>
+      <SourceLine sources={srsh.sources} org={srsh.slug} about={srsh.name} />
+    </div>
+  )}
+
+  <h2 id="more">More ways to get food</h2>
+  <ul class="tn-rows">{rows.map((r) => <li><a href={`${base}${r.href}`}><span><strong>{r.label}</strong>{r.text}</span></a></li>)}</ul>
 </Base>

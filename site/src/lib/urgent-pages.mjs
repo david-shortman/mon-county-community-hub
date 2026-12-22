@@ -3,7 +3,7 @@
 // holds these pages to 50 KB, and src/layouts/Base.astro keeps the serif
 // heading font off them so they stay under it.
 // The hard-moment pages the service worker saves for offline use are all here.
-export const URGENT = ['index.html', 'stay-tonight/index.html', 'tonight/index.html', 'help/food/', 'utility-bills/index.html', 'after-a-storm/index.html', 'mental-health/index.html', 'drugs-and-alcohol/index.html', 'protective-orders/index.html'];
+export const URGENT = ['index.html', 'stay-tonight/index.html', 'tonight/index.html', 'help/food/', 'utility-bills/index.html', 'behind-on-rent/index.html', 'after-a-storm/index.html', 'mental-health/index.html', 'drugs-and-alcohol/index.html', 'protective-orders/index.html'];
 
 // `where` is a built file path like "help/food/today/index.html".
 export const isUrgentFile = (where) => URGENT.some((u) => (u.endsWith('/') ? where.startsWith(u) : where === u));

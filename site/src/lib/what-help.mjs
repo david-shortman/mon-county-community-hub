@@ -6,7 +6,7 @@
 export const NEEDS = [
   { id: 'food', topic: 'food', label: 'Food', hint: 'Today, this week, or every month', href: '/help/food/' },
   { id: 'bill', topic: 'a heat, water or power bill', label: "A heat, water or power bill I can't pay", href: '/money/?pick=utility' },
-  { id: 'rent', topic: 'rent or an eviction notice', label: 'Rent, or an eviction notice', href: '/money/?pick=rent' },
+  { id: 'rent', topic: 'rent or an eviction notice', label: 'Rent, or an eviction notice', href: '/behind-on-rent/' },
   { id: 'stay', topic: 'a place to stay tonight', label: 'A place to stay tonight', href: '/stay-tonight/' },
   { id: 'cash', topic: 'cash or another bill', label: 'Cash fast, or another bill', href: '/money/?pick=cash' },
   { id: 'care', topic: 'a doctor, a dentist or shots', label: 'A doctor, a dentist or shots', href: '/care/' },

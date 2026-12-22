@@ -50,7 +50,7 @@ export const ROLES = [
       {
         hears: 'Someone is behind on rent or has an eviction notice',
         steps: [
-          { page: '/money/?pick=rent', text: 'Steps in order for someone behind on rent.' },
+          { page: '/behind-on-rent/', text: 'Steps in order for someone behind on rent.' },
           { resource: 'legal-aid-wv-eviction-help', text: 'Someone facing eviction can call Legal Aid of WV for free legal help.' },
         ],
       },
@@ -143,7 +143,7 @@ export const ROLES = [
       {
         hears: 'A tenant says they cannot pay this month\'s rent',
         steps: [
-          { page: '/money/?pick=rent', text: 'Steps in order for someone behind on rent.' },
+          { page: '/behind-on-rent/', text: 'Steps in order for someone behind on rent.' },
           { resource: 'wv-211', text: 'The tenant can call 211, or text their ZIP code to 898-211, any hour, and get pointed to local help.' },
         ],
       },

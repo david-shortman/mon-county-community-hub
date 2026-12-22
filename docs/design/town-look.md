@@ -1,6 +1,6 @@
 # The town look
 
-David picked this look on December 22, 2026, from mockups they tried on their phone. It is on the home page, search and `/utility-bills/`. The explaining pages use the same colors and heading font ([`explaining-pages.md`](explaining-pages.md)). Every other page keeps Press for now.
+David picked this look on December 22, 2026, from mockups they tried on their phone. It is on the home page, search, `/utility-bills/`, `/behind-on-rent/`, `/help/food/` and `/care/`. The explaining pages use the same colors and heading font ([`explaining-pages.md`](explaining-pages.md)). Every other page keeps Press for now.
 
 ## The idea
 
