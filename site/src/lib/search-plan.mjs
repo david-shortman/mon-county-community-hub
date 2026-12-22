@@ -115,26 +115,27 @@ const SUICIDE_SAID = [
   '(better off|be better) (dead|without me|if i was gone|if i were gone|if i wasnt here)',
   'wish i (was|were) (dead|gone|never born)', 'wish i wasnt (here|alive|born)', 'wish i (could )?(just )?(not wake up|never wake up|disappear)',
   '(tired of|sick of|done with) (living|being alive|life)( anymore|$)', '(give|giving|gave) up on life',
-  '(thinking|thoughts|think) (about|of) (ending it|dying|death|hurting myself|killing myself)', 'end it all',
+  '(thinking|thoughts|think) (about|of) (ending it|dying|death|hurting myself|killing myself)', 'end it all', '(going to|gonna|want to|wanna|ready to|about to) end it( tonight| today| now|$)',
   '(hes|shes|theyre|son|daughter|friend|husband|wife|brother|sister|mom|dad|kid) (is |keeps |was )?(talking|talks|talked|saying|says|said|threatening|threatened) (about |hes |shes |to |he |she |wants |want )*(dying|die|end it|ending it|(kill|killing|hurt|hurting|cutting) (him|her|them)sel(f|ves))',
   '(cutting|cuts) (myself|himself|herself|themselves)',
 ];
 const WHO = '(he|she|they|(my |the )?(ex|husband|wife|boyfriend|girlfriend|bf|gf|partner|spouse|fiance|stepdad|stepmom|dad|father|mom|mother|son|daughter|brother|sister|uncle|roommate|baby daddy|kids dad|man|old man)( husband| wife| boyfriend| girlfriend)?)';
 const VIOLENCE_SAID = [
-  WHO + ' (is |has |just |keeps |kept |always |was |been |started )*(hit|hits|hitting|beat|beats|beating|hurt|hurts|hurting|choked|chokes|choking|slapped|slaps|slapping|punched|punches|punching|kicked|kicks|kicking|shoved|shoves|pushes|pushed|grabbed|grabs|attacked|abuses|abused|abusing|threatens|threatened|threatening) (on )?(me|us|my kids|the kids|my son|my daughter|my mom|her|him)',
+  WHO + ' (is |has |just |keeps |kept |always |was |been |started )*(hit|hits|hitting|beat|beats|beating|hurt|hurts|hurting|choked|chokes|choking|strangled|strangles|strangling|slapped|slaps|slapping|punched|punches|punching|kicked|kicks|kicking|shoved|shoves|pushes|pushed|grabbed|grabs|attacked|abuses|abused|abusing|threatens|threatened|threatening) (on )?(me|us|my kids|the kids|my son|my daughter|my mom|(her|him)(?! (back|knee|arm|leg|foot|ankle|hand|head|shoulder|hip|neck|wrist|finger|toe|car)( |$)))(?! (out|off|up on|with (an |a |the )?(eviction|evicting|court|lawsuit|suing|shutoff|shutting|jail|fine|fines|collections|late|disconnect|cutting))( |$))',
   WHO + ' (is |keeps |keep |says |said |threatened |threatens )+(hell |shell |hes gonna |shes gonna |going to |gonna |to )*(kill|hurt) (me|us|the kids|my kids)',
   WHO + ' (wont|doesnt|never) let me (leave|go|out|see anyone|see my family|have my phone|have money|have any money)',
   '(afraid|scared|terrified) (of|for) (my |the |what )?(ex|husband|wife|boyfriend|girlfriend|bf|gf|partner|spouse|fiance|stepdad|stepmom|dad|father|mom|mother|him|her|he|she|my life|our lives)( |$)',
   '(afraid|scared|terrified) (to|of) (go|going|be|being) (back )?(home|at home)', '(not|dont feel|didnt feel|never feel) safe (at home|in my (own )?(home|house)|with (him|her|my))', 'unsafe at home',
   '(get|getting|got|run|running) away from (him|her|my (ex|husband|wife|boyfriend|girlfriend|partner|stepdad|dad|mom))',
   '(leave|leaving|left) (my )?(an )?(abusive|violent|abuser)( |$)', '(abusive|violent) (ex|husband|wife|boyfriend|girlfriend|partner|relationship|marriage|home|dad|mom|parent)',
-  'being abused', '(was|been|got|i was|she was|he was) (raped|molested|sexually assaulted|sexually abused)',
+  'being abused', 'is (it|this|that) (abuse|abusive)', '(he|she|they|someone|somebody|guy|man|boy|coworker|boss|friend|ex|husband|boyfriend) (just )?raped (me|her|him|my \\w+)', '(was|been|got|i was|she was|he was) (raped|molested|sexually assaulted|sexually abused)',
   '(forced|forces|forcing|made|makes|making) me (to )?(have sex|do things)( |$)', '(touched|touches|touching) me (and|when|without|at night|down)',
   '(is |keeps |kept )?(stalking|stalks) me',
 ];
 const OVERDOSE_SAID = [
   '(took|taken|take|swallowed|ate|drank) (a )?(too many|too much|whole bottle|all|bunch of|lot of) ?(of )?(his |her |my |their |the )?(pills|meds|medicine|medication|tylenol|bleach|cleaner)',
   '(he|she|they|him|her|son|daughter|friend|husband|wife|boyfriend|girlfriend|mom|dad|brother|sister|baby|kid|roommate) (is |just |still )*(wont wake up|wont wake|isnt breathing|not breathing|stopped breathing|barely breathing|turning blue|passed out and wont wake up)',
+  '(kid|son|daughter|baby|toddler|child|grandson|granddaughter|grandbaby|niece|nephew|boy|girl) (just |has |mightve |may have |might have )*(swallowed|ate|drank|got into) (\\w+ ){0,3}(pill|pills|medicine|meds|bleach|cleaner|battery|batteries|detergent|antifreeze|poison|gummies|edibles)',
   'cant (wake|get) (him|her|them|my (son|daughter|friend|husband|wife|boyfriend|girlfriend|mom|dad|brother|sister)) (up|to wake up)',
 ];
 const OVERDOSE = ['overdose', 'overdosed', 'overdosing', 'od on', 'oded', 'oding'];

@@ -14,9 +14,9 @@ It costs nothing: it runs in Node on the index the build already makes, with no 
 
 Two rules in `search-plan.mjs` are about safety, not ranking. David chose both on November 3, 2026.
 
-- **The line always shows (December 2026).** The 911 and 988 line is above the results on every search. A list cannot catch the many ways people say they are in danger: in a test of 80 unseen danger sentences, these words and patterns caught 12.
+- **The line always shows (December 2026).** The 911 and 988 line is above the results on every search. A list cannot catch the many ways people say they are in danger: in a test of 80 unseen danger sentences, these words and patterns caught 13.
 - **`CRISIS` and `CRISIS_SAID`:** exact words ("suicide", "kill myself", "overdose") and sentence patterns ("i cant take it anymore", "he hits me"). They decide which page goes first, not whether the line shows. `test/search-danger.test.mjs` holds examples that must match and look-alikes that must not. Passing it does not mean the search understands danger.
-- **`PIN`:** the page that goes first. Violence patterns: `/life-events/leaving-an-unsafe-home/`. Overdose patterns: `/drugs-and-alcohol/`. Suicide and self harm words and patterns: `/mental-health/`. Violence is checked first. For violence, the search page also takes the words out of the address and that history entry (`hush`).
+- **`PIN`:** the page that goes first. Violence patterns: `/life-events/leaving-an-unsafe-home/`. Overdose patterns: `/drugs-and-alcohol/`. Suicide and self harm words and patterns: `/mental-health/`. Violence is checked first. For violence (`hush`), words typed in our box never go in the address, so the browser does not save them. A link that already has the words is cleaned on opening, which can be too late for the history.
 
 A query marked `first: true` in the test set must have its first expected page as the very first result, not just in the top 3. "suicide", "suicidal", "kill myself" and "sucide" use it.
 

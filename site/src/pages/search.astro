@@ -47,7 +47,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       function run(q) {
         input.value = q;
         list.hidden = true; list.innerHTML = '';
-        // Words about being hurt by someone don't stay in the address or history.
+        // A link that already has words about being hurt by someone: take them out
+        // of the address. (The browser may have saved that visit before this ran.
+        // Words typed in our own box never get that far; see SearchBox.astro.)
         if (SearchPlan.hush(q)) { try { history.replaceState(null, '', location.pathname); } catch (e) {} }
         if (!q.trim()) { status.textContent = ''; return; }
         status.textContent = 'Searching…';
@@ -74,8 +76,20 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           status.textContent = 'Search could not load. Pick from the list below, or call or text 211.';
         });
       }
+      var address = function (q) { return q ? '#q=' + encodeURIComponent(q) : location.pathname; };
       window.addEventListener('hashchange', function () { run(current()); });
-      run(current());
+      // A new search from the box on this page.
+      window.addEventListener('site-search', function (ev) {
+        var q = ev.detail;
+        if (q === current() || SearchPlan.hush(q)) run(q);
+        else if (q) location.hash = 'q=' + encodeURIComponent(q);
+        else { history.pushState(null, '', location.pathname); run(''); }
+      });
+      // A search handed over from another page's box.
+      var handed = null;
+      try { handed = sessionStorage.getItem('em-search'); sessionStorage.removeItem('em-search'); } catch (e) {}
+      if (handed && !SearchPlan.hush(handed)) { try { history.replaceState(null, '', address(handed)); } catch (e) {} }
+      run(handed || current());
     })();
   </script>
 </Base>

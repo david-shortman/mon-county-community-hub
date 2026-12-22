@@ -27,6 +27,27 @@ describe('danger words in search', () => {
   test('words about being hurt leave the address', async () => {
     assert.doesNotMatch((await search('he hits me')).url, /hits/);
   });
+  // The box, from the home page and again from the search page. Every address the
+  // tab ever had is recorded: none may hold the words.
+  test('words about being hurt, typed in the box, never reach an address', async () => {
+    const ctx = await s.browser.newContext(PHONE);
+    const page = await ctx.newPage();
+    const urls = [];
+    page.on('framenavigated', (f) => urls.push(f.url()));
+    await page.goto(`${s.origin}/`);
+    const box = () => page.locator('form[data-hash-search] input[name="q"]').first();
+    await box().fill('he hits me'); await box().press('Enter');
+    await page.locator('#search-results li').first().waitFor();
+    assert.match(await page.locator('#search-results a').first().getAttribute('href'), /unsafe-home/);
+    await box().fill('trash pickup'); await box().press('Enter');
+    await page.waitForURL(/#q=trash/);
+    await box().fill('my husband hit me'); await box().press('Enter');
+    await page.waitForFunction(() => /unsafe-home/.test(document.querySelector('#search-results a')?.getAttribute('href') ?? ''));
+    urls.push(page.url());
+    assert.deepEqual(urls.filter((u) => /hit/.test(u)), []);
+    assert.equal(await page.evaluate(() => sessionStorage.length), 0);
+    await ctx.close();
+  });
   test('an ordinary search shows the crisis line too', async () => {
     const r = await search('trash pickup');
     assert.ok(r.line);
