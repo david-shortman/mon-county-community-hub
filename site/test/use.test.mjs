@@ -38,3 +38,9 @@ test('the scorecard line', () => {
   assert.equal(useLine({ ...good, total: 'fewer than 10' }).ours, null);
   assert.equal(useLine(latestUse({ periods: [] })), null);
 });
+
+test('tap counts use known kinds and the small counts rule', () => {
+  assert.deepEqual(checkUse({ periods: [{ ...good, taps: { call: 14, directions: 'fewer than 10' } }] }), []);
+  assert.match(checkUse({ periods: [{ ...good, taps: { call: 4 } }] })[0], /fewer than 10/);
+  assert.match(checkUse({ periods: [{ ...good, taps: { hotline: 20 } }] })[0], /must be one of/);
+});

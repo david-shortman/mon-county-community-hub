@@ -31,3 +31,9 @@ test('the real list loads and has no problems', () => {
   assert.ok(loadSourceTiers().length > 0);
   assert.deepEqual(tierListProblems(), []);
 });
+
+test('trusted is only for news outlets (docs/playbook/when-news-is-enough.md)', () => {
+  const list = loadSourceTiers();
+  assert.ok(list.some((t) => t.host === 'dominionpost.com' && t.trusted));
+  assert.ok(list.filter((t) => t.tier === 'directory').every((t) => !t.trusted));
+});

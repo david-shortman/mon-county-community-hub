@@ -6,12 +6,12 @@ who_it_is_for: "Family members who care for someone age 60 or older. Senior Mono
 what_to_do: Call Senior Monongalians at 304-296-9812 and ask what caregiver support it offers. The state describes caregiver support as help getting information and assistance, support groups, and respite services for caregivers.
 contact:
   phone: "304-296-9812"
-  url: http://www.wvseniorservices.gov/HelpatHome/OlderAmericansActProgramsLIFE/tabid/76/Default.aspx
+  url: http://www.wvseniorservices.gov/older-americans-act-in-home.html
   url_label: State page on senior center services
   place: 5000 Greenbag Road, Suite A5, Morgantown, WV 26501
 if_you_want_help: [wv-adrc-region-1]
 sources:
-  - url: http://www.wvseniorservices.gov/HelpatHome/OlderAmericansActProgramsLIFE/tabid/76/Default.aspx
-    checked: 2026-10-31
-  - url: http://www.wvseniorservices.gov/GettingAnswers/OverviewofAgingProgramsInWestVirginia/CountyAgingProvidersSeniorCenters/CountyAgingProviders/tabid/113/Default.aspx
-    checked: 2026-10-31
+  - url: http://www.wvseniorservices.gov/older-americans-act-in-home.html
+    checked: 2026-12-19
+  - url: http://www.wvseniorservices.gov/county-aging-providers.html
+    checked: 2026-12-19

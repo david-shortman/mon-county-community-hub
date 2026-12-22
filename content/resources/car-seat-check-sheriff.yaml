@@ -13,6 +13,6 @@ cost: free
 get_in: appointment
 sources:
   - url: https://dmv.wv.gov/governors-highway-safety-program-ghsp/child-passenger-safety/cps-seat-fitting-stations
-    checked: 2026-10-31
+    checked: 2026-12-16
   - url: https://monongaliasheriff.gov/contact_us/car_seat_installation/index.php
-    checked: 2026-10-31
+    checked: 2026-12-16

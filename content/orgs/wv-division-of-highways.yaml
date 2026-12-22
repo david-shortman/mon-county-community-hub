@@ -2,9 +2,13 @@ name: West Virginia Division of Highways
 slug: wv-division-of-highways
 kind: government
 website: https://transportation.wv.gov/agencies/highways
+phone: "1-833-987-6237"
 summary: The state agency that takes care of state roads. Its District 4 office in Clarksburg serves Mon County.
 topics: [moving, government]
 area: statewide
 sources:
   - url: https://transportation.wv.gov/district-four
     checked: 2026-11-12
+  - url: https://transportation.wv.gov/contact-us
+    checked: 2026-12-13
+    quote: "Phone: (800) 642-9292 or (833) WV ROADS (833-987-6237)"

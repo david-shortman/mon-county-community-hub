@@ -399,7 +399,9 @@ sources:
 One file, shown on `/tonight/` (#401). Update it each day in winter, after reading a same-day source.
 
 ```yaml
-status: open              # not-announced | open | closed-tonight | season-over
+status: open              # not-announced | season-open | open | closed-tonight | season-over
+season_ends: 2027-03-15   # season-open only: the last night in the reported schedule
+reported_by: ...          # season-open only: who reported it, and when
 checked: "2026-12-05 15:30"   # Morgantown date and time you read the source, quoted
 where: 123 Example St, Morgantown   # needed when open
 hours: 7 p.m. to 7 a.m.             # needed when open
@@ -418,7 +420,7 @@ sources:
     checked: 2026-12-05
 ```
 
-The page says "open" only when `checked` is today in Morgantown, both when the site builds and again on the phone, so a page saved from an earlier day reads "Not confirmed for today." There is never a bed count. `npm run check-content` checks the status, the `checked` format, and that an open shelter has `where`, `hours` and `confirm_phone`.
+The page says "open" only when `checked` is today in Morgantown, both when the site builds and again on the phone, so a page saved from an earlier day reads "Not confirmed for today." `season-open` is for a dated report that gives the nightly schedule for the whole season when nobody posts a fresh one each day: the page says "Reported open every night", who reported it, and a number to call. It shows through `season_ends`, and only while `checked` is 7 days old or less. Go back to `not-announced` as soon as a source says the schedule changed. There is never a bed count. `npm run check-content` checks the status, the `checked` format, that an open shelter has `where`, `hours` and `confirm_phone`, and that `open` or `closed-tonight` has a source checked the same day as `checked`. Changes to this file merge after a second check; a change that only moves `checked:` dates merges on its own (docs/COORDINATION.md).
 
 ## `doors.yaml`: the five doors
 

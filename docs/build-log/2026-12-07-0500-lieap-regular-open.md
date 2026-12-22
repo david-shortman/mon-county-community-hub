@@ -5,3 +5,5 @@
 - **Shipped:** [`content/resources/lieap-heating-help.yaml`](../../content/resources/lieap-heating-help.yaml) (new opening sentence and source with quote), [`content/calendar/lieap-regular-2026-27.yaml`](../../content/calendar/lieap-regular-2026-27.yaml) (also part of #137), and the date chip on `/utility-bills/` and `/file-today/`, replacing the pre-LIEAP chip that had already ended.
 - **Scoreboard:** source benchmark need q01 (heating bill help) should go back to meeting the bar. Check on the 2026-01-03 monthly benchmark, and the weekly run on 2026-12-13.
 - **Cost:** $0.
+
+Checked 2026-12-13: source benchmark q01 meets the bar again (8 of 9 beat every source, 7 of 9 meet the bar). The LIEAP line reads correctly after the December 11 close.

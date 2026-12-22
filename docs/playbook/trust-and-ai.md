@@ -53,7 +53,7 @@ We will not use AI-generated images of real places or people, and we will not le
 
 **Why it matters here.** The site is not a federal agency, but the same logic fits. Wrong details about health, benefits eligibility, legal rights, or deadlines can cause real harm.
 
-**How we apply it.** Treat entries with topics `health`, `money`, `housing`, `family`, `taxes`, or `voting`, and every `calendar/` entry, as high stakes. These get the independent second check below before merge. We will not give advice on someone's own case ("you qualify"). We describe the program and point to the office that decides. On top of that, David checks changes about shelter, crisis help, food and benefits before they go live (his decision, October 30, 2026, #493). The exact list is in "When a PR waits for David" in `docs/COORDINATION.md`.
+**How we apply it.** Treat entries with topics `health`, `money`, `housing`, `family`, `taxes`, or `voting`, and every `calendar/` entry, as high stakes. These get the independent second check below before merge. We will not give advice on someone's own case ("you qualify"). We describe the program and point to the office that decides. Since November 28, 2026 (#2100), most changes about shelter, housing, food, money and benefits no longer wait for David: they merge after the second check, and up to 5 a week are picked at random and listed for him to look over once they are live. As of December 22, 2026, he has not been reviewing them regularly, and is starting to read the weekly list for the highest priority items. Crisis line numbers still wait for him. This replaced his October 30, 2026 decision (#493). The exact list is in "When a PR waits for David" in `docs/COORDINATION.md`.
 
 ### The independent second check
 
@@ -85,7 +85,7 @@ Score each item 0 to 2 on four questions:
 | 3 to 5 | Blind second check, re-check every 6 months |
 | 6 to 8 | Blind second check, plus the owner's own source required, hidden until checked, re-check every 90 days |
 
-The high-stakes topics above (`health`, `money`, `housing`, `family`, `taxes`, `voting`, and every `calendar/` entry) score at least 6 automatically. The rubric can raise other items into the top tier but never lowers those. David's own check of shelter, crisis help, food and benefits changes (#493) stays as written: the rubric adds to it and never replaces it.
+The high-stakes topics above (`health`, `money`, `housing`, `family`, `taxes`, `voting`, and every `calendar/` entry) score at least 6 automatically. The rubric can raise other items into the top tier but never lowers those. What still waits for David is a separate, shorter list in `docs/COORDINATION.md`: the rubric adds to it and never replaces it.
 
 Why tiers instead of checking everything the same way: hospitals keep independent double checks for the riskiest tasks, because checking everything turns checks into rubber stamps ([ISMP](https://home.ecri.org/blogs/ismp-alerts-and-articles-library/independent-double-checks-worth-the-effort-if-used-judiciously-and-properly)). The questions follow harm-based fact-check triage: does the error mislead, will people act on it, and how bad is the harm ([Full Fact](https://fullfact.org/blog/2025/apr/how-does-the-full-fact-team-choose-what-to-fact-check/), [Cunliffe-Jones](https://misinforeview.hks.harvard.edu/wp-content/uploads/2026/07/cunliffe_jones_fact_checking_what_matters_20260707.pdf)).
 
