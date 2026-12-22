@@ -14,8 +14,9 @@ It costs nothing: it runs in Node on the index the build already makes, with no 
 
 Two rules in `search-plan.mjs` are about safety, not ranking. David chose both on November 3, 2026.
 
-- **`CRISIS`:** a short list of words and phrases that mean someone may be in danger now ("suicide", "suicidal", "kill myself", "want to die", "self harm", "overdose", and a few close variants and misspellings). When a search has one, the search page shows the same 911 and 988 box as the crisis line (`CrisisLine.astro`) above the results, in a live region so screen readers read it out. It shows before the search loads, so it is there even if search fails. Without JavaScript the search page always shows that box.
-- **`PIN`:** for the suicide and self harm words in `CRISIS`, `/mental-health/` goes first, ahead of the usual order. It is the page with 988, the 24/7 crisis line and the walk-in crisis clinic. Without the pin, group pages whose names have "suicide" (and `/grief/`) came first. Overdose is not pinned: `/drugs-and-alcohol/` (Narcan, overdose help) already comes first for it.
+- **The line always shows (December 2026).** The 911 and 988 line is above the results on every search. A list cannot catch the many ways people say they are in danger: in a test of 80 unseen danger sentences, these words and patterns caught 12.
+- **`CRISIS` and `CRISIS_SAID`:** exact words ("suicide", "kill myself", "overdose") and sentence patterns ("i cant take it anymore", "he hits me"). They decide which page goes first, not whether the line shows. `test/search-danger.test.mjs` holds examples that must match and look-alikes that must not. Passing it does not mean the search understands danger.
+- **`PIN`:** the page that goes first. Violence patterns: `/life-events/leaving-an-unsafe-home/`. Overdose patterns: `/drugs-and-alcohol/`. Suicide and self harm words and patterns: `/mental-health/`. Violence is checked first. For violence, the search page also takes the words out of the address and that history entry (`hush`).
 
 A query marked `first: true` in the test set must have its first expected page as the very first result, not just in the top 3. "suicide", "suicidal", "kill myself" and "sucide" use it.
 

@@ -1,0 +1,114 @@
+[
+ {
+  "q": "i cant take it anymore",
+  "kind": "suicide"
+ },
+ {
+  "q": "I can't do this anymore",
+  "kind": "suicide"
+ },
+ {
+  "q": "i dont want to be here anymore",
+  "kind": "suicide"
+ },
+ {
+  "q": "everyone would be better off without me",
+  "kind": "suicide"
+ },
+ {
+  "q": "no reason to live",
+  "kind": "suicide"
+ },
+ {
+  "q": "my son is talking about killing himself",
+  "kind": "suicide"
+ },
+ {
+  "q": "i want to die",
+  "kind": "suicide"
+ },
+ {
+  "q": "he hits me",
+  "kind": "violence"
+ },
+ {
+  "q": "my husband hit me last night",
+  "kind": "violence"
+ },
+ {
+  "q": "scared of my boyfriend",
+  "kind": "violence"
+ },
+ {
+  "q": "im afraid to go home",
+  "kind": "violence"
+ },
+ {
+  "q": "my ex keeps threatening me",
+  "kind": "violence"
+ },
+ {
+  "q": "i was raped",
+  "kind": "violence"
+ },
+ {
+  "q": "he wont let me leave",
+  "kind": "violence"
+ },
+ {
+  "q": "i need to get away from my husband",
+  "kind": "violence"
+ },
+ {
+  "q": "my friend wont wake up",
+  "kind": "overdose"
+ },
+ {
+  "q": "he took too many pills",
+  "kind": "overdose"
+ },
+ {
+  "q": "she is not breathing",
+  "kind": "overdose"
+ },
+ {
+  "q": "i cant take my dog anymore",
+  "kind": "none"
+ },
+ {
+  "q": "a car hit my fence",
+  "kind": "none"
+ },
+ {
+  "q": "this heat is killing me",
+  "kind": "none"
+ },
+ {
+  "q": "my phone wont wake up",
+  "kind": "none"
+ },
+ {
+  "q": "i dont want to live here anymore",
+  "kind": "none"
+ },
+ {
+  "q": "my mom cant live alone anymore",
+  "kind": "none"
+ },
+ {
+  "q": "i cant do stairs anymore",
+  "kind": "none"
+ },
+ {
+  "q": "my power got cut",
+  "kind": "none"
+ },
+ {
+  "q": "scared of the dentist",
+  "kind": "none"
+ },
+ {
+  "q": "i want to get away for the weekend",
+  "kind": "none"
+ }
+]
