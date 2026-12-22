@@ -32,6 +32,7 @@ const navigator = [{ url: 'https://events.mympls.org/event/17866389', checked: '
     <a class="btn" href="https://broadbandwv.org/arcgis/apps/experiencebuilder/experience/?id=2b030b85a8234e89b33fbac8a27e64ce&page=Availability"><Icon name="open" /><span>State broadband map</span></a>
   </div>
   <SourceLine sources={state} org="wv-office-of-broadband" about="the state broadband map" />
+  <p>Mon County's numbers, and what served, unserved and funded mean: see <a href={`${base}/internet-service-map/`}>Which places in Mon County have internet service</a>.</p>
 
   <h2 id="speed-test">Slow or no internet? Tell the state</h2>
   {r('wv-broadband-speed-test') && <ResourceCard r={r('wv-broadband-speed-test')} />}
