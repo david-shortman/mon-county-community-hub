@@ -9,8 +9,8 @@ season_ends: 2027-03-15
 where: "Hazel's House of Hope, first floor, 20 Scott Ave, Morgantown. The entrance is on the pavilion side of the building"
 hours: 8 p.m. to 8 a.m.
 confirm_phone: "681-867-1002"
-confirm_label: Grace Shelter, run by the same group, answers at the same building
-reported_by: The Dominion Post on December 16, 2026, which spoke with the shelter's director after its first night
+confirm_label: Catholic Charities, which runs the shelter, at the same building
+reported_by: The Dominion Post on December 16, 2026, which spoke with Grace Shelter's director after the first night
 sources:
   - url: https://www.dominionpost.com/2026/12/16/winter-haven-warming-shelter-open-through-march-15
     checked: 2026-12-22
@@ -28,6 +28,9 @@ sources:
     checked: 2026-12-22
     quote: "a warming shelter inside of Hazel’s House of Hope on Scott Avenue"
     name: a WAJR news report from August 24, 2026
+  - url: https://morgantownwv.gov/708/PATHWAYS-to-Help
+    checked: 2026-12-22
+    name: the City of Morgantown's help page, for the phone number and address
   - url: https://www.ccwva.org/programs/grace-shelter/
     checked: 2026-12-22
     name: Grace Shelter's page, for the phone number

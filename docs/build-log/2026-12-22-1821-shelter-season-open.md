@@ -11,7 +11,7 @@
 
 ## Why this source was enough
 
-The Dominion Post spoke with the shelter's director after its first night (December 16). Its December 4 story gives the same hours and dates. WAJR separately reported the operator, the place and the December 15 target from public meetings. The phone number is on Grace Shelter's own page. The operator's site does not list the schedule, and the page says so.
+The Dominion Post spoke with Grace Shelter's director after the first night (December 16). Its December 4 story gives the same hours and dates. WAJR separately reported the operator, the place and the December 15 target from public meetings. The phone number is on Grace Shelter's own page, and the City of Morgantown's PATHWAYS to Help page lists it for the Winter Haven Warming Shelter. The operator's site does not list the schedule, and the page says so.
 
 David said yes to publishing this on December 22.
 
