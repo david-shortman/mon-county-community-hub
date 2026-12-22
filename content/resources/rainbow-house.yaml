@@ -2,13 +2,20 @@ title: Rainbow House, emergency shelter
 slug: rainbow-house
 org: project-rainbow
 topics: [housing]
-who_it_is_for: "People experiencing homelessness. The City of Morgantown says it serves people regardless of sexual orientation or gender identity."
-what_to_do: Call Project Rainbow at 304-292-7414 to ask about a bed and how to get there. The City of Morgantown's resource page says the Rainbow House has 22 beds and is open 24/7. It does not give the address.
+who_it_is_for: "People experiencing homelessness. Project Rainbow says the shelter focuses on unhoused members of the LGBTQ+ community. The City of Morgantown says it serves people regardless of sexual orientation or gender identity."
+what_to_do: To ask for a bed, fill out the application on Project Rainbow's Stay With Us page. Its Intake Committee reviews it and contacts you. A service provider can help you fill it out. You can also call 304-292-7414. The shelter is open 24/7. No public page gives its address.
 hours: Open 24 hours, every day
 contact:
   phone: "304-292-7414"
-  url: https://www.projectrainbowwv.com/
+  url: https://www.projectrainbowwv.com/general-8
+  url_label: Apply for a bed
 sources:
+  - url: https://www.projectrainbowwv.com/general-8
+    checked: 2026-12-22
+    quote: "Completion of an application will send an alert to the Intake Committee. A committee member will contact individuals"
+  - url: https://www.projectrainbowwv.com/what-we-offer
+    checked: 2026-12-22
+    quote: "a low-barrier 24-bed emergency shelter focused on housing while maintaining safety for unhoused members of the LGBTQ+ community."
   - url: https://www.morgantownwv.gov/708/PATHWAYS-to-Help
     checked: 2026-12-22
-    quote: "Project Rainbow opened the Rainbow House in 2023 to provide safe, affirming, low-barrier emergency shelter for people experiencing homelessness."
+    quote: "The Rainbow House is a 22-bed shelter that operates 24/7 and serves individuals regardless of sexual orientation or gender identity."
