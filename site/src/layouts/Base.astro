@@ -36,7 +36,9 @@ const here = Astro.url.pathname.replace(/\/$/, '') || '/';
 const explain = look === 'explain';
 const headFace = `${base}/fonts/fraunces-800.woff2`;
 const atkinson = (w) => `${base}/fonts/atkinson-hyperlegible-next-${w}.woff2`;
-const face = (name, weight, url) => `@font-face { font-family: "${name}"; font-weight: ${weight}; font-style: normal; font-display: swap; src: url("${url}") format("woff2"); }`;
+// optional: if the font is late, the page keeps the first one it drew, so a
+// button never moves under someone's thumb (/stay-tonight/, December 2026).
+const face = (name, weight, url) => `@font-face { font-family: "${name}"; font-weight: ${weight}; font-style: normal; font-display: optional; src: url("${url}") format("woff2"); }`;
 const fontFace = face('Fraunces', 800, headFace) + (explain ? face('Atkinson Hyperlegible Next', 800, atkinson(800)) + face('Atkinson Hyperlegible Next', 400, atkinson(400)) : '');
 // The logo's tile is the site icon (public/favicon.svg, #390), drawn inline.
 const brandMark = tileSvg.replace(/<!--[\s\S]*?-->\s*/, '').replace(/id="r"/, 'id="brand-clip"').replace('url(#r)', 'url(#brand-clip)')
