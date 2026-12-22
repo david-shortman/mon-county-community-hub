@@ -22,15 +22,27 @@ export const isHidden = (e) => e?.hidden != null && e.hidden !== false;
 // #529). Lookups by slug still find it, so a page that names it keeps working.
 export const isPast = (e, today = todayYmd()) => e?.show_until != null && ymd(e.show_until) < today;
 
-export function loadDir(name, { withHidden = false } = {}) {
+// Reads a content folder. A production build asks for the same folders thousands
+// of times, and reading them again each time took about two thirds of the build,
+// so a build reads each folder once. The dev server and scripts always read
+// fresh. Every caller gets its own copy, so changing a record changes no other page's.
+const dirCache = new Map();
+const KEEP = Boolean(import.meta.env?.PROD);
+function readDir(name) {
   const dir = path.join(CONTENT_DIR, name);
   if (!fs.existsSync(dir)) return [];
-  const all = fs
+  return fs
     .readdirSync(dir)
     .filter((f) => f.endsWith('.yaml') || f.endsWith('.yml'))
     .sort()
     .map((f) => ({ ...YAML.parse(fs.readFileSync(path.join(dir, f), 'utf8')), _file: `${name}/${f}` }));
-  return withHidden ? all : all.filter((e) => !isHidden(e) && !isPast(e));
+}
+export function loadDir(name, { withHidden = false } = {}) {
+  const today = todayYmd();
+  const pick = (list) => (withHidden ? list : list.filter((e) => !isHidden(e) && !isPast(e, today)));
+  if (!KEEP) return pick(readDir(name));
+  if (!dirCache.has(name)) dirCache.set(name, readDir(name));
+  return pick(dirCache.get(name)).map((e) => structuredClone(e));
 }
 
 // What a page shows in place of a hidden record it names on purpose (a
