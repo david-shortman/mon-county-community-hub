@@ -7,13 +7,21 @@ import path from 'node:path';
 import YAML from 'yaml';
 import { CONTENT_DIR, todayYmd, ymd } from './content.mjs';
 
-export const STATUSES = ['not-announced', 'open', 'closed-tonight', 'season-over'];
+// season-open: a dated report gives the shelter's nightly schedule for the
+// whole season, but nobody posts a fresh report each day (#2380). The page says
+// "Reported open every night", never "Open tonight", through `season_ends`, and
+// only while the sources were re-read in the last SEASON_RECHECK_DAYS days.
+export const SEASON_RECHECK_DAYS = 7;
+const dayNumber = (ymdText) => Date.parse(`${ymdText}T12:00:00Z`) / 864e5;
+export const seasonFresh = (t, today) => today <= ymd(t.season_ends) && dayNumber(today) - dayNumber(t.checkedDay) <= SEASON_RECHECK_DAYS;
+
+export const STATUSES = ['not-announced', 'season-open', 'open', 'closed-tonight', 'season-over'];
 const FILE = path.join(CONTENT_DIR, 'tonight', 'warming-shelter.yaml');
 
 export function loadTonight(now = new Date()) {
   const t = YAML.parse(fs.readFileSync(FILE, 'utf8'));
   const checkedDay = String(t.checked ?? '').slice(0, 10);
-  return { ...t, checkedDay, fresh: checkedDay === todayYmd(now) };
+  return { ...t, checkedDay, fresh: t.status === 'season-open' ? seasonFresh({ ...t, checkedDay }, todayYmd(now)) : checkedDay === todayYmd(now) };
 }
 
 // Problems for check-content. An open shelter needs where, hours and how to
@@ -25,6 +33,11 @@ export function tonightProblems(t, now = new Date()) {
   else if (t.checkedDay > todayYmd(now)) p.push('checked is in the future');
   if (t.status === 'open') {
     for (const k of ['where', 'hours', 'confirm_phone']) if (!t[k]) p.push(`an open shelter needs ${k}`);
+  }
+  if (t.status === 'season-open') {
+    for (const k of ['where', 'hours', 'confirm_phone', 'season_ends', 'reported_by']) if (!t[k]) p.push(`a season-open shelter needs ${k}`);
+    if (t.season_ends && !/^\d{4}-\d{2}-\d{2}$/.test(ymd(t.season_ends))) p.push('season_ends must be a date like 2027-03-15');
+    if (!(t.sources ?? []).some((s) => s.quote)) p.push('a season-open shelter needs a source with a quote of the nightly schedule');
   }
   // Open or not open tonight is a claim about one night, so it needs a source
   // read that same day (docs/COORDINATION.md, since 2026-12-10).
