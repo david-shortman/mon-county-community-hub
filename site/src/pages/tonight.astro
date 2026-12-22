@@ -41,7 +41,7 @@ const ruleRows = [
         <p><strong>Reported open every night</strong> through {prettyDate(ymd(t.season_ends))}, {end(t.hours)}</p>
         <p><strong>Where:</strong> {end(t.where)}</p>
         <p><strong>Call before you go:</strong> <a href={telHref(t.confirm_phone)}>{t.confirm_phone}</a>{t.confirm_label && <> ({t.confirm_label})</>}. We can't see whether there is room tonight.</p>
-        <p class="meta">Reported by {t.reported_by}. We have not found the schedule on the shelter's own website. We last read the report on {end(when)}</p>
+        <p class="meta">Reported by {t.reported_by}. This comes from news reports, not from the shelter's own page. We last read them on {end(when)}</p>
       </div>
     )}
     {t.status === 'season-open' && (
