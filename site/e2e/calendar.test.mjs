@@ -66,10 +66,17 @@ describe('calendar', () => {
     const ctx = await s.browser.newContext(PHONE);
     const page = await ctx.newPage();
     await page.goto(s.origin + '/calendar/');
-    const id = await page.locator('article.event[id]').last().getAttribute('id');
+    const id = await page.locator('details.date-row').last().getAttribute('id');
     await page.goto('about:blank');
     await page.goto(`${s.origin}/calendar/#${id}`);
-    await page.waitForFunction((x) => document.getElementById(x)?.getClientRects().length > 0, id);
+    await page.waitForFunction((x) => document.getElementById(x)?.open && document.getElementById(x).getClientRects().length > 0, id);
+    await page.waitForTimeout(300);
+    // The name of the date is on screen, not just above it.
+    const name = await page.locator(`[id="${id}"] > summary`).boundingBox();
+    assert.ok(name.y >= 0 && name.y < 500, `the name is at ${Math.round(name.y)}px`);
+    // "Print this" on one date prints its name too.
+    await page.emulateMedia({ media: 'print' });
+    assert.ok(await page.locator(`[id="${id}"] .print-name`).isVisible(), 'the name prints with the card');
     await ctx.close();
   });
 
@@ -84,7 +91,7 @@ describe('calendar', () => {
     const uids = new Set(events.map((e) => e.UID));
     assert.equal(uids.size, events.length, 'every event UID in the feed should be different');
     await page.goto(s.origin + '/calendar/');
-    const ids = await page.locator('article.event[id]').evaluateAll((as) => as.map((a) => a.id));
+    const ids = await page.locator('details.date-row').evaluateAll((as) => as.map((a) => a.id));
     const missing = ids.filter((id) => !uids.has(`${id}@mon-county-community-hub`));
     assert.deepEqual(missing, [], 'events on /calendar/ that are not in the feed');
     // The subscribe links point to this feed.

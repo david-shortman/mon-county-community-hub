@@ -11,7 +11,7 @@ const today = todayYmd();
 const items = upcoming(await loadCalendarWithFeeds(), today, 62);
 // One list, each date once (December 2026; before, a date could show three
 // times). First what starts today or in the next 7 days, then what already
-// opened, soonest last day first, then each later week in a fold. Every date
+// started, soonest last day first, then each later week in a fold. Every date
 // is a row that opens to its card. It works with no script.
 const now = items.filter((e) => e.starts < today).sort((a, b) => (a.ends < b.ends ? -1 : a.ends > b.ends ? 1 : 0));
 const later = items.filter((e) => e.starts >= today);
@@ -49,7 +49,7 @@ const icsOutlook = `https://outlook.live.com/calendar/0/addfromweb?url=${encodeU
   <h2 id={thisWeek?.id ?? 'this-week'}>This week</h2>
   {thisWeek ? thisWeek.list.map((e) => <DateRow e={e} />) : <p>Nothing on our list starts in the next 7 days.</p>}
 
-  {now.length > 0 && <h2 id="dates">Already open</h2>}
+  {now.length > 0 && <h2 id="dates">On now</h2>}
   {now.map((e) => <DateRow e={e} open />)}
 
   {laterWeeks.length > 0 && <h2 id="later">Later</h2>}
@@ -104,9 +104,12 @@ const icsOutlook = `https://outlook.live.com/calendar/0/addfromweb?url=${encodeU
 <script>
   // A link to a date (/calendar/#slug, shared links, This month) opens its row
   // and the week around it, so the reader lands on the date, not a closed box.
+  // Old links to parts of this page that moved or went away.
+  const MOVED: Record<string, string> = { 'add-cal-h': 'add-cal', 'by-town-h': 'by-town', 'town-pick-h': 'by-town', 'week-h': 'main' };
   const openTarget = () => {
-    const id = decodeURIComponent(location.hash.slice(1));
-    const el = id ? document.getElementById(id) : null;
+    const hash = decodeURIComponent(location.hash.slice(1));
+    const id = MOVED[hash] ?? hash;
+    const el = id && id !== 'main' ? document.getElementById(id) : null;
     if (!el) return;
     for (let d = el.closest('details'); d; d = d.parentElement?.closest('details') ?? null) d.open = true;
     (el.closest('details') ?? el).scrollIntoView({ block: 'start' });

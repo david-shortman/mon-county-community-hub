@@ -1,7 +1,8 @@
 ---
 // One date on /calendar/ as a row: the day, the name, and when or where.
 // It opens to the full card, with no script. `open` is for something that
-// already started, so the day shown is its last one.
+// already started, so the day shown is its last one. The row holds the date's
+// id, so a link to it (/calendar/#slug) lands on the name.
 import EventCard from './EventCard.astro';
 import { chipDate, relativeLabel, prettyTimes, todayYmd } from '../lib/content.mjs';
 const { e, open = false, level = 3 } = Astro.props;
@@ -9,8 +10,8 @@ const H = `h${level}`;
 const today = todayYmd();
 const extra = [e.start_time && prettyTimes(e.start_time, e.end_time), e.town].filter(Boolean).join(', ');
 ---
-<details class="fold date-row">
-  <summary><H><span class="dr-day">{open ? `Last day ${chipDate(e.ends, today)}` : chipDate(e.starts, today)}</span>{e.title}<span class="fold-hint"><span class="rel" data-starts={e.starts} data-ends={e.ends}>{relativeLabel(e.starts, e.ends, today)}</span>{extra && `. ${extra}`}</span></H></summary>
+<details class="fold date-row" id={e.slug}>
+  <summary><H><span class="dr-day">{open ? `Last day ${chipDate(e.ends, today)}` : `${chipDate(e.starts, today)}${e.ends !== e.starts ? ` to ${chipDate(e.ends, today)}` : ''}`}</span>{e.title}<span class="fold-hint"><span class="rel" data-starts={e.starts} data-ends={e.ends}>{relativeLabel(e.starts, e.ends, today)}</span>{extra && `. ${extra}`}</span></H></summary>
   <div class="fold-body"><EventCard e={e} bare /></div>
 </details>
 <style>

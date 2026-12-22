@@ -27,7 +27,10 @@ const az = await allListed();
   {helpNowPages.length > 0 && (
     <section id={helpNow.slug} aria-labelledby={`${helpNow.slug}-h`}>
       <h2 id={`${helpNow.slug}-h`}>{helpNow.name}</h2>
-      <ul class="tn-rows">{helpNowPages.map((p) => <li><a href={`${base}${p.route}`}><span>{p.label}</span></a></li>)}</ul>
+      <ul class="tn-rows">
+        <li><a href="tel:211"><span>Call 211<small>A free help line, any hour. Or text your ZIP code to 898-211</small></span></a></li>
+        {helpNowPages.map((p) => <li><a href={`${base}${p.route}`}><span>{p.label}<small>{p.summary}</small></span></a></li>)}
+      </ul>
     </section>
   )}
 
@@ -49,12 +52,11 @@ const az = await allListed();
     <ul class="topic-names">{az.map((p) => <li><a href={`${base}${p.route}`}>{p.label}</a></li>)}</ul>
   </Fold>
   <ul class="tn-rows" id="curious"><li><a href={`${base}/explore/`}><span><strong>Just looking around?</strong>Explore by interest, town or time of life</span></a></li></ul>
-  <p class="talk">Rather talk to a person? Call <a href="tel:211">211</a>, or text your ZIP code to <a href="sms:898211">898-211</a>, any hour.</p>
 </Base>
 <style>
   h4 { margin: var(--s4) 0 var(--s1); font: 700 1.05rem/1.3 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
   .topic-names { list-style: none; margin: 0; padding: 0; }
   .topic-names a { display: flex; align-items: center; min-height: 44px; padding: 4px 0; line-height: 1.3; }
-  .talk { margin-top: var(--s5); }
+  small { display: block; font-size: 0.95rem; line-height: 1.35; color: var(--muted); }
   .topic-start { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
 </style>

@@ -472,7 +472,7 @@ const fullTitle = !title ? SITE_NAME : `${title} | ${SITE_NAME}`.length <= 60 ? 
         var inDays = function (n) { return n === 1 ? 'tomorrow' : 'in ' + n + ' days'; };
         document.querySelectorAll('.rel[data-starts]').forEach(function (el) {
           var s = el.dataset.starts, e = el.dataset.ends;
-          el.textContent = s > today ? inDays(days(today, s)) : e < today ? 'over' : s === e ? 'today' : e === today ? 'last day is today' : 'open now, ends ' + inDays(days(today, e));
+          el.textContent = s > today ? inDays(days(today, s)) : e < today ? 'over' : s === e ? 'today' : e === today ? 'last day is today' : 'on now, ends ' + inDays(days(today, e));
         });
         // Print every step of a Trailhead route and every folded section, open or closed (#240, #1174).
         window.addEventListener('beforeprint', function () {

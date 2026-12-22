@@ -12,4 +12,6 @@ David said both pages desperately needed help with navigation and clutter (Decem
 - **Dates:** this week, what is already open (soonest last day first), then later weeks in folds. Tap a row for its card. Links to a date open its row.
 - No page or date was lost. Every link the two old pages had is still on one of the three, apart from jump links inside the old Dates page and the sources of a 211 box that repeated.
 
+An independent check found that a link to a date landed just below its name, and that printing one date left its name off. Both fixed. A closed office now reads "on now", not "open now", and a date that runs for weeks shows its last day.
+
 To see later: whether people open the folds. The tap counts (#2402) can't show that yet.
