@@ -399,7 +399,9 @@ sources:
 One file, shown on `/tonight/` (#401). Update it each day in winter, after reading a same-day source.
 
 ```yaml
-status: open              # not-announced | open | closed-tonight | season-over
+status: open              # not-announced | season-open | open | closed-tonight | season-over
+season_ends: 2027-03-15   # season-open only: the last night in the reported schedule
+reported_by: ...          # season-open only: who reported it, and when
 checked: "2026-12-05 15:30"   # Morgantown date and time you read the source, quoted
 where: 123 Example St, Morgantown   # needed when open
 hours: 7 p.m. to 7 a.m.             # needed when open
@@ -418,7 +420,7 @@ sources:
     checked: 2026-12-05
 ```
 
-The page says "open" only when `checked` is today in Morgantown, both when the site builds and again on the phone, so a page saved from an earlier day reads "Not confirmed for today." There is never a bed count. `npm run check-content` checks the status, the `checked` format, and that an open shelter has `where`, `hours` and `confirm_phone`.
+The page says "open" only when `checked` is today in Morgantown, both when the site builds and again on the phone, so a page saved from an earlier day reads "Not confirmed for today." `season-open` is for a dated report that gives the nightly schedule for the whole season when nobody posts a fresh one each day: the page says "Reported open every night", who reported it, and a number to call. It shows through `season_ends`, and only while `checked` is 7 days old or less. Go back to `not-announced` as soon as a source says the schedule changed. There is never a bed count. `npm run check-content` checks the status, the `checked` format, that an open shelter has `where`, `hours` and `confirm_phone`, and that `open` or `closed-tonight` has a source checked the same day as `checked`. Changes to this file merge after a second check; a change that only moves `checked:` dates merges on its own (docs/COORDINATION.md).
 
 ## `doors.yaml`: the five doors
 
@@ -671,6 +673,10 @@ One file per coming meeting with a posted agenda, for any body listed in `BODIES
 
 One file per past meeting with posted minutes, shown on the body's page under `/meetings/agendas/<body>/` for 30 days after the meeting. It lists every motion the official minutes record, in order: `motion` and `result` copied as written, `vote` as the minutes give it, and `item` (the agenda number or title) when the minutes give one. `minutes_status` is `Approved`, `Draft` or `Not marked`, as the minutes or the posting page say. Never a summary of debate, comments or reasons. Steps: "What was decided" in [`docs/process/agenda-guides.md`](../docs/process/agenda-guides.md). `npm run check-content` checks the fields (`decidedProblems` in `site/src/lib/agendas.mjs`).
 
+## `matters/<slug>.yaml`: one matter followed across meetings (#2084)
+
+One file per case, project, contract or ordinance that two or more agenda or minutes records name. Fields: `slug` (the file name), `name` (the records' own name or number), `line` (one neutral sentence on what it is and which body handles it) and `match` (words that appear, word for word, in every linked record). Agenda items and minutes actions link to it with `matters: [slug]`, and it gets a page at `/meetings/matters/<slug>/`. `npm run check-content` fails a link whose record does not use any `match` word, and a matter with fewer than two linked records (`matterProblems` in `site/src/lib/agendas.mjs`). Rules: [`docs/decisions/2026-12-08-1100-meeting-matters.md`](../docs/decisions/2026-12-08-1100-meeting-matters.md).
+
 ## `use/visits.yaml`: page views copied by hand (#1432)
 
 Level 2 (Use) on the [scoreboard](../docs/scoreboard.md#level-2-use-waiting-for-the-first-monthly-totals). Once a month David copies aggregate page views from the visit counter: a date range, the whole-site total, and the main guides and doors. Counts from 1 to 9 are written "fewer than 10". `site/scripts/check-use.mjs` checks it on every build. Not shown on the site.
@@ -682,3 +688,7 @@ One file a month, shown newest first on `/progress/`. Every number belongs to th
 ## `blog/YYYY-MM-DD-<slug>.md`: blog posts (#1701, #1702)
 
 Dated posts for `/blog/`: Markdown with YAML front matter (`title`, `date`, `type`, `summary`, `pages`, optional `corrections`). The shape is [`schemas/blog-post.schema.json`](schemas/blog-post.schema.json), checked at build time by `site/src/lib/blog.mjs`; the folder's [README](blog/README.md) has an example. Every post is its own PR labeled `for:david` and goes live only when David merges it. Posts link to live pages for phone numbers, hours, rules and deadlines instead of repeating them.
+
+## `explore-chips.yaml`: interest chips on /topics/ (#2026)
+
+The "What are you curious about?" chips for the Topics explorer (#2025). Each chip has an `id`, a short `name` in residents' words (3 words or fewer) and `pages`, 4 to 12 web paths, best first. `starter` lists the pages Flip through shows when no chip is picked. Like `also-check.yaml`, it holds no facts: link text comes from each page's own label and summary. `site/test/explore-chips.test.mjs` (run by `npm test` after every build) checks that every path is a tagged page, ids are unique, and no Help now page or page that names 988, 211 or 911 is in a chip or the starter list.

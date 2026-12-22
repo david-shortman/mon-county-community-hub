@@ -7,4 +7,6 @@ topics: [money, housing]
 area: national
 sources:
   - url: https://www.consumerfinance.gov/ask-cfpb/if-i-cant-pay-my-mortgage-loan-what-are-my-options-en-268/
-    checked: 2026-10-31
+    checked: 2026-12-14
+  - url: https://www.consumerfinance.gov/find-a-housing-counselor/
+    checked: 2026-12-14

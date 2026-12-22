@@ -2,7 +2,7 @@ title: Pay child support
 slug: bcse-pay-child-support
 org: wv-bureau-for-child-support-enforcement
 topics: [family, legal]
-who_it_is_for: Parents who pay child support through the West Virginia Bureau for Child Support Enforcement.
+who_it_is_for: "Parents who pay child support through the state. In West Virginia, that is the Bureau for Child Support Enforcement."
 what_to_do: "Pay online at the SMART West Virginia Child Support Payment Center, by phone, by mail, or with cash at a store that takes payments. Help with a payment: 1-855-363-1753."
 options:
   - "Bank draft online, one time or every month: no fee"
@@ -19,6 +19,6 @@ contact:
 cost: "Free by bank draft. Some other ways have a fee, listed above."
 sources:
   - url: https://bcse.wv.gov/make-payment
-    checked: 2026-10-31
+    checked: 2026-12-15
   - url: https://bcse.wv.gov/bcse-child-support-questions
-    checked: 2026-10-31
+    checked: 2026-12-15

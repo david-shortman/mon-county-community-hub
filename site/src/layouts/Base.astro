@@ -11,7 +11,8 @@ import UpkeepNotice from '../components/UpkeepNotice.astro';
 import ShareThis from '../components/ShareThis.astro';
 import { loadPages, doorHref } from '../lib/pages.mjs';
 import { fixFormUrl, FIX_EMAIL } from '../lib/group-requests.mjs';
-import { loadDoors, todayYmd } from '../lib/content.mjs';
+import { loadDir, loadDoors, todayYmd } from '../lib/content.mjs';
+import { tapScript, tapSkips } from '../lib/count-taps.mjs';
 import { todaysForecast, FORECAST_PAGE } from '../lib/weather.mjs';
 import { dirFor } from '../lib/i18n.mjs';
 import { pageAlternates } from '../lib/locale-pages.mjs';
@@ -53,6 +54,9 @@ const tags = (await loadPages()).get(route);
 const doors = loadDoors();
 const tagDoor = tags && doors.bySlug[tags.door];
 const tagTopic = tagDoor?.topics?.[tags.topic];
+// Taps that act on what we list, counted by kind and part of the site only
+// (src/lib/count-taps.mjs). Left off every page with the crisis strip.
+const taps = crisis ? null : tapScript(route === '/' ? 'home' : tags?.door ?? 'other', tapSkips(loadDir('resources', { withHidden: true }), loadDir('orgs', { withHidden: true })));
 // Link preview picture (share cards, src/lib/share-cards.mjs): each guide has
 // its own, with its name, summary and door. Other pages use the plain one, and
 // so do crisis pages, so a shared link to one does not show its name in big type.
@@ -133,6 +137,9 @@ const fullTitle = !title ? SITE_NAME : `${title} | ${SITE_NAME}`.length <= 60 ? 
     <meta name="theme-color" content="#f6f1e6" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#171613" media="(prefers-color-scheme: dark)" />
     {crisis && <meta name="referrer" content="no-referrer" />}
+    {/* Search engine ownership checks (#89). Public by design; removing one un-verifies the site. */}
+    <meta name="google-site-verification" content="DaiaatVfGF8oJp4CiAwd_hAqiVcdfEJiZPBo5Qs68d8" />
+    <meta name="msvalidate.01" content="FD3936D5253800FCACBCF7096119714F" />
     {noindex ? <meta name="robots" content="noindex, follow" /> : <link rel="canonical" href={canonical} />}
     {!noindex && alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
     <link rel="alternate" type="application/rss+xml" title="Everything Morgantown blog (RSS)" href={`${base}/blog/feed.xml`} />
@@ -504,5 +511,6 @@ const fullTitle = !title ? SITE_NAME : `${title} | ${SITE_NAME}`.length <= 60 ? 
         });
       })();
     </script>
+    {taps && <script is:inline set:html={taps}></script>}
   </body>
 </html>

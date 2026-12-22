@@ -18,8 +18,8 @@ contact:
   url_label: State snow priorities
 sources:
   - url: https://transportation.wv.gov/routes-and-priorities
-    checked: 2026-11-11
+    checked: 2026-12-04
   - url: https://transportation.wv.gov/winter-driving
-    checked: 2026-11-01
+    checked: 2026-12-04
   - url: https://transportation.wv.gov/district-four
-    checked: 2026-11-11
+    checked: 2026-12-04

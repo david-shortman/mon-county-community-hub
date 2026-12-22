@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { setup, html, PHONE } from './lib.mjs';
 
 const real = html('/tonight/');
-const box = real.match(/<div id="tonight" class="note" data-checked="([^"]+)" data-status="([^"]+)">/);
+const box = real.match(/<div id="tonight" class="note" data-checked="([^"]+)" data-status="([^"]+)"[^>]*>/);
 
 // The built page with the status box swapped for a test status. The markup
 // mirrors tonight.astro: a "fresh" line and a "stale" line, both in the HTML,
@@ -42,6 +42,13 @@ describe('tonight', () => {
     const later = await at(dayAfter);
     assert.doesNotMatch(later.text, /Open tonight/, 'a check from yesterday must not say open');
     if (status === 'not-announced') assert.match(later.text, /Not announced yet/);
+    if (status === 'season-open') {
+      assert.ok(later.fresh && !later.stale, 'a season schedule still shows the next day');
+      const weeks = new Date(dayAfter); weeks.setUTCDate(weeks.getUTCDate() + 7);
+      const old = await at(weeks);
+      assert.ok(old.stale && !old.fresh, 'a season schedule nobody re-read in a week reads "Not confirmed lately"');
+      assert.doesNotMatch(old.text, /Reported open/);
+    }
     if (status === 'open' || status === 'closed-tonight') {
       assert.ok(later.stale && !later.fresh, 'an old check reads "Not confirmed for today"');
     }

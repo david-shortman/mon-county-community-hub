@@ -4,7 +4,7 @@ One table a week that shows whether the site is better than what residents have 
 
 ## How it is made
 
-The [Scorecard workflow](../../.github/workflows/scorecard.yml) runs every Monday at 10:23 UTC, after the Sunday findability check. It builds the site, runs the slow-phone test, runs [`site/scripts/scorecard.mjs`](../../site/scripts/scorecard.mjs), and opens and merges a PR that adds only the two files here. If GitHub does not let the workflow open or merge that PR, it opens a `for:code` issue with both files, and a session adds them by hand. Right now the repo setting does not let workflows open PRs, so every week ends in that issue until David decides (#1340).
+The [Scorecard workflow](../../.github/workflows/scorecard.yml) runs every Monday at 10:23 UTC, after the Sunday findability check. It builds the site, runs the slow-phone test, runs [`site/scripts/scorecard.mjs`](../../site/scripts/scorecard.mjs), and opens and merges a PR that adds only the two files here. The PR opens, but a PR opened with the workflow's own token starts no other workflows, so its required checks never run and the merge fails. The workflow then opens a `for:code` issue that names the PR. A session merges `main` into the PR's branch and pushes, which starts the checks, then merges it with `scripts/safe-merge.sh` (#2191). If the workflow cannot open the PR at all, the issue holds both files instead, and a session adds them by hand.
 
 It costs nothing: about 10 minutes of a free GitHub runner a week. It uses no accounts, no keys and no data about people.
 

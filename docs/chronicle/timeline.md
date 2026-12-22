@@ -82,3 +82,60 @@ One line per notable event, oldest first. Times are UTC. Add new lines at the bo
 - Nov 15: 74 of 76 test questions have an answer page; the score holds at 76 on the original 32 ([scoreboard](../scoreboard.md))
 - Nov 15: Items waiting on David reach 173 ([snapshot](snapshots/2026-11-15/snapshot.json))
 - Nov 15: Week three dispatch: 144 PRs merged, 173 items waiting on David ([dispatch](2026-11-15-week.md))
+
+## 2026-11-16 to 2026-11-22
+
+- Nov 16: Week 3 retro and week 4 plan ask builds to stop adding to David's queue ([#2053](https://github.com/david-shortman/mon-county-community-hub/pull/2053))
+- Nov 18: Legal Aid closure note goes up a day before applications reopen ([#1824](https://github.com/david-shortman/mon-county-community-hub/pull/1824))
+- Nov 18: Visibility audit: a search for the site's own name finds only other sites ([build log](../build-log/2026-11-18-1839-visibility-audit.md))
+- Nov 21: Every cited government PDF is saved to the Internet Archive ([#2080](https://github.com/david-shortman/mon-county-community-hub/pull/2080))
+- Nov 21: Daily re-check of shelter, crisis and food-today details starts ([#1953](https://github.com/david-shortman/mon-county-community-hub/pull/1953))
+- Nov 22: Meeting records become open data with past meetings pages ([#2085](https://github.com/david-shortman/mon-county-community-hub/pull/2085))
+- Nov 22: Weekly findability run: 76 on the original 32, 75 on all 76, 74 of 76 have an answer page ([scoreboard](../scoreboard.md))
+- Nov 22: Week four dispatch: 21 PRs merged, 176 items waiting on David ([dispatch](2026-11-22-week.md))
+
+## 2026-11-23 to 2026-11-30
+
+- Nov 24: David's director model is written up: initiatives and samples instead of item-by-item approval ([#2100](https://github.com/david-shortman/mon-county-community-hub/pull/2100))
+- Nov 25: Dec 2 County Commission agenda guide updated to the amended agenda ([#2114](https://github.com/david-shortman/mon-county-community-hub/pull/2114))
+- Nov 28: Google and Bing site verification tags added, search accounts issue closes ([#2125](https://github.com/david-shortman/mon-county-community-hub/pull/2125), [#2129](https://github.com/david-shortman/mon-county-community-hub/pull/2129))
+- Nov 29: Open `for:david` items drop from 179 to 70 as the High stakes check takes back labels ([#2140](https://github.com/david-shortman/mon-county-community-hub/pull/2140))
+- Nov 30: LIEAP card updated after the pre-LIEAP window closed, with a second check ([#2144](https://github.com/david-shortman/mon-county-community-hub/pull/2144))
+- Nov 30: Weekly findability run: 76 on the original 32, 75 on all 76 ([#2143](https://github.com/david-shortman/mon-county-community-hub/pull/2143))
+- Nov 30: Week five dispatch: 29 PRs merged, 68 items waiting on David ([dispatch](2026-11-30-week.md))
+
+## 2026-12-01 to 2026-12-07
+
+- Dec 1: safe-merge now requires an approved initiative plan for a high-stakes PR ([#2163](https://github.com/david-shortman/mon-county-community-hub/pull/2163))
+- Dec 2: Animal Friends volunteer listing hidden because its source returned 404, back on Dec 6 ([#2170](https://github.com/david-shortman/mon-county-community-hub/pull/2170), [#2208](https://github.com/david-shortman/mon-county-community-hub/pull/2208))
+- Dec 5: Granville and Mountain Line agenda guides taken down after being read from blocked sites ([#2207](https://github.com/david-shortman/mon-county-community-hub/pull/2207))
+- Dec 7: Eight initiative plans approved ([#2152](https://github.com/david-shortman/mon-county-community-hub/pull/2152))
+- Dec 7: LIEAP regular window (Nov 30 to Dec 11) goes on the utility bills page ([#2215](https://github.com/david-shortman/mon-county-community-hub/pull/2215))
+- Dec 7: First use numbers: 697 visits in November, Google 323 pages indexed, Bing 58 ([#2223](https://github.com/david-shortman/mon-county-community-hub/pull/2223))
+- Dec 7: IndexNow added to tell Bing about changed pages ([#2231](https://github.com/david-shortman/mon-county-community-hub/pull/2231))
+- Dec 7: Topics explorer stack merges ([#2037](https://github.com/david-shortman/mon-county-community-hub/pull/2037), [#2039](https://github.com/david-shortman/mon-county-community-hub/pull/2039))
+- Dec 7: Weekly findability run: 77 on the original 32, 75 on all 76 ([#2214](https://github.com/david-shortman/mon-county-community-hub/pull/2214))
+- Dec 7: Week six dispatch: 55 PRs merged by daily counts, 44 items waiting on David ([dispatch](2026-12-07-week.md))
+
+## 2026-12-08 to 2026-12-14
+
+- Dec 8: Meeting matters: follow one case or project across board meetings ([#2251](https://github.com/david-shortman/mon-county-community-hub/pull/2251), [decision](../decisions/2026-12-08-1100-meeting-matters.md))
+- Dec 10: Who serves my address: every row cites a page, Granville water row taken down ([#2012](https://github.com/david-shortman/mon-county-community-hub/pull/2012))
+- Dec 11: How to apply for Medicaid, Health Department and Magistrate Court pages go live ([#2277](https://github.com/david-shortman/mon-county-community-hub/pull/2277), [#2276](https://github.com/david-shortman/mon-county-community-hub/pull/2276), [#2274](https://github.com/david-shortman/mon-county-community-hub/pull/2274))
+- Dec 12: LIEAP card says the regular window has closed ([#2279](https://github.com/david-shortman/mon-county-community-hub/pull/2279))
+- Dec 14: My list on /topics/ merges ([#2040](https://github.com/david-shortman/mon-county-community-hub/pull/2040))
+- Dec 14: Open `high-stakes` items drop from 16 to 3 over the week, 26 merged ([#2305](https://github.com/david-shortman/mon-county-community-hub/issues/2305))
+- Dec 14: Weekly findability run: 76 on the original 32, 75 on all 76 ([#2297](https://github.com/david-shortman/mon-county-community-hub/pull/2297))
+- Dec 14: Week seven dispatch: 44 PRs merged, 47 items waiting on David ([dispatch](2026-12-14-week.md))
+
+## 2026-12-15 to 2026-12-20
+
+- Dec 15: Shelter changes merge: Help now reads the Tonight record, shelter updates go out after a second check ([#2241](https://github.com/david-shortman/mon-county-community-hub/pull/2241), [#2264](https://github.com/david-shortman/mon-county-community-hub/pull/2264), [#2078](https://github.com/david-shortman/mon-county-community-hub/pull/2078))
+- Dec 15: Rolling re-check of the oldest high-stakes records starts ([#2309](https://github.com/david-shortman/mon-county-community-hub/pull/2309))
+- Dec 16: LIEAP page says how regular LIEAP took applications ([#2327](https://github.com/david-shortman/mon-county-community-hub/pull/2327))
+- Dec 18: Shot pages say Vaccines for Children is federally funded, not free ([#2347](https://github.com/david-shortman/mon-county-community-hub/pull/2347))
+- Dec 19: Weekly fact spot check, 10 of 10 confirmed ([#2360](https://github.com/david-shortman/mon-county-community-hub/pull/2360))
+- Dec 19: Discovery: the senior services site moved ([file](../discoveries/2026-12-19-senior-services-site-moved.md))
+- Dec 20: Rolling re-check reaches round 22; high-stakes records read within 30 days rise from about 20% to 58% ([#2369](https://github.com/david-shortman/mon-county-community-hub/pull/2369))
+- Dec 20: Weekly findability run: 77 on the original 32, 75 on all 76; Legal Aid online pause found ([#2373](https://github.com/david-shortman/mon-county-community-hub/pull/2373), [#2372](https://github.com/david-shortman/mon-county-community-hub/issues/2372))
+- Dec 20: Week eight dispatch: 47 PRs merged in six days, 45 items waiting on David ([dispatch](2026-12-20-week.md))

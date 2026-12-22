@@ -1,0 +1,7 @@
+# One matter followed across meetings (#2084, step 3). Rules:
+# docs/decisions/2026-12-08-1100-meeting-matters.md
+slug: city-neon-usa-sign-variances
+name: "City Neon USA sign variances, 781 Chestnut Ridge Road (VAR26-073 and VAR26-088)"
+line: "Two requests to the Morgantown Board of Zoning Appeals to set aside the city's sign rules at 781 Chestnut Ridge Road."
+match:
+  - "City Neon USA"

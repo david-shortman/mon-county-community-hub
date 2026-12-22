@@ -4,8 +4,8 @@ How we know whether the project is helping. The [charter](CHARTER.md#how-we-meas
 
 | Level | Status | Latest |
 |---|---|---|
-| 1. Findability | **Measured** | **76 / 100** on the original 32 questions, 2026-11-15 (weekly run; baseline also 76). All 76 questions: 74. Answer pages on our site: 74 of 76, none in search yet. |
-| 2. Use | Waiting for the first monthly totals | A visit counter (GoatCounter) went live on 2026-11-01. No script may read it, so David copies monthly page views into [`content/use/visits.yaml`](../content/use/visits.yaml). The first totals (November 2026) are due in early December. |
+| 1. Findability | **Measured** | **77 / 100** on the original 32 questions, 2026-12-20 (weekly run; baseline 76). All 76 questions: 75. Answer pages on our site: 74 of 76. Google has indexed 323 of our pages, but none showed up in this run's searches yet. |
+| 2. Use | **Measured** (monthly, by hand) | **697 visits in November 2026**, the first full month ([`content/use/visits.yaml`](../content/use/visits.yaml)). Home page 107, topics 31, calendar 26, where to stay tonight 17. Google search sent 29 clicks from November 28 to December 5 ([console readings](visibility/2026-12-07-consoles.md)). |
 | 3. Action | Not measured yet | None |
 | 4. Recognition | Not measured yet | None |
 
@@ -14,6 +14,73 @@ How we know whether the project is helping. The [charter](CHARTER.md#how-we-meas
 ### Personas (2026-11-14)
 
 32 of 32 personas pass the path check; 26 of 32 pass every findability question (10 or more of 15, in runs up to 2026-11-08); every top need has a persona and a page. The six below 10: new baby, home from jail, just moved, rural homeowner, reads another language best, looking for their people. Updated monthly by the persona review ([`docs/personas.md`](personas.md#monthly-review-1037), #1037).
+
+### Weekly run: 77 on the original 32, 75 on all 76 questions (2026-12-20)
+
+Seven testers ran all 76 questions with the same search words, rubric and reworded searches. Results: [`content/findability/2026-12-20.yaml`](../content/findability/2026-12-20.yaml), [build log](build-log/2026-12-21-0028-findability-weekly-2026-12-20.md).
+
+- **Original 32 up 1 to 77; all 76 unchanged at 75.** Three questions moved, none from our site: registering to vote (q30) rose 12 to 13 as the city's voter page is back at result 1; a warm place tonight (q26) rose 11 to 12 because the city's PATHWAYS to Help page fit a phone this week (it has moved both ways before); unemployment (q54) fell 14 to 13 as WorkForce WV's basics page dropped from 2nd to 5th behind federal data pages. Treat the original 32 as about where it has been since October.
+- **Our pages are still not in search, even past the top 3: 0 of 74.** Testers scanned every link of every plain and reworded search.
+- **Leading measure: 74 of 76 questions have an answer page on our site** (no change). Still no page: crime trends (q23, #772) and garden plots (q35).
+- **Top 3 results with a correct local answer:** 10 of the original 32 (was 8), 27 of all 76 (was 26).
+- **Source benchmark:** our page beats every other source on 7 of 9 urgent needs (was 8) and meets the bar on 6 of 9 (was 7). The drop is eviction help (q25): Legal Aid WV closed online applications from December 18 to January 4, and our page still says you can apply online. Filed as #2372, time-sensitive.
+- **Site search test** (our own search box): 98.8% of 331 test queries find the right page in the top 3 (327, same).
+
+The topic, dimension and worst-gap tables below are from this 2026-12-20 run.
+
+### Weekly run: 76 on the original 32, 75 on all 76 questions (2026-12-13)
+
+Seven testers ran all 76 questions with the same search words, rubric and reworded searches. Results: [`content/findability/2026-12-13.yaml`](../content/findability/2026-12-13.yaml), [build log](build-log/2026-12-14-0030-findability-weekly-2026-12-13.md).
+
+- **No real change: 76 on the original 32 (last week's 77 was noise) and 75 on all 76.** Three questions moved, none from our site: deeds (q64) fell 14 to 12 as copies of old deed books pushed the County Clerk page to 15th; registering to vote (q30) fell 13 to 12 as the city's voter page left the plain search; a power outage (q59) rose 10 to 12 as a reworded search reached a city notice from last winter with the outage line and a warming spot.
+- **Our pages are still not in search, even past the top 3.** Google Search Console shows 323 of our pages indexed with 29 clicks from November 28 to December 5 ([console readings](visibility/2026-12-07-consoles.md)), at an average position of 16. This week, for the first time, testers scanned every link each search returned, not just the top 3, and found none of our pages for any of the 76 questions. So by the method our pages still do not count. Our search tool is not Google on a resident's phone, and the console shows real people do reach us.
+- **Leading measure: 74 of 76 questions have an answer page on our site** (no change). Still no page: crime trends (q23, #772) and garden plots (q35).
+- **Top 3 results with a correct local answer:** 8 of the original 32 (was 9), 26 of all 76 (was 28).
+- **Source benchmark:** our page beats every other source on 8 of 9 urgent needs and meets the bar on 7 of 9 again, now that the LIEAP line is fixed (#2213).
+- **Site search test** (our own search box): 98.8% of 331 test queries find the right page in the top 3 (327, was 326).
+
+
+### Weekly run: 77 on the original 32, 75 on all 76 questions (2026-12-06)
+
+Seven testers ran all 76 questions with the same search words, rubric and reworded searches as last week. The q01 to q11 tester ran only the plain searches, which matched last week, so the scores for those 11 that rested on a reworded search are carried forward. Results: [`content/findability/2026-12-06.yaml`](../content/findability/2026-12-06.yaml), [build log](build-log/2026-12-07-0033-findability-weekly-2026-12-06.md).
+
+- **The original 32 rose from 76 to 77, the first time above the baseline. Treat it as noise.** It comes from two one-point phone scores: the city's meeting procedures page (q12) and service request page (q14) loaded and fit a phone on every try this week, where last week each failed once in five tries. Neither change is ours, and the same pages have moved both ways before. All 76 questions stay at 75.
+- **Other movers, none from our site:** a printable resource list (q62) rose 11 to 13 because the city's PATHWAYS to Help page now fits a phone. A power outage (q59) fell 12 to 10 because FirstEnergy's outage page left search again. A grief support group (q71) fell 13 to 12: the GriefShare Morgantown listing that leads search now says no groups are scheduled, and a WVU Carruth Center community groups page was the best answer after a reworded search.
+- **Leading measure: 74 of 76 questions have an answer page on our site** (no change). Still no page: crime trends (q23, #772) and garden plots (q35).
+- **Our pages are still not in search: 0 of 74** (#89).
+- **Top 3 results with a correct local answer:** 9 of the original 32 (same), 28 of all 76 (was 29).
+- **Source benchmark (monthly full run):** our page beats every other source on 7 of 9 urgent needs (was 8) and meets the bar on 6 of 9 (was 7). The drop is heating help: the state opened regular LIEAP on November 30, through December 11, and our page still says no date is posted. Fix filed as #2213.
+- **Site search test** (our own search box): 98.5% of 331 test queries find the right page in the top 3, the same as last week.
+
+### Weekly run: 76 on the original 32, 75 on all 76 questions (2026-11-29)
+
+Seven testers ran all 76 questions with the same search words, rubric and reworded searches as last week. Results: [`content/findability/2026-11-29.yaml`](../content/findability/2026-11-29.yaml), [build log](build-log/2026-11-30-0032-findability-weekly-2026-11-29.md).
+
+- **No change overall: 76 on the original 32 and 75 on all 76.** Four questions rose and none fell, all from other sites:
+  - Which office records a deed (q64) rose 12 to 14: a County Clerk recording page now ranks second and posts this week's holiday hours.
+  - A power outage (q59) rose 10 to 12: FirstEnergy's outage help page now shows up with the outage line, replacing an old news story. It still does not say where to get warm.
+  - A business license (q09) and borrowing a tool (q41) each gained a phone point: the city's pages fit the screen this week.
+- **Leading measure: 74 of 76 questions have an answer page on our site** (no change). Still no page: crime trends (q23, #772) and garden plots (q35).
+- **Our pages are still not in search: 0 of 74** (#89).
+- **Top 3 results with a correct local answer:** 9 of the original 32 (same), 29 of all 76 (was 28).
+- **Source benchmark:** no change. Our page beats every other source on 8 of 9 urgent needs and meets the bar on 7 of 9. The heating help page needs a wording update now that the pre-LIEAP deadline has passed (#2142).
+- **Site search test** (our own search box): 98.5% of 331 test queries find the right page in the top 3 (326, was 327).
+
+### Weekly run: 76 on the original 32, 75 on all 76 questions (2026-11-22)
+
+Seven testers ran all 76 questions with the same search words, rubric and reworded searches as last week. Results: [`content/findability/2026-11-22.yaml`](../content/findability/2026-11-22.yaml), [build log](build-log/2026-11-23-0035-findability-weekly-2026-11-22.md).
+
+- **The original 32 stay at 76. All 76 rose from 74 to 75.** Twelve questions moved, none because of our site:
+  - Thrift stores (q38) rose 8 to 14 and selling kids' clothes (q42) rose 10 to 14. A WVU Women's Resource Center clothing page, updated March 2026, now shows up in search: 4th for thrift stores and 1st for kids' clothes. The lead checked both searches.
+  - A stray dog (q67) rose 10 to 12: the city's Animal Control directory page now shows up. A community dinner (q45) rose 7 to 9: a WVU community resources list with a free Sunday breakfast replaced a statewide PDF.
+  - One point up: a place to stay tonight (q26, the city's resource page now ranks first), a teen work permit (q52, the state FAQ now shows at its new address), unemployment (q54) and identity theft (q63, the Attorney General's page is now first).
+  - Down: garden plots (q35) 7 to 5, as the 2026 planning memo left search. A business license (q09), potholes (q14) and borrowing a tool (q41) each lost a phone point: the city's pages scroll sideways or failed to load on some tries.
+- **Leading measure: 74 of 76 questions have an answer page on our site** (no change). Still no page: crime trends (q23, #772) and garden plots (q35).
+- **Our pages are still not in search: 0 of 74** (#89).
+- **Top 3 results with a correct local answer:** 9 of the original 32 (was 8), 28 of all 76 (was 23).
+- **A discovery:** the state's reentry planner, now near the top of search for help after prison, still carries another state's ID and housing rules ([discovery](discoveries/2026-11-23-reentry-planner-nebraska-text.md)).
+- **Source benchmark:** our page beats every other source on 8 of 9 urgent needs (was 7) and meets the bar on 7 of 9 (was 6), now that the Legal Aid fact is fixed.
+- **Site search test** (our own search box): 98.8% of 331 test queries find the right page in the top 3, the same as last week.
 
 ### Weekly run: 76 on the original 32, 74 on all 76 questions (2026-11-15)
 
@@ -29,8 +96,6 @@ Seven testers ran all 76 questions with the same search words and rubric, reusin
 - **Top 3 results with a correct local answer:** 8 of the original 32 (was 6), 23 of all 76.
 - **One fact on our pages is out of date this week:** Legal Aid of West Virginia's online applications are closed November 10 to 19, while our eviction help says you can apply online. The fix is in PR #1824, waiting for David, and #1861 takes the note out after Legal Aid reopens.
 - **Site search test** (our own search box): 98.8% of 331 test queries find the right page in the top 3, and all 63 full questions do.
-
-The topic, dimension and worst-gap tables below are from this 2026-11-15 run.
 
 ### Weekly run: 76 on the original 32, 71 on all 65 questions (2026-11-08)
 
@@ -101,7 +166,7 @@ We asked 32 questions a Mon County resident might have, across 10 topic areas. F
 
 **What the number means.** 76 does not mean things are mostly fine. It scores the *best* answer a determined person could reach, often after rewording a search or digging through a site. The weakest part is the first step: only 5 of 32 questions had a correct local answer in the top 3 search results. In 6 questions, a plain search did not lead to a usable local answer at all.
 
-**Score by topic, original 32 questions** (latest run, 2026-11-15, 0 to 100, lowest first; at baseline local government was 77, small business 73, help with bills and food 78 and civic participation 82):
+**Score by topic, original 32 questions** (latest run, 2026-12-20, 0 to 100, lowest first; at baseline local government was 77, small business 73, help with bills and food 78 and civic participation 82):
 
 | Topic | Score | Questions |
 |---|---|---|
@@ -110,15 +175,15 @@ We asked 32 questions a Mon County resident might have, across 10 topic areas. F
 | Community health data | 71 | 3 |
 | Civic participation | 76 | 3 |
 | Philanthropy and volunteering | 76 | 3 |
-| Local government | 77 | 4 |
-| Housing | 80 | 3 |
+| Local government | 78 | 4 |
 | Small business | 80 | 3 |
 | Help with bills and food | 83 | 4 |
 | Medical care | 83 | 4 |
+| Housing | 84 | 3 |
 
-All 76 questions by topic (2026-11-15, lowest first): language 0 (1 question), recycling 60, housing 65, pets 67, secondhand 67, veterans 67, growing 70, community centers 71, community health data 71, family 71, safety 71, helping others 73, transportation 73, work 73, civic participation 76, philanthropy and volunteering 76, local government 79, aging 80, small business 80, medical care 81, help with bills and food 89, moving here 93. Topics with one or two questions move a lot from a single score.
+All 76 questions by topic (2026-12-20, lowest first): language 0 (1 question), recycling 60, veterans 67, growing 68, housing 68, community health data 71, family 71, transportation 73, civic participation 76, community centers 76, philanthropy and volunteering 76, work 76, safety 78, aging 80, local government 80, medical care 80, pets 80, secondhand 80, small business 80, helping others 87, help with bills and food 89, moving here 93. Topics with one or two questions move a lot from a single score.
 
-**Score by dimension** (latest run, original 32, average out of 3): found 2.1, steps 2.5, current 2.2, plain language 2.0, works on a phone 2.6. At baseline found was 2.0, plain language 2.1 and works on a phone 2.7. All 76: found 2.0, steps 2.5, current 2.0, plain 2.0, phone 2.5.
+**Score by dimension** (latest run, original 32, average out of 3): found 2.2, steps 2.5, current 2.2, plain language 2.0, works on a phone 2.7. At baseline found was 2.0, plain language 2.1 and works on a phone 2.7. All 76: found 2.1, steps 2.5, current 2.0, plain 2.0, phone 2.7.
 
 **Patterns we saw:**
 
@@ -132,13 +197,13 @@ All 76 questions by topic (2026-11-15, lowest first): language 0 (1 question), r
 
 | Question | Score | What is missing |
 |---|---|---|
-| How do I get a permit for a new septic system? (q58) | 0 / 15 | Both searches reach other states' counties, and the state on-site sewage page now shows up but does not say to apply at the county health department. Our [septic and wells page](https://everythingmorgantown.org/septic-and-wells/) is not in search. |
+| How do I get a permit for a new septic system? (q58) | 0 / 15 | Neither search reaches the county health department. Our [septic and wells page](https://everythingmorgantown.org/septic-and-wells/) is not in search. |
 | Where can I get an interpreter for a doctor visit? (q60) | 0 / 15 | Only interpreter job ads and out-of-state hospitals. Whether local interpreters are free is open in #1194, #1323 and #1325. |
-| Where can I get a community garden plot? (q35) | 7 / 15 | Only an August 2026 planning memo (a PDF) says one garden is full; no page says how to sign up. No page of ours yet. |
-| Is there a community dinner this weekend? (q45) | 7 / 15 | Only a November 2025 statewide food list names a weekly Saturday meal; nothing confirms this weekend. Our [community centers page](https://everythingmorgantown.org/community-centers/) is not in search. |
-| When is trash and recycling pickup on my street? (q19) | 8 / 15 | No pickup-day map or street list loads, and the city's trash page link is dead. Residents have to call the hauler. |
+| Where can I get a community garden plot? (q35) | 5 / 15 | No change: only an undated, older planning PDF about grants to groups shows up, with no way for a resident to get a plot. No page of ours yet. |
+| When is trash and recycling pickup on my street? (q19) | 8 / 15 | The city's gone waste page now ranks first, and the hauler's page shows only a cookie banner on a phone. |
+| Can I put glass in my recycling bin? (q21) | 8 / 15 | The only clear rule is in a 2019 PDF. See #25. |
 
-Also at 8: glass in recycling (q21, see #25), the next election (q32, see #1383), free seeds (q36), thrift stores (q38) and flea markets (q39). At 9: county commission agendas (q15), crime trends (q23), bus to the hospital (q28; the plain search now shows only the Montana Mountain Line), seed saving (q37), sign up for WIC (q50), help after prison (q55) and a child lead test (q72, new: only a December 2024 state release for WIC families). Renting a hall (q44), last week's worst, is now 13.
+Also at 8: the next election (q32, see #1383), free seeds (q36) and flea markets (q39). At 9: county commission agendas (q15; the county posts current agendas, but search finds a year-old one), crime trends (q23), bus to the hospital (q28), seed saving (q37), a community dinner this weekend (q45), sign up for WIC (q50), help after prison (q55) and a child lead test (q72).
 
 Our site has an answer page for 74 of 76 questions, including every one above except q23 and q35, but none of our pages show up in search yet, so these scores do not change.
 
@@ -218,6 +283,11 @@ Rules for keeping runs comparable: keep question ids and `search` words fixed. A
 | 2026-11-01 | 76 (32 questions); 71 (all 45); 71 (all 62) | 62 | v1 | Weekly run, first Sunday. No change on the original 32 or the 45 from last week. One mover, from another site: q14 pothole -1 (city service request page now scrolls sideways on a phone). First scores for q46 to q62 (71 together); q58 septic permit and q60 interpreter score 0. Our answer pages: 59 of 62 (43 of 45, was 38; 31 of 32, was 27), all five pending PRs now merged; in search results: 0 (not indexed yet, #89). Top-3 correct answers: 5 of 32, 13 of 62. [Results](../content/findability/2026-11-01.yaml), [build log](build-log/2026-11-02-0030-findability-weekly-2026-11-01.md) |
 | 2026-11-08 | 76 (32 questions); 71 (all 45); 71 (all 62); 71 (all 65) | 65 | v1 | Weekly run. No change on any comparable set. Movers, none from our site: q32 next election -3 (the election passed and no next date is posted), q45 community dinner +7 (a reworded search reached a year-old state food list; tester method, not a site change), q47 diabetes class -2 (newer notice left search), q09 +1, q14 +1, q46 -1, q48 -1, q52 -1. First scores: q63 12, q64 12, q65 14. Our answer pages: 63 of 65 (60 of 62, was 59: new /unemployment/ page); in search results: 0 (#89). Top-3 correct answers: 6 of 32 (was 5), 14 of 65. [Results](../content/findability/2026-11-08.yaml), [build log](build-log/2026-11-09-0035-findability-weekly-2026-11-08.md) |
 | 2026-11-15 | 76 (32 questions); 74 (all 45); 73 (all 62); 73 (all 65); 74 (all 76) | 76 | v1 | Weekly run. Original 32 unchanged; the larger sets rose 2 to 3, almost all from q44 rent a hall 0 to 13 (county parks booking pages now lead search). Other movers, none from our site: q12 speak at council +2 (city rules now rank), q11 +1, q34 +1, q46 +1, q62 +1 (different reworded search), q22 -1, q35 -1. First scores q66 to q76: 77 together. Our answer pages: 74 of 76; in search results: 0 (#89). Top-3 correct answers: 8 of 32 (was 6), 23 of 76. [Results](../content/findability/2026-11-15.yaml), [build log](build-log/2026-11-16-0035-findability-weekly-2026-11-15.md) |
+| 2026-11-22 | 76 (32 questions); 75 (all 45); 74 (all 62); 74 (all 65); 75 (all 76) | 76 | v1 | Weekly run. Original 32 unchanged; all 76 up 1. Movers, none from our site: q38 thrift stores +6 and q42 kids' clothes +4 (a WVU Women's Resource Center clothing page now ranks), q67 stray dog +2, q45 community dinner +2, q26, q52, q54, q63 +1; q35 garden plots -2, q09, q14, q41 -1 (city pages scroll sideways or fail to load on phones). Our answer pages: 74 of 76; in search results: 0 (#89). Top-3 correct answers: 9 of 32 (was 8), 28 of 76 (was 23). [Results](../content/findability/2026-11-22.yaml), [build log](build-log/2026-11-23-0035-findability-weekly-2026-11-22.md) |
+| 2026-11-29 | 76 (32 questions); 75 (all 45); 74 (all 62); 75 (all 65); 75 (all 76) | 76 | v1 | Weekly run. No change on the original 32 or all 76. Movers, all up and none from our site: q64 deeds +2 (County Clerk page now ranks), q59 power outage +2 (FirstEnergy outage page now shows up), q09 +1 and q41 +1 (city pages fit a phone this week). Our answer pages: 74 of 76; in search results: 0 (#89). Top-3 correct answers: 9 of 32, 29 of 76 (was 28). [Results](../content/findability/2026-11-29.yaml), [build log](build-log/2026-11-30-0032-findability-weekly-2026-11-29.md) |
+| 2026-12-06 | 77 (32 questions); 75 (all 45); 74 (all 62); 75 (all 65); 75 (all 76) | 76 | v1 | Weekly run. Original 32 up 1 to 77, first time above the baseline, but only from q12 and q14 phone points (city pages loaded reliably this week); treat as noise. All 76 unchanged. Other movers, none from our site: q62 printable list +2 (city page now fits a phone), q59 power outage -2 (FirstEnergy page left search), q71 grief group -1 (GriefShare listing now empty). Our answer pages: 74 of 76; in search results: 0 (#89). Top-3 correct answers: 9 of 32, 28 of 76 (was 29). [Results](../content/findability/2026-12-06.yaml), [build log](build-log/2026-12-07-0033-findability-weekly-2026-12-06.md) |
+| 2026-12-13 | 76 (32 questions); 75 (all 45); 74 (all 62); 75 (all 65); 75 (all 76) | 76 | v1 | Weekly run. Original 32 back to 76 (last week's 77 was noise); all 76 unchanged. Movers, none from our site: q64 deeds -2, q30 register to vote -1, q59 power outage +2. Testers scanned every result link, not just the top 3: none of our pages appeared, though Google has indexed 323 of them. Our answer pages: 74 of 76; in search results: 0. Top-3 correct answers: 8 of 32, 26 of 76. [Results](../content/findability/2026-12-13.yaml), [build log](build-log/2026-12-14-0030-findability-weekly-2026-12-13.md) |
+| 2026-12-20 | 77 (32 questions); 75 (all 45); 74 (all 62); 75 (all 65); 75 (all 76) | 76 | v1 | Weekly run. Original 32 up 1 to 77; all 76 unchanged. Movers, none from our site: q30 register to vote +1 (city voter page back at result 1), q26 warm place tonight +1 (city PATHWAYS page fit a phone), q54 unemployment -1 (WorkForce WV page fell to 5th). Our answer pages: 74 of 76; in search results: 0 of 74 (every link scanned). Top-3 correct answers: 10 of 32, 27 of 76. [Results](../content/findability/2026-12-20.yaml), [build log](build-log/2026-12-21-0028-findability-weekly-2026-12-20.md) |
 
 ### Source benchmark
 
@@ -284,6 +354,11 @@ A start that refuses our tools (robots.txt or a block) is written `scored: false
 | 2026-11-01 | 7 of 8 | 6 of 8 (q01, q04, q05, q08, q25, q26) | q03 water shutoff (the utility's site still says nothing about payment plans) | First monthly full run. Our page for q05 is now [/no-insurance/](https://everythingmorgantown.org/no-insurance/) (8 of 8). All 16 checked facts on our pages are confirmed. q02 food this week ties the WVU Graduate Education list (7 to 7) and is still 2 taps in; that list has days for several pantries but is dated August 2024 and has an outdated Scott's Run number ([discovery](discoveries/2026-11-02-pantry-lists-disagree.md), #60, #932). The 2025 Resource Guide PDF is unchanged. [Run file](../content/findability/benchmark/2026-11-01.yaml) |
 | 2026-11-08 | 7 of 8 | 6 of 8 (q01, q04, q05, q08, q25, q26) | q03 water shutoff | Weekly run, our pages only; outside sources carried forward (the PDF is unchanged). No change. All 16 checked facts on our pages are confirmed. Our pages got heavier (46 to 73 KB, were 36 to 49 KB), still under the 100 KB budget. Still missing on the answer card: what to bring on q02, q04 and q26, and a next step that is not a call on q08. The q25 and q05 answer markers now match the pages' current wording. [Run file](../content/findability/benchmark/2026-11-08.yaml) |
 | 2026-11-15 | 7 of 9 | 6 of 9 (q01, q04, q05, q08, q26, q29) | q03 water shutoff | Weekly run, our pages only; outside sources carried forward (the PDF is unchanged). New need q29 (a ride to a medical appointment) meets the bar and beats every source. q25 eviction help no longer meets the bar: Legal Aid's online applications are closed November 10 to 19 and our page still says you can apply online (fix in PR #1824, waiting for David). 17 of 18 checked facts on our pages are confirmed. First weekly journeys: from home, every need is 1 to 3 taps on one site; from search, only q03 could be scored (others refused our robots.txt check or led nowhere). [Run file](../content/findability/benchmark/2026-11-15.yaml) |
+| 2026-11-22 | 8 of 9 | 7 of 9 (q01, q04, q05, q08, q25, q26, q29) | q03 water shutoff | Weekly run, our pages only; outside sources carried forward (the PDF is unchanged). q25 eviction help meets the bar again: our page now notes Legal Aid's November 10 to 19 closure (#1824) and online applications are open again. All 18 checked facts on our pages are confirmed. Still missing on the answer card: what to bring on q02, q04, q26 and q29, and a next step that is not a call on q08. Journeys from search: 7 of 9 could be scored (was 1), 1 to 3 taps and 1 to 2 sites; from home, all nine are 1 to 3 taps on one site. [Run file](../content/findability/benchmark/2026-11-22.yaml) |
+| 2026-11-29 | 8 of 9 | 7 of 9 (q01, q04, q05, q08, q25, q26, q29) | q03 water shutoff | Weekly run, our pages only; outside sources carried forward (the PDF is unchanged). No change. All 18 checked facts on our pages are confirmed. Our LIEAP dates are correct, but the page still reads as if the November 25 pre-LIEAP deadline is ahead (#2142). A December 15 warming shelter target seen in news headlines is a lead for #2023, not a confirmed fact. Journeys unchanged: from search, 7 of 9 scored; from home, every need is 1 to 3 taps on one site. [Run file](../content/findability/benchmark/2026-11-29.yaml) |
+| 2026-12-06 | 7 of 9 | 6 of 9 (q04, q05, q08, q25, q26, q29) | q03 water shutoff | Monthly full run: outside sources re-scored. q01 heating help dropped: DoHS opened regular LIEAP on November 30 (through December 11 or until funds run out), and our page still says no date is posted (#2213, time-sensitive). The other 18 checked facts on our pages are confirmed. Outside sources say the same as on November 1; the Resource Guide PDF is unchanged, and its NewFIT phone differs from NewFIT's own page ([discovery](discoveries/2026-12-07-resource-guide-newfit-phone.md)). q02 still ties the WVU Graduate Education list. The utility's pages on payment plans are now gone (404), so q03 still needs a call. Journeys unchanged. [Run file](../content/findability/benchmark/2026-12-06.yaml) |
+| 2026-12-13 | 8 of 9 | 7 of 9 (q01, q04, q05, q08, q25, q26, q29) | q03 water shutoff | Weekly run, our pages only; outside sources carried forward (PDF unchanged). q01 heating help meets the bar again: the LIEAP card now gives the November 30 to December 11 window as past and says Emergency LIEAP will be announced (#2213, #2215, #2279). All 18 checked facts on our pages are confirmed. Two small LIEAP card leftovers are noted on #2280. None of our pages appeared in the nine search journeys. [Run file](../content/findability/benchmark/2026-12-13.yaml) |
+| 2026-12-20 | 7 of 9 | 6 of 9 (q01, q04, q05, q08, q26, q29) | q03 water shutoff | Weekly run, our pages only; outside sources carried forward (PDF unchanged). q25 eviction help dropped: Legal Aid WV's online applications are closed December 18, 2026 to January 4, 2027, and our page still says you can apply online (#2372, time-sensitive). The two LIEAP card leftovers on #2280 are fixed. 17 of 18 checked facts on our pages are confirmed (the 18th is that Legal Aid line). [Run file](../content/findability/benchmark/2026-12-20.yaml) |
 
 **First run, in plain words (2026-10-30).** Our pages beat every source on 7 of the 8 needs: they are about 30 KB against 300 KB to 5 MB for the other sources, the answer is on the page that opens for 6 of 8 needs, and they score 6 to 8 of 8 on the answer card against 1 to 6 for the others. The printed guide touches 7 of 8 needs (3 only in part) but gives names and phone numbers only, so for pantries, the clinic and the shelter you must call to learn the hours. Only one of our pages (where to stay tonight) clears the full bar. What holds the rest back:
 
@@ -305,6 +380,11 @@ About 72% of residents live outside Morgantown city limits ([who lives here](pla
 | 2026-11-02, by Census place | 194 | 121 (62%) | 61 (31%) | 12 | 107 of 394, 64 of them in the city |
 | 2026-11-08, by Census place | 203 | 126 (62%) | 64 (32%) | 13 | 114 of 437, 67 of them in the city |
 | 2026-11-15, by Census place | 208 | 128 (62%) | 66 (32%) | 14 | 117 of 447, 69 of them in the city |
+| 2026-11-22, by Census place | 208 | 128 (62%) | 66 (32%) | 14 | 117 of 447, 69 of them in the city |
+| 2026-11-29, by Census place | 209 | 129 (62%) | 66 (32%) | 14 | 118 of 448, 70 of them in the city |
+| 2026-12-06, by Census place | 209 | 129 (62%) | 66 (32%) | 14 | 118 of 448, 70 of them in the city |
+| 2026-12-13, by Census place | 210 | 130 (62%) | 66 (31%) | 14 | 119 of 453, 71 of them in the city |
+| 2026-12-20, by Census place | 210 | 130 (62%) | 66 (31%) | 14 | 119 of 453, 71 of them in the city |
 
 Until 2026-11-01, "Morgantown" meant a Morgantown mailing address, which also covers some close-in places outside city limits, so the share is not directly comparable to the 72%. Most of the rest-of-county listings are community centers and halls (11 of 18). On 2026-11-01 the count more than doubled, mostly in Morgantown, so the rest-of-county share fell from 22% to 16% even though the number of rest-of-county listings grew from 18 to 31 (19 of them community places). Westover has the most outside Morgantown (7).
 
@@ -324,7 +404,7 @@ Once a month we ask AI answer tools 10 persona questions and the site's name, an
 |---|---|---|---|---|
 | [2026-11-14](visibility/2026-11-14-ai-answers.md) | Claude with web search | 0 of 11 | 7 of 10 | 0 |
 
-## Level 2: Use (waiting for the first monthly totals)
+## Level 2: Use (measured monthly, by hand)
 
 Whether people use what we build, as aggregate page views only, never anything about a person. The visit counter is GoatCounter (#1352): free, no cookies, live since 2026-11-01.
 
@@ -339,7 +419,9 @@ Whether people use what we build, as aggregate page views only, never anything a
 
 | Month | Page views, whole site | Main guides and doors | Copied |
 |---|---|---|---|
-| November 2026 | not entered yet | not entered yet | due early December |
+| November 2026 | 697 visits | Home 107, topics 31, calendar 26, where to stay tonight 17, money 10; help with food, utility bills, community, family, living here and care each fewer than 10 | 2026-12-07 |
+
+GoatCounter labels its count "visits": a page counts once per visitor session, so reloads are not counted again ([`content/use/visits.yaml`](../content/use/visits.yaml)). The total is under 1,000 and most guides are under 10, so treat single pages as small numbers that could be chance.
 
 Still not measured: calendar feed subscriptions, tool uses, searches on the site, and API or MCP calls.
 

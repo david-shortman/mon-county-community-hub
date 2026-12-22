@@ -14,14 +14,27 @@ It costs nothing: it runs in Node on the index the build already makes, with no 
 
 Two rules in `search-plan.mjs` are about safety, not ranking. David chose both on November 3, 2026.
 
-- **`CRISIS`:** a short list of words and phrases that mean someone may be in danger now ("suicide", "suicidal", "kill myself", "want to die", "self harm", "overdose", and a few close variants and misspellings). When a search has one, the search page shows the same 911 and 988 box as the crisis line (`CrisisLine.astro`) above the results, in a live region so screen readers read it out. It shows before the search loads, so it is there even if search fails. Without JavaScript the search page always shows that box.
-- **`PIN`:** for the suicide and self harm words in `CRISIS`, `/mental-health/` goes first, ahead of the usual order. It is the page with 988, the 24/7 crisis line and the walk-in crisis clinic. Without the pin, group pages whose names have "suicide" (and `/grief/`) came first. Overdose is not pinned: `/drugs-and-alcohol/` (Narcan, overdose help) already comes first for it.
+- **The line always shows (December 2026).** The 911 and 988 line is above the results on every search. A list cannot catch the many ways people say they are in danger: in a test of 80 unseen danger sentences, these words and patterns caught 13.
+- **`CRISIS` and `CRISIS_SAID`:** exact words ("suicide", "kill myself", "overdose") and sentence patterns ("i cant take it anymore", "he hits me"). They decide which page goes first, not whether the line shows. `test/search-danger.test.mjs` holds examples that must match and look-alikes that must not. Passing it does not mean the search understands danger.
+- **`PIN`:** the page that goes first. Violence patterns: `/life-events/leaving-an-unsafe-home/`. Overdose patterns: `/drugs-and-alcohol/`. Suicide and self harm words and patterns: `/mental-health/`. Violence is checked first. For violence (`hush`), words typed in our box never go in the address, so the browser does not save them. A link that already has the words is cleaned on opening, which can be too late for the history.
 
 A query marked `first: true` in the test set must have its first expected page as the very first result, not just in the top 3. "suicide", "suicidal", "kill myself" and "sucide" use it.
 
 Pins are a new kind of rule that overrides the order, so keep them to crisis words. Adding a pin or a crisis word changes what residents see about crisis help, so it waits for David ([`docs/COORDINATION.md`](../COORDINATION.md)). The box's words come from the crisis line, never from the search code.
 
 The queries are written by us. The site never logs, counts or stores what visitors search for (see the [privacy page](../../site/src/pages/privacy.astro)), and this test does not change that.
+
+## Sentence search (December 2026)
+
+People often type what is happening, not a topic: "we dont have enough to eat til payday". The word search is poor at that, so [`site/src/lib/say.mjs`](../../site/src/lib/say.mjs) also compares what was typed with example sentences for each page in [`content/say/sentences.yaml`](../../content/say/sentences.yaml).
+
+- **How it matches:** it drops small words, then compares the words, word pairs and four-letter pieces that are left. The pieces forgive typos. Rare words count more. A page scores by its best few sentences. There is no AI model, and nothing typed leaves the phone.
+- **How the two are put together:** short searches lean on the word search. Long sentences, and ones no page has every word of, lean on the example sentences. The word search's first result always stays in the top 3. A crisis search keeps its own order.
+- **When it loads:** when someone starts typing or searches. If it fails to load, the word search works alone.
+- **On a weak signal:** the sentences arrive long before the word search. A clear match, or a crisis page, shows right away, and the rest is added underneath so nothing moves under a person's thumb.
+- **Privacy:** when the closest page is about leaving an unsafe home or protective orders, the words are kept out of the address.
+- **The exam:** `npm run say-test` in `site/` (after a build) runs the practice half of [`content/say/exam.yaml`](../../content/say/exam.yaml) and shows misses. `-- --final` runs the final half and shows totals only. A different agent wrote the exam without seeing the sentences. Never copy exam questions into the sentences; a test checks. When the final half has been used for many choices, have a new one written.
+- **Adding a page:** give it 15 or more sentences that differ from each other, in words residents use. Never paste in a real person's words.
 
 ## Running it
 

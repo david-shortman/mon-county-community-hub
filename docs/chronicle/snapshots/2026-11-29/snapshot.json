@@ -1,0 +1,505 @@
+{
+  "date": "2026-11-29",
+  "capturedAt": "2026-11-30T23:33:51.021Z",
+  "site": "https://everythingmorgantown.org/",
+  "repo": "https://github.com/david-shortman/mon-county-community-hub",
+  "note": "Days are UTC. Screenshots show the live site at capturedAt. Open-by-label counts use current labels.",
+  "screenshots": [
+    {
+      "page": "home",
+      "url": "https://everythingmorgantown.org/",
+      "width": 390,
+      "theme": "light",
+      "file": "home-390-light.webp"
+    },
+    {
+      "page": "home",
+      "url": "https://everythingmorgantown.org/",
+      "width": 390,
+      "theme": "dark",
+      "file": "home-390-dark.webp"
+    },
+    {
+      "page": "home",
+      "url": "https://everythingmorgantown.org/",
+      "width": 1280,
+      "theme": "light",
+      "file": "home-1280-light.webp"
+    },
+    {
+      "page": "home",
+      "url": "https://everythingmorgantown.org/",
+      "width": 1280,
+      "theme": "dark",
+      "file": "home-1280-dark.webp"
+    },
+    {
+      "page": "calendar",
+      "url": "https://everythingmorgantown.org/calendar/",
+      "width": 390,
+      "theme": "light",
+      "file": "calendar-390-light.webp"
+    },
+    {
+      "page": "calendar",
+      "url": "https://everythingmorgantown.org/calendar/",
+      "width": 390,
+      "theme": "dark",
+      "file": "calendar-390-dark.webp"
+    },
+    {
+      "page": "calendar",
+      "url": "https://everythingmorgantown.org/calendar/",
+      "width": 1280,
+      "theme": "light",
+      "file": "calendar-1280-light.webp"
+    },
+    {
+      "page": "calendar",
+      "url": "https://everythingmorgantown.org/calendar/",
+      "width": 1280,
+      "theme": "dark",
+      "file": "calendar-1280-dark.webp"
+    },
+    {
+      "page": "about",
+      "url": "https://everythingmorgantown.org/about/",
+      "width": 390,
+      "theme": "light",
+      "file": "about-390-light.webp"
+    },
+    {
+      "page": "about",
+      "url": "https://everythingmorgantown.org/about/",
+      "width": 390,
+      "theme": "dark",
+      "file": "about-390-dark.webp"
+    },
+    {
+      "page": "about",
+      "url": "https://everythingmorgantown.org/about/",
+      "width": 1280,
+      "theme": "light",
+      "file": "about-1280-light.webp"
+    },
+    {
+      "page": "about",
+      "url": "https://everythingmorgantown.org/about/",
+      "width": 1280,
+      "theme": "dark",
+      "file": "about-1280-dark.webp"
+    }
+  ],
+  "video": "walkthrough.mp4",
+  "stats": {
+    "day": {
+      "issuesOpened": 3,
+      "issuesClosed": 2,
+      "prsOpened": 4,
+      "prsMerged": [
+        {
+          "number": 2140,
+          "title": "High stakes check: take back a for:david it added when the PR is no longer on the narrow list (#2139)",
+          "url": "https://github.com/david-shortman/mon-county-community-hub/pull/2140"
+        },
+        {
+          "number": 2137,
+          "title": "Initiative milestones: file open work under the 8 initiatives (switch-over step 4)",
+          "url": "https://github.com/david-shortman/mon-county-community-hub/pull/2137"
+        },
+        {
+          "number": 2135,
+          "title": "Switch-over: high-stakes vs for:david labels, and safe-merge needs a second check (#2134)",
+          "url": "https://github.com/david-shortman/mon-county-community-hub/pull/2135"
+        }
+      ],
+      "prsClosedUnmerged": 1,
+      "commitsToMain": 3
+    },
+    "totals": {
+      "issues": 963,
+      "issuesOpen": 279,
+      "prs": 1177,
+      "prsMerged": 1103,
+      "prsOpen": 53,
+      "commitsToMain": 1104,
+      "calendarEntries": 98
+    },
+    "openByLabel": {
+      "needs-verification": 121,
+      "for:code": 78,
+      "for:david": 70,
+      "for:duet": 67,
+      "type:build": 46,
+      "type:content": 32,
+      "type:research": 24,
+      "in-progress": 23,
+      "type:decision": 20,
+      "idea": 20,
+      "(none)": 19,
+      "type:design": 11,
+      "blocked": 10,
+      "type:process": 7,
+      "checklist": 5,
+      "hold: legal": 5,
+      "high-stakes": 2,
+      "accessibility": 1,
+      "source-check": 1,
+      "up-next": 1
+    },
+    "waitingOnDavid": [
+      {
+        "number": 2131,
+        "title": "Mental health page: get back under the 50 KB urgent budget",
+        "url": "https://github.com/david-shortman/mon-county-community-hub/pull/2131"
+      },
+      {
+        "number": 2107,
+        "title": "Rules: a daily re-check that only bumps checked dates merges after a second check",
+        "url": "https://github.com/david-shortman/mon-county-community-hub/issues/2107"
+      },
+      {
+        "number": 2093,
+        "title": "Process proposal: a short decision list, with the full list folded below",
+        "url": "https://github.com/david-shortman/mon-county-community-hub/pull/2093"
+      },
+      {
+        "number": 2092,
+        "title": "Process proposal: takedowns skip the for:david label",
+        "url": "https://github.com/david-shortman/mon-county-community-hub/pull/2092"
+      },
+      {
+        "number": 2091,
+        "title": "Decisions for David, week of Nov 23",
+        "url": "https://github.com/david-shortman/mon-county-community-hub/issues/2091"
+      },
+      {
+        "number": 2084,
+        "title": "Turn meeting records into derived, connected information (topics, matters, open data)",
+        "url": "https://github.com/david-shortman/mon-county-community-hub/issues/2084"
+      },
+      {
+        "number": 2070,
+        "title": "Weekly warming shelter refresh: still not announced (#863, waits for David)",
+        "url": "https://github.com/david-shortman/mon-county-community-hub/pull/2070"
+      },
+      {
+        "number": 2054,
+        "title": "After a storm: take off the WVDOH email no current page shows (#2047)",
+        "url": "https://github.com/david-shortman/mon-county-community-hub/pull/2054"
+      },
+      {
+        "number": 2052,
+        "title": "Process proposal: check scores instead of only asking for them",
+        "url": "https://github.com/david-shortman/mon-county-community-hub/pull/2052"
+      },
+      {
+        "number": 2051,
+        "title": "Process proposal: time-sensitive PRs say their date in the title",
+        "url": "https://github.com/david-shortman/mon-county-community-hub/pull/2051"
+      },
+      {
+        "number": 2050,
+        "title": "Process proposal: a cap on open for:david PRs",
+        "url": "https://github.com/david-shortman/mon-county-community-hub/pull/2050"
+      },
+      {
+        "number": 2040,
+        "title": "My list on /topics/: save, remove, copy, text and print saved pages (#2029)",
+        "url": "https://github.com/david-shortman/mon-county-community-hub/pull/2040"
+      },
+      {
+        "number": 2039,
+        "title": "Flip through deck on /topics/: Save, Skip, Back, keys and swipe (#2028)",
+        "url": "https://github.com/david-shortman/mon-county-community-hub/pull/2039"
+      },
+      {
+        "number": 2037,
+        "title": "Interest chips on /topics/, with no-script pick pages; Back keeps your place (#2027, #1369)",
+        "url": "https://github.com/david-shortman/mon-county-community-hub/pull/2037"
+      },
+      {
+        "number": 2036,
+        "title": "Interest chips list for the Topics explorer (#2026)",
+        "url": "https://github.com/david-shortman/mon-county-community-hub/pull/2036"
+      },
+      {
+        "number": 2024,
+        "title": "Warming shelter: /stay-tonight/ reads the /tonight/ status file, sources re-checked Nov 15, Rainbow House listed (#219, waits for David)",
+        "url": "https://github.com/david-shortman/mon-county-community-hub/pull/2024"
+      },
+      {
+        "number": 2012,
+        "title": "Who serves my address: every row cites a page that states it; Granville water taken down (#2008)",
+        "url": "https://github.com/david-shortman/mon-county-community-hub/pull/2012"
+      },
+      {
+        "number": 2005,
+        "title": "Small loans to start or grow on Start or grow a business (#1985, waits for David)",
+        "url": "https://github.com/david-shortman/mon-county-community-hub/pull/2005"
+      },
+      {
+        "number": 1997,
+        "title": "Link the Newcomers Club place to its org record",
+        "url": "https://github.com/david-shortman/mon-county-community-hub/pull/1997"
+      },
+      {
+        "number": 1990,
+        "title": "Grants for local nonprofits: five more funders and local foundations' tax filings",
+        "url": "https://github.com/david-shortman/mon-county-community-hub/pull/1990"
+      },
+      {
+        "number": 1974,
+        "title": "Split long card fields, batch 7: four cards (#1394)",
+        "url": "https://github.com/david-shortman/mon-county-community-hub/pull/1974"
+      },
+      {
+        "number": 1968,
+        "title": "VA org: re-read with proof, add the Vet Center page as a source (#1955)",
+        "url": "https://github.com/david-shortman/mon-county-community-hub/pull/1968"
+      },
+      {
+        "number": 1950,
+        "title": "Needs register: getting online and adult skills (#1908, #1909, waits for David)",
+        "url": "https://github.com/david-shortman/mon-county-community-hub/pull/1950"
+      },
+      {
+        "number": 1948,
+        "title": "Food help: SNAP and WIC income limits in dollars by household size (#1907, waits for David)",
+        "url": "https://github.com/david-shortman/mon-county-community-hub/pull/1948"
+      },
+      {
+        "number": 1937,
+        "title": "Decide: resident tests and a local review group (from #500)",
+        "url": "https://github.com/david-shortman/mon-county-community-hub/issues/1937"
+      },
+      {
+        "number": 1916,
+        "title": "Printable sheets for older adults and teens (#405)",
+        "url": "https://github.com/david-shortman/mon-county-community-hub/pull/1916"
+      },
+      {
+        "number": 1915,
+        "title": "One npm workspace at the root, and packages/data (#69)",
+        "url": "https://github.com/david-shortman/mon-county-community-hub/pull/1915"
+      },
+      {
+        "number": 1914,
+        "title": "Calendar wording on housing, money and food items: speak to the reader, explain LIEAP and homestead (#103, waits for David)",
+        "url": "https://github.com/david-shortman/mon-county-community-hub/pull/1914"
+      },
+      {
+        "number": 1905,
+        "title": "Housing need: score note uses the cited 6,386 households (#988, waits for David)",
+        "url": "https://github.com/david-shortman/mon-county-community-hub/pull/1905"
+      },
+      {
+        "number": 1904,
+        "title": "Family door: disability and aging choices, with steps (#248, waits for David)",
+        "url": "https://github.com/david-shortman/mon-county-community-hub/pull/1904"
+      },
+      {
+        "number": 1900,
+        "title": "WVU Medicine 2026 financial assistance summary as a phone page (part of #393, waits for David)",
+        "url": "https://github.com/david-shortman/mon-county-community-hub/pull/1900"
+      },
+      {
+        "number": 1899,
+        "title": "Town pages: Nearest help with straight-line miles and the bus (#1814)",
+        "url": "https://github.com/david-shortman/mon-county-community-hub/pull/1899"
+      },
+      {
+        "number": 1876,
+        "title": "No insurance: who WVCHIP covers and its income limits (#1534, waits for David)",
+        "url": "https://github.com/david-shortman/mon-county-community-hub/pull/1876"
+      },
+      {
+        "number": 1871,
+        "title": "Sick or hurt: where to go, and finding a regular doctor (#475, #21, waits for David)",
+        "url": "https://github.com/david-shortman/mon-county-community-hub/pull/1871"
+      },
+      {
+        "number": 1870,
+        "title": "How it works: what the AI does and doesn't do, and how accurate it is (#490)",
+        "url": "https://github.com/david-shortman/mon-county-community-hub/pull/1870"
+      },
+      {
+        "number": 1868,
+        "title": "Housing starting page: behind on rent, eviction papers, finding a place (#202, waits for David)",
+        "url": "https://github.com/david-shortman/mon-county-community-hub/pull/1868"
+      },
+      {
+        "number": 1867,
+        "title": "Getting online: find a Lifeline company, and a low-cost computer by mail (#217)",
+        "url": "https://github.com/david-shortman/mon-county-community-hub/pull/1867"
+      },
+      {
+        "number": 1858,
+        "title": "Shorter titles on high-stakes pages and What help (#939, #1612, waits for David)",
+        "url": "https://github.com/david-shortman/mon-county-community-hub/pull/1858"
+      },
+      {
+        "number": 1853,
+        "title": "New page: how people here give together (#1767, waits for David)",
+        "url": "https://github.com/david-shortman/mon-county-community-hub/pull/1853"
+      },
+      {
+        "number": 1851,
+        "title": "Plain language: Who it is for on 7 high-stakes cards, round 5 (#1660, waits for David)",
+        "url": "https://github.com/david-shortman/mon-county-community-hub/pull/1851"
+      },
+      {
+        "number": 1850,
+        "title": "Proposal for David: make the verification methods rules (#1096, #1098)",
+        "url": "https://github.com/david-shortman/mon-county-community-hub/pull/1850"
+      },
+      {
+        "number": 1844,
+        "title": "Child Care Resource Center: how intake works (#571, waits for David)",
+        "url": "https://github.com/david-shortman/mon-county-community-hub/pull/1844"
+      },
+      {
+        "number": 1841,
+        "title": "Blog: how the AI work is split up (#1710)",
+        "url": "https://github.com/david-shortman/mon-county-community-hub/pull/1841"
+      },
+      {
+        "number": 1840,
+        "title": "Reading outliers: three openings and the flyers; shorter titles on three guides (#1554, #939, waits for David)",
+        "url": "https://github.com/david-shortman/mon-county-community-hub/pull/1840"
+      },
+      {
+        "number": 1836,
+        "title": "Help with drugs or alcohol: AA and Al-Anon meetings (#1764, waits for David)",
+        "url": "https://github.com/david-shortman/mon-county-community-hub/pull/1836"
+      },
+      {
+        "number": 1835,
+        "title": "Blog: holes in the public record (#1710)",
+        "url": "https://github.com/david-shortman/mon-county-community-hub/pull/1835"
+      },
+      {
+        "number": 1831,
+        "title": "What happens next on four more cards: Legal Aid, VITA, Summer EBT, Section 8 (#716, waits for David)",
+        "url": "https://github.com/david-shortman/mon-county-community-hub/pull/1831"
+      },
+      {
+        "number": 1826,
+        "title": "After you apply: a plain sentence before each long quote (#1230, waits for David)",
+        "url": "https://github.com/david-shortman/mon-county-community-hub/pull/1826"
+      },
+      {
+        "number": 1825,
+        "title": "Blog: how a listing gets checked before it goes up (#1710)",
+        "url": "https://github.com/david-shortman/mon-county-community-hub/pull/1825"
+      },
+      {
+        "number": 1823,
+        "title": "SNAP: help with the WV PATH form, and stolen benefits (#1690, #1764, waits for David)",
+        "url": "https://github.com/david-shortman/mon-county-community-hub/pull/1823"
+      },
+      {
+        "number": 1820,
+        "title": "After you apply: name the manual before quoting it (#1368, waits for David)",
+        "url": "https://github.com/david-shortman/mon-county-community-hub/pull/1820"
+      },
+      {
+        "number": 1817,
+        "title": "Blog: the first two weeks (#1710)",
+        "url": "https://github.com/david-shortman/mon-county-community-hub/pull/1817"
+      },
+      {
+        "number": 1811,
+        "title": "Blog: first post, what Everything Morgantown is and is not (#1709)",
+        "url": "https://github.com/david-shortman/mon-county-community-hub/pull/1811"
+      },
+      {
+        "number": 1768,
+        "title": "Decide: tell page owners about gone official pages that still lead search",
+        "url": "https://github.com/david-shortman/mon-county-community-hub/issues/1768"
+      },
+      {
+        "number": 1727,
+        "title": "www.everythingmorgantown.org shows a security warning (certificate does not cover www)",
+        "url": "https://github.com/david-shortman/mon-county-community-hub/issues/1727"
+      },
+      {
+        "number": 1707,
+        "title": "Chronicle: also draft the week's blog post for review",
+        "url": "https://github.com/david-shortman/mon-county-community-hub/issues/1707"
+      },
+      {
+        "number": 1704,
+        "title": "Rule: every blog post waits for the owner",
+        "url": "https://github.com/david-shortman/mon-county-community-hub/issues/1704"
+      },
+      {
+        "number": 1530,
+        "title": "Feedback inbox: three steps in your Tally and Gmail (from #197)",
+        "url": "https://github.com/david-shortman/mon-county-community-hub/issues/1530"
+      },
+      {
+        "number": 1353,
+        "title": "Ask: connect with TheLink (resource finder pilot covering Mon County)?",
+        "url": "https://github.com/david-shortman/mon-county-community-hub/issues/1353"
+      },
+      {
+        "number": 1067,
+        "title": "Epic: the site in other languages, decisions for David",
+        "url": "https://github.com/david-shortman/mon-county-community-hub/issues/1067"
+      },
+      {
+        "number": 1061,
+        "title": "Help pages: tap to call 211, crisis text before the page title, shorter link names",
+        "url": "https://github.com/david-shortman/mon-county-community-hub/issues/1061"
+      },
+      {
+        "number": 922,
+        "title": "Ask Mountaineer Food Bank about sharing Mon County pantry hours from Vivery?",
+        "url": "https://github.com/david-shortman/mon-county-community-hub/issues/922"
+      },
+      {
+        "number": 410,
+        "title": "Voice info line",
+        "url": "https://github.com/david-shortman/mon-county-community-hub/issues/410"
+      },
+      {
+        "number": 408,
+        "title": "Letter builder with reviewed templates",
+        "url": "https://github.com/david-shortman/mon-county-community-hub/issues/408"
+      },
+      {
+        "number": 403,
+        "title": "\"Does the Medicaid or SNAP change affect me?\"",
+        "url": "https://github.com/david-shortman/mon-county-community-hub/issues/403"
+      },
+      {
+        "number": 400,
+        "title": "\"I got a notice\" pages: eviction, shutoff, benefit denial",
+        "url": "https://github.com/david-shortman/mon-county-community-hub/issues/400"
+      },
+      {
+        "number": 369,
+        "title": "Trailhead routes: check the step headings in VoiceOver and TalkBack",
+        "url": "https://github.com/david-shortman/mon-county-community-hub/issues/369"
+      },
+      {
+        "number": 165,
+        "title": "Decide: who makes verification calls, and from what number",
+        "url": "https://github.com/david-shortman/mon-county-community-hub/issues/165"
+      },
+      {
+        "number": 99,
+        "title": "Decide: should we reach residents on channels they already use (texting, city channels)?",
+        "url": "https://github.com/david-shortman/mon-county-community-hub/issues/99"
+      },
+      {
+        "number": 26,
+        "title": "Decide: ask Mountain Line and the city about transit and 311 data",
+        "url": "https://github.com/david-shortman/mon-county-community-hub/issues/26"
+      }
+    ]
+  },
+  "sessions": [],
+  "sizeKB": 43
+}

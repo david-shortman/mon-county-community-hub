@@ -3,15 +3,14 @@ slug: wv-tobacco-quitline
 org: wv-division-of-tobacco-prevention
 topics: [health]
 who_it_is_for: West Virginians who want to quit smoking or other tobacco. There are special programs for people who are pregnant and for people who use chew or dip.
-what_to_do: Call 1-800-QUIT-NOW, or text 304-583-4010 to sign up. A coach helps you make a plan to quit, by phone, text or chat. WV Medicaid members can call the same number.
+what_to_do: Text 304-583-4010 or sign up online at wvtobaccoquitline.com. A quit coach works with you by phone to make a plan to quit. WV Medicaid members can also call 1-800-QUIT-NOW (1-800-784-8669) to sign up.
 contact:
-  phone: "1-800-784-8669"
   url: https://dhhr.wv.gov/wvdtp/quitline/Pages/default.aspx
-cost: You may qualify for free nicotine patches, gum or lozenges. Ask when you call.
+cost: The Quitline offers free nicotine replacement therapy, medicine that eases cravings. Ask about it when you sign up.
 sources:
   - url: https://dhhr.wv.gov/wvdtp/quitline/Pages/default.aspx
-    checked: 2026-10-31
+    checked: 2026-12-20
+    quote: "WV smokers can also enroll online for services by visiting https://wvtobaccoquitline.com/ or by text at 304-583-4010."
   - url: https://bms.wv.gov/smoking-tobacco-cessation-quit-line-update
-    checked: 2026-10-31
-  - url: https://quitforlife.com/westvirginia
-    checked: 2026-10-31
+    checked: 2026-12-20
+    quote: "West Virginia Medicaid members can call 1-800-Quit-Now to enroll."

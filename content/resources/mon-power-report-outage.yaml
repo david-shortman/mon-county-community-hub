@@ -10,6 +10,8 @@ contact:
   url_label: Report online
 sources:
   - url: https://www.firstenergycorp.com/outages_help/Report_Power_Outages.html
-    checked: 2026-11-01
+    checked: 2026-12-21
+    quote: "To report an outage call 1-888-LIGHTSS (1-888-544-4877)."
   - url: https://www.firstenergycorp.com/outages_help/outages-map.html
-    checked: 2026-11-01
+    checked: 2026-12-21
+    quote: "Outage information is updated approximately every 15 minutes."

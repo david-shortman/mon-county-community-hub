@@ -3,7 +3,7 @@ slug: bus-to-ruby-memorial
 org: mountain-line-transit-authority
 topics: [health]
 who_it_is_for: Anyone going to J.W. Ruby Memorial Hospital by bus.
-what_to_do: "Take Route 9 Purple Line. It starts at Pifer Terminal, goes through downtown (up Pleasant to Spruce to Wiley) and the Mountainlair, out Stewart Street to Suncrest Town Centre, then Ruby, University Park and Towers."
+what_to_do: "Take Route 9 Purple Line. It starts at Pifer Terminal and goes through downtown and the Mountainlair to Suncrest Town Centre, then Ruby, University Park and Towers."
 options:
   - "Monday to Saturday: the first run is 6:30 a.m. and the last run is 7:15 p.m."
   - "Sunday: the first run is 9:30 a.m. and the last run is 9:30 p.m."
@@ -15,15 +15,15 @@ contact:
   url: https://www.busride.org/9-purple-line
   url_label: Purple Line times
   place: "1 Medical Center Drive, Morgantown, WV 26506"
-cost: A single ride is $0.75 to $1.00. Free with a WVU ID.
+cost: A single ride is $0.75 to $1.00. Free for WVU students, faculty and staff.
 sources:
   - url: https://www.busride.org/9-purple-line
-    checked: 2026-10-31
+    checked: 2026-12-18
   - url: https://www.busride.org/Maps-Schedules
-    checked: 2026-10-31
+    checked: 2026-12-18
   - url: https://www.busride.org/1-campus-pm
-    checked: 2026-10-31
+    checked: 2026-12-18
   - url: https://www.busride.org/Fares-Programs
-    checked: 2026-10-31
+    checked: 2026-12-18
   - url: https://wvumedicine.org/locations/ruby-memorial-hospital/
-    checked: 2026-10-31
+    checked: 2026-12-18

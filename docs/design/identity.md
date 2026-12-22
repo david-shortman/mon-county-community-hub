@@ -4,13 +4,15 @@ This guide says how the things we build can feel like they come from Morgantown 
 
 **Version 3 (November 2, 2026): the Press look.** David picked "Press" from three preview looks in the identity wave (#396): a small local paper, set by hand. It changed the palette (sandstone and hemlock inks), added a serif for headings on everyday pages, ruled lines instead of soft boxes, quilt marks, and one spacing scale. The decision is in [`docs/decisions/2026-11-02-1545-press-look.md`](../decisions/2026-11-02-1545-press-look.md), and the full notes are in [`docs/design/looks/press.md`](looks/press.md). The sections changed are "Palette," "Type" and "No drawn motif."
 
+**What changed (December 3, 2026, monthly refresh):** The bus trip planner and the "Turn off motion" switch were the last controls with pill shapes and round step numbers; they now use the Press corners (3px buttons, 2px chips, square numbers). Added a sourced winter fact to "What makes this place look like itself": most December nights freeze but most days thaw (NOAA 1991-2020 normals). The quilt research found one confirmed living practice (a Morgantown-area guild's 2024 show), but the older history is still unconfirmed, so the quilt marks are still described as shared folk geometry. No resident feedback has been logged: #125 was closed as "not now" on November 30, and resident testing is tracked in #1937.
+
 **What changed (November 3, 2026, monthly refresh):** Rust was used as text on two pages (bus routes and how it works), below the 7:1 rule; it is now hemlock or text ink, and `check-contrast` fails the build if any style sets text `color` to `--rust` or `--brick`. The bus trip planner's menus got their own colors in dark mode. Older sections of this guide that still described the pre-Press look ("The cues we use," "Color roles," "The logo," "Applying it" and "Is it too much?") now match version 3. New research on quilting in Mon County is in [`research/2026-11-03-quilts-in-mon-county.md`](research/2026-11-03-quilts-in-mon-county.md): no local tie is confirmed yet. No resident feedback has been logged yet (#125, #242).
 
 **Version 2 (October 29, 2026).** David chose a bolder, more distinct direction after the [Hub Identity Workshop](https://claude.ai/artifact/MR7VsryBth6f47tK2gnKmN) brainstorm. The decision is in [`docs/decisions/2026-10-29-1306-identity-v2.md`](../decisions/2026-10-29-1306-identity-v2.md). The new sections are "Personality," "Design principles," "Voice: this, not that," and "Three directions." The type and contrast rules changed.
 
 **Rule one: readability first.** Local feel is seasoning, not the meal. Every change still has to pass all six [design rubrics](../rubrics/README.md). If a local touch ever gets in the way of reading or acting, the touch goes.
 
-Last checked: November 3, 2026. Refreshed monthly (see "Keeping this current" below).
+Last checked: December 3, 2026. Refreshed monthly (see "Keeping this current" below).
 
 ## What makes this place look like itself
 
@@ -22,6 +24,7 @@ These are the things a long-time resident, a newcomer, and a student would all r
 - **Rail-trails on old rail lines.** Trails run along the river and up Deckers Creek on old railroad beds. The Deckers Creek Trail starts at Hazel Ruby McQuain Riverfront Park and runs about 19 miles. ([Mon River Trails Conservancy](https://montrails.org/?p=177), [TrailLink: Mon River Rail-Trail System](https://www.traillink.com/trail/mon-river-rail-trail-system/))
 - **Glassmaking.** From the 1890s, more than 20 glass makers worked here. Seneca Glass (1896 to 1983) built a brick factory on the river in what is now Sunnyside. It is now the Seneca Center and is on the National Register (1985). The glass trade drew European immigrants who settled in Sunnyside. ([nomination form, WV Culture](https://wvculture.org/wp-content/uploads/2021/03/Seneca-glass-company-building.pdf), [Clio: Seneca Center](https://www.theclio.com/entry/28417))
 - **The PRT.** Small automated cars on a concrete guideway, running since 1975 between downtown, the campuses, and the medical center. ([e-WV: Personal Rapid Transit](https://wvencyclopedia.org/entries/1779))
+- **Winters that freeze at night and thaw by day.** At Morgantown Hart Field, the normal December high is 44.3°F and the low 28.6°F. About 21 December nights drop to 32°F or below, but only about 6 days stay that cold all day. January is colder (40.1°F and 24.0°F, about 23 freezing nights). So winter here means icy mornings on steep hills and wet afternoons more than deep snow. Use this in seasonal wording ("roads can be icy in the morning"), not as decoration. ([NOAA NCEI 1991-2020 monthly normals for Morgantown Hart Field, via NWS Pittsburgh](https://www.weather.gov/media/pbz/newnormals/mgw/normals-monthly-1991-2020-2021-10-13T11-42-25-mgw.pdf), checked December 3, 2026)
 - **Rhododendron.** The great rhododendron (*Rhododendron maximum*) grows wild in the hills and has been the state flower since 1903. ([WV State Museum: state symbols](https://wvstatemuseumed.wv.gov/site/state-symbols.html))
 
 ## Personality
@@ -98,7 +101,7 @@ Since version 3 (Press), the local cues are flat inks taken from one place, Coop
 | **Hemlock** | The hemlock woods at Coopers Rock | The one "act" ink: links, dates, buttons, focus (`--accent`) | Green from the woods, not from a team or agency. Readable at 7:1 and more. |
 | **Sandstone** | The sandstone cliffs and CCC stone walls at the Coopers Rock overlook | Paper (`--bg`) and surfaces for the Help now box, notes and season cards (`--sand`) | Warm, quiet, and local. Most people will not notice it, which is the point. |
 | **Cheat water** | The green water of the Cheat River below the overlook | Step rails, step numbers and place corners (`--water`) | Ties guides to the river without drawing it. Never used for anything a person must read as a signal next to hemlock. |
-| **Rust quilt marks** | Traditional quilt block geometry (see "Quilt marks") | Three plain marks only, in `--rust` | A shared folk shape drawn as structure, not a picture. No Mon County quilt tradition is confirmed yet ([research](research/2026-11-03-quilts-in-mon-county.md)), so we never call it local or a barn quilt. |
+| **Rust quilt marks** | Traditional quilt block geometry (see "Quilt marks") | Three plain marks only, in `--rust` | A shared folk shape drawn as structure, not a picture. People quilt here today (the Country Roads Quilt Guild lent the quilts for the free 2024 Mountaineer Week Quilt Show, [WVU calendar](https://cal.wvu.edu/event/mountaineer-week-quilt-show)), but an older Mon County tradition is not confirmed ([research](research/2026-11-03-quilts-in-mon-county.md)), so we never call the marks local or a barn quilt. |
 
 ## The cues we avoid
 
