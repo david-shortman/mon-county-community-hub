@@ -5,4 +5,4 @@
 - **Evidence:** https://fmhousing.com/hours_and_directions.php and https://www.fmhousing.com/ (both read 2026-12-21).
 - **Why it matters:** A homeowner behind on a mortgage may drive to an office at a time it is closed.
 - **Who keeps it:** Fairmont-Morgantown Housing Authority.
-- **Status:** open. The foreclosure counseling card says Monday to Thursday, closed Fridays (which every page agrees on), and to call before going.
+- **Status:** open. Every schedule agrees only that the offices are closed Fridays. The foreclosure counseling card says that, notes the Fairmont and Morgantown offices list different days and times, and says to call before going (#2394).
