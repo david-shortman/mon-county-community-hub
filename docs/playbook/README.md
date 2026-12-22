@@ -68,6 +68,7 @@ Every session should skim this page before picking work in the [daily loop](../C
 | [reread-proof.md](reread-proof.md) | Proof of a re-read: a source's checked date moves only with a quote copied from the page, a call on that date, or a program read, and the check that warns when it is missing |
 | [slanted-sources.md](slanted-sources.md) | Sources with their own interest (advocacy groups, businesses, campaigns): use them for facts about themselves, and an official or neutral source for rights, rules and other groups |
 | [source-order.md](source-order.md) | Which source to trust for which fact: the owner first, then another office, then news, then directories, and what each tier may support |
+| [when-news-is-enough.md](when-news-is-enough.md) | When a local news story is enough to publish without asking David: seven questions, how much each kind of fact needs, trusted outlets, wording and expiry |
 
 ## Keeping this current
 
