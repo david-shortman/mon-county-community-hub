@@ -72,5 +72,6 @@ const topicLabel = (t) => doors.bySlug[doors.topicDoor[t]]?.topics[t] ?? t;
 </style>
 <style>
   .print-name { display: none; }
-  @media print { .print-name { display: block; margin: 0 0 4px; font-weight: 700; font-size: 1.2rem; } }
+  /* Only when "Print this" hid the row's own name (.pi-hide, PassItOn.astro). */
+  @media print { :global(summary.pi-hide) + :global(.fold-body) .print-name { display: block; margin: 0 0 4px; font-weight: 700; font-size: 1.2rem; } }
 </style>

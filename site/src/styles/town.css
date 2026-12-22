@@ -77,7 +77,9 @@ html:root main .fold-body { border: 0; padding: 0 0 var(--s3); }
 /* Big text on a small screen (see "Big text" in press.css). */
 @container page (max-width: 14em) {
   html:root main#main h1 { font-size: min(1.75rem, 13cqi); hyphens: auto; -webkit-hyphens: auto; }
-  html:root main#main :is(h2, .tn-ask h2) { font-size: min(1.3rem, 11cqi); hyphens: auto; -webkit-hyphens: auto; }
+  html:root main#main :is(h2, .tn-ask > h2:first-child) { font-size: min(1.3rem, 11.5cqi); hyphens: auto; -webkit-hyphens: auto; }
+  html:root main#main > .tn-ask > h2:first-child { font-size: min(1.3rem, 11.5cqi); }
+  html:root main#main :is(h3, .card h3, .card > h2) { font-size: min(1.2rem, 10.5cqi); hyphens: auto; -webkit-hyphens: auto; }
   html:root main#main a.tn-go, html:root main#main a.tn-go .nowrap { white-space: normal; overflow-wrap: anywhere; min-width: 0; font-size: min(1.2rem, 11cqi); }
   html:root main#main a.tn-go .nowrap { white-space: nowrap; font-size: min(1.2rem, 9cqi); }
   html:root main .search-row { flex-wrap: wrap; }

@@ -75,6 +75,8 @@ describe('calendar', () => {
     const name = await page.locator(`[id="${id}"] > summary`).boundingBox();
     assert.ok(name.y >= 0 && name.y < 500, `the name is at ${Math.round(name.y)}px`);
     // "Print this" on one date prints its name too.
+    await page.evaluate(() => { window.print = () => {}; });
+    await page.locator(`[id="${id}"] .pi-print`).click();
     await page.emulateMedia({ media: 'print' });
     assert.ok(await page.locator(`[id="${id}"] .print-name`).isVisible(), 'the name prints with the card');
     await ctx.close();

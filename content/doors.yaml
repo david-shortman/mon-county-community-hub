@@ -68,7 +68,7 @@ doors:
   - slug: living-here
     name: Living here
     page: /living-here/
-    hint: New here, trash and recycling, buses, IDs and records, when someone dies
+    hint: New here, who serves my address, trash and recycling, buses, IDs and records, when someone dies
     icon: pin
     examples:
       - text: Trash pickup day
