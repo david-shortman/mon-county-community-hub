@@ -22,7 +22,7 @@ Search results and AI answers are never a source. They can only point to a page 
 | Fact | Tier 1 or 2 | Tier 3 (news) | Tier 4 (directory) |
 |---|---|---|---|
 | Phone or text number | Yes | No | No |
-| Hours, cost, who can get help, what to bring | Yes | No, unless it is a one-time event (next row) | No |
+| Hours, cost, who can get help, what to bring | Yes | No, unless it is a one-time event (next row) or passes [when news is enough](when-news-is-enough.md) | No |
 | A one-time event's date, time and place | Yes | Yes, as the only source when no owner or office page has it. The listing names the outlet ("a Dominion Post story from November 1") | No, except to find the owner's page |
 | Address | Yes | As a second source only | As a second source only |
 | That a group or program exists, and its name | Yes | Yes | Yes, to find the group. Then open its own page |

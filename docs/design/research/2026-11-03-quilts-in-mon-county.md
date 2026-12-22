@@ -31,3 +31,10 @@ Each of these showed up in web search results, but the page itself would not ope
 4. Asking the guild anything (for example, whether they mind the marks) is David's job (#125). Agents never contact anyone.
 
 Cost: $0.
+
+## Follow-up, December 3, 2026
+
+- **Confirmed:** WVU's event calendar says "The 2024 Mountaineer Week Quilt Show will display a number of quilts courtesy of the Country Roads Quilt Guild," on Sunday, November 17, 2024, 11 a.m. to 4 p.m., at Elizabeth Moore Hall, Betty Boyd Lounge, with free admission ([cal.wvu.edu](https://cal.wvu.edu/event/mountaineer-week-quilt-show), checked December 3, 2026). No beneficiary is named on that page, so the benefit auction detail stays unconfirmed. The 2025 show page returns "not found."
+- **Still not confirmed:** the West Virginia History OnView records (016750, 016753) still refuse automated reads (403), and the onview.lib.wvu.edu addresses now redirect there. A person with a browser could open them; it is not urgent, since nothing on the site depends on it.
+- **What this changes:** one sentence in the guide's cue table now says people quilt here today, with the source. The marks themselves do not change, and we still never call them a local tradition or a barn quilt.
+- **Winter, a new cue:** NOAA's 1991-2020 normals for Morgantown Hart Field (station USW00013736, 1,240 feet) show most December nights freeze (20.8 nights at 32°F or below) while most days thaw (5.9 days stay at 32°F or below). That freeze and thaw pattern, on steep hills, is a true local detail for winter wording. The file has no snowfall row; the older NWS table (1981-2010) is not used here.

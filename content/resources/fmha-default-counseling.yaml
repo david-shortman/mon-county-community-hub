@@ -2,8 +2,8 @@ title: Foreclosure prevention counseling at the Fairmont-Morgantown Housing Auth
 slug: fmha-default-counseling
 org: fairmont-morgantown-housing-authority
 topics: [housing, money]
-who_it_is_for: "Homeowners behind on a mortgage. The housing authority serves Monongalia, Marion, Preston and Taylor counties. It is the HUD-approved counseling agency closest to Morgantown on the CFPB's list."
-hours: Monday to Thursday, closed noon to 1 p.m. Closed Fridays. Call for times.
+who_it_is_for: "Homeowners who are behind on their mortgage. The housing authority serves Mon, Marion, Preston and Taylor counties. It is the HUD-approved counseling agency closest to Morgantown on the CFPB's list."
+hours: Closed Fridays. The housing authority's pages list different days and times for its Fairmont and Morgantown offices, so call before you go.
 what_to_do: "Call to ask for delinquency or default counseling. The housing authority says it is a one-on-one session. Counselors work with you to look at your finances, redo your budget and make a plan to prevent foreclosure."
 contact:
   phone: "304-363-0860"
@@ -11,10 +11,14 @@ contact:
   url_label: Housing counseling
 sources:
   - url: https://www.fmhousing.com/residents/housing_counseling.php
-    checked: 2026-10-31
+    checked: 2026-12-21
+    quote: "Delinquency/Default Counseling is an one-on-one session and usually is of an urgent nature."
   - url: https://www.fmhousing.com/
-    checked: 2026-10-31
+    checked: 2026-12-21
+    quote: "serving Monongalia, Marion, Preston, and Taylor counties"
   - url: https://www.consumerfinance.gov/find-a-housing-counselor/?zipcode=26505
-    checked: 2026-10-31
+    checked: 2026-12-21
+    quote: "The Fairmont-Morgantown Housing Authority 103 12th St Fairmont , WV 26554-3684"
   - url: https://fmhousing.com/hours_and_directions.php
-    checked: 2026-11-01
+    checked: 2026-12-21
+    quote: "We also observe all federal holidays and are closed on Friday's."

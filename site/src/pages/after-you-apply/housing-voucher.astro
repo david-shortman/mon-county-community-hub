@@ -12,6 +12,7 @@ import Base from '../../layouts/Base.astro';
 import WhoSetsRules from '../../components/WhoSetsRules.astro';
 import ResourceCard from '../../components/ResourceCard.astro';
 import SourceLine from '../../components/SourceLine.astro';
+import WhereYouAre from '../../components/WhereYouAre.astro';
 import { resource } from '../../lib/content.mjs';
 import { fixFormUrl } from '../../lib/group-requests.mjs';
 export const page = { door: 'this-month', topic: 'housing', label: 'After you apply for a housing voucher or public housing', summary: 'The waiting list, keeping your place, the 60 day voucher, reporting changes and asking for a review' };
@@ -46,6 +47,13 @@ const ok = (r) => r && !r.hidden;
   <p class="lede">Keep your address and phone number up to date with the housing authority, and answer every letter fast. That is how you keep your place on the waiting list.</p>
   <p>In Mon County, the Fairmont-Morgantown Housing Authority (FMHA) runs Section 8 Housing Choice Vouchers and public housing. This is help paying rent over time, not quick help for rent due now. For rent due now, see <a href={`${base}/money/`}>Get through this month</a>. Not applied yet? The steps are in the card below.</p>
   <p class="note">This page quotes FMHA's own pages and the federal rules. FMHA decides each case. It is information, not legal advice.</p>
+  <WhereYouAre label="Steps after you apply for a housing voucher or public housing" steps={[
+    { id: 'list', title: 'The waiting list' },
+    { id: 'keep', title: 'Keeping your place', when: 'Public housing: answer within 10 days' },
+    { id: 'voucher', title: 'Section 8: your voucher', when: '60 days to find a place, 120 days at most' },
+    { id: 'ph', title: 'Or public housing: an offer' },
+    { id: 'denied', title: 'If you are denied', when: 'The deadline is on your letter' },
+  ]} />
   <ul class="topic-list">
     <li><a href="#list">1. The waiting list</a></li>
     <li><a href="#keep">2. Keeping your place</a></li>

@@ -16,46 +16,58 @@ actions:
     motion: to accept the findings of fact for CON26-077
     result: Findings of fact were accepted unanimously
     vote: "3-0-0"
+    topics: [zoning-and-planning]
   - item: "III.A. CON26-077 / [name] / 350 High St"
     motion: to approve the request for conditional use for CON26-077 subject to the standard condition
     result: Approval was granted unanimously
     vote: "3-0-0"
+    topics: [zoning-and-planning]
   - item: "III.B. VAR26-073, 088 / City Neon USA / 781 Chestnut Ridge Rd"
     motion: to table both VAR26-073 and VAR26-088 to the November regular meeting, pending additional information
     result: The vote to table passed unanimously
     vote: "3-0-0"
+    topics: [zoning-and-planning]
+    matters: [city-neon-usa-sign-variances]
   - item: "III.C. VAR26-078 / [name] / 3109 University Ave"
     motion: to accept the findings of fact for VAR26-078
     result: Findings of fact were accepted unanimously
     vote: "3-0-0"
+    topics: [zoning-and-planning]
   - item: "III.C. VAR26-078 / [name] / 3109 University Ave"
     motion: to grant the request for variance relief for VAR26-078
     result: The request for variance relief was granted unanimously
     vote: "3-0-0"
+    topics: [zoning-and-planning]
   - item: "III.D. VAR26-083 / [name] / 940 Southpoint Cir"
     motion: to accept the findings of fact for VAR26-083
     result: Findings of fact were accepted unanimously
     vote: "3-0-0"
+    topics: [zoning-and-planning]
   - item: "III.D. VAR26-083 / [name] / 940 Southpoint Cir"
     motion: to grant the request for variance relief for VAR26-083 subject to the standard condition
     result: The request for variance relief was granted unanimously
     vote: "3-0-0"
+    topics: [zoning-and-planning]
   - item: "III.E. VAR26-085 / [name] / 229 Cornell Ave"
     motion: to accept the findings of fact for VAR26-085
     result: Findings of fact were accepted unanimously
     vote: "3-0-0"
+    topics: [zoning-and-planning]
   - item: "III.E. VAR26-085 / [name] / 229 Cornell Ave"
     motion: to grant the request for variance relief for VAR26-085 subject to the standard condition
     result: The request for variance relief was granted unanimously
     vote: "3-0-0"
+    topics: [zoning-and-planning]
   - item: "III.F. VAR26-090 / [name] / 562 Aspen St"
     motion: to accept the findings of fact for VAR26-090
     result: Findings of fact were accepted unanimously
     vote: "3-0-0"
+    topics: [zoning-and-planning]
   - item: "III.F. VAR26-090 / [name] / 562 Aspen St"
     motion: to grant the request for variance relief for VAR26-090 subject to the standard condition
     result: The request for variance relief was granted unanimously
     vote: "3-0-0"
+    topics: [zoning-and-planning]
   - item: Meeting Adjourned
     motion: to adjourn the meeting
 note: The minutes are marked approved and list three members present and two absent.

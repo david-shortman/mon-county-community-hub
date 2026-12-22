@@ -31,14 +31,17 @@ items:
       - Budget Revisions
       - Vacancies for Boards and Authorities
       - Fiduciary Orders
+    topics: [budget-and-taxes, appointments]
   - number: "4"
     title: Introduction of new employees/personnel changes
     kind: personnel
     line: The Commission is introduced to new staff. The agenda lists, by name, one full-time transfer clerk for the Assessor and one full-time telecommunicator for MECCA 9-1-1.
+    topics: [staff, public-safety]
   - number: "5"
     title: Proclamation – Westover Volunteer Fire Department 100th Anniversary
     kind: proclamation
     line: A statement by the Commission recognizing the Westover Volunteer Fire Department's 100th anniversary.
+    topics: [public-safety]
   - number: "6"
     title: "[name] – Grants"
     kind: presentation
@@ -55,18 +58,23 @@ items:
     title: Consideration to approve a Maintenance and Support Agreement with Idemia Identity & Security USA, LLC for the period of January 26, 2027 through January 25, 2028 for the LiveScan System at the Monongalia County Justice Center
     kind: vote
     line: A vote on a one-year maintenance and support agreement with Idemia Identity & Security USA for the LiveScan System at the Monongalia County Justice Center. It would run from January 26, 2027 to January 25, 2028.
+    topics: [contracts]
+    matters: [idemia-livescan-agreement]
   - number: "9b"
     title: To consider for approval Foundant Technologies Subscription Contract Renewal for Grant Lifecycle Manager (GLM) Basic Two-year Licensed Subscription
     kind: vote
     line: A vote on renewing a two-year subscription with Foundant Technologies for Grant Lifecycle Manager, a grant software tool.
+    topics: [contracts]
   - number: "9c"
     title: "Consideration and possible action on the Monongalia County Health Department Board of Health’s Order #2026-001, Entitled “SEPERATION FROM THE WEST VIRGINIA DEPARTMENT OF PERSONNEL AND ADOPTION OF LOCAL MERIT SYSTEM FOR THE ELIGIBLE EMPLOYEES OF THE MONONGALIA COUNTY” as approved by the Board of Health on November 19, 2026, pursuant to W. Va. Code § 16-2-11(b)(3)(D)"
     kind: vote
     line: Possible action on an order the Board of Health approved on November 19, 2026. The order's title is about leaving the West Virginia Department of Personnel and using a local merit system for eligible health department employees.
+    topics: [health, staff]
   - number: "9d"
     title: To consider request by the Browns Halleck Community Association regarding funding assistance from the Community Center expenditure account in the amount of $12,000
     kind: request
     line: A request from the Browns Halleck Community Association for $12,000 in funding from the county's Community Center expenditure account. The Commission hears it and decides.
+    topics: [budget-and-taxes]
   - number: "10"
     title: Reports from Elected Officials
     kind: report

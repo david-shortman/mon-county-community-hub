@@ -82,3 +82,12 @@ test('in a question, place words count when matching an Also called entry (#529,
   assert.equal(alsoHit(budget, 'where do my taxes go'), false);
   assert.equal(alsoHit(budget, 'how do I pay county taxes'), false);
 });
+
+test('an Also called entry typed word for word counts, place words and all (#1676)', () => {
+  const decides = { url: '/who-decides/', meta: { title: 'Who decides', also: 'city council, county commission, local government' } };
+  assert.equal(alsoHit(decides, 'county commission'), true);
+  assert.equal(alsoHit(decides, 'County Commission'), true);
+  assert.equal(alsoHit(decides, 'commission'), false);
+  const budget = { url: '/county-budget/', meta: { title: 'Budget', also: 'county spending, county budget, where county taxes go' } };
+  assert.equal(alsoHit(budget, 'county taxes'), false);
+});

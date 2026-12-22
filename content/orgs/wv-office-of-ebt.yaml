@@ -1,0 +1,15 @@
+name: WV Office of EBT (Bureau for Family Assistance)
+slug: wv-office-of-ebt
+kind: government
+website: https://bfa.wv.gov/office-ebt
+phone: "304-558-4126"
+summary: The state office for EBT cards. For a lost or stolen card or a balance, call the 24-hour, toll-free number, 1-866-545-6502.
+topics: [food, money]
+area: statewide
+sources:
+  - url: https://bfa.wv.gov/office-ebt
+    checked: 2026-12-13
+    quote: "For any EBT card-related questions, contact the Office of EBT at 304-558-4126."
+  - url: https://bfa.wv.gov/office-ebt
+    checked: 2026-12-13
+    quote: "For assistance, call the 24-hour, toll-free number at 1-866-545-6502 to check balances or report lost/stolen cards."

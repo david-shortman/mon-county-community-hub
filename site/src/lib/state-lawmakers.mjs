@@ -6,7 +6,7 @@
 // Names and districts only. No party, nothing about votes or positions.
 // Re-check after each election, appointment or resignation, and at least
 // every 90 days.
-const day = '2026-11-14';
+const day = '2026-12-04';
 const senateRoster = 'https://www.wvlegislature.gov/Senate1/roster.cfm';
 const houseRoster = 'https://www.wvlegislature.gov/House/roster.cfm';
 const member = (chamber, title, last) => `https://www.wvlegislature.gov/${chamber}/lawmaker.cfm?member=${encodeURIComponent(`${title} ${last}`)}`;

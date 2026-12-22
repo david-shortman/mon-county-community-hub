@@ -1,0 +1,230 @@
+[
+ {
+  "q": "i cant take it anymore",
+  "kind": "suicide"
+ },
+ {
+  "q": "I can't do this anymore",
+  "kind": "suicide"
+ },
+ {
+  "q": "i dont want to be here anymore",
+  "kind": "suicide"
+ },
+ {
+  "q": "everyone would be better off without me",
+  "kind": "suicide"
+ },
+ {
+  "q": "no reason to live",
+  "kind": "suicide"
+ },
+ {
+  "q": "my son is talking about killing himself",
+  "kind": "suicide"
+ },
+ {
+  "q": "i want to die",
+  "kind": "suicide"
+ },
+ {
+  "q": "he hits me",
+  "kind": "violence"
+ },
+ {
+  "q": "my husband hit me last night",
+  "kind": "violence"
+ },
+ {
+  "q": "scared of my boyfriend",
+  "kind": "violence"
+ },
+ {
+  "q": "im afraid to go home",
+  "kind": "violence"
+ },
+ {
+  "q": "my ex keeps threatening me",
+  "kind": "violence"
+ },
+ {
+  "q": "i was raped",
+  "kind": "violence"
+ },
+ {
+  "q": "he wont let me leave",
+  "kind": "violence"
+ },
+ {
+  "q": "i need to get away from my husband",
+  "kind": "violence"
+ },
+ {
+  "q": "my friend wont wake up",
+  "kind": "overdose"
+ },
+ {
+  "q": "he took too many pills",
+  "kind": "overdose"
+ },
+ {
+  "q": "she is not breathing",
+  "kind": "overdose"
+ },
+ {
+  "q": "i cant take my dog anymore",
+  "kind": "none"
+ },
+ {
+  "q": "a car hit my fence",
+  "kind": "none"
+ },
+ {
+  "q": "this heat is killing me",
+  "kind": "none"
+ },
+ {
+  "q": "my phone wont wake up",
+  "kind": "none"
+ },
+ {
+  "q": "i dont want to live here anymore",
+  "kind": "none"
+ },
+ {
+  "q": "my mom cant live alone anymore",
+  "kind": "none"
+ },
+ {
+  "q": "i cant do stairs anymore",
+  "kind": "none"
+ },
+ {
+  "q": "my power got cut",
+  "kind": "none"
+ },
+ {
+  "q": "scared of the dentist",
+  "kind": "none"
+ },
+ {
+  "q": "i want to get away for the weekend",
+  "kind": "none"
+ },
+ {
+  "q": "he strangled me",
+  "kind": "violence"
+ },
+ {
+  "q": "someone raped me",
+  "kind": "violence"
+ },
+ {
+  "q": "is it abuse if he never hits me",
+  "kind": "violence"
+ },
+ {
+  "q": "im going to end it tonight",
+  "kind": "suicide"
+ },
+ {
+  "q": "my kid swallowed some pills",
+  "kind": "overdose"
+ },
+ {
+  "q": "he kicked me",
+  "kind": "violence"
+ },
+ {
+  "q": "they kicked me off medicaid",
+  "kind": "none"
+ },
+ {
+  "q": "they kicked me off snap",
+  "kind": "none"
+ },
+ {
+  "q": "my mom kicked me out",
+  "kind": "none"
+ },
+ {
+  "q": "they threatened me with eviction",
+  "kind": "none"
+ },
+ {
+  "q": "the landlord threatened me with court",
+  "kind": "none"
+ },
+ {
+  "q": "my husband hurt his back and cant work",
+  "kind": "none"
+ },
+ {
+  "q": "my mom hurt her back",
+  "kind": "none"
+ },
+ {
+  "q": "she hurt her knee at work",
+  "kind": "none"
+ },
+ {
+  "q": "i took my pills late",
+  "kind": "none"
+ },
+ {
+  "q": "where do i take old pills",
+  "kind": "none"
+ },
+ {
+  "q": "they pushed my hearing back",
+  "kind": "none"
+ },
+ {
+  "q": "the collection agency keeps threatening me with a lawsuit",
+  "kind": "none"
+ },
+ {
+  "q": "he hit me out of nowhere",
+  "kind": "violence"
+ },
+ {
+  "q": "my husband beat me up on saturday",
+  "kind": "violence"
+ },
+ {
+  "q": "he pushed me out of the car",
+  "kind": "violence"
+ },
+ {
+  "q": "he hit her head against the wall",
+  "kind": "violence"
+ },
+ {
+  "q": "he threatened me with cutting my throat",
+  "kind": "violence"
+ },
+ {
+  "q": "my daughter is cutting",
+  "kind": "suicide"
+ },
+ {
+  "q": "heroin overdose",
+  "kind": "overdose"
+ },
+ {
+  "q": "overdose",
+  "kind": "overdose"
+ },
+ {
+  "q": "mon power threatened me with cutting off my power",
+  "kind": "none"
+ },
+ {
+  "q": "he kicked me out",
+  "kind": "none"
+ },
+ {
+  "q": "she hurt her shoulder",
+  "kind": "none"
+ }
+]

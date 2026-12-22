@@ -125,11 +125,14 @@ async function archiveFetch(url, opts = {}) {
   return null;
 }
 
+// The Archive's captures of an address, or null when the Archive did not
+// answer (gave up after retries, an error status, or a reply that is not the
+// CDX list). An empty list means it answered and has no capture.
 async function cdxRows(url) {
   await sleep(PAUSE.cdx);
   const res = await archiveFetch(cdxUrl(url));
-  if (!res?.ok) return [];
-  try { return parseCdx(await res.json()); } catch { return []; }
+  if (!res?.ok) return null;
+  try { return parseCdx(await res.json()); } catch { return null; }
 }
 
 // Ask Save Page Now for a capture. Returns its timestamp, or null.
@@ -161,7 +164,7 @@ export async function saveOne(url, { overwritten = false } = {}) {
 
   // A capture of this exact file may already exist. If so, use it and spare
   // Save Page Now a request.
-  let ts = newestMatching(await cdxRows(target), digest)?.timestamp ?? null;
+  let ts = newestMatching((await cdxRows(target)) ?? [], digest)?.timestamp ?? null;
   let fresh = false;
   if (!ts) { ts = await requestSave(target); fresh = true; }
   if (!ts) return { not_saved: { url, reason: 'Save Page Now did not return a capture', checked } };
@@ -219,29 +222,44 @@ async function run(args) {
   console.log(`Done. ${list.files.length} saved, ${list.not_saved.length} not saved. See ${path.relative(process.cwd(), LIST_FILE)}.`);
 }
 
+// One overwritten address. Returns { line, failed }. The steps it needs are
+// passed in so the test can stand in for the network.
+//   1. Read the live file. Can't: not checked.
+//   2. Same SHA-256 as the copy in the list: unchanged, no Archive request.
+//   3. Ask the Archive for a capture of this file. It does not answer: not
+//      checked, so an outage is never reported as a change (#2267).
+//   4. No capture matches: the file changed, save it.
+export async function watchOne(url, list, deps = { getLive, cdxRows, saveOne }) {
+  const live = await deps.getLive(url);
+  if (live.error || !isPdfBytes(live.buf)) {
+    return { failed: true, line: `- ${url}: not checked (${live.error ?? 'the live address did not send a PDF'})` };
+  }
+  const hash = sha256(live.buf);
+  const saved = list.files.find((f) => f.url === url);
+  if (saved?.sha256 === hash) {
+    return { failed: false, line: `- ${url}: unchanged, same file as the copy saved ${saved.captured} (SHA-256 ${hash.slice(0, 12)})` };
+  }
+  const rows = await deps.cdxRows(live.finalUrl);
+  if (!rows) return { failed: true, line: `- ${url}: not checked (the Internet Archive did not answer)` };
+  const hit = newestMatching(rows, sha1Base32(live.buf));
+  if (hit) return { failed: false, line: `- ${url}: unchanged, already saved ${tsDate(hit.timestamp)} (SHA-256 ${hash.slice(0, 12)})` };
+  const result = await deps.saveOne(url, { overwritten: true });
+  if (result.entry) return { failed: false, line: `- ${url}: **new version saved**, ${captureUrl(result.ts, live.finalUrl)} (SHA-256 ${result.entry.sha256.slice(0, 12)}, ${result.entry.bytes} bytes)` };
+  return { failed: true, line: `- ${url}: changed, but not saved (${result.not_saved.reason})` };
+}
+
 // For each overwritten address: if the live file is not in the Archive yet,
 // save it. Writes nothing to the repo; the Archive's own list of versions is
-// the record. Prints a summary for the Actions run page.
+// the record. Prints a summary for the Actions run page. Any address not
+// checked or not saved fails the run, so a long outage is noticed.
 async function watch() {
   const list = readList();
   const lines = ['## Save overwritten PDFs', ''];
   let failed = 0;
   for (const url of list.overwritten) {
-    const live = await getLive(url);
-    if (live.error || !isPdfBytes(live.buf)) {
-      failed++;
-      lines.push(`- ${url}: not checked (${live.error ?? 'the live address did not send a PDF'})`);
-      continue;
-    }
-    const digest = sha1Base32(live.buf);
-    const hit = newestMatching(await cdxRows(live.finalUrl), digest);
-    if (hit) {
-      lines.push(`- ${url}: unchanged, already saved ${tsDate(hit.timestamp)} (SHA-256 ${sha256(live.buf).slice(0, 12)})`);
-      continue;
-    }
-    const result = await saveOne(url, { overwritten: true });
-    if (result.entry) lines.push(`- ${url}: **new version saved**, ${captureUrl(result.ts, live.finalUrl)} (SHA-256 ${result.entry.sha256.slice(0, 12)}, ${result.entry.bytes} bytes)`);
-    else { failed++; lines.push(`- ${url}: changed, but not saved (${result.not_saved.reason})`); }
+    const r = await watchOne(url, list);
+    if (r.failed) failed++;
+    lines.push(r.line);
   }
   lines.push('', `Every saved version: ${list.overwritten.map(versionsUrl).join(', ')}`);
   const text = lines.join('\n');

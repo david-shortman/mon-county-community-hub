@@ -9,7 +9,7 @@
 // It reads the same with no script, no motion and a screen reader. Never
 // promises a connection: a shared stop does not mean buses wait.
 import { pdfPage } from '../lib/pdf-pages.mjs';
-import { routesFrom, grid, sharedStops, rideText } from '../lib/bus-network.mjs';
+import { routesFrom, grid, sharedStops, rideParts } from '../lib/bus-network.mjs';
 const rec = pdfPage('mountain-line-routes');
 const routes = routesFrom(rec);
 const { cols, groups } = grid(routes);
@@ -66,7 +66,7 @@ const take = [
   </details>
   <details class="net-all">
     <summary>Every route: its stops and where it meets other routes</summary>
-    <ul>{routes.map((r) => <li>{rideText(routes, r)}</li>)}</ul>
+    <ul>{routes.map((r) => { const p = rideParts(routes, r); return <li>{p.head}{p.changes.length ? <> Other routes also stop at:<ul>{p.changes.map((c) => <li>{c.stop}: {c.routes.join(', ')}</li>)}</ul></> : ' No other route shares its stops.'}</li>; })}</ul>
   </details>
   <p class="meta">From each route's "Stops along the way" on busride.org, read {rec.sources?.[0]?.checked ?? ''}. Those lists name the main stops, not every stop. A few stop names are spelled more than one way there; we joined only clear spelling differences (like "Public Safety Bldg." and "Public Safety Building").</p>
 </section>
