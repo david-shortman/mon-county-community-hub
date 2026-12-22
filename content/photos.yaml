@@ -17,3 +17,18 @@ photos:
     taken: 2026-08-23
     checked: 2026-12-22
     added: 2026-12-22
+  # The same photo as a short band for the home page, which must stay under 50 KB.
+  - slug: high-street-band
+    file: /photos/high-street-band.webp
+    width: 440
+    height: 172
+    alt: Old stone and brick buildings along High Street in downtown Morgantown.
+    title: Commercial buildings on High Street in Morgantown, West Virginia
+    author: Cutlass
+    license: CC0
+    license_url: https://creativecommons.org/publicdomain/zero/1.0/
+    source: https://commons.wikimedia.org/wiki/File:Commercial_buildings_on_High_Street_in_Morgantown,_West_Virginia,_08-23-2026.jpg
+    changes: cropped and made smaller
+    taken: 2026-08-23
+    checked: 2026-12-22
+    added: 2026-12-22

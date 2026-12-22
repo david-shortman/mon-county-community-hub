@@ -1,46 +1,57 @@
 ---
-// The Front Door (#250, identity v2 direction B): Help now on top, what the
-// site is, the five doors, search, more of the site (#1038), the season, what is coming up, and a
-// person to talk to. Help is one tap away through a door's examples, and
-// every live door is two taps from a phone number, a place or a date.
+// The home page, in the town look David picked on December 22, 2026
+// (docs/design/town-look.md): a short photo of High Street, what this is, one
+// box to say what is going on, help tonight with 211, 911 and 988, and then
+// plain rows. Rows are in content/home.yaml. Every live door is two taps from
+// a phone number, a place or a date.
+import fs from 'node:fs';
+import path from 'node:path';
+import YAML from 'yaml';
 import Base from '../layouts/Base.astro';
 import HelpNowBar from '../components/HelpNowBar.astro';
 import HelpNowSources from '../components/HelpNowSources.astro';
-import DoorCards from '../components/DoorCards.astro';
+import HomeRows from '../components/HomeRows.astro';
 import SearchBox from '../components/SearchBox.astro';
-import SeasonCard from '../components/SeasonCard.astro';
-import HomeBand from '../components/HomeBand.astro';
-import EventCard from '../components/EventCard.astro';
-import { loadCalendar, upcoming, resource, telHref } from '../lib/content.mjs';
+import { CONTENT_DIR, loadCalendar, upcoming, resource, telHref, chipDate, prettyTimes } from '../lib/content.mjs';
+import { inSeason, loadPages } from '../lib/pages.mjs';
+import { photo } from '../lib/photos.mjs';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const home = YAML.parse(fs.readFileSync(path.join(CONTENT_DIR, 'home.yaml'), 'utf8'));
+const pages = await loadPages();
+const live = (rows) => rows.filter((r) => pages.has(r.href.split(/[?#]/)[0])).map((r) => ({ ...r, href: `${base}${r.href}` }));
 const soon = upcoming(loadCalendar(), undefined, 31).slice(0, 3);
+const coming = [
+  ...soon.map((e) => ({ label: `${chipDate(e.starts)}${e.ends !== e.starts ? ` to ${chipDate(e.ends)}` : ''}${e.start_time ? `, ${prettyTimes(e.start_time, e.end_time)}` : ''}`, text: e.title, href: `${base}/calendar/#${e.slug}` })),
+  ...live(home.season.filter((s) => inSeason(s, new Date()))),
+];
 const r211 = resource('wv-211');
+const street = photo('high-street-band');
 ---
-<Base title="Help in Morgantown and Monongalia County, WV" description="Find local help with bills, food, a place to stay, health care and more in Morgantown and Monongalia County, WV. Every answer shows its source. Call or text 211 any time.">
-  <HelpNowBar />
+<Base look="town" title="Help in Morgantown and Monongalia County, WV" description="Find local help with bills, food, a place to stay, health care and more in Morgantown and Monongalia County, WV. Every answer shows its source. Call or text 211 any time.">
+  <div class="tn-photo"><img src={`${base}${street.file}`} alt={street.alt} width={street.width} height={street.height} decoding="async" /></div>
 
-  <h1 class="front-h">Find help in Mon County</h1>
-  <p class="lede">We point you to local help in Morgantown and Monongalia County. We show where every fact came from.</p>
+  <h1>How this place works, and who to call when something doesn't</h1>
 
-  <DoorCards />
-
-  <SearchBox label="Or type what's going on" />
+  <SearchBox label="Say what's going on" placeholder="my heat got shut off" button="Go" />
   <noscript><p><a href={`${base}/topics/`}>See all topics, A to Z</a></p></noscript>
 
-  <HomeBand />
+  <HelpNowBar />
 
-  <SeasonCard />
+  <HomeRows id="hand-h" title={home.hand.title} rows={live(home.hand.rows)} />
 
-  <h2>Coming up</h2>
-  {soon.length ? soon.map((e) => <EventCard e={e} />) : <p>Nothing is on our calendar for the next month. That does not mean no help is available. Call or text 211.</p>}
-  <p class="more"><a href={`${base}/calendar/`}>All dates and deadlines</a></p>
+  <HomeRows id="soon-h" title="Coming up" rows={coming}>
+    <p class="more"><a href={`${base}/calendar/`}>All dates and deadlines</a></p>
+  </HomeRows>
 
-  <section class="note" aria-labelledby="person-h">
-    <h2 id="person-h">Rather talk to a person?</h2>
-    <p>Call <a href={telHref(r211.contact.phone)}>{r211.contact.phone}</a>. It is a free West Virginia help line, open any hour. Tell them what is going on and they will point you to local help. You can also text your ZIP code to <a href={`sms:${r211.contact.text.replace(/[^\d]/g, '')}`}>{r211.contact.text}</a>.</p>
-  </section>
+  <HomeRows id="live-h" title={home.live.title} rows={live(home.live.rows)}>
+    <p class="more"><a href={`${base}/topics/`}>Everything, A to Z</a></p>
+  </HomeRows>
 
-  <p>A local resident runs this site. An AI assistant (Claude) does the research and building every day. <a href={`${base}/about/`}>How it works</a>.</p>
+  <h2 id="person-h">Rather talk to a person?</h2>
+  <p>Call <a href={telHref(r211.contact.phone)}>{r211.contact.phone}</a>. It is a free West Virginia help line, open any hour. Tell them what is going on and they will point you to local help. You can also text your ZIP code to <a href={`sms:${r211.contact.text.replace(/[^\d]/g, '')}`}>{r211.contact.text}</a>.</p>
+
+  <p>A local resident runs this site. An AI assistant (Claude) does the research and building every day, and we show where every fact came from. <a href={`${base}/about/`}>How it works</a>.</p>
 
   <HelpNowSources />
+  <p class="meta">Photo: <a href={street.source}>High Street</a> by {street.author}, <a href={street.license_url}>{street.license}</a>, {street.changes}.</p>
 </Base>

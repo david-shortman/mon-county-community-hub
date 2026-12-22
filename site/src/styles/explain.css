@@ -9,7 +9,7 @@ html:root {
   --accent: #0f4c5c; --accent-bg: #eef2f4; --sand: #eef2f4; --card: #ffffff;
   --ask: #0f4c5c; --ask-text: #ffffff; --go: #ffd166; --go-text: #0b3440;
 }
-@media (prefers-color-scheme: dark) {
+@media screen and (prefers-color-scheme: dark) {
   html:root {
     --bg: #14181b; --fg: #eceff1; --muted: #bcc4ca; --line: #3b434a;
     --accent: #93d3df; --accent-bg: #1f272c; --sand: #1f272c; --card: #1a2024;
