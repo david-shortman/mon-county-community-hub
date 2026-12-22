@@ -22,10 +22,14 @@ cost: free
 call_script: medical-bill
 sources:
   - url: https://wvumedicine.org/billing-and-insurance/financial-assistance/faq/
-    checked: 2026-10-31
+    checked: 2026-12-21
+    quote: "WVU Medicine Locations: 304-598-6260"
   - url: https://wvumedicine.org/wp-content/uploads/System_Pages/2026-Financial-Assistance-Policy-Plain-Language-Summary.pdf
-    checked: 2026-10-31
+    checked: 2026-12-21
+    quote: "may qualify for free care on eligible services"
   - url: https://wvumedicine.org/wp-content/uploads/System_Pages/Forms/WVUH-FA-Policy-4282025.pdf
-    checked: 2026-10-31
+    checked: 2026-12-21
+    quote: "The appeal must be submitted in writing within 30 days of the denial date."
   - url: https://wvumedicine.org/wp-content/uploads/System_Pages/Forms/WVUH_FAP_Attachment-1_Financial-Application.2024-4282025.pdf
-    checked: 2026-10-31
+    checked: 2026-12-21
+    quote: "application dated within in the last 90 days is required for application."

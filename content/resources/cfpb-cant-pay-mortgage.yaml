@@ -19,8 +19,8 @@ cost: free
 if_you_want_help: [hud-housing-counseling]
 sources:
   - url: https://www.consumerfinance.gov/ask-cfpb/if-i-cant-pay-my-mortgage-loan-what-are-my-options-en-268/
-    checked: 2026-10-31
+    checked: 2026-12-16
   - url: https://www.consumerfinance.gov/mortgagehelp/
-    checked: 2026-10-31
+    checked: 2026-12-16
   - url: https://ago.wv.gov/consumer-protection-and-antitrust-division
-    checked: 2026-10-31
+    checked: 2026-12-16

@@ -10,6 +10,8 @@ import HelpNowSources from '../components/HelpNowSources.astro';
 import Icon from '../components/Icon.astro';
 import Actions from '../components/Actions.astro';
 import { resource, telHref } from '../lib/content.mjs';
+import { loadTonight } from '../lib/tonight.mjs';
+import SourceLine from '../components/SourceLine.astro';
 import { fixFormUrl } from '../lib/group-requests.mjs';
 export const page = { door: "help-now", label: "Where to stay tonight", summary: "A bed tonight, a warm place, food tonight, or safe from someone" };
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -17,6 +19,10 @@ const grace = resource('grace-shelter');
 const rdvic = resource('rdvic-hotline');
 const r211 = resource('wv-211');
 const r988 = resource('988-lifeline');
+// The warming shelter line reads the same record as /tonight/ (#2224), so the
+// two pages always show the same status, checked date and source.
+const shelter = loadTonight();
+const nightly = ['open', 'closed-tonight'].includes(shelter.status);
 const choices = [
   { href: '#bed', label: 'A bed tonight', icon: 'bed' },
   { href: '#warm', label: 'A warm place right now', icon: 'home' },
@@ -44,7 +50,10 @@ const choices = [
     <h2 id="warm-h">A warm place right now</h2>
     <p>We have not found a sourced daytime warming place to list yet. <a href="#bed">Grace Shelter</a> is for adults. {grace.hours}. Call to confirm. For other places to get warm, call <a href={telHref(r211.contact.phone)}>211</a>.</p>
     <div class="note">
-      <p><strong>Winter warming shelter:</strong> no opening date or hours have been announced for this winter yet. In August, local news reported that Catholic Charities West Virginia plans to run it on the first floor of Hazel's House of Hope on Scott Avenue in Morgantown. The report said the money would come from the city and from a funding request to the county. Call 211 for the latest. <span class="meta">Last checked October 31, 2026. <a href="https://wajr.com/2026/08/24/catholic-charities-west-virginia-makes-request-to-mon-county-commission-for-warming-shelter-funding/">Source: wajr.com</a></span></p>
+      <p><strong>Winter warming shelter:</strong> {nightly
+        ? <>It opens night by night this winter. See <a href={`${base}/tonight/`}>tonight's status</a> before you go.</>
+        : shelter.note} Call 211 for the latest.</p>
+      <SourceLine sources={shelter.sources} about="the warming shelter" />
     </div>
     <p>Is the warming shelter open tonight? See <a href={`${base}/tonight/`}>tonight's status</a>. It shows when we last checked.</p>
   </section>
