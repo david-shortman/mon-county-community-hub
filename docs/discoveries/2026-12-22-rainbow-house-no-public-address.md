@@ -5,4 +5,4 @@
 - **Evidence:** https://www.morgantownwv.gov/708/PATHWAYS-to-Help, read 2026-12-22: "Project Rainbow PO Box 1414 Morgantown, WV 26507 (304)-292-7414" and "The Rainbow House is a 22-bed shelter that operates 24/7".
 - **Why it matters:** Someone who needs a bed tonight has to call before they know where to go. A shelter may keep its address private on purpose, which is a fair choice, but then the public record should say how to get in.
 - **Who keeps it:** Project Rainbow, and the City of Morgantown for its resource page.
-- **Status:** open. The listing on /stay-tonight/ gives the application route and phone number, says no public page gives the address, and does not state a bed count because the two pages differ.
+- **Status:** open. The listing on /stay-tonight/ gives the application route and phone number, says Project Rainbow's pages and the city's resource page do not give the address, and does not state a bed count because the two pages differ.
