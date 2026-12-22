@@ -13,8 +13,11 @@ what_to_bring:
 what_happens: Dollar Energy Fund says its team "reviews your application and documentation to verify your eligibility." If you qualify, it works with your utility to put the grant on your account.
 sources:
   - url: https://www.firstenergycorp.com/help/billingpayments/assistance_serviceprogram/mon_power.html
-    checked: 2026-10-31
+    checked: 2026-12-21
+    quote: "Opens October 1 and remains open until funds are exhausted"
   - url: https://www.dollarenergy.org/
-    checked: 2026-10-31
+    checked: 2026-12-21
+    quote: "Our team reviews your application and documentation to verify your eligibility."
   - url: https://www.dollarenergy.org/program/west-virginia-utility-assistance-program/
-    checked: 2026-11-01
+    checked: 2026-12-21
+    quote: "Connect with an agency in your area to begin the application process for a Hardship Program grant."
