@@ -257,8 +257,7 @@ listings:
         result: matches
         url: https://www.busride.org/Fares-Programs
         checked: 2026-12-22
-        could_mislead: true
-        note: "We leave out that two passes cost more in the app: 15 Ride $11, Monster $145."
+        note: The checker said some passes cost more in the app. The listing's options do say the app adds a fee, but the checker was not shown them. Later draws show the whole listing.
       - field: Who it's for
         claim: Anyone riding a local Mountain Line bus. Children 5 and under ride local routes free with an adult.
         result: matches

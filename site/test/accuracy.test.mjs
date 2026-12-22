@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { pool, draw, range, listingResult, summarize, drawProblems, PUBLISH_AT } from '../src/lib/accuracy.mjs';
+import { fullClaims, pool, draw, range, listingResult, summarize, drawProblems, PUBLISH_AT } from '../src/lib/accuracy.mjs';
 
 const items = Array.from({ length: 200 }, (_, i) => ({ file: `resources/r${i}.yaml`, claims: [{ field: 'Phone', claim: '1' }] }));
 const L = (...r) => ({ file: 'x', claims: r.map((result) => ({ field: 'Phone', claim: '1', result })) });
@@ -9,6 +9,12 @@ test('the pool covers every kind of listing, and claims carry no links', () => {
   const p = pool();
   for (const d of ['orgs', 'resources', 'calendar', 'places', 'secondhand']) assert.ok(p.some((r) => r.file.startsWith(`${d}/`)), d);
   assert.ok(p.every((r) => r.claims.length && !JSON.stringify(r.claims).includes('http')));
+});
+
+test('options, notes and what to bring are checked too', () => {
+  const c = fullClaims({ _file: 'resources/x.yaml', title: 'X', cost: 'free', options: ['Call first.', 'See https://a.org now'], notes: ['Closed Fridays.'] }).claims;
+  assert.deepEqual(c.map((x) => x.field), ['Cost', 'Options', 'Notes']);
+  assert.equal(c[1].claim, 'Call first. See [link removed] now');
 });
 
 test('the date alone decides the sample', () => {

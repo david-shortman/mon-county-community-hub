@@ -44,6 +44,6 @@ Hard questions shows no rate until 60 listings are checked. After that it shows 
 
 - **"Free" needs a source like any other fact.** Both misses were listings that said "free" when no page did.
 - **Some sites can't be checked by AI.** WVU's student legal page and the library's site turned the checkers away. A person with a browser could settle those in a few minutes.
-- **It is quick.** Three checkers side by side took about 3 minutes, and the second look about 4.
+- **Show the whole listing.** The checkers first saw only the main fields, and one called a listing incomplete when its options said the missing part. Options, notes, what to bring and what happens are now included, so a draw will take longer than the practice did (about 7 minutes with three checkers side by side).
 
 Cost: $0. It uses session time from the same budget as the old check.
