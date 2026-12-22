@@ -52,6 +52,10 @@ test('a clear sentence shows early, a vague one waits, and a crisis page is alwa
   const go = (q, pin, late) => earlySay(q, say.find(q), pin, say.page, late).map((d) => d.page);
   assert.equal(go('i got a shutoff notice from mon power', null, false)[0], '/utility-bills/');
   assert.deepEqual(go('bus', null, false), []);
+  // Even after a long wait, one word or a weak match never shows a guess.
+  assert.deepEqual(go('overdose', null, true), []);
+  assert.deepEqual(go('purple elephant convention rules', null, true), []);
+  assert.equal(go('i smell gas', null, true)[0], '/home-safety/');
   assert.equal(go('he hits me', '/life-events/leaving-an-unsafe-home/', false)[0], '/life-events/leaving-an-unsafe-home/');
 });
 

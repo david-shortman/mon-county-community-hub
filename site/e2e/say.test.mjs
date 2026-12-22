@@ -74,6 +74,23 @@ describe('sentence search', () => {
     assert.deepEqual([...urls, page.url()].filter((u) => /safely/.test(u)), []);
     await ctx.close();
   });
+  test('clearing the box stops an older search', async () => {
+    const ctx = await s.browser.newContext({ ...PHONE, serviceWorkers: 'block' });
+    let release;
+    const held = new Promise((ok) => { release = ok; });
+    await ctx.route('**/pagefind/pagefind.js', async (r) => { await held; await r.continue(); });
+    const page = await ctx.newPage();
+    await page.goto(`${s.origin}/search/`);
+    const box = page.locator('#search-q');
+    await box.fill('he hits me'); await box.press('Enter');
+    await page.locator('#search-results li').first().waitFor();
+    await box.fill(''); await box.press('Enter');
+    release();
+    await page.waitForTimeout(1500);
+    assert.equal(await page.locator('#search-results li').count(), 0);
+    assert.equal((await page.locator('#search-status').innerText()).trim(), '');
+    await ctx.close();
+  });
   test('without the sentences, the word search still works', async () => {
     assert.ok((await search('food pantry', { block: true })).links.length > 0);
   });

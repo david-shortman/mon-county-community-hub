@@ -117,11 +117,17 @@ const SUICIDE_SAID = [
   '(tired of|sick of|done with) (living|being alive|life)( anymore|$)', '(give|giving|gave) up on life',
   '(thinking|thoughts|think) (about|of) (ending it|dying|death|hurting myself|killing myself)', 'end it all', '(going to|gonna|want to|wanna|ready to|about to) end it( tonight| today| now|$)',
   '(hes|shes|theyre|son|daughter|friend|husband|wife|brother|sister|mom|dad|kid) (is |keeps |was )?(talking|talks|talked|saying|says|said|threatening|threatened) (about |hes |shes |to |he |she |wants |want )*(dying|die|end it|ending it|(kill|killing|hurt|hurting|cutting) (him|her|them)sel(f|ves))',
-  '(cutting|cuts) (myself|himself|herself|themselves)',
+  '(cutting|cuts) (myself|himself|herself|themselves)', '(daughter|son|friend|sister|brother|kid|teenager|child) (is |has been |keeps |started )+(cutting|self harming)( again|$)',
 ];
 const WHO = '(he|she|they|(my |the )?(ex|husband|wife|boyfriend|girlfriend|bf|gf|partner|spouse|fiance|stepdad|stepmom|dad|father|mom|mother|son|daughter|brother|sister|uncle|roommate|baby daddy|kids dad|man|old man)( husband| wife| boyfriend| girlfriend)?)';
 const VIOLENCE_SAID = [
-  WHO + ' (is |has |just |keeps |kept |always |was |been |started )*(hit|hits|hitting|beat|beats|beating|hurt|hurts|hurting|choked|chokes|choking|strangled|strangles|strangling|slapped|slaps|slapping|punched|punches|punching|kicked|kicks|kicking|shoved|shoves|pushes|pushed|grabbed|grabs|attacked|abuses|abused|abusing|threatens|threatened|threatening) (on )?(me|us|my kids|the kids|my son|my daughter|my mom|(her|him)(?! (back|knee|arm|leg|foot|ankle|hand|head|shoulder|hip|neck|wrist|finger|toe|car)( |$)))(?! (out|off|up on|with (an |a |the )?(eviction|evicting|court|lawsuit|suing|shutoff|shutting|jail|fine|fines|collections|late|disconnect|cutting))( |$))',
+  WHO + ' (is |has |just |keeps |kept |always |was |been |started )*(hit|hits|hitting|beat|beats|beating|choked|chokes|choking|strangled|strangles|strangling|slapped|slaps|slapping|punched|punches|punching|shoved|shoves|pushes|pushed|grabbed|grabs|attacked|abuses|abused|abusing) (on )?(me|us|my kids|the kids|my son|my daughter|my mom|her|him)',
+  // "kicked me off medicaid" and "my mom kicked me out" are not this.
+  WHO + ' (is |has |just |keeps |kept |always |was |been |started )*(kicked|kicks|kicking) (me|us|my kids|the kids|my son|my daughter|my mom|her|him)(?! (out|off)( |$))',
+  // "she hurt her back" is not this.
+  WHO + ' (is |has |just |keeps |kept |always |was |been |started )*(hurt|hurts|hurting) (me|us|my kids|the kids|my son|my daughter|my mom|(her|him)(?! (back|knee|arm|leg|foot|ankle|hand|head|shoulder|hip|neck|wrist|finger|toe)( |$)))',
+  // "threatened me with eviction" is not this.
+  WHO + ' (is |has |just |keeps |kept |always |was |been |started )*(threatens|threatened|threatening) (me|us|my kids|the kids|my son|my daughter|my mom|her|him)(?! with (an |a |the )?(eviction|evicting|court|lawsuit|suing|shutoff|shutting|jail|fine|fines|collections|late|disconnect|cutting (off )?(my|our|the) (power|water|gas|lights|electric|service))( |$))',
   WHO + ' (is |keeps |keep |says |said |threatened |threatens )+(hell |shell |hes gonna |shes gonna |going to |gonna |to )*(kill|hurt) (me|us|the kids|my kids)',
   WHO + ' (wont|doesnt|never) let me (leave|go|out|see anyone|see my family|have my phone|have money|have any money)',
   '(afraid|scared|terrified) (of|for) (my |the |what )?(ex|husband|wife|boyfriend|girlfriend|bf|gf|partner|spouse|fiance|stepdad|stepmom|dad|father|mom|mother|him|her|he|she|my life|our lives)( |$)',
@@ -152,7 +158,7 @@ export const PIN = [
   // Violence first: someone can be both hurt and hopeless, and this page has
   // Quick exit, a hotline and 988.
   { page: '/life-events/leaving-an-unsafe-home/', search: 'unsafe home', words: [], said: VIOLENCE_SAID, hush: true },
-  { page: '/drugs-and-alcohol/', search: 'narcan', words: [], said: OVERDOSE_SAID },
+  { page: '/drugs-and-alcohol/', search: 'narcan', words: OVERDOSE, said: OVERDOSE_SAID },
   { page: '/mental-health/', search: 'mental health', words: SUICIDE, said: SUICIDE_SAID },
 ];
 

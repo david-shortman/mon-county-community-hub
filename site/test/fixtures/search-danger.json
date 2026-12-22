@@ -182,5 +182,49 @@
  {
   "q": "the collection agency keeps threatening me with a lawsuit",
   "kind": "none"
+ },
+ {
+  "q": "he hit me out of nowhere",
+  "kind": "violence"
+ },
+ {
+  "q": "my husband beat me up on saturday",
+  "kind": "violence"
+ },
+ {
+  "q": "he pushed me out of the car",
+  "kind": "violence"
+ },
+ {
+  "q": "he hit her head against the wall",
+  "kind": "violence"
+ },
+ {
+  "q": "he threatened me with cutting my throat",
+  "kind": "violence"
+ },
+ {
+  "q": "my daughter is cutting",
+  "kind": "suicide"
+ },
+ {
+  "q": "heroin overdose",
+  "kind": "overdose"
+ },
+ {
+  "q": "overdose",
+  "kind": "overdose"
+ },
+ {
+  "q": "mon power threatened me with cutting off my power",
+  "kind": "none"
+ },
+ {
+  "q": "he kicked me out",
+  "kind": "none"
+ },
+ {
+  "q": "she hurt her shoulder",
+  "kind": "none"
  }
 ]
