@@ -12,7 +12,7 @@ David saw a thin strip of the page under the phone tab bar while scrolling in iP
 
 In Safari on iOS 27.3 (simulator), a full-width bar at the bottom edge shows a strip of the page under it while Safari's toolbar shrinks or grows. We compared six ways to cover it, and all six showed the same strip. Safari seems to cut off anything fixed or sticky at that edge. It also cut off a large shadow in a hard line, so the shadow must fade out within the 10px under the bar.
 
-To see it, flick fast and change direction. Slow scrolling does not show it, and neither does iOS 18.
+To see it, flick fast and change direction. Slow scrolling did not show it. We did not try fast flicks on iOS 18.
 
 ## What I considered
 
