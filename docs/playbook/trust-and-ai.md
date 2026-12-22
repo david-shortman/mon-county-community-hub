@@ -8,7 +8,7 @@ This site is built mostly by AI agents, and residents may use it to find help wi
 
 **Why it matters here.** Almost all of this site is drafted by Claude. A resident who learns that later, instead of up front, has a reason to doubt everything else.
 
-**How we apply it.** Keep a short AI statement on `site/src/pages/about.astro` and a one-line version in the footer of `site/src/layouts/Base.astro`. Draft for the About page:
+**How we apply it.** Keep a short AI statement on `site/src/pages/about.astro` and a one-line version in the footer of `site/src/layouts/Base.astro`. The full statement below was on About until December 2026. The explaining pages now say the same things in parts: About (AI writes most of it, call before you go), How this site works (sources, dates) and Hard questions (who checks):
 
 > Most of this site is researched and written by an AI assistant (Claude, made by Anthropic). The AI only repeats facts it found in a public source, and every listing links to that source and shows the date it was last checked. A person, not the AI, oversees the project, and anyone can see our work and our mistakes on GitHub. AI can still get things wrong, so please confirm details with the organization before you act, and tell us if something is off.
 
@@ -113,7 +113,7 @@ The cadence lives in `recheckDaysFor()` in `site/src/lib/content.mjs` (#1461): 9
 
 **Why it matters here.** The charter says one wrong item can undo months of work. A visible correction shows the error was taken seriously.
 
-**How we apply it.** Draft corrections outline for the About page:
+**How we apply it.** The short public version is on Hard questions (`/hard-questions/#what-happens-when-something-is-wrong`). The outline:
 
 1. **What counts:** wrong facts, broken or wrong links, out-of-date details, and wording that is not neutral.
 2. **How to tell us:** the "Report a problem" link on each listing.

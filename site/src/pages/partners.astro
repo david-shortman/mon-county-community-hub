@@ -1,114 +1,55 @@
 ---
-// For groups and helpers: how to fix a listing, how to reuse the data, and
-// what the project will and won't do. A group that hears about the site will
-// look for this page, so it speaks for the project and waits for David (for:david).
-// Say only what the site does today. Planned work names its issue.
-import Base from '../layouts/Base.astro';
+// For groups: what a group gets, what we won't do, and how to fix a listing.
+// A group that hears about the site will look for this page, so it speaks for
+// the project and waits for David (for:david). Never name a group as a partner.
+import ExplainPage from '../layouts/ExplainPage.astro';
 import PromiseNumbers from '../components/PromiseNumbers.astro';
-import { fixFormUrl, FIX_EMAIL } from '../lib/group-requests.mjs';
+import { fixFormUrl, FIX_EMAIL, loadGroupRequests, REQUEST_DAYS } from '../lib/group-requests.mjs';
 import { loadDir } from '../lib/content.mjs';
-export const page = { door: "about", label: "For groups and helpers", summary: "Fix your listing, reuse the data, and what we will and will not do" };
+export const page = { door: "about", label: "For groups and helpers", summary: "See what we say about your group, fix it, or reuse our list" };
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const repo = 'https://github.com/david-shortman/mon-county-community-hub';
-const doc = (p) => `${repo}/blob/main/${p}`;
-const tree = (p) => `${repo}/tree/main/${p}`;
-const issue = (n) => `${repo}/issues/${n}`;
-const tellUs = fixFormUrl({ page: Astro.url.pathname });
-const calendarFeed = `${base}/calendar.ics`;
-// Counts come from the data files, so they stay true as listings are added.
+const form = fixFormUrl({ page: Astro.url.pathname });
+const requests = await loadGroupRequests();
 const orgCount = loadDir('orgs').length;
 const listingCount = loadDir('resources').length;
 ---
-<Base title="For groups and helpers in Morgantown and Mon County" description="How to fix or update what this site says about your program, how to reuse its listings for free, and what the project will and won't do.">
-  <h1>For groups and helpers</h1>
-  <p class="lede">This page is for people who run a program, work at an office, or help others find services in Mon County. It covers how to fix what we say about you, how to reuse what we've gathered, and what we will and won't do.</p>
-
-  <ul class="jump">
-    <li><a href="#fix">Fix or update a listing</a></li>
-    <li><a href="#reuse">Reuse the information</a></li>
-    <li><a href="#promises">What we do and don't do</a></li>
-    <li><a href="#help">Ways to help, if you want to</a></li>
-    <li><a href="#who">Who is behind this</a></li>
+<ExplainPage title="For groups and helpers in Morgantown and Mon County" description="If you run a program in Mon County: see what this site says about your group, get it fixed or taken down, and reuse our list for free."
+  askTitle="Is your listing right?" askHref={`${base}/groups/`} askLabel="Find my group">
+  <h1>If you run a program here</h1>
+  <p class="lede">We may already list it. We send people straight to you, and there's nothing for you to keep up.</p>
+  <p><a class="xp-line" href="#next">Find my group, or fix a listing</a></p>
+  <section>
+    <h2>What you get</h2>
+    <ul class="xp-list">
+      <li><h3>People sent to you</h3><p>Every listing links to its source, most often your own page.</p></li>
+      <li><h3>One place to update</h3><p>Keep your own website current. We read it again, or you can tell us sooner.</p></li>
+      <li><h3>A local list you can reuse</h3><p>It's free: {orgCount} groups, {listingCount} listings, and local dates. Put them on your own site, or print them.</p></li>
+    </ul>
+  </section>
+  <section>
+    <h2>What we won't do</h2>
+    <ul class="xp-list">
+      <li><h3>Say you're our partner</h3><p>A listing doesn't mean you work with us or like this site.</p></li>
+      <li><h3>Let AI contact you</h3><p>If anyone writes to you, it's David.</p></li>
+      <li><h3>Post what you haven't</h3><p>We only use what's already public. No staff names or personal contacts.</p></li>
+      <li><h3>Ask who your people are</h3><p>No names, no sign-ups. We don't know who looked at your listing.</p></li>
+      <li><h3>Say who qualifies</h3><p>We say who a program is for, close to your own words. You decide who gets in.</p></li>
+    </ul>
+  </section>
+  <section id="fix">
+    {requests && requests.length === 0
+      ? <p><strong>No group has asked us for a fix yet.</strong> Our goal is {REQUEST_DAYS} days, or we take the listing down. We haven't had to prove it.</p>
+      : <PromiseNumbers headingLevel={2} />}
+  </section>
+  <p slot="ask">Look up your group. You'll see everything we say and where we got it.</p>
+  <Fragment slot="ask-more">
+    <p><a class="xp-line" href={form}>Something's wrong. Fix it or take it down</a></p>
+    <p>You don't need an account, and we don't post what you send. Or email <a href={`mailto:${FIX_EMAIL}`}>{FIX_EMAIL}</a>.</p>
+  </Fragment>
+  <ul class="xp-rows" slot="after">
+    <li><a href={`${base}/embed/`}>Put our dates or listings on your site</a></li>
+    <li><a href={`${base}/print/`}>Print and hand out</a></li>
+    <li><a href={`${base}/use-our-data/`}>Every way to reuse our list, and the license</a></li>
+    <li><a href={`${base}/hard-questions/`}>Hard questions</a></li>
   </ul>
-
-  <h2 id="fix">Fix or update a listing</h2>
-  <p>You can ask us to fix anything we say about your group, add a program we missed, or take your listing down. Hours, phone numbers, who a program serves, and dates all count.</p>
-  <p>To see everything we list about your group in one place, with the source for each fact, find it on <a href={`${base}/groups/`}>every group we list</a>.</p>
-  <h3>How to tell us today</h3>
-  <p>Use our <a href={fixFormUrl({ page: Astro.url.pathname })}>fix or removal form</a>. You don't need an account, and what you send is not posted. It asks what you need, which page or listing, and what should change. Your email is optional, if you want a reply.</p>
-  <p>Or email <a href={`mailto:${FIX_EMAIL}`}>{FIX_EMAIL}</a>. Tell us your group's name, the page or listing, and what should change. We don't post your message.</p>
-  <p>The <a href={tellUs}>Tell us</a> and "Report a problem" links on our pages open the same form.</p>
-  <p>These are planned, but not built:</p>
-  <ul>
-    <li>One inbox for reports from residents and groups, by form, email, or text (<a href={issue(197)}>planned, issue 197</a>)</li>
-    <li>A quick way for staff and helpers to report a change, put at the front of the line, with fixes shown on a public page (<a href={issue(158)}>planned, issue 158</a>)</li>
-  </ul>
-  <h3>What happens after you tell us</h3>
-  <ul>
-    <li><strong>We look for it on a public page.</strong> We only post a fact we can find on a public page, like your own website, and we link to that page. If the change isn't posted anywhere yet, tell us where it will be.</li>
-    <li><strong>The fix is public.</strong> Every change to the site is a public record on GitHub that says what changed and why. You can see <a href={`${repo}/pulls?q=is%3Apr`}>every change made so far</a>.</li>
-    <li><strong>Each listing shows its date.</strong> Every listing shows the date we last checked it, so you and the people you serve can see how fresh it is.</li>
-  </ul>
-
-  <PromiseNumbers headingLevel={3} />
-
-  <h2 id="reuse">Reuse the information</h2>
-  <p>Everything we gather is free to reuse. You don't need to ask, sign up, or pay. Today that is {orgCount} groups, {listingCount} listings, and a calendar of local dates and deadlines, each with its source and the date we checked it.</p>
-  <p>The <a href={`${base}/use-our-data/`}>Use our data</a> page lists every way, simplest first, with code to copy.</p>
-  <h3>What you can use now</h3>
-  <ul>
-    <li><strong>The dates and deadlines calendar as a feed.</strong> <a href={calendarFeed}>calendar.ics</a> works in Google Calendar, Apple Calendar, Outlook, and most other calendar apps. New dates show up on their own.</li>
-    <li><strong>Every listing as a text file.</strong> Each group, program, and date is its own small file in the <a href={tree('content')}>content folder</a> on GitHub. You can read them in a browser or download them all at once. The <a href={doc('content/README.md')}>guide to the files</a> explains each field.</li>
-    <li><strong>The code that runs the site.</strong> All of it is on <a href={repo}>GitHub</a>, so another town or group can copy the whole thing.</li>
-    <li><strong>The same data for apps and AI tools.</strong> Every listing, date, meeting and correction is also published as JSON, a plain data format apps can read from the web. The <a href={`${base}/data/`}>open data page</a> lists the files and how to cite them.</li>
-    <li><strong>Listings in the Open Referral format.</strong> A shared standard that 211 systems and referral tools can read, as <a href={`${base}/api/v1/hsds/services.json`}>JSON</a> and <a href={`${base}/api/v1/hsds/datapackage.json`}>spreadsheet tables</a>.</li>
-  </ul>
-  <h3>The license</h3>
-  <ul>
-    <li><strong>Listings and other content:</strong> <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0</a> (CC BY 4.0). Use it for anything, even in a paid product. Just credit "Everything Morgantown" and link to <a href="https://everythingmorgantown.org">everythingmorgantown.org</a>. <a href={doc('content/LICENSE.md')}>Read the content license</a>.</li>
-    <li><strong>Code:</strong> the <a href={doc('LICENSE')}>MIT License</a>. Copy it, change it, and use it as you like.</li>
-  </ul>
-  <p>Each listing links to the group that runs the program. When you reuse a listing, please link to that group too, so people get the newest details from the source.</p>
-
-  <h2 id="promises">What we do and don't do</h2>
-  <p>These are the rules the project runs on. Each one links to where you can check it.</p>
-  <h3>About your group</h3>
-  <ul>
-    <li><strong>We only post what you've already made public.</strong> That means your public phone number, address, hours, and what your own pages say. We never post staff names or personal contacts. Check it on <a href={tree('content/orgs')}>any group's file</a>.</li>
-    <li><strong>We don't speak for you.</strong> A listing does not mean you work with us or approve of the site, and we will not say you do.</li>
-    <li><strong>We send people to you.</strong> Every listing links to your own page, so people deal with you, not us. See the <a href={`${base}/stay-tonight/`}>stay tonight page</a> for an example.</li>
-    <li><strong>The AI never contacts you on its own.</strong> It does not email, call, or message any person or group. Reaching out always waits for David, the person responsible for the project. It is written into <a href={doc('docs/CHARTER.md')}>the project's rules</a>.</li>
-  </ul>
-  <h3>About the people you serve</h3>
-  <ul>
-    <li><strong>No names, no sign-ups.</strong> The site has no forms that ask residents for their name or contact details, and takes no payments. So we can't refer anyone to you, and we can't tell you who looked at your listing.</li>
-    <li><strong>No ads, no tracking.</strong> The site does not sell anything, show ads, or ask for donations. It counts page visits with a cookie-free counter and nothing that identifies a visitor. The <a href={`${base}/about/`}>About page</a> says how it is run.</li>
-    <li><strong>We describe, we don't decide.</strong> We say who a program is for, as close to your own words as we can. We never tell someone they qualify. We point them to the office that decides.</li>
-  </ul>
-  <h3>In general</h3>
-  <ul>
-    <li><strong>We don't take sides.</strong> No candidates, parties, or favorite businesses. Voting information points to the West Virginia Secretary of State.</li>
-    <li><strong>We work in the open.</strong> The code, the data, the rules the AI follows, and a <a href={tree('docs/build-log')}>log of what was built and why</a> are all public. Planning notes and notes about specific people are kept private.</li>
-  </ul>
-
-  <h2 id="help">Ways to help, if you want to</h2>
-  <p>None of this is needed. The site works either way.</p>
-  <ul>
-    <li><strong>Check how we describe your program.</strong> Search for your group's name on the <a href={`${base}/search/`}>search page</a>, and <a href={tellUs}>tell us</a> if anything is off.</li>
-    <li><strong>Post your dates where we can read them.</strong> If your group shares dates as a calendar feed (often called iCal), we can pull them in every morning. Then they stay current on their own. Three local calendars already work this way, from the City of Morgantown, Monongalia County, and the Mountaineer Food Bank.</li>
-    <li><strong>Tell us what people ask you most.</strong> If there's a question you answer every day, or a list that's always out of date, that helps us choose what to build next.</li>
-  </ul>
-
-  <h2 id="who">Who is behind this</h2>
-  <p>AI does most of the research and writing. David McCoy, a local resident, sets the rules and is responsible for it. It is a volunteer project with no funding.</p>
-  <ul>
-    <li><a href={`${base}/about/`}>About this project</a>: who runs it, how the AI works, and what it may never do on its own.</li>
-    <li><a href={`${base}/the-idea/`}>The idea behind this site</a>: what we're trying to do, with before and after examples you can check.</li>
-  </ul>
-
-  <style>
-    .jump { list-style: none; padding: 0; margin: 16px 0; }
-    .jump a { display: inline-flex; align-items: center; min-height: 44px; }
-    h3 { font-size: 1.1rem; margin: 1.4em 0 0.4em; }
-  </style>
-</Base>
+</ExplainPage>
