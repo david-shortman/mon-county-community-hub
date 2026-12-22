@@ -1,20 +1,9 @@
 /* The explaining pages' look (December 2026): About, How it works, One
    mistake, For groups, Hard questions and Who is David. Only pages that pass
-   look="explain" to src/layouts/Base.astro get this file, after press.css.
+   look="explain" to src/layouts/Base.astro get this file, after press.css and in place of town.css. Colors are the tokens in Base.astro.
    Mostly white, heavy Fraunces headings, Atkinson text, and one teal block
    with one yellow button where the page asks for something.
-   Notes: docs/design/explaining-pages.md. Contrast: test/explain-look.test.mjs. */
-html:root {
-  --bg: #ffffff; --fg: #20242b; --muted: #4a515c; --line: #c9ced6;
-  --accent: #0f4c5c; --accent-bg: #eef2f4; --sand: #eef2f4; --card: #ffffff;
-  --ask: #0f4c5c; --ask-text: #ffffff; --go: #ffd166; --go-text: #0b3440;
-}
-@media screen and (prefers-color-scheme: dark) {
-  html:root {
-    --bg: #14181b; --fg: #eceff1; --muted: #bcc4ca; --line: #3b434a;
-    --accent: #93d3df; --accent-bg: #1f272c; --sand: #1f272c; --card: #1a2024;
-  }
-}
+   Notes: docs/design/explaining-pages.md. Contrast: npm run check-contrast. */
 html:root .xp { font-family: "Atkinson Hyperlegible Next", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.5; }
 html:root .xp :is(h1, h2, .xp-n, .xp-big, .xp-date, .xp-a) { font-family: "Fraunces", Georgia, "Times New Roman", serif; font-weight: 800; letter-spacing: 0; font-size-adjust: none; text-wrap: balance; }
 html:root .xp h1 { font-size: 2.3rem; line-height: 1.07; margin: 0 0 var(--s3); }

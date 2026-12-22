@@ -123,27 +123,27 @@ const checked = d.sources?.[0]?.checked ?? '';
 
 <style is:global>
   /* ===== Plan a trip by bus (#1656). Press tokens only; scoped to #plan. ===== */
-  #plan .tp-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s3); margin: 0 0 var(--s4); padding: var(--s3); background: var(--card); border: 1px solid var(--line); border-top: 2px solid var(--fg); border-radius: 2px; }
+  #plan .tp-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s3); margin: 0 0 var(--s4); padding: var(--s3); background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
   #plan .tp-form[hidden] { display: none; }
   #plan .tp-field { display: grid; gap: var(--s1); }
   #plan .tp-field label { font-weight: 700; }
-  #plan .tp-form select { min-height: 44px; font: inherit; width: 100%; max-width: 100%; color: var(--fg); background: var(--card); border: 1px solid var(--muted); border-radius: 2px; padding: 0 8px; }
+  #plan .tp-form select { min-height: 44px; font: inherit; width: 100%; max-width: 100%; color: var(--fg); background: var(--card); border: 1px solid var(--muted); border-radius: 10px; padding: 0 8px; }
   #plan .tp-swap { justify-self: start; min-height: 44px; padding: 0 var(--s3); font: inherit; font-weight: 700; color: var(--accent); background: var(--bg); border: 1px solid var(--accent); border-radius: 3px; cursor: pointer; }
   @media (min-width: 44rem) {
     #plan .tp-form { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: end; }
     #plan .tp-form .tp-field:last-child { grid-column: 1 / -1; max-width: 20rem; }
     #plan .tp-swap { justify-self: center; }
   }
-  #plan .tp-card { padding: var(--s3) var(--s4); background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 2px; margin: 0 0 var(--s4); }
+  #plan .tp-card { padding: var(--s3) var(--s4); background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 12px; margin: 0 0 var(--s4); }
   #plan .tp-kicker, #plan .tp-for { margin: 0 0 var(--s1); font-family: var(--kicker); font-size: 0.85rem; font-weight: 800; letter-spacing: 0.03em; text-transform: uppercase; color: var(--muted); }
   #plan .tp-head { margin: 0 0 var(--s3); }
   #plan .tp-steps { margin: 0 0 var(--s3); padding-left: 0; list-style: none; counter-reset: leg; }
   #plan .tp-steps li { position: relative; margin: 0 0 var(--s3); padding-left: 2.25rem; counter-increment: leg; }
-  #plan .tp-steps li::before { content: counter(leg); position: absolute; left: 0; top: 0; width: 1.6rem; height: 1.6rem; border-radius: 2px; display: grid; place-items: center; font-weight: 800; font-size: 0.9rem; color: var(--card); background: var(--accent); }
+  #plan .tp-steps li::before { content: counter(leg); position: absolute; left: 0; top: 0; width: 1.6rem; height: 1.6rem; border-radius: 8px; display: grid; place-items: center; font-weight: 800; font-size: 0.9rem; color: var(--card); background: var(--accent); }
   #plan .tp-steps li:nth-child(2)::before { background: var(--rust); }
   #plan .tp-steps li:nth-child(3)::before { background: var(--water); }
   #plan .tp-when { display: block; color: var(--muted); font-size: 0.95rem; margin-top: var(--s1); }
-  #plan .tp-tip, #plan .tp-none { padding: var(--s2) var(--s3); background: var(--accent-bg); border-radius: 2px; }
+  #plan .tp-tip, #plan .tp-none { padding: var(--s2) var(--s3); background: var(--accent-bg); border-radius: 8px; }
   #plan .tp-more summary, #plan .tp-list summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; color: var(--accent); font-weight: 700; }
   #plan .tp-more h4 { margin: var(--s3) 0 var(--s2); }
   #plan .tp-care { font-size: 0.95rem; color: var(--muted); margin: 0; }
@@ -159,7 +159,7 @@ const checked = d.sources?.[0]?.checked ?? '';
   #plan .tp-list :is(th, td) { text-align: left; vertical-align: top; padding: var(--s2) var(--s2) var(--s2) 0; border-top: 1px solid var(--line); }
 
   /* The map */
-  #plan .tm { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 2px; }
+  #plan .tm { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; }
   #plan .tm-bg { fill: var(--card); }
   #plan .tm-river { fill: var(--water); opacity: 0.35; stroke: none; }
   #plan .tm-river-band { fill: none; stroke: var(--water); stroke-width: 9; opacity: 0.22; }
@@ -189,12 +189,12 @@ const checked = d.sources?.[0]?.checked ?? '';
   #plan .tp-tools { display: flex; flex-wrap: wrap; align-items: end; gap: var(--s2) var(--s3); margin: 0 0 var(--s2); }
   #plan .tp-tools[hidden] { display: none; }
   #plan .tp-look { flex: 1 1 14rem; }
-  #plan .tp-look select { min-height: 44px; font: inherit; width: 100%; color: var(--fg); background: var(--card); border: 1px solid var(--muted); border-radius: 2px; padding: 0 8px; }
-  #plan .tp-expand, #plan .tp-act, #plan .tp-clear, #plan .tp-dlg-bar button { min-height: 44px; padding: 0 var(--s3); font: inherit; font-weight: 700; color: var(--accent); background: var(--card); border: 1px solid var(--accent); border-radius: 3px; cursor: pointer; }
+  #plan .tp-look select { min-height: 44px; font: inherit; width: 100%; color: var(--fg); background: var(--card); border: 1px solid var(--muted); border-radius: 10px; padding: 0 8px; }
+  #plan .tp-expand, #plan .tp-act, #plan .tp-clear, #plan .tp-dlg-bar button { min-height: 44px; padding: 0 var(--s3); font: inherit; font-weight: 700; color: var(--accent); background: var(--card); border: 1px solid var(--accent); border-radius: 10px; cursor: pointer; }
   #plan .tp-expand[hidden] { display: none; }
   #plan .tp-mapbox { position: relative; }
   #plan .tp-mapbox .tm { cursor: pointer; }
-  #plan .tp-info, #plan .tp-dlg-info { margin: var(--s3) 0; padding: var(--s3) var(--s4); background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--fg); border-radius: 2px; }
+  #plan .tp-info, #plan .tp-dlg-info { margin: var(--s3) 0; padding: var(--s3) var(--s4); background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
   #plan .tp-info[hidden], #plan .tp-dlg-info[hidden] { display: none; }
   #plan .tp-info h3, #plan .tp-dlg-info h3 { margin: 0 0 var(--s2); }
   #plan .tp-acts { display: flex; flex-wrap: wrap; gap: var(--s2); margin: 0 0 var(--s3); }
@@ -202,7 +202,7 @@ const checked = d.sources?.[0]?.checked ?? '';
   #plan .tp-rl, #plan .tp-pl { list-style: none; padding: 0; margin: 0 0 var(--s3); }
   #plan .tp-rl li { margin: 0 0 var(--s2); }
   #plan .tp-pl { display: flex; flex-wrap: wrap; gap: var(--s2); counter-reset: none; }
-  #plan .tp-chip { min-height: 36px; padding: 0 var(--s3); font: inherit; font-weight: 700; color: var(--fg); background: var(--accent-bg); border: 1px solid var(--line); border-radius: 2px; cursor: pointer; }
+  #plan .tp-chip { min-height: 36px; padding: 0 var(--s3); font: inherit; font-weight: 700; color: var(--fg); background: var(--accent-bg); border: 1px solid var(--line); border-radius: 10px; cursor: pointer; }
   #plan .tp-off-map { font-size: 0.95rem; color: var(--muted); }
   #plan .tp-clear { margin-top: var(--s1); }
   /* Map states while exploring */
@@ -236,7 +236,7 @@ const checked = d.sources?.[0]?.checked ?? '';
   #plan .tp-ends { margin: 0 0 var(--s2); line-height: 1.4; }
   #plan .tp-end-k { font-family: var(--kicker); font-size: 0.75rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
   #plan .tp-days { display: flex; flex-wrap: wrap; gap: var(--s1); margin: 0 0 var(--s2); }
-  #plan .tp-day { min-height: 36px; padding: 0 var(--s2); font: inherit; font-size: 0.9rem; font-weight: 700; color: var(--fg); background: var(--card); border: 1px solid var(--line); border-radius: 2px; cursor: pointer; }
+  #plan .tp-day { min-height: 36px; padding: 0 var(--s2); font: inherit; font-size: 0.9rem; font-weight: 700; color: var(--fg); background: var(--card); border: 1px solid var(--line); border-radius: 10px; cursor: pointer; }
   #plan .tp-day.is-on { color: var(--card); background: var(--accent); border-color: var(--accent); }
   #plan .tp-mini li { margin-bottom: var(--s2); padding-left: 2rem; }
   #plan .tp-mini li > span { display: block; }

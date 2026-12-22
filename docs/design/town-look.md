@@ -1,6 +1,6 @@
 # The town look
 
-David picked this look on December 22, 2026, from mockups they tried on their phone. It is on the home page, search, `/utility-bills/`, `/behind-on-rent/`, `/help/food/` and `/care/`. The explaining pages use the same colors and heading font ([`explaining-pages.md`](explaining-pages.md)). Every other page keeps Press for now.
+David picked this look on December 22, 2026, from mockups they tried on their phone. It went on the home page, search and five answer pages first. The same day David said to put it on every page. The explaining pages use the same colors and heading font with their own layout ([`explaining-pages.md`](explaining-pages.md)).
 
 ## The idea
 
@@ -18,7 +18,11 @@ David picked this look on December 22, 2026, from mockups they tried on their ph
 
 ## Where it lives
 
-`look="town"` on `Base.astro`, `site/src/styles/town.css`, the rows in `content/home.yaml`. `site/test/explain-look.test.mjs` holds every text color to 7 to 1 in light and dark.
+Colors and fonts are the tokens in `site/src/layouts/Base.astro`. Layout and shapes are in `site/src/styles/press.css`, then headings, rows and the teal block in `town.css`. The home page's rows are in `content/home.yaml`. `npm run check-contrast` holds every text color to 7 to 1 in light and dark, on every build. Embeds copy the colors (`Embed.astro`).
+
+## What came out with the old look
+
+The sandstone background, Newsreader headings, quilt corners on cards, thick and thin double rules, square corners, and the quilt block on the 404 page. The 404 page has a "dead end" road sign. Link preview pictures (`share-cards.mjs`) still have the old look.
 
 ## Making another answer page
 

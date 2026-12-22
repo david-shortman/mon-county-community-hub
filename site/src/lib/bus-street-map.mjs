@@ -25,7 +25,7 @@ const BBOX = [[-80.06, 39.585], [-79.875, 39.69]]; // Morgantown and nearby
 function tokens(el) {
   const cs = getComputedStyle(el);
   const v = (n, f) => cs.getPropertyValue(n).trim() || f;
-  return { bg: v('--bg', '#f6f1e6'), card: v('--card', '#fffdf8'), fg: v('--fg', '#1f1d19'), muted: v('--muted', '#4a453b'), line: v('--line', '#d6cab3'), accent: v('--accent', '#24493d'), accentBg: v('--accent-bg', '#e7ece4'), sand: v('--sand', '#ece2cd'), water: v('--water', '#1c4a50'), rust: v('--rust', '#9a4b2c') };
+  return { bg: v('--bg', '#ffffff'), card: v('--card', '#ffffff'), fg: v('--fg', '#20242b'), muted: v('--muted', '#4a515c'), line: v('--line', '#c9ced6'), accent: v('--accent', '#0f4c5c'), accentBg: v('--accent-bg', '#eef2f4'), sand: v('--sand', '#eef2f4'), water: v('--water', '#1c4a50'), rust: v('--rust', '#9a4b2c') };
 }
 
 function style(base, c) {

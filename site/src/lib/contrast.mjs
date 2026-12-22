@@ -33,9 +33,11 @@ export const PAIRS = [
   ['muted', 'bg', 'text'], ['muted', 'card', 'text'], ['muted', 'accent-bg', 'text'],
   ['accent', 'bg', 'text'], ['accent', 'card', 'text'], ['accent', 'accent-bg', 'text'],
   ['card', 'accent', 'text'],
-  // Press inks (#396): sandstone boxes, and step numbers on Cheat water.
+  // Boxes, and step numbers.
   ['fg', 'sand', 'text'], ['muted', 'sand', 'text'], ['accent', 'sand', 'text'],
   ['card', 'water', 'text'],
+  // The one teal block on a page, and the yellow button in it.
+  ['ask-text', 'ask', 'text'], ['go-text', 'go', 'text'],
   ['rust', 'bg', 'non-text'], ['rust', 'card', 'non-text'],
   ['brick', 'bg', 'non-text'], ['brick', 'accent-bg', 'non-text'],
   ['ridge', 'bg', 'decorative'], ['line', 'bg', 'decorative'], ['line', 'card', 'decorative'],

@@ -18,46 +18,26 @@ import { dirFor } from '../lib/i18n.mjs';
 import { pageAlternates } from '../lib/locale-pages.mjs';
 import LanguageSwitcher from '../components/LanguageSwitcher.astro';
 import { PLAIN_CARD, cardAlt, cardDoor, cardPath, hasCard } from '../lib/share-cards.mjs';
-import nameFont from '../fonts/fraunces-name-800.woff2?inline';
 import tileSvg from '../../public/favicon.svg?raw';
 import pressCss from '../styles/press.css?raw';
 import explainCss from '../styles/explain.css?raw';
 import townCss from '../styles/town.css?raw';
-import { isUrgentPath } from '../lib/urgent-pages.mjs';
 // noindex: print copies and the 404 page stay out of search results; they get no canonical link (#89).
-// look="town": the home page, search and answer pages (src/styles/town.css, docs/design/town-look.md).
+// Every page has the town look (src/styles/town.css, docs/design/town-look.md).
 // look="explain": the explaining pages' own look (src/styles/explain.css), through ExplainPage.astro only.
 const { look, crisis = false, help = false, searchable = true, noindex = false, title, description = 'Local help for life in Morgantown and Monongalia County, WV.' } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const canonical = new URL(/\.\w+$/.test(Astro.url.pathname) ? Astro.url.pathname : Astro.url.pathname.replace(/\/?$/, '/'), Astro.site).href;
 const here = Astro.url.pathname.replace(/\/$/, '') || '/';
-// Heading face: Atkinson Hyperlegible Next (SIL Open Font License, see
-// public/fonts/OFL.txt), self-hosted, one weight, Latin only, about 11 KB.
-// font-display: optional means text never waits for it and never shifts.
-const headingFont = `${base}/fonts/atkinson-hyperlegible-next-800.woff2`;
-// Site name face (the logo, docs/design/identity.md "The logo"): Fraunces, soft
-// (SIL Open Font License, src/fonts/OFL-Fraunces.txt), cut down to only the
-// letters in "Everything Morgantown" (about 2.5 KB) and built into the page,
-// so the name never waits for a download and never changes font as it loads.
-// The town look already loads the full Fraunces, so the name uses that file there (2.5 KB less).
-const nameFontFace = look === 'town' ? 'html:root header.site .brand { font-family: "Fraunces", Georgia, serif; }' : `@font-face { font-family: "Fraunces Name"; font-weight: 800; font-style: normal; font-display: block; src: url("${nameFont}") format("woff2"); }`;
-// Serif face for headings (the Press look, #396): Newsreader by Production Type
-// (SIL Open Font License, public/fonts/OFL-Newsreader.txt), one static cut,
-// weight 600, optical size 48, Latin only, 14.3 KB. Urgent pages (the home
-// page, Help now, food help, crisis pages) keep Atkinson headings and never
-// load it, so they stay under 50 KB (docs/design/identity.md "Type").
+// Heading face: Fraunces 800 (SIL Open Font License, public/fonts/OFL-Fraunces.txt),
+// self-hosted, basic Latin only, about 14 KB. The site name uses the same file.
+// Text stays on the system face, so urgent pages stay under 50 KB. Only the
+// explaining pages also load Atkinson for text (docs/design/town-look.md).
 const explain = look === 'explain';
-const town = look === 'town';
-const serif = !explain && !town && !crisis && !isUrgentPath(Astro.url.pathname);
-const serifFont = `${base}/fonts/newsreader-600.woff2`;
-const serifFace = serif ? `@font-face { font-family: "Newsreader"; font-weight: 600; font-style: normal; font-display: optional; src: url("${serifFont}") format("woff2"); }` : '';
-const fontFace = `${look === 'town' ? '' : `@font-face { font-family: "Atkinson Hyperlegible Next"; font-weight: 800; font-style: normal; font-display: optional; src: url("${headingFont}") format("woff2"); }`}${nameFontFace}${serifFace}html { --serif: ${serif ? '"Newsreader", Georgia, "Times New Roman", serif' : 'var(--display); --serif-lede: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; --serif-lede-weight: 400'}; }`;
-// Explaining pages: Fraunces 800 for headings and Atkinson 400 for text (SIL
-// Open Font License, public/fonts/), basic Latin only, about 23 KB together.
 const headFace = `${base}/fonts/fraunces-800.woff2`;
-// The town look loads Fraunces only, and system text, to stay under 50 KB.
-const explainFace = explain || town ? [['Fraunces', 800, headFace], ...(explain ? [['Atkinson Hyperlegible Next', 400, `${base}/fonts/atkinson-hyperlegible-next-400.woff2`]] : [])]
-  .map(([n, w, u]) => `@font-face { font-family: "${n}"; font-weight: ${w}; font-style: normal; font-display: swap; src: url("${u}") format("woff2"); }`).join('') : '';
+const atkinson = (w) => `${base}/fonts/atkinson-hyperlegible-next-${w}.woff2`;
+const face = (name, weight, url) => `@font-face { font-family: "${name}"; font-weight: ${weight}; font-style: normal; font-display: swap; src: url("${url}") format("woff2"); }`;
+const fontFace = face('Fraunces', 800, headFace) + (explain ? face('Atkinson Hyperlegible Next', 800, atkinson(800)) + face('Atkinson Hyperlegible Next', 400, atkinson(400)) : '');
 // The logo's tile is the site icon (public/favicon.svg, #390), drawn inline.
 const brandMark = tileSvg.replace(/<!--[\s\S]*?-->\s*/, '').replace(/id="r"/, 'id="brand-clip"').replace('url(#r)', 'url(#brand-clip)')
   .replace('<svg ', '<svg class="brand-mark" aria-hidden="true" focusable="false" ');
@@ -147,8 +127,8 @@ const fullTitle = !title ? SITE_NAME : `${title} | ${SITE_NAME}`.length <= 60 ? 
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#f6f1e6" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#171613" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#14181b" media="(prefers-color-scheme: dark)" />
     {crisis && <meta name="referrer" content="no-referrer" />}
     {/* Search engine ownership checks (#89). Public by design; removing one un-verifies the site. */}
     <meta name="google-site-verification" content="DaiaatVfGF8oJp4CiAwd_hAqiVcdfEJiZPBo5Qs68d8" />
@@ -169,23 +149,23 @@ const fullTitle = !title ? SITE_NAME : `${title} | ${SITE_NAME}`.length <= 60 ? 
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
     <AppShell />
-    {!town && <link rel="preload" href={headingFont} as="font" type="font/woff2" crossorigin />}
-    {serif && <link rel="preload" href={serifFont} as="font" type="font/woff2" crossorigin />}
-    {(explain || town) && <link rel="preload" href={headFace} as="font" type="font/woff2" crossorigin />}
+    <link rel="preload" href={headFace} as="font" type="font/woff2" crossorigin />
+    {explain && <link rel="preload" href={atkinson(800)} as="font" type="font/woff2" crossorigin />}
     <style set:html={fontFace}></style>
     <style is:global>
       /* Local identity tokens. Source of truth and contrast ratios: docs/design/identity.md */
       :root {
-        --bg: #f6f1e6; --fg: #1f1d19; --muted: #4a453b; --line: #d6cab3;
-        --accent: #24493d; --accent-bg: #e7ece4; --card: #fffdf8;
-        --display: "Atkinson Hyperlegible Next", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-        --kicker: var(--display);
+        --bg: #ffffff; --fg: #20242b; --muted: #4a515c; --line: #c9ced6;
+        --accent: #0f4c5c; --accent-bg: #eef2f4; --card: #ffffff;
+        --display: "Fraunces", Georgia, "Times New Roman", serif; --serif: var(--display);
+        --kicker: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
         --brick: #9a4b2c; --ridge: #1c4a50;
-        --sand: #ece2cd; --water: #1c4a50; --rust: #9a4b2c;
+        --sand: #eef2f4; --water: #1c4a50; --rust: #9a4b2c;
+        --ask: #0f4c5c; --ask-text: #ffffff; --go: #ffd166; --go-text: #0b3440;
         color-scheme: light dark;
       }
       @media (prefers-color-scheme: dark) {
-        :root { --bg: #171613; --fg: #eeeae0; --muted: #bcb5a6; --line: #3a352c; --accent: #93cdb6; --accent-bg: #1f2a24; --card: #1f1d19; --brick: #d98c6c; --ridge: #8ccbd1; --sand: #2a261e; --water: #8ccbd1; --rust: #d98c6c; }
+        :root { --bg: #14181b; --fg: #eceff1; --muted: #bcc4ca; --line: #3b434a; --accent: #93d3df; --accent-bg: #1f272c; --card: #1a2024; --brick: #d98c6c; --ridge: #8ccbd1; --sand: #1f272c; --water: #8ccbd1; --rust: #d98c6c; }
       }
       * { box-sizing: border-box; }
       [hidden] { display: none !important; }
@@ -199,7 +179,7 @@ const fullTitle = !title ? SITE_NAME : `${title} | ${SITE_NAME}`.length <= 60 ? 
       header.site .wrap { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: baseline; padding-block: 14px; }
       /* The logo (#421): the site icon as a tile, and the name in Fraunces, soft. */
       header.site .brand { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; color: var(--fg); text-decoration: none; margin-right: auto;
-        font-family: "Fraunces Name", Georgia, serif; font-weight: 800; font-size: 1.35rem; line-height: 1.1; }
+        font-family: var(--display); font-weight: 800; font-size: 1.35rem; line-height: 1.1; }
       .brand-mark { flex: none; width: 40px; height: 40px; border-radius: 9px; }
       @media (prefers-color-scheme: dark) { .brand-mark { box-shadow: 0 0 0 1px var(--line); } }
       .dateline { margin: 0; font-size: 0.9rem; color: var(--muted); }
@@ -437,10 +417,9 @@ const fullTitle = !title ? SITE_NAME : `${title} | ${SITE_NAME}`.length <= 60 ? 
       /* overflow-wrap: the long fix@ email address wraps at 320px */
       footer.site { border-top: 2px solid var(--brick); font-size: 0.9rem; color: var(--muted); padding-block: 20px 40px; overflow-wrap: anywhere; }
     </style>
-    {/* The Press look (#396): src/styles/press.css, after the base styles so it wins where they overlap. */}
+    {/* Layout and shapes: src/styles/press.css. Then the town look, or the explaining pages' own. */}
     <style set:html={pressCss}></style>
-    {explain && <style set:html={explainFace + explainCss}></style>}
-    {town && <style set:html={explainFace + townCss}></style>}
+    {explain ? <style set:html={explainCss}></style> : <style set:html={townCss}></style>}
     {/* Visit counter (#1352, David chose GoatCounter on 2026-11-01): free, no cookies, stores no IP addresses or personal data. The widgets in embed/ use Embed.astro and stay script-free. */}
     {/* The design lab previews (#396) ended when Press became the site's look. This clears a preview choice a browser may still hold. Remove after December 2026. */}
     <script is:inline>try{localStorage.removeItem('em-look')}catch(e){}</script>

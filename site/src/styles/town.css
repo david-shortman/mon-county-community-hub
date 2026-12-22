@@ -1,23 +1,9 @@
-/* The town look (December 2026): the home page, search and answer pages.
-   David picked it on December 22, 2026. White page, heavy Fraunces headings,
-   plain rows, and one teal block where there is one thing to do.
-   Only pages that pass look="town" to src/layouts/Base.astro get this file,
-   after press.css. Same colors as explain.css. Text stays on the system face
-   so these pages stay under 50 KB.
-   Notes: docs/design/town-look.md. Contrast: test/explain-look.test.mjs. */
-html:root {
-  --bg: #ffffff; --fg: #20242b; --muted: #4a515c; --line: #c9ced6;
-  --accent: #0f4c5c; --accent-bg: #eef2f4; --sand: #eef2f4; --card: #ffffff;
-  --ask: #0f4c5c; --ask-text: #ffffff; --go: #ffd166; --go-text: #0b3440;
-  --display: "Fraunces", Georgia, "Times New Roman", serif; --serif: var(--display);
-  --kicker: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-}
-@media screen and (prefers-color-scheme: dark) {
-  html:root {
-    --bg: #14181b; --fg: #eceff1; --muted: #bcc4ca; --line: #3b434a;
-    --accent: #93d3df; --accent-bg: #1f272c; --sand: #1f272c; --card: #1a2024;
-  }
-}
+/* The town look: every page since December 2026. David picked it on December 22,
+   2026. White page, heavy Fraunces headings, plain rows, and one teal block
+   where there is one thing to do. It comes after press.css, which holds layout
+   and spacing. Colors are the tokens in src/layouts/Base.astro.
+   The six explaining pages use explain.css in its place.
+   Notes: docs/design/town-look.md. Contrast: npm run check-contrast. */
 html:root main :is(h1, h2, h3) { font-family: var(--display); font-weight: 800; letter-spacing: 0; font-size-adjust: none; text-wrap: balance; }
 html:root main h1 { font-size: 2.1rem; line-height: 1.08; margin: 0 0 var(--s3); }
 html:root main > h2, html:root main > section:not(.note, .card, .right-now, .tn-ask) > h2:first-child, html:root .doors > h2 { font-size: 1.65rem; line-height: 1.12; margin: var(--s6) 0 var(--s2); padding: 0; border: 0; }
@@ -62,7 +48,7 @@ html:root .tn-ask .pick label:has(input:focus-visible) { outline-color: var(--go
 html:root .tn-ask .btn-primary { min-height: 60px; width: 100%; border: 0; border-radius: 12px; background: var(--go); color: var(--go-text); font-size: 1.2rem; font-weight: 700; }
 html:root .tn-ask .btn-primary:focus-visible { outline: 3px solid var(--ask-text); }
 html:root .tn-ask .sit-links { border-color: var(--ask-text); }
-html:root .tn-ask .sit-links > li > a::before { background: var(--go); }
+html:root .tn-ask .sit-links > li > a::after { border-color: var(--go); }
 /* A plain item: a meal, a place. */
 html:root .tn-item { padding: var(--s3) 0; border-top: 1px solid var(--line); }
 html:root main .tn-item h3 { margin: 0 0 var(--s1); }
