@@ -11,7 +11,11 @@ import { fixFormUrl } from '../lib/group-requests.mjs';
 export const page = { door: "living-here", topic: "safety", label: "Home safety: gas leaks, smoke alarms, carbon monoxide, heating and lead", summary: "What to do if you smell gas, free smoke alarms, carbon monoxide, space heaters, and testing a child for lead" };
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const checked = '2026-10-30';
-const gas = [{ url: 'https://hopegas.com/safety/report-an-emergency', checked: '2026-12-22' }];
+const gas = [
+  { url: 'https://hopegas.com/safety/report-an-emergency', checked: '2026-12-22', name: 'Hope Gas' },
+  // "Stay out" is not in Hope Gas's leak steps. This state regulator says it.
+  { url: 'https://portal.ct.gov/pura/gas-pipeline-safety/what-to-do-if--you-smell-natural-gas', checked: '2026-12-22', name: 'Connecticut Public Utilities Regulatory Authority, on staying out' },
+];
 const gasPhone = '1-800-934-3187';
 const redCross = [{ url: 'https://www.redcross.org/local/west-virginia/about-us/our-work/home-fire-campaign.html', checked }];
 const smoke = [{ url: 'https://www.usfa.fema.gov/prevention/home-fires/prepare-for-fire/smoke-alarms/', checked }];
@@ -28,14 +32,15 @@ const leadPhone = '304-598-5181';
   <p class="lede">A few things that keep a home safe, and where to get free help.</p>
 
   <h2 id="gas">If you smell gas</h2>
-  <p><strong>Get everyone out right away.</strong> Natural gas can explode. It is made to smell like rotten eggs. You may also hear hissing.</p>
+  <p><strong>If you are inside, stop reading and leave now.</strong> Get everyone out. Call only after you are away from the gas.</p>
   <ol>
-    <li><strong>Leave now,</strong> and tell others to leave. Do not look for the leak or try to fix it.</li>
-    <li><strong>Don't make a spark on the way out.</strong> Leave lights and appliances as they are. Do not use your phone, ring a doorbell, light a flame, open a garage door or start a car.</li>
-    <li><strong>Go to a neighbor's home or down the street. Then call <a href="tel:911">911</a>.</strong></li>
+    <li><strong>Leave,</strong> and tell others to leave. Do not look for the leak or try to fix it.</li>
+    <li><strong>Don't make a spark anywhere near the gas.</strong> Leave lights and appliances as they are. Do not use your phone, ring a doorbell, light a flame, open a garage door or start a car.</li>
+    <li><strong>Go to a neighbor's home or down the street.</strong> If a gas line was hit or gas is blowing, get about 330 feet away, the length of a football field. <strong>Then call <a href="tel:911">911</a>.</strong></li>
     <li><strong>Then call Hope Gas:</strong> <a href={telHref(gasPhone)}>{gasPhone}</a>, any hour. If you have another gas company, 911 is still the first call.</li>
+    <li><strong>Stay out</strong> until the gas company says it is safe.</li>
   </ol>
-  <p>If a gas line was hit or gas is blowing, Hope Gas says to get about 330 feet away, the length of a football field, before you call.</p>
+  <p>Natural gas can explode. It is made to smell like rotten eggs, and you may hear hissing. These steps are for natural gas.</p>
   <SourceLine sources={gas} about="what to do if you smell gas" />
 
   <h2 id="smoke">Free smoke alarms</h2>
