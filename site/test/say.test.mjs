@@ -57,6 +57,8 @@ test('a clear sentence shows early, a vague one waits, and a crisis page is alwa
   assert.ok(sure('i got a shutoff notice from mon power'));
   for (const q of ['someone pulled a weapon out by my house', 'they took my kids and wont say where', 'i feel like nobody would notice']) assert.ok(!sure(q), q);
   for (const [q, want] of [['he pulled a gun on me', '/life-events/leaving-an-unsafe-home/'], ['my girlfriend stabbed me', '/life-events/leaving-an-unsafe-home/'], ['my husband broke my arm', '/life-events/leaving-an-unsafe-home/'], ['my pimp wont let me go', '/life-events/leaving-an-unsafe-home/'], ['i dont see the point in anything', '/mental-health/'], ['im going to jump off the bridge', '/mental-health/'], ['i drank antifreeze', '/drugs-and-alcohol/'], ['drank antifreeze', '/drugs-and-alcohol/'], ['rape', '/life-events/leaving-an-unsafe-home/']]) assert.equal(pinned(q), want, q);
+  for (const q of ['he pulled a gun on me last night', 'my husband broke my arm yesterday', 'drank antifreeze by accident']) assert.ok(pinned(q), q);
+  assert.equal(say.find('my water is off')[0].page, '/utility-bills/');
   for (const q of ['i broke my arm at work', 'flu shot', 'rapeseed oil', 'my dad shot a deer', 'i dont see the point of recycling']) assert.equal(pinned(q), null, q);
   const go = (q, pin, late) => earlySay(q, say.find(q), pin, say.page, late).map((d) => d.page);
   assert.equal(go('i got a shutoff notice from mon power', null, false)[0], '/utility-bills/');

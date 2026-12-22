@@ -200,7 +200,9 @@ export function makeSearch(SPELLING, SAME, FILLER, CRISIS, PIN, SAID) {
     var typed = ' ' + raw(q).join(' ') + ' ';
     if ((list || CRISIS).some(function (c) { return typed.indexOf(' ' + c + ' ') >= 0; })) return true;
     var line = typed.replace(/ (can not|cannot) /g, ' cant ').replace(/ do not /g, ' dont ').replace(/ will not /g, ' wont ').replace(/ is not /g, ' isnt ').replace(/ (cnt|cudnt|couldnt) /g, ' cant ').trim();
-    return (list ? said || [] : SAID || []).some(function (p) { return new RegExp('(^| )(' + p + ')( |$)').test(line); });
+    return (list ? said || [] : SAID || []).some(function (p) { // A pattern may end in its own "( |$)". Looking ahead instead of taking the
+      // space lets it match in the middle of a sentence, not only at the end.
+      return new RegExp('(^| )(' + p.split('( |$)').join('(?= |$)') + ')( |$)').test(line); });
   }
   // The pin for these words, or null.
   function pinFor(q) {
