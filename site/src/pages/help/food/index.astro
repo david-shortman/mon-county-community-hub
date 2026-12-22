@@ -10,6 +10,7 @@ import { resource, org, telHref, loadDir } from '../../../lib/content.mjs';
 export const page = { door: "this-month", topic: "food", label: "Food help", summary: "Food today or this week, or help buying groceries every month" };
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const wv211 = resource('wv-211');
+const pantry = resource('christian-help-food-pantry');
 const srsh = org('scotts-run-settlement-house');
 const MEALS = ['morgantown-community-kitchen-weekday-lunch', 'salvation-army-morgantown-family-dinner'];
 const meals = loadDir('places').filter((p) => MEALS.includes(p.slug));
@@ -45,7 +46,16 @@ const rows = [
     </div>
   ))}
 
-  {srsh && <h2 id="take-home">Food to take home</h2>}
+  {(srsh || pantry) && <h2 id="take-home">Food to take home</h2>}
+  {pantry && (
+    <div class="tn-item">
+      <h3>{pantry.title}</h3>
+      <p>{pantry.who_it_is_for}</p>
+      <p>{pantry.what_to_do}</p>
+      <p><strong>{pantry.hours}</strong></p>
+      <SourceLine sources={pantry.sources} org={pantry.org} about={pantry.title} />
+    </div>
+  )}
   {srsh && (
     <div class="tn-item">
       <h3>{srsh.name}</h3>

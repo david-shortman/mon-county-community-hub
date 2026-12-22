@@ -5,6 +5,7 @@
 // come from the resource records; the court steps are shared with /renting/.
 import Base from '../layouts/Base.astro';
 import EvictionSteps from '../components/EvictionSteps.astro';
+import AfterHours from '../components/AfterHours.astro';
 import Fold from '../components/Fold.astro';
 import ResourceCard from '../components/ResourceCard.astro';
 import SourceLine from '../components/SourceLine.astro';
@@ -28,8 +29,11 @@ const section8 = resource('fmha-section-8-and-public-housing');
     {legalAid && <a class="tn-go" href={telHref(legalAid.contact.phone)}><span>Free legal help: Legal Aid</span><span class="nowrap">{legalAid.contact.phone}</span></a>}
     {ccRent && <a class="tn-go" href={telHref(ccRent.contact.phone)}><span>Help with rent: Catholic Charities</span><span class="nowrap">{ccRent.contact.phone}</span></a>}
     <a class="tn-go" href={telHref(wv211.contact.phone)}><span>Other help, any hour</span><span class="nowrap">{wv211.contact.phone}</span></a>
+    {legalAid?.hours && <p><strong>Legal Aid's hours:</strong> {legalAid.hours} Closed now? You can still <a href="#answer">answer an eviction case online</a>.</p>}
     <p>Say: "I'm behind on rent." Have any notice or court papers in front of you. Legal Aid and Catholic Charities each have rules about who they can help. Both are below.</p>
   </section>
+
+  <AfterHours />
 
   <p>No place to stay tonight? See <a href={`${base}/stay-tonight/`}>Where to stay tonight</a>.</p>
 
@@ -39,13 +43,11 @@ const section8 = resource('fmha-section-8-and-public-housing');
   <h2 id="who">Who can get this help?</h2>
   {legalAid && <ResourceCard r={legalAid} showCost />}
   {ccRent && <ResourceCard r={ccRent} />}
+  {studentLegal && <ResourceCard r={studentLegal} showCost lead="WVU students:" />}
   <p>For other help with rent, call <a href={telHref(wv211.contact.phone)}>{wv211.contact.phone}</a> and say you are behind on rent.</p>
   <SourceLine sources={wv211.sources} org={wv211.org} about="211" />
 
   <h2 id="more">People also ask</h2>
-  {studentLegal && <Fold level={3} id="students" title="What if I'm a WVU student?" hint="Student Legal Services">
-    <ResourceCard r={studentLegal} headingLevel={4} showCost />
-  </Fold>}
   {section8 && <Fold level={3} id="every-month" title="Is there help with rent every month?" hint="Section 8 and public housing">
     <ResourceCard r={section8} headingLevel={4} />
   </Fold>}

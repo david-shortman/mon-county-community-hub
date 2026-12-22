@@ -53,6 +53,7 @@ pages:
     - "borrow 200 dollars without getting ripped off"
     - "finanical help for a single mom"
   /help/food/:
+    - "where can i eat tonight for free"
     - "im hungry"
     - "nothing in the fridge"
     - "kids havent ate today"
@@ -155,6 +156,7 @@ pages:
     - "preschool shots list"
     - "moving here from another state and need my sons shots for school"
   /renting/:
+    - "my rent went up are they allowed to do that"
     - "landlord wont fix the heat"
     - "wont give me my deposit back"
     - "mold in my apartment"
@@ -886,6 +888,7 @@ pages:
     - "social security says my number is suspended"
     - "too good to be true"
   /identity-theft/:
+    - "someone used my credit card without asking"
     - "someone stole my identity"
     - "credit card opened in my name"
     - "freeze my credit"
@@ -1210,6 +1213,7 @@ pages:
     - "get vaccinated"
     - "jab before the holidays"
   /pets/:
+    - "rabies vaccine for my dog"
     - "lost my dog"
     - "found a stray cat"
     - "adopt a dog"
