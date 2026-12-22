@@ -8,8 +8,8 @@
 import Base from '../layouts/Base.astro';
 import SourceLine from '../components/SourceLine.astro';
 import Actions from '../components/Actions.astro';
-import { resource, telHref, prettyDate } from '../lib/content.mjs';
-import { loadTonight } from '../lib/tonight.mjs';
+import { resource, telHref, prettyDate, ymd } from '../lib/content.mjs';
+import { loadTonight, SEASON_RECHECK_DAYS } from '../lib/tonight.mjs';
 import { fixFormUrl } from '../lib/group-requests.mjs';
 export const page = { door: "help-now", label: "Tonight: is the warming shelter open?", summary: "Winter warming shelter status, with the time we last checked: where, hours, rules and the bus" };
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -35,7 +35,18 @@ const ruleRows = [
   <h1>Tonight: is the warming shelter open?</h1>
   <p class="lede">We show the time we last checked. Always call to confirm before you go.</p>
 
-  <div id="tonight" class="note" data-checked={t.checkedDay} data-status={t.status}>
+  <div id="tonight" class="note" data-checked={t.checkedDay} data-status={t.status} data-until={t.season_ends ? ymd(t.season_ends) : undefined} data-days={t.season_ends ? SEASON_RECHECK_DAYS : undefined}>
+    {t.status === 'season-open' && (
+      <div data-when="fresh" hidden={!t.fresh}>
+        <p><strong>Reported open every night</strong> through {prettyDate(ymd(t.season_ends))}, {end(t.hours)}</p>
+        <p><strong>Where:</strong> {end(t.where)}</p>
+        <p><strong>Call before you go:</strong> <a href={telHref(t.confirm_phone)}>{t.confirm_phone}</a>{t.confirm_label && <> ({t.confirm_label})</>}. We can't see whether there is room tonight.</p>
+        <p class="meta">Reported by {t.reported_by}. This comes from news reports, not from the shelter's own page. We last read them on {end(when)}</p>
+      </div>
+    )}
+    {t.status === 'season-open' && (
+      <p data-when="stale" hidden={t.fresh}><strong>Not confirmed lately.</strong> The last report we read, on {when}, may be out of date. Call 211 to find out about tonight.</p>
+    )}
     {t.status === 'open' && (
       <div data-when="fresh" hidden={!showOpen}>
         <p><strong>Open tonight</strong>, as of {end(when)}</p>
@@ -75,9 +86,14 @@ const ruleRows = [
       // The page may be from an earlier day (saved offline or not rebuilt).
       // Show tonight's status only if the check is from today on this phone, in Morgantown.
       var box = document.getElementById('tonight');
-      if (!box || ['open', 'closed-tonight'].indexOf(box.dataset.status) < 0) return;
+      if (!box || ['open', 'closed-tonight', 'season-open'].indexOf(box.dataset.status) < 0) return;
       var today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date());
       var fresh = box.dataset.checked === today;
+      if (box.dataset.status === 'season-open') {
+        // A season schedule: good through its last day, if we re-read it in the last week.
+        var age = (Date.parse(today + 'T12:00:00Z') - Date.parse(box.dataset.checked + 'T12:00:00Z')) / 864e5;
+        fresh = today <= box.dataset.until && age <= Number(box.dataset.days);
+      }
       var f = box.querySelector('[data-when="fresh"]');
       var s = box.querySelector('[data-when="stale"]');
       if (f) f.hidden = !fresh;

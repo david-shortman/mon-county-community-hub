@@ -9,7 +9,7 @@ import PlaceCard from '../components/PlaceCard.astro';
 import HelpNowSources from '../components/HelpNowSources.astro';
 import Icon from '../components/Icon.astro';
 import Actions from '../components/Actions.astro';
-import { resource, telHref } from '../lib/content.mjs';
+import { resource, telHref, prettyDate, ymd } from '../lib/content.mjs';
 import { loadTonight } from '../lib/tonight.mjs';
 import SourceLine from '../components/SourceLine.astro';
 import { fixFormUrl } from '../lib/group-requests.mjs';
@@ -52,6 +52,9 @@ const choices = [
     <div class="note">
       <p><strong>Winter warming shelter:</strong> {nightly
         ? <>It opens night by night this winter. See <a href={`${base}/tonight/`}>tonight's status</a> before you go.</>
+        : shelter.status === 'season-open' ? (shelter.fresh
+          ? <>Reported open every night through {prettyDate(ymd(shelter.season_ends))}, {shelter.hours} It is at {shelter.where}. Reported by {shelter.reported_by}. Call <a href={telHref(shelter.confirm_phone)}>{shelter.confirm_phone}</a> before you go.</>
+          : <>We have not confirmed lately that it is open.</>)
         : shelter.note} Call 211 for the latest.</p>
       <SourceLine sources={shelter.sources} about="the warming shelter" />
     </div>
