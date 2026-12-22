@@ -16,6 +16,8 @@
 <style>
   /* On phones the site menu is a fixed tab bar at the bottom (--tabbar in Base.astro), so this sits just above it. */
   .explore-bar { position: sticky; bottom: var(--tabbar, env(safe-area-inset-bottom)); z-index: 5; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 16px -8px 0; padding: 6px 8px; background: var(--bg); border-top: 2px solid var(--accent); }
+  /* Carries on down behind the floating tab bar, so no page shows between the two. It stops short of the screen's edge. */
+  .explore-bar::after { content: ""; position: absolute; inset: 100% 0 auto; height: calc(var(--tabbar, 40px) - 40px); background: var(--bg); pointer-events: none; }
   .explore-bar[hidden], .eb-btn[hidden] { display: none; }
   .eb-btn { display: inline-flex; align-items: center; min-height: 44px; padding: 4px 12px; border: 2px solid var(--accent); border-radius: 22px; background: var(--card); color: var(--fg); font: inherit; font-size: 0.95rem; font-weight: 600; text-decoration: none; cursor: pointer; }
   .eb-flip { background: var(--accent); color: var(--bg); }
