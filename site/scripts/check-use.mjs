@@ -7,6 +7,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import YAML from 'yaml';
+import { KINDS } from '../src/lib/count-taps.mjs';
 
 const here = path.dirname(new URL(import.meta.url).pathname);
 export const USE_FILE = path.join(here, '../../content/use/visits.yaml');
@@ -46,7 +47,15 @@ export function checkUse(doc) {
         if (ce) errors.push(`${at}.pages["${route}"] ${ce}`);
       }
     }
-    const extra = Object.keys(p ?? {}).filter((k) => !['start', 'end', 'read', 'total', 'pages'].includes(k));
+    if (p?.taps != null) {
+      if (typeof p.taps !== 'object' || Array.isArray(p.taps)) errors.push(`${at}.taps must map a kind of tap to a count`);
+      else for (const [kind, v] of Object.entries(p.taps)) {
+        if (!KINDS.includes(kind)) errors.push(`${at}.taps: "${kind}" must be one of ${KINDS.join(', ')}`);
+        const te = countError(v);
+        if (te) errors.push(`${at}.taps.${kind} ${te}`);
+      }
+    }
+    const extra = Object.keys(p ?? {}).filter((k) => !['start', 'end', 'read', 'total', 'pages', 'taps'].includes(k));
     if (extra.length) errors.push(`${at}: unknown field ${extra.join(', ')} (only aggregate page views go here)`);
   });
   return errors;
