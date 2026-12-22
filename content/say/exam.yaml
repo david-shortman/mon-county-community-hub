@@ -1,0 +1,247 @@
+# The exam for sentence search (`npm run say-test`). Written by a different agent from
+# the one that wrote sentences.yaml, without seeing them. Do not copy from here into
+# sentences.yaml: a search that has seen the exam only looks good. When it has been
+# used to make many choices, have a new one written.
+# pages: acceptable answers, best first. [] means no page answers it.
+practice:
+  - {q: "got a pink notice in the mail saying they gonna cut us off friday", pages: ["/utility-bills/", "/money/"]}
+  - {q: "its 58 degrees in my house and i cant afford to turn the furnace up", pages: ["/utility-bills/", "/money/"]}
+  - {q: "hours got cut and now nothing is getting paid, dont even know which one to do first", pages: ["/money/"]}
+  - {q: "thinking about one of those check into cash places just to make it to the 1st", pages: ["/money/"]}
+  - {q: "fridge is empty til friday", pages: ["/help/food/", "/money/"]}
+  - {q: "im a junior at wvu and ive been living off ramen because my dining dollars ran out", pages: ["/help/food/"]}
+  - {q: "how do i get one of them ebt cards", pages: ["/snap/"]}
+  - {q: "i got a baby and my husband just lost his job do we make too much for food stamps", pages: ["/snap/", "/help/food/"]}
+  - {q: "landlord wont give back my 800 dollars and i left the place spotless", pages: ["/renting/", "/legal-help/"]}
+  - {q: "theres black stuff growing on the bathroom ceiling and the property manager keeps saying hell get to it", pages: ["/renting/"]}
+  - {q: "sleeping in my car and its supposed to be 15 degrees", pages: ["/stay-tonight/"]}
+  - {q: "me and my 2 kids got put out of my sisters today with nowhere to go", pages: ["/stay-tonight/"]}
+  - {q: "i heard they are gonna make people work to keep there medical card is that true", pages: ["/medicaid-2027/"]}
+  - {q: "im on the medical card and take care of my disabled mom full time, does that count for the new hours thing", pages: ["/medicaid-2027/"]}
+  - {q: "been putting off this lump in my neck cause i dont have coverage", pages: ["/no-insurance/"]}
+  - {q: "aged off my parents plan last month and i think i have strep", pages: ["/no-insurance/"]}
+  - {q: "tooth is killing me and i have zero coverage", pages: ["/dental-and-prescriptions/"]}
+  - {q: "my inhaler went up to 90 dollars i cant pay that", pages: ["/dental-and-prescriptions/", "/no-insurance/"]}
+  - {q: "i cry in the shower every morning before work and dont know why", pages: ["/mental-health/"]}
+  - {q: "panic attacks are back and the counselor i called wants 160 a session", pages: ["/mental-health/"]}
+  - {q: "my son is using again and i want to have that nose spray in the house just in case", pages: ["/drugs-and-alcohol/"]}
+  - {q: "i drink every nite and i want to stop but i get the shakes", pages: ["/drugs-and-alcohol/"]}
+  - {q: "grandma has dialysis 3 times a week and i cant keep missing work to take her", pages: ["/medical-rides/"]}
+  - {q: "need to get to my appt at ruby next thurs no car and i have a medical card", pages: ["/medical-rides/", "/getting-around/"]}
+  - {q: "getting all this junk mail about part b and i dont understand any of it, birthday is in march", pages: ["/turning-65/"]}
+  - {q: "social security takes 200 out of my check for medicare and i can barely live on whats left", pages: ["/turning-65/"]}
+  - {q: "took a test and theres two lines and im 19 and dont have a doctor", pages: ["/pregnant-or-new-baby/"]}
+  - {q: "formula is so expensive my girl is 3 weeks old", pages: ["/pregnant-or-new-baby/", "/families-and-kids/"]}
+  - {q: "dad fell twice this month he wants to stay in his own house but he cant cook or bathe himself anymore", pages: ["/help-at-home/"]}
+  - {q: "i take care of my wife with alzheimers and i havent had a day off in 2 years", pages: ["/help-at-home/"]}
+  - {q: "dr says my a1c is bad and i need to change how i eat", pages: ["/diabetes-and-weight/"]}
+  - {q: "need to lose 50 lbs and cant afford a gym or a nutritionist", pages: ["/diabetes-and-weight/"]}
+  - {q: "got an old tube tv in the basement who takes those", pages: ["/recycling/"]}
+  - {q: "do pizza boxes go in the bin", pages: ["/recycling/"]}
+  - {q: "closing on a house in star city the 15th how do i get the lights put in my name", pages: ["/moving-here/"]}
+  - {q: "first apartment ever what do i have to call to get water and gas turned on", pages: ["/moving-here/"]}
+  - {q: "license got suspended and i work at the mall how do i get there", pages: ["/getting-around/", "/bus-routes/"]}
+  - {q: "whats the cheapest way to pittsburgh airport if you dont drive", pages: ["/getting-around/"]}
+  - {q: "does the orange line run sundays", pages: ["/bus-routes/"]}
+  - {q: "what time is the last bus back from westover at night", pages: ["/bus-routes/"]}
+  - {q: "when is the first half due on my house taxes", pages: ["/property-tax/", "/calendar/"]}
+  - {q: "mom is 67 and on a fixed income is there something that lowers what she owes the county on her house", pages: ["/property-tax/"]}
+  - {q: "want to put a deck on the back of my house do i have to tell anybody", pages: ["/permits/"]}
+  - {q: "is it ok to just put a shed up in westover", pages: ["/permits/"]}
+  - {q: "frat next door is blasting music at 2 am on a tuesday", pages: ["/noise/"]}
+  - {q: "guy behind me runs his chainsaw at 6 in the morning", pages: ["/noise/"]}
+  - {q: "my street still hasnt been touched and its been 2 days since it snowed", pages: ["/snow-and-ice/"]}
+  - {q: "im 78 and cant shovel out front will i get a ticket", pages: ["/snow-and-ice/"]}
+  - {q: "lights went out whole block is dark", pages: ["/after-a-storm/"]}
+  - {q: "creek came up into the basement last night everything down there is soaked", pages: ["/after-a-storm/"]}
+  - {q: "we live up a holler and all we can get is a hotspot that barely works, when are they running fiber out here", pages: ["/internet/"]}
+  - {q: "paying for 100 megs and getting like 6", pages: ["/internet/"]}
+  - {q: "just moved back home need work asap dont have a resume or anything", pages: ["/find-a-job/"]}
+  - {q: "is the hospital hiring for people with no degree", pages: ["/find-a-job/"]}
+  - {q: "got laid off this morning what do i do", pages: ["/unemployment/", "/find-a-job/"]}
+  - {q: "they said there is a week i dont get paid for, is that right", pages: ["/unemployment/"]}
+  - {q: "h&r block wanted 300 last yr i only made 18000", pages: ["/free-tax-help/"]}
+  - {q: "do i get anything back if i have 2 kids and worked part time", pages: ["/free-tax-help/"]}
+  - {q: "got out of the army in june and dont know where to start with my knee", pages: ["/veterans/"]}
+  - {q: "husband was a marine and he never filed for his hearing loss", pages: ["/veterans/"]}
+  - {q: "my 2 year old isnt talking yet and im getting worried", pages: ["/families-and-kids/", "/kids-with-disabilities/"]}
+  - {q: "stuck in the house with a toddler all winter need somewhere to take him that dont cost", pages: ["/families-and-kids/", "/parks/"]}
+  - {q: "we moved across town which elementary does my daughter go to now", pages: ["/school-age/"]}
+  - {q: "i dont get off til 5:30 and my 6th grader is out at 3", pages: ["/school-age/"]}
+  - {q: "man called and said hes with mon power and i have 30 minutes to pay with a gift card", pages: ["/scams/"]}
+  - {q: "got a text saying i owe tolls on the turnpike never been on it", pages: ["/scams/"]}
+  - {q: "somebody opened a credit card in my name in texas", pages: ["/identity-theft/"]}
+  - {q: "lost my wallet with my social security card in it and now theres weird accounts", pages: ["/identity-theft/", "/ids-and-records/"]}
+  - {q: "is it too early to put tomatoes out", pages: ["/grow/"]}
+  - {q: "got 3 acres and some hens can i sell eggs", pages: ["/grow/"]}
+  - {q: "want to have my sons bday at a pavilion with a playground", pages: ["/parks/"]}
+  - {q: "somewhere flat to walk with my bad hip", pages: ["/parks/"]}
+  - {q: "when does the heating assistance thing open up again", pages: ["/calendar/", "/utility-bills/"]}
+  - {q: "i do nails out of my kitchen and want to make it official", pages: ["/start-a-business/"]}
+  - {q: "what paperwork do i need for a food truck", pages: ["/start-a-business/", "/permits/"]}
+  - {q: "dropped out in 11th grade im 34 now and every job wants a diploma", pages: ["/high-school-equivalency/"]}
+  - {q: "my wife only speaks spanish and she has a dr appointment", pages: ["/help-in-your-language/"]}
+  - {q: "new in this country want to learn better english", pages: ["/help-in-your-language/"]}
+  - {q: "got a ticket downtown and the meter app said i was paid", pages: ["/parking/"]}
+  - {q: "students take every spot on my street can i get a sticker", pages: ["/parking/"]}
+  - {q: "house was built in 1920 and the baby keeps chewing the windowsill", pages: ["/lead/"]}
+  - {q: "how do i get the tornado warnings on my phone", pages: ["/weather-alerts/"]}
+  - {q: "dont want to find out about a boil water or road closing from facebook", pages: ["/weather-alerts/"]}
+  - {q: "ex wont follow the custody papers and i cant pay a lawyer", pages: ["/legal-help/"]}
+  - {q: "got a letter that i have to be on a jury and i have a newborn", pages: ["/legal-help/"]}
+  - {q: "the school says my son with autism doesnt qualify for an aide", pages: ["/kids-with-disabilities/"]}
+  - {q: "is there a check for kids who are disabled", pages: ["/kids-with-disabilities/"]}
+  - {q: "who should get the covid one this year im 45 and healthy", pages: ["/flu-shots/"]}
+  - {q: "kid doesnt have insurance and needs his flu shot", pages: ["/flu-shots/", "/no-insurance/"]}
+  - {q: "found a beagle no collar on my porch", pages: ["/pets/"]}
+  - {q: "cant afford to get my cats fixed and now theres 6 of em", pages: ["/pets/"]}
+  - {q: "i need my birth certficate for a new job and i was born at mon general", pages: ["/ids-and-records/"]}
+  - {q: "me and my boyfriend wanna get married friday what do we need", pages: ["/ids-and-records/"]}
+  - {q: "turned 18 in october am i signed up already or no", pages: ["/vote/"]}
+  - {q: "where do i go on election day i moved to sabraton", pages: ["/vote/"]}
+  - {q: "who is actually in charge of the roads and who picked them", pages: ["/who-decides/"]}
+  - {q: "theyre trying to put a gas station by my house and i want to tell them no", pages: ["/have-your-say/", "/who-decides/"]}
+  - {q: "my brother gets out of north central next month and he has nothing no id no clothes", pages: ["/reentry/"]}
+  - {q: "can i vote if im off paper now", pages: ["/reentry/", "/vote/"]}
+  - {q: "mom passed last night at home and i dont know who im supposed to call", pages: ["/when-someone-dies/", "/grief/"]}
+  - {q: "do i have to go to court if my dad didnt have a will", pages: ["/when-someone-dies/"]}
+  - {q: "its been a year since my husband died and im not doing any better", pages: ["/grief/", "/mental-health/"]}
+  - {q: "i work from home and havent talked to a real person in weeks", pages: ["/meet-people/"]}
+  - {q: "need 20 community service hours before may for honor society", pages: ["/volunteer/"]}
+  - {q: "i need to get out of here with the kids before he gets home from his shift", pages: ["/life-events/leaving-an-unsafe-home/", "/protective-orders/"]}
+  - {q: "my ex keeps showing up at my job how do i make it so he legally cant", pages: ["/protective-orders/"]}
+  - {q: "got a speeding ticket in the mail where do i pay", pages: ["/magistrate-court/"]}
+  - {q: "contractor took 2000 and never came back can i sue him myself", pages: ["/magistrate-court/", "/legal-help/"]}
+  - {q: "best way to get red wine out of a carpet", pages: []}
+  - {q: "how do you reset an iphone thats frozen on the apple logo", pages: []}
+  - {q: "what year did the titanic sink", pages: []}
+  - {q: "can someone help me write a cover for my fantasy novel", pages: []}
+  - {q: "passport renewal for a trip to cancun", pages: []}
+  - {q: "recipe for pepperoni rolls", pages: []}
+  - {q: "who won the steelers game", pages: []}
+  - {q: "transmission slipping on my 09 silverado how much to fix", pages: []}
+  - {q: "how much is a flight to orlando in june", pages: []}
+  - {q: "whats a good show to watch on netflix", pages: []}
+  - {q: "how to get gum out of hair", pages: []}
+  - {q: "is crypto going to go back up", pages: []}
+final:
+  - {q: "mon power bill was 412 this month there is no way", pages: ["/utility-bills/", "/money/"]}
+  - {q: "water got shut off this morning and i got three little ones", pages: ["/utility-bills/"]}
+  - {q: "rent was due the 1st and im 300 short", pages: ["/money/"]}
+  - {q: "my truck payment, rent, and the phone are all late and i get paid thursday but its already spent", pages: ["/money/"]}
+  - {q: "anybody giving out groceries today", pages: ["/help/food/"]}
+  - {q: "got my grandkids this week unexpected and theres not enough in the pantry for all of us", pages: ["/help/food/"]}
+  - {q: "how long does it take to get approved for stamps after you apply", pages: ["/snap/"]}
+  - {q: "my card didnt load this month and i think i missed the review paper", pages: ["/snap/"]}
+  - {q: "is this guy on craigslist legit he says the apartment on spruce st is his but wont show me any papers", pages: ["/renting/", "/scams/"]}
+  - {q: "heat has been out in my apartment for 6 days and landlord isnt answering", pages: ["/renting/"]}
+  - {q: "wife and i are at the bus station and the motel wants 90 we dont have it", pages: ["/stay-tonight/"]}
+  - {q: "got kicked out where can i go right now", pages: ["/stay-tonight/"]}
+  - {q: "got a letter about 80 hours a month whats that mean", pages: ["/medicaid-2027/"]}
+  - {q: "im in school full time will i lose my medical card in january", pages: ["/medicaid-2027/"]}
+  - {q: "cut my hand pretty good last week looks infected but er bill would bury me", pages: ["/no-insurance/"]}
+  - {q: "im self employed and the marketplace wants 700 a month, where do people like me go", pages: ["/no-insurance/"]}
+  - {q: "filling fell out and i dont have dental thru work", pages: ["/dental-and-prescriptions/"]}
+  - {q: "been cutting my blood pressure pills in half to make em last", pages: ["/dental-and-prescriptions/", "/diabetes-and-weight/"]}
+  - {q: "my 13 yo wont come out of her room or eat or talk to anybody", pages: ["/mental-health/"]}
+  - {q: "just need somebody to talk to tonight", pages: ["/mental-health/"]}
+  - {q: "2 yrs clean and i slipped last weekend and im scared", pages: ["/drugs-and-alcohol/"]}
+  - {q: "if i call 911 for a friend who took too much are we both going to jail", pages: ["/drugs-and-alcohol/"]}
+  - {q: "which bus gets me to mon general", pages: ["/medical-rides/", "/bus-routes/", "/getting-around/"]}
+  - {q: "the ride never showed up for my moms cancer treatment and she missed it, who do we call to set up another", pages: ["/medical-rides/"]}
+  - {q: "im still working at 65 do i have to sign up now or can i wait", pages: ["/turning-65/"]}
+  - {q: "agent keeps calling my mother in law about switching her advantage plan, is there anybody who isnt selling something", pages: ["/turning-65/", "/scams/"]}
+  - {q: "im 5 months along and havent seen anybody yet", pages: ["/pregnant-or-new-baby/"]}
+  - {q: "where can i get a free pregnancy test without my mom knowing", pages: ["/pregnant-or-new-baby/"]}
+  - {q: "hot meals brought to the house for my uncle hes 81", pages: ["/help-at-home/"]}
+  - {q: "mother wants out of the nursing home but she would need someone with her in the day", pages: ["/help-at-home/"]}
+  - {q: "sugar was 240 this morning and i dont know what im supposed to be eating", pages: ["/diabetes-and-weight/"]}
+  - {q: "pressure is always high at the drugstore machine", pages: ["/diabetes-and-weight/", "/no-insurance/"]}
+  - {q: "half full cans of paint in the garage from the last owner what do i do with em", pages: ["/recycling/"]}
+  - {q: "they skipped my garbage this week", pages: ["/recycling/"]}
+  - {q: "who does gas in granville we just signed a lease", pages: ["/moving-here/"]}
+  - {q: "transferring from ohio for work, how much do they want up front to turn the power on", pages: ["/moving-here/"]}
+  - {q: "im 16 and need to get to my shift at suncrest and my parents wont drive me", pages: ["/getting-around/", "/bus-routes/"]}
+  - {q: "is there a ride home from downtown at 1am for students", pages: ["/getting-around/"]}
+  - {q: "where can i see all the stops for the blue line", pages: ["/bus-routes/"]}
+  - {q: "how early does the bus start on saturdays", pages: ["/bus-routes/"]}
+  - {q: "they say my house is worth way more than it is and now im paying for it", pages: ["/property-tax/"]}
+  - {q: "i pay early every year to save a little, where do i go to do that in person", pages: ["/property-tax/"]}
+  - {q: "turning my garage into an apartment for my mom what does the city want", pages: ["/permits/"]}
+  - {q: "do i live in the city or the county because i want to put a fence up", pages: ["/permits/"]}
+  - {q: "dog barking at all hours three doors down", pages: ["/noise/", "/pets/"]}
+  - {q: "we are having a graduation party with a band outside til midnight is that allowed", pages: ["/noise/"]}
+  - {q: "is there school tomorrow with all this white stuff coming down", pages: ["/snow-and-ice/", "/school-age/"]}
+  - {q: "neighbor never clears his walk and i almost broke my hip", pages: ["/snow-and-ice/"]}
+  - {q: "been without electric since last night is my insulin and the stuff in the freezer still ok", pages: ["/after-a-storm/"]}
+  - {q: "big oak came down across our road from the wind", pages: ["/after-a-storm/"]}
+  - {q: "my kid has to do homework in the mcdonalds parking lot because we cant get online at the house", pages: ["/internet/"]}
+  - {q: "company says they serve my address but then they show up and say they dont", pages: ["/internet/"]}
+  - {q: "im 52 never used a computer for applying and thats all they do now", pages: ["/find-a-job/"]}
+  - {q: "felony on my record who will hire me", pages: ["/reentry/", "/find-a-job/"]}
+  - {q: "fired for missing days when my kid was sick can i still get a check", pages: ["/unemployment/"]}
+  - {q: "forgot to do my weekly thing online am i screwed", pages: ["/unemployment/"]}
+  - {q: "i never did my 2024 return and i think they owe me", pages: ["/free-tax-help/"]}
+  - {q: "got a w2 and a 1099 from doordash and i have no clue", pages: ["/free-tax-help/"]}
+  - {q: "grandpa was in vietnam and keeps saying he doesnt deserve benefits", pages: ["/veterans/"]}
+  - {q: "i served 2 tours and im about to lose my apartment", pages: ["/veterans/"]}
+  - {q: "how do i get my daughter in headstart shes 3 in september", pages: ["/families-and-kids/"]}
+  - {q: "do they still read to little kids at the library", pages: ["/families-and-kids/", "/meet-people/"]}
+  - {q: "bus never came for my son this morning", pages: ["/school-age/"]}
+  - {q: "just moved here from maryland and my boys need to start 4th and 9th", pages: ["/school-age/"]}
+  - {q: "lady online says she loves me but needs money for a plane ticket to come see me", pages: ["/scams/"]}
+  - {q: "some prize letter says send 50 to claim it", pages: ["/scams/"]}
+  - {q: "irs says i already filed but i didnt", pages: ["/identity-theft/", "/free-tax-help/"]}
+  - {q: "how do i lock my credit so nobody can use it", pages: ["/identity-theft/"]}
+  - {q: "my groceries are so high i want to raise some of my own stuff but only got a balcony", pages: ["/grow/"]}
+  - {q: "when is the last freeze usually", pages: ["/grow/"]}
+  - {q: "can you camp anywhere around here with a tent and not spend a fortune", pages: ["/parks/"]}
+  - {q: "is there somewhere to let my dog run off leash", pages: ["/parks/", "/pets/"]}
+  - {q: "whats going on in town in february", pages: ["/calendar/"]}
+  - {q: "i dont want to miss any cut offs for signing up for stuff this winter", pages: ["/calendar/"]}
+  - {q: "quit my job gonna open a little coffee place on high st where do i start", pages: ["/start-a-business/"]}
+  - {q: "my mom sells cakes on facebook does she need a license", pages: ["/start-a-business/"]}
+  - {q: "how hard is the ged im 41 and bad at math", pages: ["/high-school-equivalency/"]}
+  - {q: "necesito ayuda no hablo ingles", pages: ["/help-in-your-language/"]}
+  - {q: "my asylum papers are confusing and i got a hearing", pages: ["/help-in-your-language/", "/legal-help/"]}
+  - {q: "where do you leave your car downtown all day for work without paying a ton", pages: ["/parking/"]}
+  - {q: "doctors office said my 1 yr old has to get his finger poked for something about old paint", pages: ["/lead/"]}
+  - {q: "our water pipes are ancient is it safe to mix the bottles with it", pages: ["/lead/"]}
+  - {q: "siren went off yesterday and i had no idea what it was for, how do i know next time", pages: ["/weather-alerts/"]}
+  - {q: "got arrested once in 2009 and it still shows up when i apply for stuff", pages: ["/legal-help/", "/reentry/"]}
+  - {q: "i want to go back to my maiden name", pages: ["/legal-help/", "/ids-and-records/"]}
+  - {q: "i need a break, my daughter has cerebral palsy and i am the only one who can lift her", pages: ["/kids-with-disabilities/"]}
+  - {q: "school keeps suspending my boy for things that are part of his adhd and i got a meeting with them tuesday", pages: ["/kids-with-disabilities/"]}
+  - {q: "is it too late in the season to get stuck", pages: ["/flu-shots/"]}
+  - {q: "got medicare do i have to pay for the flu one", pages: ["/flu-shots/", "/turning-65/"]}
+  - {q: "my cat got out thursday and shes not come home", pages: ["/pets/"]}
+  - {q: "we want a puppy but not from a breeder", pages: ["/pets/"]}
+  - {q: "drivers license fell in the river lol", pages: ["/ids-and-records/"]}
+  - {q: "need that star on my license so i can fly", pages: ["/ids-and-records/"]}
+  - {q: "moved from kanawha county do i have to change anything before november", pages: ["/vote/"]}
+  - {q: "who do i even complain to about my water rates going up", pages: ["/who-decides/", "/have-your-say/"]}
+  - {q: "do you have to sign up ahead of time to speak at the board of ed thing", pages: ["/have-your-say/"]}
+  - {q: "im on parole and my officer moved offices", pages: ["/reentry/"]}
+  - {q: "how many copies of the death paper should i ask for", pages: ["/when-someone-dies/"]}
+  - {q: "they keep sending my dads social security and he died 3 weeks ago", pages: ["/when-someone-dies/"]}
+  - {q: "my 8 year old lost her daddy and she wont talk about it", pages: ["/grief/", "/mental-health/"]}
+  - {q: "retired and moved here to be near the grandkids but dont know a soul", pages: ["/meet-people/"]}
+  - {q: "my church group has a free saturday and wants to do something useful for folks", pages: ["/volunteer/"]}
+  - {q: "i got lots of time now that im retired and would like to feel needed", pages: ["/volunteer/", "/meet-people/"]}
+  - {q: "i want to leave my husband hes not safe but i have no money of my own", pages: ["/life-events/leaving-an-unsafe-home/", "/protective-orders/"]}
+  - {q: "do i have to see him face to face in court if i file on him", pages: ["/protective-orders/"]}
+  - {q: "i have court monday and dont know what building", pages: ["/magistrate-court/"]}
+  - {q: "friend owes me 1500 bucks and is dodging me", pages: ["/magistrate-court/"]}
+  - {q: "how do i find out what my cousins charges are and when he goes before the judge", pages: ["/magistrate-court/", "/legal-help/"]}
+  - {q: "what is the capital of australia", pages: []}
+  - {q: "how to beat the water temple in zelda", pages: []}
+  - {q: "my printer keeps saying offline", pages: []}
+  - {q: "how long to boil eggs", pages: []}
+  - {q: "need a good name for a baby boy", pages: []}
+  - {q: "is a hot dog a sandwich", pages: []}
+  - {q: "washing machine shakes like crazy on spin", pages: []}
+  - {q: "how do i learn guitar by myself", pages: []}
+  - {q: "cheap hotels in myrtle beach", pages: []}
+  - {q: "what does it mean when you dream about teeth", pages: []}
+  - {q: "how to get more followers on tiktok", pages: []}
+  - {q: "convert 180 celsius to farenheit", pages: []}

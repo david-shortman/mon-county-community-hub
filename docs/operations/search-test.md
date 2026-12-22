@@ -24,6 +24,16 @@ Pins are a new kind of rule that overrides the order, so keep them to crisis wor
 
 The queries are written by us. The site never logs, counts or stores what visitors search for (see the [privacy page](../../site/src/pages/privacy.astro)), and this test does not change that.
 
+## Sentence search (December 2026)
+
+People often type what is happening, not a topic: "we dont have enough to eat til payday". The word search is poor at that, so [`site/src/lib/say.mjs`](../../site/src/lib/say.mjs) also compares what was typed with example sentences for each page in [`content/say/sentences.yaml`](../../content/say/sentences.yaml).
+
+- **How it matches:** it drops small words, then compares the words, word pairs and four-letter pieces that are left. The pieces forgive typos. Rare words count more. A page scores by its best few sentences. There is no AI model, and nothing typed leaves the phone.
+- **How the two are put together:** short searches lean on the word search. Long sentences, and ones no page has every word of, lean on the example sentences. The word search's first result always stays in the top 3. A crisis search keeps its own order.
+- **When it loads:** only when someone searches. If it fails to load, the word search works alone.
+- **The exam:** `npm run say-test` in `site/` (after a build) runs the practice half of [`content/say/exam.yaml`](../../content/say/exam.yaml) and shows misses. `-- --final` runs the final half and shows totals only. A different agent wrote the exam without seeing the sentences. Never copy exam questions into the sentences; a test checks. When the final half has been used for many choices, have a new one written.
+- **Adding a page:** give it 15 or more sentences that differ from each other, in words residents use. Never paste in a real person's words.
+
 ## Running it
 
 ```sh

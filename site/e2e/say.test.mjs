@@ -1,0 +1,49 @@
+// Sentence search on the real search page, on a phone made 6 times slower.
+import { test, describe, before, after } from 'node:test';
+import assert from 'node:assert/strict';
+import { setup, PHONE } from './lib.mjs';
+
+describe('sentence search', () => {
+  let s;
+  before(async () => { s = await setup(); });
+  after(async () => { await s?.close(); });
+  async function search(q, { block = false } = {}) {
+    const ctx = await s.browser.newContext(PHONE);
+    if (block) await ctx.route('**/search-sentences.json', (r) => r.abort());
+    const page = await ctx.newPage();
+    const cdp = await ctx.newCDPSession(page);
+    await cdp.send('Emulation.setCPUThrottlingRate', { rate: 6 });
+    const asked = [];
+    page.on('request', (r) => { if (/search-sentences/.test(r.url())) asked.push(r.url()); });
+    await page.goto(`${s.origin}/search/`);
+    const early = asked.length;
+    await page.fill('#search-q', q);
+    const t = Date.now();
+    await page.press('#search-q', 'Enter');
+    await page.locator('#search-results li').first().waitFor();
+    const first = Date.now() - t;
+    const work = await page.evaluate(async (words) => {
+      const d = await fetch('/search-sentences.json').then((r) => r.json()).catch(() => null);
+      if (!d) return null;
+      const a = performance.now(); const say = Say.make(d); const b = performance.now(); say.find(words); return { setup: b - a, search: performance.now() - b };
+    }, q);
+    const links = await page.locator('#search-results a').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
+    await ctx.close();
+    return { links, first, work, early };
+  }
+  test('messy sentences find the right page', async () => {
+    for (const [q, want] of [['we dont have enough to eat til payday', '/help/food/'], ['landlord wont fix the furnace', '/renting/'], ['my dad died what do i do', '/when-someone-dies/']]) {
+      const r = await search(q);
+      assert.ok(r.links.slice(0, 3).some((u) => u.includes(want)), `${q}: ${r.links.slice(0, 3)}`);
+    }
+  });
+  test('it is quick on a slow phone, and loads only when someone searches', async (t) => {
+    const r = await search('i got a shutoff notice');
+    t.diagnostic(`first results ${r.first} ms, setup ${r.work.setup.toFixed(0)} ms, each search ${r.work.search.toFixed(0)} ms`);
+    assert.equal(r.early, 0, 'nothing loads before a search');
+    assert.ok(r.work.setup < 1000 && r.work.search < 300, JSON.stringify(r.work));
+  });
+  test('without the sentences, the word search still works', async () => {
+    assert.ok((await search('food pantry', { block: true })).links.length > 0);
+  });
+});
