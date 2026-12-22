@@ -18,7 +18,7 @@ Listings with at least one `wrong` or `not-backed-up` claim, divided by listings
 
 ## Baseline
 
-None that is fair. Five spot checks from November 1 to December 19, 2026 fully checked about 50 high-stakes listings and found one out of date. The December 19 run scored "call or text" as confirmed though no page said text, and it came off two days later (#2378). So the old numbers read better than they should.
+None that is fair. Five spot checks from November 1 to December 19, 2026 made 58 picks from 50 different high-stakes listings (51 full readings, of 44 listings) and marked one out of date. They missed things. At least five more of those listings had a wrong or unsupported detail on the day they were read, which other checks fixed by December 19, such as a Lifeline amount of $9.25 that should have been $5.25 ([second check on #2419](https://github.com/david-shortman/mon-county-community-hub/pull/2419#issuecomment-7969315459)). The December 19 run scored "call or text" as confirmed though no page said text, and it came off two days later (#2378). So the old numbers read better than they should.
 
 One practice draw on December 22, 2026 tried out the method. It was marked as practice before anyone looked, and never counts. Of 15 listings, 11 matched, 2 had a miss and 2 could not be checked. Both misses were "free" on a program whose pages never say so. Two of the 11 matched but could mislead, so that count was added. The checkers saw only a listing's main fields, so later draws also show options, notes, what to bring and what happens. Two of 13 is far too few to give a rate: the range runs from 4% to 42%.
 
