@@ -6,7 +6,8 @@ import PassItOn from './PassItOn.astro';
 import Icon from './Icon.astro';
 import { townLine } from '../lib/towns.mjs';
 import { prettyDate, prettyRange, prettyTimes, chipDate, relativeLabel, sourceLabel, isGovSite, todayYmd, oldestChecked, isStale, staleDaysFor, reportUrl, loadDoors } from '../lib/content.mjs';
-const { e } = Astro.props;
+// bare: inside a row on /calendar/ that already shows the day and the title.
+const { e, bare = false } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const today = todayYmd();
 // Turn phone numbers in the text into tappable links: 304-555-1234,
@@ -30,13 +31,13 @@ const extraSources = e.sources.filter((s) => s.url !== e.url);
 const doors = loadDoors();
 const topicLabel = (t) => doors.bySlug[doors.topicDoor[t]]?.topics[t] ?? t;
 ---
-<article class="card event" id={e.slug}>
+<article class={bare ? 'event' : 'card event'} id={e.slug} aria-label={bare ? e.title : undefined}>
   <p class="date-chip">
     <span><time datetime={e.starts}>{chipDate(e.starts, today)}</time>{e.ends !== e.starts && <> to <time datetime={e.ends}>{chipDate(e.ends, today)}</time></>}</span>
     {e.start_time && <span class="time">{prettyTimes(e.start_time, e.end_time)}</span>}
-    <span class="rel" data-starts={e.starts} data-ends={e.ends}>{relativeLabel(e.starts, e.ends, today)}</span>
+    {!bare && <span class="rel" data-starts={e.starts} data-ends={e.ends}>{relativeLabel(e.starts, e.ends, today)}</span>}
   </p>
-  <h3>{e.title}</h3>
+  {!bare && <h3>{e.title}</h3>}
   {townLine(e) && <p class="town-line"><Icon name="pin" /><span><span class="sr-only">Where: </span>{townLine(e)}</span></p>}
   <p>{e.who_it_is_for}{' '}{parts.map((t, i) => (i % 2 ? <a href={phoneHref(t)}>{t}</a> : t))}</p>
   {e.start_time && <p class="meta"><strong>{e.phone ? 'Call to confirm the time.' : 'Check the details page to confirm the time.'}</strong></p>}

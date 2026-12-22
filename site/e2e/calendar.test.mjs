@@ -43,6 +43,10 @@ describe('calendar', () => {
     const cards = page.locator('article.event');
     const n = await cards.count();
     assert.ok(n > 5, `only ${n} events on /calendar/`);
+    // Each date is one row that opens to its card, and shows once.
+    assert.equal(await page.locator('details.date-row').count(), n);
+    assert.equal(await cards.first().isVisible(), false);
+    await page.locator('details.date-row > summary').first().click();
     assert.ok(await cards.first().isVisible());
     const icsLinks = [...new Set(await page.locator('a[href^="/calendar/"][href$=".ics"]').evaluateAll((as) => as.map((a) => a.getAttribute('href'))))];
     assert.ok(icsLinks.length > 5, 'events should have "add to calendar" files');
@@ -55,6 +59,17 @@ describe('calendar', () => {
       if (!evs.some((e) => e.UID === `${slug}@mon-county-community-hub`)) problems.push(`${href}: no event with UID ${slug}@...`);
     }
     assert.deepEqual(problems, []);
+    await ctx.close();
+  });
+
+  test('a link to a date opens its row, even inside a closed week', async () => {
+    const ctx = await s.browser.newContext(PHONE);
+    const page = await ctx.newPage();
+    await page.goto(s.origin + '/calendar/');
+    const id = await page.locator('article.event[id]').last().getAttribute('id');
+    await page.goto('about:blank');
+    await page.goto(`${s.origin}/calendar/#${id}`);
+    await page.waitForFunction((x) => document.getElementById(x)?.getClientRects().length > 0, id);
     await ctx.close();
   });
 

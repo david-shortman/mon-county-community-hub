@@ -48,6 +48,7 @@ export async function GET({ site }) {
 - [All topics](${u('/topics/')}): every page, sorted into five doors named for what is going on in a person's life (Get through this month, Get care, Living here, Family and life changes, Your community), plus A to Z
 ${picks}
 - [Search](${u('/search/')}): search every page; runs in the browser, nothing is sent to the site
+- [Explore Mon County](${u('/explore/')}): pages by interest, by town and by time of life
 - [Dates and deadlines](${u('/calendar/')}): community dates, application windows and deadlines
 - [Calendar feed (iCalendar)](${u('/calendar.ics')}): the same dates, for calendar apps
 - [Home and yearly dates feed (iCalendar)](${u('/home.ics')}): yearly Monongalia County, WV home dates for calendar apps: property tax due dates (W. Va. Code 11A-1-3), Assessor deadlines for personal property, homestead and farm status, the two forest fire seasons, NOAA frost dates for Morgantown and EPA well and septic tips, plus recycling days and the LIEAP window; titles start with Due:, Season: or Tip:, and each event lists its source and checked date
