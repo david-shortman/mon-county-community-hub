@@ -16,6 +16,7 @@ import { fixFormUrl } from '../lib/group-requests.mjs';
 export const page = { door: "help-now", label: "Where to stay tonight", summary: "A bed tonight, a warm place, food tonight, or safe from someone" };
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const grace = resource('grace-shelter');
+const rainbow = resource('rainbow-house');
 const rdvic = resource('rdvic-hotline');
 const r211 = resource('wv-211');
 const r988 = resource('988-lifeline');
@@ -43,6 +44,7 @@ const choices = [
   <section class="need" id="bed" aria-labelledby="bed-h">
     <h2 id="bed-h">A bed tonight</h2>
     <PlaceCard r={grace} />
+    <PlaceCard r={rainbow} />
     <p>Full, or not for you? Call <a href={telHref(r211.contact.phone)}>211</a>. They know who has room.</p>
   </section>
 

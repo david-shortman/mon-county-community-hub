@@ -1,0 +1,11 @@
+name: Project Rainbow
+slug: project-rainbow
+kind: nonprofit
+website: https://www.projectrainbowwv.com/
+summary: A Morgantown nonprofit that runs the Rainbow House, an emergency shelter for people experiencing homelessness. The City of Morgantown says it serves people regardless of sexual orientation or gender identity. Project Rainbow also runs street outreach for people without shelter.
+topics: [housing]
+area: morgantown
+sources:
+  - url: https://www.morgantownwv.gov/708/PATHWAYS-to-Help
+    checked: 2026-12-22
+    quote: "The Rainbow House is a 22-bed shelter that operates 24/7 and serves individuals regardless of sexual orientation or gender identity."
