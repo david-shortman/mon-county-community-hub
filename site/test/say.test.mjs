@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import YAML from 'yaml';
-import { makeSay, blendSay, inlineSay } from '../src/lib/say.mjs';
+import { makeSay, blendSay, earlySay, addUnder, inlineSay } from '../src/lib/say.mjs';
 
 const read = (f) => YAML.parse(fs.readFileSync(new URL(`../../content/say/${f}`, import.meta.url), 'utf8'));
 const { pages: ex } = read('sentences.yaml');
@@ -46,4 +46,15 @@ test('no sentences, no change', () => {
 test('the copy in the page works on its own', () => {
   const Say = new Function(`${inlineSay()}; return Say;`)();
   assert.equal(Say.make({ ex, names: { '/moving-here/': 'Moving here', '/recycling/': 'Trash' } }).find('we just moved here')[0].page, '/moving-here/');
+});
+
+test('a clear sentence shows early, a vague one waits, and a crisis page is always first', () => {
+  const go = (q, pin, late) => earlySay(q, say.find(q), pin, say.page, late).map((d) => d.page);
+  assert.equal(go('i got a shutoff notice from mon power', null, false)[0], '/utility-bills/');
+  assert.deepEqual(go('bus', null, false), []);
+  assert.equal(go('he hits me', '/life-events/leaving-an-unsafe-home/', false)[0], '/life-events/leaving-an-unsafe-home/');
+});
+
+test('later results go underneath and never repeat', () => {
+  assert.deepEqual(addUnder([item('/a/')], [item('/b/'), item('/a/index.html'), item('/c/')]).map((d) => d.url), ['/b/', '/c/']);
 });

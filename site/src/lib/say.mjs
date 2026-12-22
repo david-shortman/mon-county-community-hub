@@ -12,7 +12,8 @@ export function makeSay(data) {
   var vec = function (f) { var v = {}, n = 0, x; f.forEach(function (x) { v[x] = (v[x] || 0) + W[x[0]] * Math.log(1 + docs.length / ((df[x] || 0) + 0.5)); }); for (x in v) n += v[x] * v[x]; n = Math.sqrt(n) || 1; for (x in v) v[x] /= n; return v; };
   docs.forEach(function (d) { d.v = vec(d.f); });
   function find(q) { var v = vec(feats(q)), by = {}; docs.forEach(function (d) { var s = 0; for (var x in v) if (d.v[x]) s += v[x] * d.v[x]; (by[d.p] = by[d.p] || []).push(s); }); return Object.keys(by).map(function (p) { var a = by[p].sort(function (x, y) { return y - x; }); return { page: p, url: (data.base || '') + p, meta: { title: data.names[p] }, excerpt: (data.about || {})[p] || '', score: a[0] * 0.6 + (a[1] || 0) * 0.25 + (a[2] || 0) * 0.15 }; }).sort(function (x, y) { return y.score - x.score; }).slice(0, 5); }
-  return { find: find };
+  function page(p) { return { page: p, url: (data.base || '') + p, meta: { title: data.names[p] }, excerpt: (data.about || {})[p] || '' }; }
+  return { find: find, page: page };
 }
 
 // Puts sentence matches together with the word search (search-plan.mjs).
@@ -36,5 +37,26 @@ export function blendSay(q, found, hits) {
   return order.slice(0, 10).map(function (r) { return by[r]; });
 }
 
+// What can be shown before the word search arrives, which takes 10 seconds or
+// more on a weak signal. `pin` is the page a crisis search puts first, if any.
+//   - A crisis search: that page.
+//   - A sentence with one clear match: the closest pages.
+//   - Otherwise nothing yet, unless `late` says the person has waited a while.
+export function earlySay(q, hits, pin, page, late) {
+  if (pin) return [page(pin)].concat(hits.filter(function (h) { return h.page !== pin; }).slice(0, 2));
+  var n = (String(q).match(/[a-z0-9]+/gi) || []).length;
+  var near = hits.filter(function (h) { return h.score >= 0.12; }).slice(0, 3);
+  var clear = n > 3 && hits[0] && hits[0].score >= 0.22 && hits[0].score - (hits[1] ? hits[1].score : 0) >= 0.06;
+  return clear || late ? near : [];
+}
+
+// Adds the full results under what is already on the screen, so nothing a
+// person is reading or about to tap moves.
+export function addUnder(shown, items) {
+  var route = function (d) { return String(d.url).split('#')[0].replace(/index\.html$/, ''); };
+  var have = shown.map(route);
+  return items.filter(function (d) { return have.indexOf(route(d)) < 0; }).slice(0, Math.max(0, 10 - shown.length));
+}
+
 // For the search page: the same code as an inline script.
-export const inlineSay = () => 'var Say = { make: ' + makeSay.toString() + ', blend: ' + blendSay.toString() + ' };\n';
+export const inlineSay = () => 'var Say = { make: ' + makeSay.toString() + ', blend: ' + blendSay.toString() + ', early: ' + earlySay.toString() + ', under: ' + addUnder.toString() + ' };\n';

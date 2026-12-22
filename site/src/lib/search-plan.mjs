@@ -194,6 +194,8 @@ export function makeSearch(SPELLING, SAME, FILLER, CRISIS, PIN, SAID) {
   // True when the words could put someone at risk if another person saw them in
   // the address bar or history. The search page then takes them out of both.
   function hush(q) { var p = pinFor(q); return !!(p && p.hush); }
+  // The page a crisis search puts first, or null.
+  function pinned(q) { var p = pinFor(q); return p ? p.page : null; }
   // True when a result's address is this page (with or without index.html).
   function isPage(d, page) {
     var u = String(d.url || '').split('#')[0].replace(/index\.html$/, '');
@@ -301,10 +303,10 @@ export function makeSearch(SPELLING, SAME, FILLER, CRISIS, PIN, SAID) {
     });
   }
   find.alsoHit = alsoHit;
-  return { raw: raw, words: words, fixedText: fixedText, plain: plain, crisis: crisis, hush: hush, later: later, find: find };
+  return { raw: raw, words: words, fixedText: fixedText, plain: plain, crisis: crisis, hush: hush, pinned: pinned, later: later, find: find };
 }
 
-export const { raw, words, fixedText, plain, crisis, hush, later, find } = makeSearch(SPELLING, SAME, FILLER, CRISIS, PIN, CRISIS_SAID);
+export const { raw, words, fixedText, plain, crisis, hush, pinned, later, find } = makeSearch(SPELLING, SAME, FILLER, CRISIS, PIN, CRISIS_SAID);
 // For tests (#1676).
 export const alsoHit = find.alsoHit;
 

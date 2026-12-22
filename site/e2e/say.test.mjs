@@ -43,6 +43,23 @@ describe('sentence search', () => {
     assert.equal(r.early, 0, 'nothing loads before a search');
     assert.ok(r.work.setup < 1000 && r.work.search < 300, JSON.stringify(r.work));
   });
+  test('a clear answer does not wait for the word search, and does not move when it arrives', async () => {
+    const ctx = await s.browser.newContext({ ...PHONE, serviceWorkers: 'block' });
+    let release;
+    const held = new Promise((ok) => { release = ok; });
+    await ctx.route('**/pagefind/pagefind.js', async (r) => { await held; await r.continue(); });
+    const page = await ctx.newPage();
+    await page.goto(`${s.origin}/search/#q=${encodeURIComponent('i got a shutoff notice from mon power')}`);
+    const links = () => page.locator('#search-results a').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
+    await page.locator('#search-results li').first().waitFor();
+    const early = await links();
+    assert.match(early[0], /utility-bills/);
+    release();
+    await page.waitForFunction((n) => document.querySelectorAll('#search-results li').length > n, early.length);
+    assert.deepEqual((await links()).slice(0, early.length), early);
+    assert.equal(new Set(await links()).size, (await links()).length);
+    await ctx.close();
+  });
   test('without the sentences, the word search still works', async () => {
     assert.ok((await search('food pantry', { block: true })).links.length > 0);
   });
