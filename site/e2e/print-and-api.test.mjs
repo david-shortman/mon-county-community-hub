@@ -37,7 +37,7 @@ describe('print views', () => {
     const page = await ctx.newPage();
     await page.emulateMedia({ media: 'print', colorScheme: 'dark' });
     const bad = [];
-    for (const [p] of SMOKE ? PRINTED.slice(0, 2) : PRINTED.slice(0, 5)) {
+    for (const [p] of SMOKE ? PRINTED.slice(0, 2) : [...PRINTED.slice(0, 5), ['/'], ['/about/']]) {
       await page.goto(s.origin + p);
       bad.push(...(await page.evaluate((p) => {
         const lum = (c) => { const m = c.match(/[\d.]+/g); if (!m || (m[3] !== undefined && +m[3] === 0)) return null; return (0.2126 * m[0] + 0.7152 * m[1] + 0.0722 * m[2]) / 255; };

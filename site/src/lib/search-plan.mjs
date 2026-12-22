@@ -154,12 +154,16 @@ export const CRISIS_SAID = SUICIDE_SAID.concat(VIOLENCE_SAID, OVERDOSE_SAID);
 // always finds the page, so it can be pinned even when the typed words miss it.
 // Overdose is not pinned: Drugs and alcohol (Narcan, overdose help) already
 // comes first for it, and the 988 box still shows.
+// `also`: the pages that fit next, shown right under it. `alone`: show nothing
+// else. Only for suicide words, where a chance match like "Dentist or
+// prescriptions" is worse than a short list. The other lists have false alarms
+// ("she hurt her elbow"), so they keep the rest of the results underneath.
 export const PIN = [
   // Violence first: someone can be both hurt and hopeless, and this page has
   // Quick exit, a hotline and 988.
-  { page: '/life-events/leaving-an-unsafe-home/', search: 'unsafe home', words: [], said: VIOLENCE_SAID, hush: true },
-  { page: '/drugs-and-alcohol/', search: 'narcan', words: OVERDOSE, said: OVERDOSE_SAID },
-  { page: '/mental-health/', search: 'mental health', words: SUICIDE, said: SUICIDE_SAID },
+  { page: '/life-events/leaving-an-unsafe-home/', search: 'unsafe home', words: [], said: VIOLENCE_SAID, hush: true, also: ['/protective-orders/', '/stay-tonight/'] },
+  { page: '/drugs-and-alcohol/', search: 'narcan', words: OVERDOSE, said: OVERDOSE_SAID, also: ['/mental-health/'] },
+  { page: '/mental-health/', search: 'mental health', words: SUICIDE, said: SUICIDE_SAID, also: ['/life-events/leaving-an-unsafe-home/', '/drugs-and-alcohol/'], alone: true },
 ];
 
 // The search code, given the lists. Old-style JavaScript on purpose:
@@ -203,6 +207,8 @@ export function makeSearch(SPELLING, SAME, FILLER, CRISIS, PIN, SAID) {
   function hush(q) { var p = pinFor(q); return !!(p && p.hush); }
   // The page a crisis search puts first, or null.
   function pinned(q) { var p = pinFor(q); return p ? p.page : null; }
+  // The pages that fit under it, and whether to show nothing else.
+  function beside(q) { var p = pinFor(q); return p ? { also: p.also || [], alone: !!p.alone } : { also: [], alone: false }; }
   // True when a result's address is this page (with or without index.html).
   function isPage(d, page) {
     var u = String(d.url || '').split('#')[0].replace(/index\.html$/, '');
@@ -310,10 +316,10 @@ export function makeSearch(SPELLING, SAME, FILLER, CRISIS, PIN, SAID) {
     });
   }
   find.alsoHit = alsoHit;
-  return { raw: raw, words: words, fixedText: fixedText, plain: plain, crisis: crisis, hush: hush, pinned: pinned, later: later, find: find };
+  return { raw: raw, words: words, fixedText: fixedText, plain: plain, crisis: crisis, hush: hush, pinned: pinned, beside: beside, later: later, find: find };
 }
 
-export const { raw, words, fixedText, plain, crisis, hush, pinned, later, find } = makeSearch(SPELLING, SAME, FILLER, CRISIS, PIN, CRISIS_SAID);
+export const { raw, words, fixedText, plain, crisis, hush, pinned, beside, later, find } = makeSearch(SPELLING, SAME, FILLER, CRISIS, PIN, CRISIS_SAID);
 // For tests (#1676).
 export const alsoHit = find.alsoHit;
 

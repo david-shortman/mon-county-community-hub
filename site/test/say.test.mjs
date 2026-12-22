@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import YAML from 'yaml';
 import { makeSay, blendSay, earlySay, addUnder, inlineSay } from '../src/lib/say.mjs';
+import { pinned, beside } from '../src/lib/search-plan.mjs';
 
 const read = (f) => YAML.parse(fs.readFileSync(new URL(`../../content/say/${f}`, import.meta.url), 'utf8'));
 const { pages: ex } = read('sentences.yaml');
@@ -49,6 +50,8 @@ test('the copy in the page works on its own', () => {
 });
 
 test('a clear sentence shows early, a vague one waits, and a crisis page is always first', () => {
+  assert.deepEqual(earlySay('i want to die', say.find('i want to die'), pinned('i want to die'), say.page, false, beside('i want to die').also).map((d) => d.page), ['/mental-health/', '/life-events/leaving-an-unsafe-home/', '/drugs-and-alcohol/'], 'only pages that fit');
+  for (const q of ['he hits me', 'my friend overdosed']) assert.ok(beside(q).also.length && !beside(q).alone, q);
   const go = (q, pin, late) => earlySay(q, say.find(q), pin, say.page, late).map((d) => d.page);
   assert.equal(go('i got a shutoff notice from mon power', null, false)[0], '/utility-bills/');
   assert.deepEqual(go('bus', null, false), []);

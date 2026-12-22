@@ -1,0 +1,11 @@
+---
+// A list of plain rows on the home page, each a link (content/home.yaml).
+const { title, rows, id } = Astro.props;
+---
+{rows.length > 0 && (
+  <section aria-labelledby={id}>
+    <h2 id={id}>{title}</h2>
+    <ul class="tn-rows">{rows.map((r) => <li><a href={r.href}><span>{r.label && <strong>{r.label}</strong>}{r.text}</span></a></li>)}</ul>
+    <slot />
+  </section>
+)}

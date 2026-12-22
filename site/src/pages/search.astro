@@ -12,9 +12,9 @@ import { inlineSay } from '../lib/say.mjs';
 const searchCode = inlineSource() + inlineSay();
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
-<Base searchable={false} title="Search Mon County help" description="Search plain-language help pages for Morgantown and Monongalia County, WV. The search runs on your phone, and we never collect what you search for.">
+<Base look="town" searchable={false} title="Search Mon County help" description="Search plain-language help pages for Morgantown and Monongalia County, WV. The search runs on your phone, and we never collect what you search for.">
   <h1>Search</h1>
-  <SearchBox id="search-q" />
+  <SearchBox id="search-q" label="Say what's going on" placeholder="my heat got shut off" button="Go" />
   {/* The 911 and 988 line always shows here. Until December 2026 it showed only
       for crisis words, but people say these things in too many ways for any list
       to catch (in a test of 80 unseen sentences the list missed most). The words
@@ -56,7 +56,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       }
       function run(q) {
         input.value = q;
-        list.hidden = true; list.innerHTML = '';
+        list.hidden = true; list.innerHTML = ''; list.classList.remove('sure');
+        // Words that sound like danger make the 911 and 988 line big (town.css).
+        document.getElementById('search-crisis').classList.toggle('now', !!SearchPlan.pinned(q));
         // A link that already has words about being hurt by someone: take them out
         // of the address. (The browser may have saved that visit before this ran.
         // Words typed in our own box never get that far; see SearchBox.astro.)
@@ -80,7 +82,10 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         }
         function early(late) {
           if (turn !== turns || !sayer || shown.length) return;
-          add(Say.early(q, sayer.find(q), SearchPlan.pinned(q), sayer.page, late));
+          var first = Say.early(q, sayer.find(q), SearchPlan.pinned(q), sayer.page, late, SearchPlan.beside(q).also);
+          // A clear answer gets the teal block. A late guess is only a guess, so it doesn't.
+          if (first.length && !late) list.classList.add('sure');
+          add(first);
           if (shown.length) status.textContent = 'Closest to "' + q + '". Looking for more…';
         }
         var ready = sentences().then(function (x) { sayer = x; if (turn === turns) early(turn === lateTurn); return x; });
@@ -89,6 +94,11 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           if (turn !== turns) return;
           var found = got[0], before = shown.length;
           var items = Say.blend(q, found, got[1] ? got[1].find(q) : []);
+          // Words about suicide: only the pages that fit, never a chance match.
+          if (SearchPlan.beside(q).alone) {
+            var fit = [SearchPlan.pinned(q)].concat(SearchPlan.beside(q).also);
+            items = items.filter(function (d) { var u = String(d.url).split('#')[0].replace(/index\.html$/, ''); return fit.some(function (f) { return u.slice(-f.length) === f; }); });
+          }
           add(before ? Say.under(shown, items) : items);
           if (!shown.length) {
             status.textContent = 'No pages match "' + q + '". Try fewer words, pick from the list below, or call or text 211.';

@@ -39,13 +39,13 @@ export function blendSay(q, found, hits) {
 
 // What can be shown before the word search arrives, which takes 10 seconds or
 // more on a weak signal. `pin` is the page a crisis search puts first, if any.
-//   - A crisis search: that page.
+//   - A crisis search: that page, then the pages in `also` that fit with it.
 //   - A sentence with one clear match: the closest pages.
 //   - Otherwise nothing yet. When `late` says the person has waited a while, a
 //     fairly good match shows even if a second page is close. A weak match never
 //     does: a wrong page first is worse than a longer wait.
-export function earlySay(q, hits, pin, page, late) {
-  if (pin) return [page(pin)].concat(hits.filter(function (h) { return h.page !== pin; }).slice(0, 2));
+export function earlySay(q, hits, pin, page, late, also) {
+  if (pin) return [pin].concat(also || []).map(page);
   var n = (String(q).match(/[a-z0-9]+/gi) || []).length;
   var near = hits.filter(function (h) { return h.score >= 0.12; }).slice(0, 3);
   var clear = n > 3 && hits[0] && hits[0].score >= 0.22 && hits[0].score - (hits[1] ? hits[1].score : 0) >= 0.06;

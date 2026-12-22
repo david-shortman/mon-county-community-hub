@@ -24,6 +24,19 @@ describe('danger words in search', () => {
       assert.ok(r.line);
     });
   }
+  test('words about suicide list only pages that fit, and the 911 and 988 line gets big', async () => {
+    const ctx = await s.browser.newContext(PHONE);
+    const page = await ctx.newPage();
+    for (const q of ['i want to kill myself', 'i want to die', 'suicide']) {
+      await page.goto('about:blank');
+      await page.goto(`${s.origin}/search/#q=${encodeURIComponent(q)}`);
+      await page.waitForFunction(() => /look closest|match/.test(document.getElementById('search-status')?.textContent ?? ''));
+      const links = await page.locator('#search-results a').evaluateAll((as) => as.map((a) => new URL(a.href).pathname));
+      assert.deepEqual(links, ['/mental-health/', '/life-events/leaving-an-unsafe-home/', '/drugs-and-alcohol/'], q);
+      assert.ok(await page.locator('#search-crisis.now a[href="tel:988"]').isVisible());
+    }
+    await ctx.close();
+  });
   test('words about being hurt leave the address', async () => {
     assert.doesNotMatch((await search('he hits me')).url, /hits/);
   });
