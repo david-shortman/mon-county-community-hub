@@ -58,7 +58,7 @@ rank_why: "Score 11 of 12: severity 3, reach 3 (6,702 households), agreement 3 (
 questions: [q25, q27]
 issues: [202, 565, 566, 740]
 get_help:
-  - path: /money/?pick=rent
+  - path: /behind-on-rent/
     label: Behind on rent or got an eviction notice
   - path: /life-events/losing-my-home/
     label: "Lost your home or may lose it: steps in order"

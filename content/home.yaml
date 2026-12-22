@@ -6,7 +6,7 @@ hand:
   title: Get a hand
   rows:
     - { text: "Heat, water or power bill", href: /utility-bills/ }
-    - { text: Rent, href: "/money/?pick=rent" }
+    - { text: Rent, href: "/behind-on-rent/" }
     - { text: Food, href: /help/food/ }
     - { text: A doctor or someone to talk to, href: /care/ }
     - { text: See what help I might get, href: /help/what-help/ }

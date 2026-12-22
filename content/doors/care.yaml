@@ -8,9 +8,9 @@
 # content/resources/ for its phone number, link, source and checked date.
 # A situation shows only once its page exists. Situations run in the ranked order from #475, with the evidence in docs/playbook/care-needs.md. `when` is today, week or opens.
 door: care
-# The lede and the hint in doors.yaml name only topics whose pages exist (#487).
-# When a new care page ships, add it to both in the same PR.
-lede: Pick what is going on, and we put the steps in order. Get help with mental health, drugs or alcohol, no insurance, a dentist or paying for medicine. Or get help keeping your Medicaid in 2027, with a new baby, birth control, shots, Medicare or staying healthy in Mon County.
+# The hint in doors.yaml names only topics whose pages exist (#487). When a new
+# care page ships, add it there in the same PR. The choices below name the rest.
+lede: Pick what's going on. We put the steps in order, and each one says who to call or where to start.
 cant_wait:
   text: Thinking about suicide, or in a mental health crisis? Call or text 988, any hour. In danger right now? Call 911.
   resource: 988-lifeline

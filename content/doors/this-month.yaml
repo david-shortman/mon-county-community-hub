@@ -64,7 +64,7 @@ situations:
     steps: [call-211, snap]
   - id: rent
     label: I'm behind on rent or got an eviction notice
-    page: /money/#rent
+    page: /behind-on-rent/
     steps: [legal-aid, call-211]
   - id: cash
     label: I need cash fast, or I'm thinking about a payday loan

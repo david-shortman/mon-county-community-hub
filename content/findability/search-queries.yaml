@@ -42,8 +42,8 @@ queries:
   - {q: wick, expect: [/pregnant-or-new-baby/, /help/food/monthly/], kind: misspelled}
 
   # Bills, money and housing
-  - {q: rent help, expect: [/money/, /renting/, /help/what-help/], kind: everyday}
-  - {q: behind on rent, expect: [/money/, /renting/], kind: everyday}
+  - {q: rent help, expect: [/behind-on-rent/, /money/, /renting/, /help/what-help/], kind: everyday}
+  - {q: behind on rent, expect: [/behind-on-rent/, /money/, /renting/], kind: everyday}
   - {q: shut off notice, expect: [/utility-bills/, /money/], kind: everyday}
   - {q: shutoff, expect: [/utility-bills/, /money/], kind: everyday}
   - {q: electric bill, expect: [/utility-bills/, /money/], kind: everyday}
@@ -56,8 +56,8 @@ queries:
   - {q: power company, expect: [/moving-here/, /utility-bills/, /after-a-storm/], kind: everyday}
   - {q: Mon Power, expect: [/utility-bills/, /moving-here/, /after-a-storm/], kind: everyday}
   - {q: MUB, expect: [/moving-here/, /utility-bills/, /who-decides/], kind: short}
-  - {q: eviction, expect: [/legal-help/, /renting/, /money/], kind: everyday}
-  - {q: evicted, expect: [/legal-help/, /renting/, /money/], kind: everyday}
+  - {q: eviction, expect: [/behind-on-rent/, /legal-help/, /renting/, /money/], kind: everyday}
+  - {q: evicted, expect: [/behind-on-rent/, /legal-help/, /renting/, /money/], kind: everyday}
   - {q: landlord wont fix, expect: [/renting/], kind: everyday}
   - {q: security deposit, expect: [/renting/], kind: everyday}
   - {q: section 8, expect: [/money/, /renting/], kind: everyday}
@@ -73,7 +73,7 @@ queries:
   - {q: christmas toys, expect: [/holidays/], kind: everyday}
   - {q: free coat, expect: [/holidays/, /borrow-or-get-free/], kind: everyday}
   - {q: utlity bill, expect: [/utility-bills/, /money/], kind: misspelled}
-  - {q: evicition, expect: [/legal-help/, /renting/, /money/], kind: misspelled}
+  - {q: evicition, expect: [/behind-on-rent/, /legal-help/, /renting/, /money/], kind: misspelled}
 
   # Shelter and safety
   - {q: warming center, expect: [/tonight/, /stay-tonight/], kind: everyday}
@@ -313,7 +313,7 @@ queries:
   - {q: when is trash pickup, expect: [/recycling/], kind: question}
   - {q: can I put glass in my recycling bin, expect: [/recycling/], kind: question}
   - {q: where can I drop off old paint, expect: [/recycling/], kind: question}
-  - {q: I'm being evicted, expect: [/legal-help/, /renting/, /money/], kind: question}
+  - {q: I'm being evicted, expect: [/behind-on-rent/, /legal-help/, /renting/, /money/], kind: question}
   - {q: where can I stay tonight, expect: [/stay-tonight/, /tonight/], kind: question}
   - {q: which bus goes to the hospital, expect: [/getting-around/, /medical-rides/], kind: question}
   - {q: how do I register to vote, expect: [/vote/], kind: question}

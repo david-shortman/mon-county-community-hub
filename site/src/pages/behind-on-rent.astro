@@ -1,0 +1,57 @@
+---
+// Behind on rent or facing eviction: an answer page in the town look
+// (docs/design/town-look.md). Who to call now, what the law says happens in
+// court, and who each kind of help is for. Phones, hours, cost and sources
+// come from the resource records; the court steps are shared with /renting/.
+import Base from '../layouts/Base.astro';
+import EvictionSteps from '../components/EvictionSteps.astro';
+import Fold from '../components/Fold.astro';
+import ResourceCard from '../components/ResourceCard.astro';
+import SourceLine from '../components/SourceLine.astro';
+import { resource, telHref } from '../lib/content.mjs';
+import { fixFormUrl } from '../lib/group-requests.mjs';
+export const page = { door: "this-month", topic: "housing", label: "Behind on rent or facing eviction", summary: "Free legal help, help with the rent, and what the law says happens in court" };
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const legalAid = resource('legal-aid-wv-eviction-help');
+const ccRent = resource('catholic-charities-emergency-financial-assistance');
+const wv211 = resource('wv-211');
+const studentLegal = resource('wvu-student-legal-services');
+const section8 = resource('fmha-section-8-and-public-housing');
+---
+<Base help look="town" title="Behind on rent or facing eviction in Morgantown and Mon County" description="Behind on rent or got an eviction notice in Mon County, WV? Who to call for free legal help and help with the rent, and what state law says happens in court.">
+  <h1>Behind on rent? Don't wait for a court date.</h1>
+  <p class="lede">Keep every notice from your landlord or the court, and don't ignore it. You can call for free legal help and for help with the rent.</p>
+
+  <section class="tn-ask" id="now" aria-labelledby="now-h">
+    <h2 id="now-h">Do this now</h2>
+    <p><strong>Do you have a court hearing or another deadline in the next 10 days?</strong> Call Legal Aid right away.</p>
+    {legalAid && <a class="tn-go" href={telHref(legalAid.contact.phone)}><span>Free legal help: Legal Aid</span><span class="nowrap">{legalAid.contact.phone}</span></a>}
+    {ccRent && <a class="tn-go" href={telHref(ccRent.contact.phone)}><span>Help with rent: Catholic Charities</span><span class="nowrap">{ccRent.contact.phone}</span></a>}
+    <a class="tn-go" href={telHref(wv211.contact.phone)}><span>Other help, any hour</span><span class="nowrap">{wv211.contact.phone}</span></a>
+    <p>Say: "I'm behind on rent." Have any notice or court papers in front of you. Legal Aid and Catholic Charities each have rules about who they can help. Both are below.</p>
+  </section>
+
+  <p>No place to stay tonight? See <a href={`${base}/stay-tonight/`}>Where to stay tonight</a>.</p>
+
+  <h2 id="court">If your landlord takes you to court</h2>
+  <EvictionSteps />
+
+  <h2 id="who">Who can get this help?</h2>
+  {legalAid && <ResourceCard r={legalAid} showCost />}
+  {ccRent && <ResourceCard r={ccRent} />}
+  <p>For other help with rent, call <a href={telHref(wv211.contact.phone)}>{wv211.contact.phone}</a> and say you are behind on rent.</p>
+  <SourceLine sources={wv211.sources} org={wv211.org} about="211" />
+
+  <h2 id="more">People also ask</h2>
+  {studentLegal && <Fold level={3} id="students" title="What if I'm a WVU student?" hint="Student Legal Services">
+    <ResourceCard r={studentLegal} headingLevel={4} showCost />
+  </Fold>}
+  {section8 && <Fold level={3} id="every-month" title="Is there help with rent every month?" hint="Section 8 and public housing">
+    <ResourceCard r={section8} headingLevel={4} />
+  </Fold>}
+  <Fold level={3} id="repairs" title="What about repairs, or my deposit?" hint="What state law and Legal Aid say">
+    <p>See <a href={`${base}/renting/#repairs`}>getting repairs made</a> and <a href={`${base}/renting/#deposit`}>getting your deposit back</a>.</p>
+  </Fold>
+
+  <p class="meta">Something out of date? <a href={fixFormUrl({ page: Astro.url.pathname })}>Tell us</a>.</p>
+</Base>

@@ -55,6 +55,7 @@ ${picks}
 - [Where to stay tonight](${u('/stay-tonight/')}): emergency shelter, a 24-hour hotline, and 211
 - [Tonight: is the warming shelter open?](${u('/tonight/')}): winter warming shelter status, with the time it was last checked: where, hours, rules and the bus, never a bed count; "open" only with a same-day check
 - [What help might I get?](${u('/help/what-help/')}): two quick questions, no name needed, then the pages that may help with food, bills, rent, a place to stay, care or work. Question 2 pages: ${NEEDS.map((n) => `[${n.label}](${u(`/help/what-help/${n.id}/`)})`).join(', ')}. Answer pages, one per pair of answers: ${NEEDS.flatMap((n) => WHO.map((w) => `[${n.label}; ${w.label}](${u(`/help/what-help/${n.id}/${w.id}/`)})`)).join(', ')}
+- [Behind on rent or facing eviction](${u('/behind-on-rent/')}): free legal help, help with the rent, and what state law says happens in court
 - [Help paying a utility bill](${u('/utility-bills/')}): who to call first and programs that help with heat, water and electric bills
 - [After you apply for LIEAP](${u('/after-you-apply/lieap/')}): 15 days to send papers, a decision within 30 days, how the heating payment is made, Emergency LIEAP's 5 day, 48 hour and 18 hour limits, and asking for a fair hearing within 60 days, quoted from the state's fact sheet and manual
 - [Before you call](${u('/before-you-call/')}): what to have ready, a place to write notes, and short scripts for calling a utility, a landlord or a billing office

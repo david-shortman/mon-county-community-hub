@@ -127,7 +127,7 @@ practice:
 final:
   - {q: "mon power bill was 412 this month there is no way", pages: ["/utility-bills/", "/money/"]}
   - {q: "water got shut off this morning and i got three little ones", pages: ["/utility-bills/"]}
-  - {q: "rent was due the 1st and im 300 short", pages: ["/money/"]}
+  - {q: "rent was due the 1st and im 300 short", pages: ["/behind-on-rent/", "/money/"]}
   - {q: "my truck payment, rent, and the phone are all late and i get paid thursday but its already spent", pages: ["/money/"]}
   - {q: "anybody giving out groceries today", pages: ["/help/food/"]}
   - {q: "got my grandkids this week unexpected and theres not enough in the pantry for all of us", pages: ["/help/food/"]}

@@ -55,6 +55,17 @@ html:root main#main a.tn-go { display: flex; width: 100%; flex-wrap: wrap; align
 html:root a.tn-go:hover { text-decoration: underline; }
 html:root .tn-ask .call-script-panel > summary { color: var(--ask-text); }
 html:root .tn-ask .call-script-panel .meta { color: var(--ask-text); }
+/* The picker on a door page, in the teal block. */
+html:root main .tn-ask > h2 { font-size: 1.65rem; line-height: 1.12; margin: 0 0 var(--s3); padding: 0; border: 0; }
+html:root .tn-ask .pick label { color: var(--fg); }
+html:root .tn-ask .pick label:has(input:focus-visible) { outline-color: var(--go); }
+html:root .tn-ask .btn-primary { min-height: 60px; width: 100%; border: 0; border-radius: 12px; background: var(--go); color: var(--go-text); font-size: 1.2rem; font-weight: 700; }
+html:root .tn-ask .btn-primary:focus-visible { outline: 3px solid var(--ask-text); }
+html:root .tn-ask .sit-links { border-color: var(--ask-text); }
+html:root .tn-ask .sit-links > li > a::before { background: var(--go); }
+/* A plain item: a meal, a place. */
+html:root .tn-item { padding: var(--s3) 0; border-top: 1px solid var(--line); }
+html:root main .tn-item h3 { margin: 0 0 var(--s1); }
 /* Help tonight and the crisis numbers on the home page. */
 html:root .right-now { background: var(--accent-bg); border: 0; border-radius: 12px; padding: var(--s3) 14px; margin: 0; }
 /* Search results: plain rows, no numbers. */

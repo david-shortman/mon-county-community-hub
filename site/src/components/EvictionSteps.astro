@@ -1,0 +1,17 @@
+---
+// What West Virginia law says happens when a landlord asks a court to make a
+// renter leave. One copy, shown on /renting/ and /behind-on-rent/, so the law
+// is quoted the same way on both. Never fold it: it is eviction help.
+import SourceLine from './SourceLine.astro';
+// Eviction court steps (#1534), quoted from the WV Code, read 2026-11-02.
+const court = [['55-3A-1', '§55-3A-1'], ['55-3A-3', '§55-3A-3'], ['37-6-23', '§37-6-23']].map(([n, name]) => ({ url: `https://code.wvlegislature.gov/${n}/`, checked: '2026-11-02', name: `West Virginia Code ${name}` }));
+---
+<p>Got court papers about leaving your home? Call Legal Aid, listed on this page, the same day. Here is what West Virginia law says about how a landlord asks a court to make a renter leave. In Mon County, the case is in magistrate court or circuit court.</p>
+<ol>
+  <li><strong>You get a notice of the hearing.</strong> The law says the hearing "may not be less than five nor more than 10 judicial days" after the landlord files. Judicial days are days the court is open. The notice must tell you that you can file a written defense within five days of getting it.</li>
+  <li><strong>Go to the hearing.</strong> If you file no answer and do not show up, the law says "the court shall make and enter an order granting immediate possession of the property to the landlord." A delay is "for cause only." If you get one, you pay rent that comes due during the delay to the court.</li>
+  <li><strong>Paying can end the case.</strong> If all the rent owed, "with interest and costs," is paid "at any time before the trial," the law says "all further proceedings in the action shall cease."</li>
+  <li><strong>If the court rules for the landlord,</strong> the order sets a time to move out. After that time, the law says "the sheriff shall forthwith remove the tenant."</li>
+</ol>
+<p class="note">This is what the law says, not legal advice. Appeals and other rules can change what happens in a case, and Legal Aid can tell you about yours.</p>
+<SourceLine sources={court} about="eviction court steps" />

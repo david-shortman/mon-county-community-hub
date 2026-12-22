@@ -137,7 +137,7 @@ const VIOLENCE_SAID = [
   '(leave|leaving|left) (my )?(an )?(abusive|violent|abuser)( |$)', '(abusive|violent) (ex|husband|wife|boyfriend|girlfriend|partner|relationship|marriage|home|dad|mom|parent)',
   'being abused', 'is (it|this|that) (abuse|abusive)', '(he|she|they|someone|somebody|guy|man|boy|coworker|boss|friend|ex|husband|boyfriend) (just )?raped (me|her|him|my \\w+)', '(was|been|got|i was|she was|he was) (raped|molested|sexually assaulted|sexually abused)',
   '(forced|forces|forcing|made|makes|making) me (to )?(have sex|do things)( |$)', '(touched|touches|touching) me (and|when|without|at night|down)',
-  '(is |keeps |kept )?(stalking|stalks) me',
+  '(is |keeps |kept )?(stalking|stalks) me', '(ex|husband|wife|boyfriend|girlfriend|bf|gf|partner|spouse|fiance) (just |has )*(bit|bites) me( |$)',
   WHO + ' (just |has )*(stabbed|stabs|shot|shot at|burned) (me|us|my kids|the kids|my son|my daughter|my mom)(?! (an? |the |over )?(\\w+ )?(email|text|message|look|note|link|dm))( |$)',
   WHO + ' (just |has )*(broke|fractured|busted) my (arm|leg|nose|jaw|rib|ribs|wrist|hand|finger|tooth|teeth|face|eye|collarbone)( |$)',
   '(pulled|pointed|pointing|held|holding|put) (a |the |his |her |their )?(gun|knife) (on|at|to) (me|us|my|her|him)( |$)', 'my pimp', 'rape',

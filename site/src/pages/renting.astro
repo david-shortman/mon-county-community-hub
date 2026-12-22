@@ -8,6 +8,7 @@
 import Base from '../layouts/Base.astro';
 import WhoSetsRules from '../components/WhoSetsRules.astro';
 import ResourceCard from '../components/ResourceCard.astro';
+import EvictionSteps from '../components/EvictionSteps.astro';
 import SourceLine from '../components/SourceLine.astro';
 import Icon from '../components/Icon.astro';
 import { loadDir } from '../lib/content.mjs';
@@ -28,8 +29,6 @@ const moveOut = src('https://legalaidwv.org/renters-rights-west-virginia/moving-
 const code = (n) => `https://code.wvlegislature.gov/37-6A-${n}/`;
 const depositCode = [1, 2, 3, 4, 5].map((n) => ({ url: code(n), checked, name: `West Virginia Code §37-6A-${n}` }));
 const rentalPage = 'https://www.morgantownwv.gov/435/Rental-Information';
-// Eviction court steps (#1534), quoted from the WV Code, read 2026-11-02.
-const court = [['55-3A-1', '§55-3A-1'], ['55-3A-3', '§55-3A-3'], ['37-6-23', '§37-6-23']].map(([n, name]) => ({ url: `https://code.wvlegislature.gov/${n}/`, checked: '2026-11-02', name: `West Virginia Code ${name}` }));
 ---
 <Base title="Renting a home in Morgantown and Mon County: before you rent, repairs and your deposit" description="Check that a Morgantown or Star City rental is registered, read a lease, ask for repairs, and what WV law and Legal Aid of WV say about getting a deposit back.">
   <h1>Renting a home: before you rent, repairs and your deposit</h1>
@@ -140,20 +139,12 @@ const court = [['55-3A-1', '§55-3A-1'], ['55-3A-3', '§55-3A-3'], ['37-6-23', '
   </div>
 
   <h2 id="court">If your landlord takes you to court</h2>
-  <p>Got court papers about leaving your home? Call Legal Aid, listed below, the same day. Here is what West Virginia law says about how a landlord asks a court to make a renter leave. In Mon County, the case is in magistrate court or circuit court.</p>
-  <ol>
-    <li><strong>You get a notice of the hearing.</strong> The law says the hearing "may not be less than five nor more than 10 judicial days" after the landlord files. Judicial days are days the court is open. The notice must tell you that you can file a written defense within five days of getting it.</li>
-    <li><strong>Go to the hearing.</strong> If you file no answer and do not show up, the law says "the court shall make and enter an order granting immediate possession of the property to the landlord." A delay is "for cause only." If you get one, you pay rent that comes due during the delay to the court.</li>
-    <li><strong>Paying can end the case.</strong> If all the rent owed, "with interest and costs," is paid "at any time before the trial," the law says "all further proceedings in the action shall cease."</li>
-    <li><strong>If the court rules for the landlord,</strong> the order sets a time to move out. After that time, the law says "the sheriff shall forthwith remove the tenant."</li>
-  </ol>
-  <p class="note">This is what the law says, not legal advice. Appeals and other rules can change what happens in a case, and Legal Aid can tell you about yours.</p>
-  <SourceLine sources={court} about="eviction court steps" />
+  <EvictionSteps />
 
   <h2 id="legal-help">Free legal help</h2>
   <p>Legal Aid of West Virginia gives free help to renters with low income. WVU students can use Student Legal Services (see above).</p>
   {r('legal-aid-wv-eviction-help') && <ResourceCard r={r('legal-aid-wv-eviction-help')} showCost />}
-  <p>Behind on rent? See <a href={`${base}/money/?pick=rent`}>help with rent</a>. No place to stay tonight? See <a href={`${base}/stay-tonight/`}>Where to stay tonight</a>.</p>
+  <p>Behind on rent? See <a href={`${base}/behind-on-rent/`}>help with rent</a>. No place to stay tonight? See <a href={`${base}/stay-tonight/`}>Where to stay tonight</a>.</p>
 
   <WhoSetsRules need="housing-costs" />
 
