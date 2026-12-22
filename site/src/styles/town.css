@@ -82,4 +82,4 @@ html:root main .fold-body { border: 0; padding: 0 0 var(--s3); }
   html:root main .search-row { flex-wrap: wrap; }
   html:root main .search input { flex: 1 1 100%; }
 }
-@media print { html:root .tn-ask { background: none; color: inherit; border: 2px solid; } html:root .tn-ask a { color: inherit !important; } html:root .tn-photo { display: none; } }
+@media print { html:root .tn-ask { background: none; color: inherit; border: 2px solid; } html:root .tn-ask :is(a, .meta, summary) { color: inherit !important; } html:root .tn-photo { display: none; } }
