@@ -83,7 +83,7 @@ const online = steps.map((st) => resource(st.resource)).filter((r, i, a) => r?.c
 {!focus && <Fragment>
 <OnThisPage items={[
   ['#pick-h', 'Pick what is going on'],
-  ...(inDoor.length > 0 ? [['#every-page', guide ? `Every ${door.topics[data.topic]} page` : `Every ${door.name} page`]] : []),
+  ...(inDoor.length > 0 ? [['#every-page', guide ? `All pages in ${door.topics[data.topic]}` : `All pages in ${door.name}`]] : []),
   ...jump,
   ['#dates', 'Dates'],
   ['#person-h', 'Talk to a person'],
@@ -166,7 +166,7 @@ const online = steps.map((st) => resource(st.resource)).filter((r, i, a) => r?.c
   </>
 )}
 
-{inDoor.length > 0 && <h2 id="every-page">{guide ? `Every ${door.topics[data.topic]} page` : `Every ${door.name} page`}</h2>}
+{inDoor.length > 0 && <h2 id="every-page">{guide ? `All pages in ${door.topics[data.topic]}` : `All pages in ${door.name}`}</h2>}
 {inDoor.map((t) => (
   <>
     <h3 id={t.topic ? `group-${t.topic}` : undefined}>{t.label}</h3>

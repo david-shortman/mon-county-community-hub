@@ -2,7 +2,7 @@ title: Call or text 211 for help finding shelter and other services
 slug: wv-211
 org: west-virginia-211
 topics: [housing, food, health, money]
-who_it_is_for: Anyone in West Virginia who needs help and is not sure where to start.
+who_it_is_for: "People across West Virginia looking for local services. The state says 211 directs callers to services for many people, including older adults, people with disabilities, people who do not speak English, people in a personal crisis, and people new to the area."
 what_to_do: Dial 211, text your ZIP code to 898-211, or chat online at wv211.org. Open 24 hours a day, 7 days a week. Tell them what you need and they will point you to local help. If your phone can't reach 211 (some Wi-Fi calling phones can't), call 1-833-848-9905.
 hours: Open 24 hours a day, 7 days a week
 contact:
@@ -11,6 +11,7 @@ contact:
   url: https://wv211.org/
 sources:
   - url: https://bfa.wv.gov/page/west-virginia-211
+    name: WV Bureau for Family Assistance
     checked: 2026-12-22
     quote: "West Virginia 211 can be accessed in several different ways and is operational 24 hours a day, 7 days a week."
   - url: https://wv211.org/

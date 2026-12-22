@@ -68,3 +68,7 @@ Both show on `/internet/`. The Lifeline card makes the page a money page, so the
 ### Needs register candidate
 
 Still a candidate, not added: the needs files need a rank and a scored comparison with the other needs, which belongs to the needs lane. The evidence is the same as above (ACS figures in `docs/playbook/audience-facts.md`).
+
+## Needs register, November 14, 2026
+
+Added as `content/needs/getting-online.yaml` (#1908, sprint wave 18, #529), rank 9 of 14, score 10 of 12. The 14% phone-only and 7% no-internet figures above come from Census tables that our automated reads cannot reach, so the need uses County Health Rankings' broadband number (90.2% of households, 2020 to 2024), the West Virginia Office of Broadband's Mon County summary (page 31 of its September 2026 PDF) and the 2025 Ruby Memorial survey instead.

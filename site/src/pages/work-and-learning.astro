@@ -33,6 +33,7 @@ const r = (slug) => all.find((e) => e.slug === slug);
 
   <h2>Finish high school, or learn English</h2>
   {r('mtec-adult-education-esl') && <ResourceCard r={r('mtec-adult-education-esl')} showCost />}
+  <p>The steps to a GED: see <a href={`${base}/high-school-equivalency/`}>Finish high school as an adult</a>. Free reading, English and computer classes: see <a href={`${base}/free-adult-classes/`}>Free classes to read, learn English or use a computer</a>.</p>
 
   <h2>Evening classes for job skills</h2>
   {r('mtec-adult-evening-classes') && <ResourceCard r={r('mtec-adult-evening-classes')} showCost />}
