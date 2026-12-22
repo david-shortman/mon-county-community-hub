@@ -148,6 +148,7 @@ Work is grouped into a small number of initiatives, so David steers the directio
 - **What David approves.** The plan: what pages or tools it covers, which sources it relies on, and what stays out. Once he approves it, PRs inside that scope follow the rules above. They do not wait for him one by one.
 - **Every issue and PR belongs to one initiative.** Work that fits none is either a new initiative (a `for:david` plan) or too small to need one ("Upkeep").
 - **No more than 8 active initiatives at once.** To start one, finish or pause another.
+- **January to March 2027: one experiment a month.** Read [`docs/plans/2027-q1-experiments.md`](plans/2027-q1-experiments.md) before choosing work. The current month's experiment comes before the weekly plan. Fixes, re-checks, dated items, accessibility and second checks always carry on.
 
 The starting list is in [`docs/decisions/2026-11-24-0328-director-operating-model.md`](decisions/2026-11-24-0328-director-operating-model.md).
 
