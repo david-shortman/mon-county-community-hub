@@ -56,7 +56,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       function run(q) {
         input.value = q;
         list.hidden = true; list.innerHTML = '';
-        // Words about being hurt by someone don't stay in the address or history.
+        // A link that already has words about being hurt by someone: take them out
+        // of the address. (The browser may have saved that visit before this ran.
+        // Words typed in our own box never get that far; see SearchBox.astro.)
         if (SearchPlan.hush(q)) { try { history.replaceState(null, '', location.pathname); } catch (e) {} }
         if (!q.trim()) { status.textContent = ''; return; }
         status.textContent = 'Searching…';
@@ -102,8 +104,31 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       }
       // Start loading the small sentence file once someone types.
       input.addEventListener('input', sentences, { once: true });
+      var address = function (q) { return q ? '#q=' + encodeURIComponent(q) : location.pathname; };
       window.addEventListener('hashchange', function () { run(current()); });
-      run(current());
+      // Puts a search in the address so Back, reload and sharing work, once the
+      // sentences have had a look. If it seems to be about being hurt by someone,
+      // it stays out of the address, and so out of the browser's history.
+      var HUSH = ['/life-events/leaving-an-unsafe-home/', '/protective-orders/'];
+      function remember(q, how) {
+        if (SearchPlan.hush(q)) return;
+        sentences().then(function (x) {
+          var top = x && x.find(q)[0];
+          if (input.value !== q || (top && top.score >= 0.12 && HUSH.indexOf(top.page) >= 0)) return;
+          try { history[how](null, '', address(q)); } catch (e) {}
+        });
+      }
+      // A new search from the box on this page.
+      window.addEventListener('site-search', function (ev) {
+        var q = ev.detail;
+        if (q !== current() && location.hash) { try { history.pushState(null, '', location.pathname); } catch (e) {} run(q); remember(q, 'replaceState'); }
+        else { run(q); if (q && q !== current()) remember(q, 'pushState'); }
+      });
+      // A search handed over from another page's box.
+      var handed = null;
+      try { handed = sessionStorage.getItem('em-search'); sessionStorage.removeItem('em-search'); } catch (e) {}
+      if (handed) remember(handed, 'replaceState');
+      run(handed || current());
     })();
   </script>
 </Base>

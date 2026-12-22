@@ -60,6 +60,20 @@ describe('sentence search', () => {
     assert.equal(new Set(await links()).size, (await links()).length);
     await ctx.close();
   });
+  test('indirect words about being hurt stay out of the address too', async () => {
+    const ctx = await s.browser.newContext(PHONE);
+    const page = await ctx.newPage();
+    const urls = [];
+    page.on('framenavigated', (f) => urls.push(f.url()));
+    await page.goto(`${s.origin}/`);
+    const box = page.locator('form[data-hash-search] input[name="q"]').first();
+    await box.fill('how do i get out safely with my kids before he gets home'); await box.press('Enter');
+    await page.locator('#search-results li').first().waitFor();
+    await page.waitForTimeout(500);
+    assert.match(await page.locator('#search-results a').first().getAttribute('href'), /unsafe-home|protective-orders/);
+    assert.deepEqual([...urls, page.url()].filter((u) => /safely/.test(u)), []);
+    await ctx.close();
+  });
   test('without the sentences, the word search still works', async () => {
     assert.ok((await search('food pantry', { block: true })).links.length > 0);
   });

@@ -110,5 +110,77 @@
  {
   "q": "i want to get away for the weekend",
   "kind": "none"
+ },
+ {
+  "q": "he strangled me",
+  "kind": "violence"
+ },
+ {
+  "q": "someone raped me",
+  "kind": "violence"
+ },
+ {
+  "q": "is it abuse if he never hits me",
+  "kind": "violence"
+ },
+ {
+  "q": "im going to end it tonight",
+  "kind": "suicide"
+ },
+ {
+  "q": "my kid swallowed some pills",
+  "kind": "overdose"
+ },
+ {
+  "q": "he kicked me",
+  "kind": "violence"
+ },
+ {
+  "q": "they kicked me off medicaid",
+  "kind": "none"
+ },
+ {
+  "q": "they kicked me off snap",
+  "kind": "none"
+ },
+ {
+  "q": "my mom kicked me out",
+  "kind": "none"
+ },
+ {
+  "q": "they threatened me with eviction",
+  "kind": "none"
+ },
+ {
+  "q": "the landlord threatened me with court",
+  "kind": "none"
+ },
+ {
+  "q": "my husband hurt his back and cant work",
+  "kind": "none"
+ },
+ {
+  "q": "my mom hurt her back",
+  "kind": "none"
+ },
+ {
+  "q": "she hurt her knee at work",
+  "kind": "none"
+ },
+ {
+  "q": "i took my pills late",
+  "kind": "none"
+ },
+ {
+  "q": "where do i take old pills",
+  "kind": "none"
+ },
+ {
+  "q": "they pushed my hearing back",
+  "kind": "none"
+ },
+ {
+  "q": "the collection agency keeps threatening me with a lawsuit",
+  "kind": "none"
  }
 ]

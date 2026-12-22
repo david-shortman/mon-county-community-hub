@@ -14,9 +14,9 @@ It costs nothing: it runs in Node on the index the build already makes, with no 
 
 Two rules in `search-plan.mjs` are about safety, not ranking. David chose both on November 3, 2026.
 
-- **The line always shows (December 2026).** The 911 and 988 line is above the results on every search. A list cannot catch the many ways people say they are in danger: in a test of 80 unseen danger sentences, these words and patterns caught 12.
+- **The line always shows (December 2026).** The 911 and 988 line is above the results on every search. A list cannot catch the many ways people say they are in danger: in a test of 80 unseen danger sentences, these words and patterns caught 13.
 - **`CRISIS` and `CRISIS_SAID`:** exact words ("suicide", "kill myself", "overdose") and sentence patterns ("i cant take it anymore", "he hits me"). They decide which page goes first, not whether the line shows. `test/search-danger.test.mjs` holds examples that must match and look-alikes that must not. Passing it does not mean the search understands danger.
-- **`PIN`:** the page that goes first. Violence patterns: `/life-events/leaving-an-unsafe-home/`. Overdose patterns: `/drugs-and-alcohol/`. Suicide and self harm words and patterns: `/mental-health/`. Violence is checked first. For violence, the search page also takes the words out of the address and that history entry (`hush`).
+- **`PIN`:** the page that goes first. Violence patterns: `/life-events/leaving-an-unsafe-home/`. Overdose patterns: `/drugs-and-alcohol/`. Suicide and self harm words and patterns: `/mental-health/`. Violence is checked first. For violence (`hush`), words typed in our box never go in the address, so the browser does not save them. A link that already has the words is cleaned on opening, which can be too late for the history.
 
 A query marked `first: true` in the test set must have its first expected page as the very first result, not just in the top 3. "suicide", "suicidal", "kill myself" and "sucide" use it.
 
@@ -30,7 +30,9 @@ People often type what is happening, not a topic: "we dont have enough to eat ti
 
 - **How it matches:** it drops small words, then compares the words, word pairs and four-letter pieces that are left. The pieces forgive typos. Rare words count more. A page scores by its best few sentences. There is no AI model, and nothing typed leaves the phone.
 - **How the two are put together:** short searches lean on the word search. Long sentences, and ones no page has every word of, lean on the example sentences. The word search's first result always stays in the top 3. A crisis search keeps its own order.
-- **When it loads:** only when someone searches. If it fails to load, the word search works alone.
+- **When it loads:** when someone starts typing or searches. If it fails to load, the word search works alone.
+- **On a weak signal:** the sentences arrive long before the word search. A clear match, or a crisis page, shows right away, and the rest is added underneath so nothing moves under a person's thumb.
+- **Privacy:** when the closest page is about leaving an unsafe home or protective orders, the words are kept out of the address.
 - **The exam:** `npm run say-test` in `site/` (after a build) runs the practice half of [`content/say/exam.yaml`](../../content/say/exam.yaml) and shows misses. `-- --final` runs the final half and shows totals only. A different agent wrote the exam without seeing the sentences. Never copy exam questions into the sentences; a test checks. When the final half has been used for many choices, have a new one written.
 - **Adding a page:** give it 15 or more sentences that differ from each other, in words residents use. Never paste in a real person's words.
 
