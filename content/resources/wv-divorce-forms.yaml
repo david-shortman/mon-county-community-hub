@@ -21,6 +21,8 @@ cost: "The forms are free. The court's instructions say the filing fee is $135 a
 if_you_want_help: [legal-aid-wv-guided-self-help-forms, legal-aid-wv-civil-legal-help, court-fee-waiver-wv]
 sources:
   - url: https://www.courtswv.gov/public-resources/court-forms/divorce-forms
-    checked: 2026-10-31
+    checked: 2026-12-20
+    quote: "Respondent's Divorce Answer Packet Instructions Respondent SCA-FC-100A"
   - url: https://www.courtswv.gov/sites/default/pubfilesmnt/2026-02/SCA-FC-100.pdf
-    checked: 2026-10-31
+    checked: 2026-12-20
+    quote: "These fees and costs are not refundable if you change your mind about your divorce."

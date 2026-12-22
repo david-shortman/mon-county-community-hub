@@ -41,6 +41,7 @@ items:
       - Property Management Committee (standing) – McDonald, Chair
       - Resource Development Committee (standing) – Williams, Chair
       - City and Underutilized Properties Committee (standing) – Satterfield, Chair
+    topics: [housing-and-land]
   - number: "VII"
     title: "Report of City Staff:"
     kind: report
@@ -60,6 +61,8 @@ items:
     line: The board considers approving a final draft of a prospectus for the Lower Greenmont neighborhood. The agenda does not say what the prospectus contains.
     parts:
       - Consideration of approval on a final draft of a prospectus for the Lower Greenmont Neighborhood.
+    topics: [housing-and-land]
+    matters: [lower-greenmont-prospectus]
   - number: "X"
     title: Adjournment
     kind: closing

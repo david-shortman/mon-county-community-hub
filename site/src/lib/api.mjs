@@ -11,7 +11,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { CONTENT_DIR, loadCalendarWithFeeds, loadDir, todayYmd, ymd } from './content.mjs';
 import { loadMeetings } from './meetings/index.mjs';
-import { loadAgendas, loadDecided, BODIES, KINDS, MINUTES_STATUS } from './agendas.mjs';
+import { loadAgendas, loadDecided, loadMatters, stepsForMatter, BODIES, KINDS, TOPICS, MINUTES_STATUS } from './agendas.mjs';
 import { savedCopy } from './saved-copies.mjs';
 
 export const API_VERSION = 'v1';
@@ -187,6 +187,8 @@ export const TYPES = {
             kind_label: str('The kind in words'),
             line: str('One to three plain sentences on what kind of item it is, from facts in the agenda or packet only'),
             parts: list('Short routine sub-items, as the agenda lists them'),
+            topics: { type: 'array', description: 'Neutral topics from a fixed list, tagged only from the item\'s own words (#2084). Procedural items and items the agenda gives no detail on have none.', items: { type: 'string', enum: Object.keys(TOPICS) } },
+            matters: list('Matters this item belongs to, followed across meetings (#2084): slugs of /meetings/matters/<slug>/ pages'),
           },
         },
       },
@@ -220,12 +222,52 @@ export const TYPES = {
             motion: str('The motion\'s words, as written'),
             result: str('The result, as written. Left out when the minutes record none'),
             vote: str('The vote count, as written or counted from a roll call'),
+            topics: { type: 'array', description: 'Neutral topics from a fixed list, tagged only from the action\'s own words (#2084). Procedural actions have none.', items: { type: 'string', enum: Object.keys(TOPICS) } },
+            matters: list('Matters this item belongs to, followed across meetings (#2084): slugs of /meetings/matters/<slug>/ pages'),
           },
         },
       },
       note: str('Anything else a reader should know, such as where an approved copy is'),
       page_url: str('Where the record shows on the site', { format: 'uri' }),
       sources: SOURCES,
+    },
+  },
+  meeting_matters: {
+    description: 'Matters followed across public meetings (#2084): an ordinance, request or project, with every agenda item and recorded decision that uses its own name or number, oldest first. A step is linked only when the record uses the same words, so a matter can be missing steps. Shows what was scheduled and what the minutes record, not what will happen next.',
+    id: 'slug',
+    required: ['slug', 'name', 'line', 'match', 'steps', 'page_url'],
+    properties: {
+      slug: str('Stable id, used in the record URL and the page URL'),
+      name: str('The matter, named as the records name it'),
+      line: str('One plain sentence on what kind of matter it is'),
+      match: list('The words every linked record uses, word for word'),
+      steps: {
+        type: 'array',
+        description: 'Every linked agenda item and recorded decision, oldest first',
+        items: {
+          type: 'object',
+          required: ['type', 'date', 'body', 'record', 'official_url'],
+          properties: {
+            type: str('Where the step comes from', { enum: ['agenda', 'decision'] }),
+            date: date('Meeting date (YYYY-MM-DD)'),
+            body: str('Body id (see body_name)'),
+            body_name: str('The board, commission or council'),
+            number: str('Agenda item number, as the agenda gives it (agenda steps)'),
+            title: str('The agenda item\'s own words, exactly (agenda steps)'),
+            kind: str('What kind of agenda item it is (agenda steps)', { enum: Object.keys(KINDS) }),
+            kind_label: str('The kind in words (agenda steps)'),
+            item: str('The agenda number or title, as the minutes give it (decision steps)'),
+            motion: str('The motion\'s words, as written (decision steps)'),
+            result: str('The result, as written (decision steps)'),
+            vote: str('The vote count, as written (decision steps)'),
+            minutes_status: str('How final the minutes are, as they say (decision steps)', { enum: Object.keys(MINUTES_STATUS) }),
+            official_url: str('The official agenda or minutes', { format: 'uri' }),
+            record: str('The whole meeting record in this API', { format: 'uri' }),
+            page_url: str('Where the meeting shows on the site', { format: 'uri' }),
+          },
+        },
+      },
+      page_url: str('The matter\'s page on the site', { format: 'uri' }),
     },
   },
   places: {
@@ -309,6 +351,17 @@ export async function records(type) {
       body_name: BODIES[r.body]?.name,
       minutes_status_note: MINUTES_STATUS[r.minutes_status],
       page_url: meetingPageUrl(r.body, r.slug, false),
+    }));
+  } else if (type === 'meeting_matters') {
+    const today = todayYmd();
+    const guides = loadAgendas();
+    const decided = loadDecided();
+    raw = loadMatters().map((m) => ({
+      ...m,
+      steps: stepsForMatter(m.slug, guides, decided).map((s) => (s.type === 'agenda'
+        ? { type: 'agenda', date: s.date, body: s.body, body_name: BODIES[s.body]?.name, number: s.x.number, title: s.x.title, kind: s.x.kind, kind_label: KINDS[s.x.kind], official_url: s.rec.agenda_url, record: `${API_BASE}agenda_guides/${s.rec.slug}.json`, page_url: meetingPageUrl(s.body, s.rec.slug, s.date >= today, 'agenda-') }
+        : { type: 'decision', date: s.date, body: s.body, body_name: BODIES[s.body]?.name, item: s.x.item, motion: s.x.motion, result: s.x.result, vote: s.x.vote, minutes_status: s.rec.minutes_status, official_url: s.rec.minutes_url, record: `${API_BASE}meeting_decisions/${s.rec.slug}.json`, page_url: meetingPageUrl(s.body, s.rec.slug, false) })),
+      page_url: `${SITE_URL}/meetings/matters/${m.slug}/`,
     }));
   } else if (type === 'corrections') {
     raw = loadDir('corrections').map((c) => ({ ...c, id: path.basename(c._file).replace(/\.ya?ml$/, '') }));

@@ -1,0 +1,13 @@
+title: Look up a Magistrate Court case online
+slug: wv-magistrate-record-search
+org: wv-supreme-court-of-appeals
+topics: [legal, government]
+who_it_is_for: Anyone who wants to find a West Virginia Magistrate Court case by a person's name or a case number.
+what_to_do: Use the state's free Magistrate Record Search. Enter a first or last name, or a case number. It lists up to 30 records. Court papers are not online. For copies, call or visit the Magistrate Clerk in the county where the case was filed.
+contact:
+  url: https://mcrsearch.courtswv.gov
+  url_label: Magistrate Record Search
+cost: The search is free. The clerk charges a small fee set by law for copies of court papers.
+sources:
+  - url: https://www.courtswv.gov/lower-courts/magistrate-courts/magistrate-record-search
+    checked: 2026-12-10

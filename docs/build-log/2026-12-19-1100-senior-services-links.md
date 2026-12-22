@@ -1,0 +1,11 @@
+# 2026-12-19: Rolling re-check round 17, and the Bureau of Senior Services' new page addresses (#2303)
+
+- **Considered:** the next oldest high-stakes records: three Senior Monongalians cards, rental registration, pet rabies shots and Career Connections. The caregiver card's two state sources returned 404. The WV Bureau of Senior Services has moved its site to new addresses, and five of our records cited old ones.
+- **Chose:** fix all five, not just the one in the round, since a dead source link is a dead end for residents. Each old address was mapped to its new page, and every fact we credit to the Bureau was re-read there. Cost: $0.
+- **Read on 2026-12-19:** wvseniorservices.gov (home, Older Americans Act in-home, county aging providers, ADRC, ombudsman, senior legal aid, ombudsman staff list PDF dated 10/4/2024), seniormons.org (in-home programs), code.wvlegislature.gov (19-20A-2), monchd.org (Rabies Control), regionviwv.org (Career Connections, work experience) and morgantownwv.gov (Code Enforcement, Rental Information). wvseniorservices.gov was read over `http://`, where robots.txt allows it; the `https://` robots.txt answered 503.
+- **What matched:** Senior Monongalians (Lighthouse, FAIR, waiver, VA services, co-pays, $25 private pay, nurse's office), the rabies law (6 months, one-year booster, every 3 years, a vet or assistant), the city's rental rules (registered, inspected every 3 years, letter of compliance, 304-284-7401, report online, Monday to Thursday 7 to 5:30) and the Bureau facts on the five records (caregiver support, county provider address and phone, ADRC, senior legal aid focus, the ombudsman program and its 2024 staff list).
+- **What changed:**
+  - New Bureau addresses on the caregiver support, ADRC, Senior Legal Aid (org and card) and ombudsman records. The ombudsman record had two old files; the staff list maps to `docs/ombuds-staff.pdf`, and the other was dropped.
+  - Career Connections: "finishing high school" now reads "tutoring, alternative secondary school services," as the page lists them.
+  - A discovery: the Bureau's old addresses now return 404 with no redirect.
+- **Scoreboard:** high-stakes records read within 30 days rise by about ten; dead source links on high-stakes records fall by eight. Check the 2026-W51 scorecard on December 21.

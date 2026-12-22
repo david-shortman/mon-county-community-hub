@@ -109,7 +109,7 @@ We are incubating, so the default is to ship and fix forward. Bad merges get rev
 - Deletes a whole section of the site
 - Speaks for the project to a specific outside person or organization (outreach, press, partnership language), or in the project's own public voice (blog posts)
 - Touches anything the author is unsure is public-safe
-- Changes a crisis line number (988, 211, 911 and the other numbers in the crisis strip), the crisis strip itself, or tonight's shelter status, hours or address
+- Changes a crisis line number (988, 211, 911 and the other numbers in the crisis strip) or the crisis strip itself
 - Starts a new initiative or goes beyond the scope of an approved one (see "Initiatives" below)
 
 Add the `for:david` label and say what you need in the description.
@@ -121,6 +121,10 @@ Add the `for:david` label and say what you need in the description.
 - The PR is inside an initiative David approved
 
 Label these `high-stakes`, not `for:david`.
+
+Tonight's warming shelter (`content/tonight/warming-shelter.yaml`) is in this group since 2026-12-10, so shelter news can go out without waiting for David. A change to its status, hours, address or note merges after the second check above. A change that only moves `checked:` dates, on this file or any record, gets no label and merges like everything else (#2107), because the session that made it re-read the source that day. The status is never set to `open` or `closed-tonight` without a source read the same day: `npm run check-content` fails when no source's `checked` date matches the record's. A dated report of the season's nightly schedule may set `season-open`, which says who reported it, through what date, and a number to confirm.
+
+**News can be enough.** A fact that passes the test in [`docs/playbook/when-news-is-enough.md`](playbook/when-news-is-enough.md) does not wait for David. It names the outlet and the date, and it expires.
 
 **3. Everything else: merge it.** That includes taking down or hiding a wrong item, at any stakes level. Merge it, say so in the PR, and it shows up in David's spot-check.
 
@@ -144,6 +148,7 @@ Work is grouped into a small number of initiatives, so David steers the directio
 - **What David approves.** The plan: what pages or tools it covers, which sources it relies on, and what stays out. Once he approves it, PRs inside that scope follow the rules above. They do not wait for him one by one.
 - **Every issue and PR belongs to one initiative.** Work that fits none is either a new initiative (a `for:david` plan) or too small to need one ("Upkeep").
 - **No more than 8 active initiatives at once.** To start one, finish or pause another.
+- **January to March 2027: one experiment a month.** Read [`docs/plans/2027-q1-experiments.md`](plans/2027-q1-experiments.md) before choosing work. The current month's experiment comes before the weekly plan. Fixes, re-checks, dated items, accessibility and second checks always carry on.
 
 The starting list is in [`docs/decisions/2026-11-24-0328-director-operating-model.md`](decisions/2026-11-24-0328-director-operating-model.md).
 

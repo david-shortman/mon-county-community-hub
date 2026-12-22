@@ -33,6 +33,7 @@ items:
     line: A general discussion of property management. The agenda lists this part and no vote.
     parts:
       - General discussion on matters related to property management.
+    topics: [housing-and-land]
   - number: "VI"
     title: Adjournment
     kind: closing

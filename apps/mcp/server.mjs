@@ -220,13 +220,15 @@ const TOOLS = [
       properties: {
         body: { type: 'string', description: 'Optional. A body id like "city-council" or "county-commission", or part of a name like "Planning"' },
         query: { type: 'string', description: 'Optional plain words to find in item titles, lines and motions, like "sidewalk" or "budget revision". Only matching items are returned' },
+        topic: { type: 'string', enum: ['budget-and-taxes', 'roads-and-transit', 'housing-and-land', 'zoning-and-planning', 'utilities', 'parks', 'public-safety', 'health', 'appointments', 'staff', 'contracts'], description: 'Optional. Only items and actions tagged with this neutral topic (tagged from the record\'s own words)' },
+        matter: { type: 'string', description: 'Optional. A matter slug from https://everythingmorgantown.org/api/v1/meeting_matters.json, to see only the items and actions on that one ordinance, request or project' },
         what: { type: 'string', enum: ['agendas', 'decisions', 'both'], description: 'Agenda guides, decisions from minutes, or both (default both)' },
         from: { type: 'string', description: 'Optional earliest meeting date, YYYY-MM-DD' },
         to: { type: 'string', description: 'Optional latest meeting date, YYYY-MM-DD' },
         limit: { type: 'integer', minimum: 1, maximum: 30, description: 'Most meetings to return (default 10), newest first' },
       },
     },
-    async run({ body, query = '', what = 'both', from, to, limit = 10 }) {
+    async run({ body, query = '', topic, matter, what = 'both', from, to, limit = 10 }) {
       const [guides, decided] = await Promise.all([
         what === 'decisions' ? [] : getJson('agenda_guides.json'),
         what === 'agendas' ? [] : getJson('meeting_decisions.json'),
@@ -235,18 +237,19 @@ const TOOLS = [
       const bodyOk = (r) => !b || r.body === b || String(r.body_name).toLowerCase().includes(b);
       const dateOk = (r) => (!from || r.date >= from) && (!to || r.date <= to);
       const q = String(query).trim();
-      const pick = (list, text) => (q ? list.filter((x) => score(text(x), q) === words(q).length) : list);
+      const filtered = Boolean(q || topic || matter);
+      const pick = (list, text) => (filtered ? list.filter((x) => (!q || score(text(x), q) === words(q).length) && (!topic || (x.topics ?? []).includes(topic)) && (!matter || (x.matters ?? []).includes(matter))) : list);
       const out = [
         ...(guides ?? []).filter((r) => bodyOk(r) && dateOk(r)).map((r) => ({ type: 'agenda', r, hits: pick(r.items ?? [], (it) => [it.title, it.line, ...(it.parts ?? [])].join(' ')) })),
         ...(decided ?? []).filter((r) => bodyOk(r) && dateOk(r)).map((r) => ({ type: 'decisions', r, hits: pick(r.actions ?? [], (a) => [a.item, a.motion, a.result].join(' ')) })),
-      ].filter((x) => !q || x.hits.length)
+      ].filter((x) => !filtered || x.hits.length)
         .sort((x, y) => y.r.date.localeCompare(x.r.date) || x.r.body.localeCompare(y.r.body))
         .slice(0, Math.min(Math.max(Number(limit) || 10, 1), 30))
         .map(({ type, r, hits }) => ({
           type, id: r.slug, body: r.body, body_name: r.body_name, meeting: r.meeting, date: r.date,
           ...(type === 'agenda'
-            ? { time: r.time, place: r.place, agenda_url: r.agenda_url, agenda_saved_copy: r.agenda_saved_copy, items: hits, ...(q ? { items_total: r.items.length } : {}) }
-            : { minutes_url: r.minutes_url, minutes_status: r.minutes_status, minutes_status_note: r.minutes_status_note, actions: hits, ...(q ? { actions_total: r.actions.length } : {}) }),
+            ? { time: r.time, place: r.place, agenda_url: r.agenda_url, agenda_saved_copy: r.agenda_saved_copy, items: hits, ...(filtered ? { items_total: r.items.length } : {}) }
+            : { minutes_url: r.minutes_url, minutes_status: r.minutes_status, minutes_status_note: r.minutes_status_note, actions: hits, ...(filtered ? { actions_total: r.actions.length } : {}) }),
           note: r.note, read: r.read, page: r.page_url,
           record: `${SITE}/api/v1/${type === 'agenda' ? 'agenda_guides' : 'meeting_decisions'}/${r.slug}.json`,
           ...freshness(r.sources),
@@ -255,6 +258,7 @@ const TOOLS = [
         note: `${NOTE} Meeting records are copied from official agendas and minutes. Describe them as they are written; do not say whether an item or vote was good or bad. "[name]" marks a private person's name we left out.`,
         count: out.length,
         results: out,
+        ...(matter ? { matter_page: `${SITE}/meetings/matters/${encodeURIComponent(matter)}/` } : {}),
         ...(out.length ? {} : { hint: 'Nothing matched. We cover the meetings listed at https://everythingmorgantown.org/meetings/agendas/. The official record is on each body\'s own page.' }),
       };
     },

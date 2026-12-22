@@ -29,3 +29,5 @@ $0.
 ## Follow-up
 
 The Claude review on #2166 pointed out that "voter list" dropped the words people search for. The County Clerk card now says "voter registration list" again. It still opens at grade 8.4.
+
+Checked 2026-12-06: resource cards above grade 9 (`check-reading`) are 65 of 404 on main, up from the 58 this branch reached.

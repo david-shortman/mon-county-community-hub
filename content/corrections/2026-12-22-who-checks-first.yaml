@@ -1,0 +1,7 @@
+date: 2026-12-22
+item: Who checks changes before they go live
+page: /about/
+kind: outdated
+found_by: our-check
+what: Our pages about this site said David checks changes about shelter, crisis help, food and benefits before they go live. That stopped being the rule on November 28, 2026. Most of those changes now get a second AI check instead, and David does not regularly review them afterward. Crisis line numbers still wait for him.
+link: https://github.com/david-shortman/mon-county-community-hub/pull/2411

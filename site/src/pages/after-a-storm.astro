@@ -21,7 +21,13 @@ const generator = [{ url: 'https://www.cdc.gov/carbon-monoxide/about/index.html'
 const floodWater = [{ url: 'https://www.weather.gov/safety/flood-turn-around-dont-drown', checked }];
 const mold = [{ url: 'https://www.cdc.gov/mold-health/about/index.html', checked }];
 const claim = [{ url: 'https://www.floodsmart.gov/how-do-i-start-my-flood-claim', checked }];
-const doh = [{ url: 'https://transportation.wv.gov/contact-us', checked }];
+// The Division of Highways' Report a Road Problem page lists both the
+// 1-833-WVROADS line and WVROADS@wv.gov (re-read 2026-11-30, #2047). The
+// department-wide contact page lists the phone line but not that email.
+const doh = [
+  { url: 'https://transportation.wv.gov/agencies/highways/report-road-problem', checked: '2026-11-30' },
+  { url: 'https://transportation.wv.gov/contact-us', checked: '2026-11-30' },
+];
 const city = [
   { url: 'https://www.morgantownwv.gov/428/Service-Request', checked },
   { url: 'https://morgantownwv.gov/219/Engineering-Public-Works', checked },

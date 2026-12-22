@@ -31,10 +31,12 @@ items:
       - Budget Revisions
       - Vacancies for Boards and Authorities
       - Fiduciary Orders
+    topics: [budget-and-taxes, appointments]
   - number: "4"
     title: Introduction of new employees/personnel changes
     kind: personnel
     line: The Commission is introduced to new staff. The agenda lists four new Sheriff's Office staff, three full-time and one part-time, by name.
+    topics: [staff, public-safety]
   - number: "5"
     title: Comments from the public
     kind: public-comment
@@ -43,10 +45,13 @@ items:
     title: Proclamation – National Hospice and Pallative Care Month
     kind: proclamation
     line: A statement by the Commission recognizing National Hospice and Palliative Care Month.
+    topics: [health]
   - number: "7"
     title: Receipt of sealed bids and bid opening for the Monongalia County Health Department Renovations
     kind: bids
     line: Sealed bids for renovation work for the County Health Department are opened in public. The agenda does not list a vote on these bids.
+    topics: [contracts, health]
+    matters: [health-department-renovations]
   - number: "8"
     title: "[name] – Grants"
     kind: presentation
@@ -63,14 +68,17 @@ items:
     title: Consideration to approve Requisition No. 43 for the University Town Centre Series 2023 A Property Tax District Administrative Expense Fund
     kind: vote
     line: A vote on a request to pay money from the administrative expense fund of the University Town Centre property tax district.
+    topics: [budget-and-taxes]
   - number: "11b"
     title: Consideration to approve Requisition No. 127 for the University Town Centre Excise Tax District Administrative Expense Fund
     kind: vote
     line: A vote on a request to pay money from the administrative expense fund of the University Town Centre excise tax district.
+    topics: [budget-and-taxes]
   - number: "11c"
     title: To consider for approval a request by Main Street Morgantown for $600 to record and televise the Annual Christmas Parade on December 2, 2026
     kind: vote
     line: A vote on a $600 request from Main Street Morgantown to record and televise the Christmas Parade on December 2, 2026.
+    topics: [budget-and-taxes]
   - number: "12"
     title: Reports from Elected Officials
     kind: report

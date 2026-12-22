@@ -511,3 +511,12 @@ not_saved:
   - url: https://irp.cdn-website.com/869937e9/files/uploaded/WRMylan_Rt51_2022.pdf
     reason: irp.cdn-website.com/robots.txt could not be read (HTTP 403), so nothing on that site was read
     checked: 2026-11-21
+  - url: https://www.monongaliacounty.gov/document_center/Agenda/REGULAR%20MEETINGS/2026/AGENDA%20December%2016,%202026.pdf?t=202612111523280
+    reason: the capture 20261213222214 could not be downloaded
+    checked: 2026-12-18
+  - url: https://www.morgantownwv.gov/AgendaCenter/ViewFile/Agenda/_12152026-3958
+    reason: the capture 20261210232948 could not be downloaded
+    checked: 2026-12-18
+  - url: https://www.morgantownwv.gov/AgendaCenter/ViewFile/Agenda/_12152026-3959
+    reason: the capture 20261210233455 could not be downloaded
+    checked: 2026-12-18

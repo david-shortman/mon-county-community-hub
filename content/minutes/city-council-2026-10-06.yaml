@@ -15,22 +15,30 @@ actions:
     motion: to approve the above-entitled ordinance to third reading
     result: Motion carried
     vote: "7-0"
+    topics: [utilities, budget-and-taxes]
+    matters: [morgans-run-water-extension]
   - item: Consideration of Approval of (Second Reading) of An Ordinance Authorizing the Morgans Run Water Extension Project (First Reading September 15, 2026)
     motion: to approve the above-entitled ordinance
     result: Motion carried
     vote: "7-0"
+    topics: [utilities]
+    matters: [morgans-run-water-extension]
   - item: Boards and Commissions
     motion: "to appoint, by acclamation, [name] to the Sister Cities Commission for a three-year term: 6/1/2025-5/31/2028"
+    topics: [appointments]
   - item: Boards and Commissions
     motion: "to appoint, by acclamation, [name] to the ICC Building Code Board of Appeals for a five-year term: 5/1/2026-4/30/2031"
+    topics: [appointments]
   - item: Consideration of Approval of A Resolution Amending the FY 2026-2027 Budget Revision for the Morgantown Capital Escrow Fund (Revision #3)
     motion: to approve the above-entitled Resolution
     result: Motion carried
     vote: "7-0"
+    topics: [budget-and-taxes]
   - item: An Ordinance Providing for Release of an Easement and Acceptance of a Modified Easement over Parcel 45.4 of Tax Map 15
     motion: to approve the above-entitled ordinance to second reading
     result: Motion carried
     vote: "7-0"
+    topics: [housing-and-land]
   - item: Executive Session
     motion: to go into executive session
     result: Motion carried by acclamation

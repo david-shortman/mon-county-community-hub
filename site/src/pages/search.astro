@@ -7,32 +7,32 @@ import SearchBox from '../components/SearchBox.astro';
 import DoorCards from '../components/DoorCards.astro';
 import CrisisLine from '../components/CrisisLine.astro';
 import { inlineSource } from '../lib/search-plan.mjs';
+import { inlineSay } from '../lib/say.mjs';
 // The search code is shared with the search test (#1286).
-const searchCode = inlineSource();
+const searchCode = inlineSource() + inlineSay();
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 <Base searchable={false} title="Search Mon County help" description="Search plain-language help pages for Morgantown and Monongalia County, WV. The search runs on your phone, and we never collect what you search for.">
   <h1>Search</h1>
   <SearchBox id="search-q" />
-  {/* Crisis words (CRISIS in search-plan.mjs, #1647) show the crisis line's
-      911 and 988 box here, above the results. The script copies it from the
-      template into this live region, so screen readers read it out. */}
-  <div id="search-crisis" aria-live="polite"></div>
-  <template id="search-crisis-box"><CrisisLine /></template>
+  {/* The 911 and 988 line always shows here. Until December 2026 it showed only
+      for crisis words, but people say these things in too many ways for any list
+      to catch (in a test of 80 unseen sentences the list missed most). The words
+      in search-plan.mjs still decide which page comes first. */}
+  <div id="search-crisis"><CrisisLine /></div>
   <p id="search-status" class="search-status" role="status" aria-live="polite"></p>
   <ol id="search-results" class="search-results" hidden></ol>
-  <noscript><CrisisLine /><p>Search needs JavaScript, which is off on this browser. Pick what is going on below, see <a href={`${base}/topics/`}>all topics</a>, or call or text 211.</p></noscript>
+  <noscript><p>Search needs JavaScript, which is off on this browser. Pick what is going on below, see <a href={`${base}/topics/`}>all topics</a>, or call or text 211.</p></noscript>
   <DoorCards heading="Or pick what is going on" id="browse" />
   <p class="meta">The search runs on your phone. Your words are never sent to us or to the site’s host, and we never store them. Like any visit, the host can see which files your phone loads, including the search files for the pages that match.</p>
   <script is:inline set:html={searchCode}></script>
-  <style>:global(#search-crisis .crisis-line) { margin-top: 12px; }</style>
+  {/* Two lines of room, so results don't jump when the message gets shorter. */}
+  <style>:global(#search-crisis .crisis-line) { margin-top: 12px; } .search-status:not(:empty) { min-height: 3.2em; }</style>
   <script is:inline define:vars={{ base }}>
     (function () {
       var input = document.getElementById('search-q');
       var status = document.getElementById('search-status');
       var list = document.getElementById('search-results');
-      var crisisBox = document.getElementById('search-crisis');
-      var crisisTpl = document.getElementById('search-crisis-box');
       var pagefind;
       function current() {
         var h = location.hash.match(/^#q=(.*)$/);
@@ -46,40 +46,92 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       // The search itself (misspellings, filler words, other words for the same
       // thing, and the order) is src/lib/search-plan.mjs, shared with the search test.
       var find = SearchPlan.find;
+      // Example sentences (src/lib/say.mjs), loaded on the first search. If they
+      // don't load, the word search works on its own.
+      var say;
+      var turns = 0, lateTurn = 0; // which search is newest, so an old one never writes over it
+      function sentences() {
+        say = say || fetch(base + '/search-sentences.json').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(Say.make).catch(function () { say = null; return null; });
+        return say;
+      }
       function run(q) {
         input.value = q;
         list.hidden = true; list.innerHTML = '';
-        // Show the 988 box before the search loads, so it shows even if search fails.
-        var danger = SearchPlan.crisis(q);
-        if (!danger) crisisBox.innerHTML = '';
-        else if (!crisisBox.firstElementChild) crisisBox.appendChild(crisisTpl.content.cloneNode(true));
+        // A link that already has words about being hurt by someone: take them out
+        // of the address. (The browser may have saved that visit before this ran.
+        // Words typed in our own box never get that far; see SearchBox.astro.)
+        if (SearchPlan.hush(q)) { try { history.replaceState(null, '', location.pathname); } catch (e) {} }
+        var turn = ++turns, shown = [], sayer = null; // before the next line, so clearing the box stops an older search
         if (!q.trim()) { status.textContent = ''; return; }
         status.textContent = 'Searching…';
-        load().then(function (pf) { return find(pf, q); }).then(function (found) {
-          var items = found.items;
-          if (!items.length) {
-            status.textContent = 'No pages match "' + q + '". Try fewer words, pick from the list below, or call or text 211.';
-            return;
-          }
+        // Answers come in two steps. The sentences are small and arrive first, so a
+        // clear match shows right away. The word search adds its pages underneath.
+        function add(items) {
           items.forEach(function (d) {
             var li = document.createElement('li');
             var a = document.createElement('a');
             a.href = d.url; a.textContent = (d.meta && d.meta.title) || d.url;
             var p = document.createElement('p');
-            p.innerHTML = d.excerpt; // Pagefind escapes page text and marks matches with <mark>.
+            p.innerHTML = d.excerpt; // Pagefind escapes page text and marks matches with <mark>. Our own summaries are escaped at build.
             li.append(a, p); list.append(li);
+            shown.push(d);
           });
-          list.hidden = false;
-          var shown = found.fixed || q;
-          status.textContent = (found.fixed ? 'Showing results for "' + found.fixed + '". ' : '') + (found.some
-            ? 'No page has all of "' + shown + '". These pages have some of your words.'
-            : items.length + (items.length === 1 ? ' page matches "' : ' pages match "') + shown + '".');
+          if (shown.length) list.hidden = false;
+        }
+        function early(late) {
+          if (turn !== turns || !sayer || shown.length) return;
+          add(Say.early(q, sayer.find(q), SearchPlan.pinned(q), sayer.page, late));
+          if (shown.length) status.textContent = 'Closest to "' + q + '". Looking for more…';
+        }
+        var ready = sentences().then(function (x) { sayer = x; if (turn === turns) early(turn === lateTurn); return x; });
+        setTimeout(function () { if (turn === turns) { lateTurn = turn; early(true); } }, 2500);
+        Promise.all([load().then(function (pf) { return find(pf, q); }), ready]).then(function (got) {
+          if (turn !== turns) return;
+          var found = got[0], before = shown.length;
+          var items = Say.blend(q, found, got[1] ? got[1].find(q) : []);
+          add(before ? Say.under(shown, items) : items);
+          if (!shown.length) {
+            status.textContent = 'No pages match "' + q + '". Try fewer words, pick from the list below, or call or text 211.';
+            return;
+          }
+          var typed = found.fixed || q;
+          status.textContent = (found.fixed ? 'Showing results for "' + found.fixed + '". ' : '') + (before || found.some
+            ? 'These pages look closest to "' + typed + '".'
+            : shown.length + (shown.length === 1 ? ' page matches "' : ' pages match "') + typed + '".');
         }).catch(function () {
-          status.textContent = 'Search could not load. Pick from the list below, or call or text 211.';
+          if (turn !== turns) return;
+          status.textContent = shown.length ? 'The rest of the search could not load. These look closest.' : 'Search could not load. Pick from the list below, or call or text 211.';
         });
       }
+      // Start loading the small sentence file once someone types.
+      input.addEventListener('input', sentences, { once: true });
+      var address = function (q) { return q ? '#q=' + encodeURIComponent(q) : location.pathname; };
       window.addEventListener('hashchange', function () { run(current()); });
-      run(current());
+      // Puts a search in the address so Back, reload and sharing work, once the
+      // sentences have had a look. If it seems to be about being hurt by someone,
+      // it stays out of the address, and so out of the browser's history.
+      var HUSH = ['/life-events/leaving-an-unsafe-home/', '/protective-orders/'];
+      function remember(q, how) {
+        if (SearchPlan.hush(q)) return;
+        sentences().then(function (x) {
+          // Without the sentences we can't tell, so leave the address alone.
+          if (!x) return;
+          var top = x.find(q)[0];
+          if (input.value !== q || (top && top.score >= 0.12 && HUSH.indexOf(top.page) >= 0)) return;
+          try { history[how](null, '', address(q)); } catch (e) {}
+        });
+      }
+      // A new search from the box on this page.
+      window.addEventListener('site-search', function (ev) {
+        var q = ev.detail;
+        if (q !== current() && location.hash) { try { history.pushState(null, '', location.pathname); } catch (e) {} run(q); remember(q, 'replaceState'); }
+        else { run(q); if (q && q !== current()) remember(q, 'pushState'); }
+      });
+      // A search handed over from another page's box.
+      var handed = null;
+      try { handed = sessionStorage.getItem('em-search'); sessionStorage.removeItem('em-search'); } catch (e) {}
+      if (handed) remember(handed, 'replaceState');
+      run(handed || current());
     })();
   </script>
 </Base>

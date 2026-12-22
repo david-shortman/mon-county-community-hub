@@ -20,8 +20,8 @@ cost: free
 call_script: medical-bill
 sources:
   - url: https://www.monhealth.com/main/financial-assistance
-    checked: 2026-10-31
+    checked: 2026-12-18
   - url: https://www.monhealth.com/Uploads/Public/Documents/PDFs/Hospital_Financial_Assistance-FIN021new.pdf
-    checked: 2026-10-31
+    checked: 2026-12-18
   - url: https://www.monhealth.com/Uploads/Public/Documents/Billing%20Financial%20Assistance/Financial%20Assistance%20Application%20040119%201.pdf
-    checked: 2026-10-31
+    checked: 2026-12-18

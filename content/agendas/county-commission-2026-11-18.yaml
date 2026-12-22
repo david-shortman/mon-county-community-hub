@@ -31,10 +31,12 @@ items:
       - Budget Revisions
       - Vacancies for Boards and Authorities
       - Fiduciary Orders
+    topics: [budget-and-taxes, appointments]
   - number: "4"
     title: Introduction of new employees/personnel changes
     kind: personnel
     line: The Commission is introduced to new staff. The agenda lists one part-time Sheriff Utility Officer/Court Security for the Sheriff, by name.
+    topics: [staff, public-safety]
   - number: "5"
     title: Presentation - GIS
     kind: presentation
@@ -55,18 +57,24 @@ items:
     title: Consideration of approval of a Consultant Agreement with MuniCap, Inc. under which MuniCap would complete an updated study of the Harmony Grove TIF District and prepare an updated Revenue Report and debt service coverage calculations in connection with proposed modifications to the terms of TIF Bonds previously issued by the County Commission for the Harmony Grove TIF District
     kind: vote
     line: A vote on a consultant agreement with MuniCap, Inc. for an updated study and revenue report on the Harmony Grove TIF District, tied to proposed changes to the terms of TIF bonds the Commission issued earlier for that district. In a TIF (tax increment financing) district, the growth in property tax from the area pays for projects there.
+    topics: [contracts, budget-and-taxes]
+    matters: [harmony-grove-tif-study]
   - number: "9b"
     title: Consideration to approve AIA B253 Agreement for Furniture, Furnishings and Equipment Design Services as a supplement to the Owner-Architect Agreement dated July 14, 2026 with Silling Associates, Inc. for the Monongalia County Health Department Project
     kind: vote
     line: A vote on an added agreement with Silling Associates, Inc. for furniture and equipment design services for the Health Department project. It adds to the architect agreement dated July 14, 2026.
+    topics: [contracts, health]
+    matters: [health-department-renovations]
   - number: "9c"
     title: Consideration to approve the additional compensation for the Assessor of Monongalia County as indicated by the letter received from Matthew Irby, WV State Tax Commissioner, that the Assessor has substantially completed the additional duties pursuant to WV Code § 7-7-6b
     kind: vote
     line: A vote on added pay for the County Assessor under WV Code § 7-7-6b. The agenda says a letter from the State Tax Commissioner states the Assessor has substantially completed the added duties.
+    topics: [staff]
   - number: "9d"
     title: Consideration of Requisition No. 120 for the University Town Centre Economic Opportunity Development District Subaccount
     kind: vote
     line: A vote on a request to pay money from a University Town Centre Economic Opportunity Development District account.
+    topics: [budget-and-taxes]
   - number: "10"
     title: Reports from Elected Officials
     kind: report

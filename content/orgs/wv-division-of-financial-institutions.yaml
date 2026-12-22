@@ -2,9 +2,9 @@ name: West Virginia Division of Financial Institutions
 slug: wv-division-of-financial-institutions
 kind: government
 website: https://dfi.wv.gov
-summary: The state office that licenses and oversees lenders in West Virginia. People can ask it whether a lender is allowed to lend here.
+summary: The state office that regulates and supervises state-chartered banks and credit unions, consumer lenders, and mortgage lenders and brokers in West Virginia.
 topics: [money]
 area: statewide
 sources:
   - url: https://dfi.wv.gov/consumers
-    checked: 2026-10-31
+    checked: 2026-12-15
