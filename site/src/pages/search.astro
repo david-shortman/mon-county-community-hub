@@ -12,7 +12,7 @@ import { inlineSay } from '../lib/say.mjs';
 const searchCode = inlineSource() + inlineSay();
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
-<Base look="town" searchable={false} title="Search Mon County help" description="Search plain-language help pages for Morgantown and Monongalia County, WV. The search runs on your phone, and we never collect what you search for.">
+<Base searchable={false} title="Search Mon County help" description="Search plain-language help pages for Morgantown and Monongalia County, WV. The search runs on your phone, and we never collect what you search for.">
   <h1>Search</h1>
   <SearchBox id="search-q" label="Say what's going on" placeholder="my heat got shut off" button="Go" />
   {/* The 911 and 988 line always shows here. Until December 2026 it showed only

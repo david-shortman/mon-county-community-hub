@@ -140,12 +140,12 @@ const N = steps.length;
   /* ===== Follow one ordinance (#1443). Press tokens only; all scoped to #ord-explainer. ===== */
   #ord-explainer .ord-key { font-size: 0.95rem; color: var(--muted); }
   #ord-explainer .ord-steps { list-style: none; margin: var(--s5) 0; padding: 0; }
-  #ord-explainer .ord-steps > li { margin: 0 0 var(--s4); padding: var(--s3) var(--s4); background: var(--card); border: 1px solid var(--line); border-top: 2px solid var(--fg); border-radius: 2px; scroll-margin-top: var(--s4); }
+  #ord-explainer .ord-steps > li { margin: 0 0 var(--s4); padding: var(--s3) var(--s4); background: var(--card); border: 1px solid var(--line); border-radius: 12px; scroll-margin-top: var(--s4); }
   #ord-explainer .ord-steps h3 { margin: 0 0 var(--s2); }
   #ord-explainer .ord-steps p { margin: 0 0 var(--s2); }
   #ord-explainer .ord-steps p:last-child { margin-bottom: 0; }
   #ord-explainer .ord-when { font-family: var(--kicker); font-weight: 800; font-size: 0.875rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
-  #ord-explainer .ord-snap { margin: var(--s2) 0 var(--s3); padding: var(--s2); background: var(--bg); border-radius: 2px; }
+  #ord-explainer .ord-snap { margin: var(--s2) 0 var(--s3); padding: var(--s2); background: var(--bg); border-radius: 8px; }
   #ord-explainer .ord-summary h3 { margin: 0 0 var(--s2); }
 
   /* Drawing parts */
@@ -209,7 +209,7 @@ const N = steps.length;
   }
   @media (min-width: 44rem) {
     #ord-explainer.is-live .ord-scrolly { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s5); align-items: start; }
-    #ord-explainer#ord-explainer.is-live .ord-stage { position: sticky; top: calc(env(safe-area-inset-top, 0px) + var(--s4)); margin-top: var(--s5); padding: var(--s3); background: var(--card); border: 1px solid var(--line); border-top: 2px solid var(--fg); border-radius: 2px; }
+    #ord-explainer#ord-explainer.is-live .ord-stage { position: sticky; top: calc(env(safe-area-inset-top, 0px) + var(--s4)); margin-top: var(--s5); padding: var(--s3); background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
   }
   /* Tall phones: the drawing holds at the top while the steps scroll under it.
      Short or zoomed-in screens keep a still drawing in each step instead. */

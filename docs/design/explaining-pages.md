@@ -25,7 +25,7 @@ Six pages say what this site is and how it works. They are for a busy person who
 
 ## The look
 
-Used only on these pages, through `ExplainPage.astro` and `src/styles/explain.css`. White page, Fraunces 800 headings, Atkinson Hyperlegible Next text, teal (#0f4c5c) and yellow (#ffd166) in one block. Both fonts are open (SIL Open Font License), cut to basic Latin, and served from this site. Dark mode has its own colors. `site/test/explain-look.test.mjs` holds every text color to 7 to 1.
+Used only on these pages, through `ExplainPage.astro` and `src/styles/explain.css`. White page, Fraunces 800 headings, Atkinson Hyperlegible Next text, teal (#0f4c5c) and yellow (#ffd166) in one block. Both fonts are open (SIL Open Font License), cut to basic Latin, and served from this site. Dark mode has its own colors. `npm run check-contrast` holds every text color to 7 to 1.
 
 ## Where each example comes from
 

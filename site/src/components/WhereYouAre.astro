@@ -46,9 +46,9 @@ const marks = steps
   /* The line: a rail joining the step gates, down on phones and across on wide screens. */
   .way::before { content: ""; position: absolute; left: 21px; top: var(--s4); bottom: var(--s4); width: 3px; background: var(--water); }
   .way li { position: relative; }
-  .way a { display: grid; grid-template-columns: 42px minmax(0, 1fr); column-gap: var(--s3); align-items: start; min-height: 44px; padding: var(--s2) var(--s3) var(--s2) 0; color: var(--fg); text-decoration: none; border: 1px solid transparent; border-radius: 2px; }
+  .way a { display: grid; grid-template-columns: 42px minmax(0, 1fr); column-gap: var(--s3); align-items: start; min-height: 44px; padding: var(--s2) var(--s3) var(--s2) 0; color: var(--fg); text-decoration: none; border: 1px solid transparent; border-radius: 10px; }
   .way a:hover .way-t { text-decoration: underline; }
-  .way-n { grid-row: span 2; justify-self: center; display: grid; place-items: center; width: 30px; height: 30px; background: var(--water); color: var(--card); font-weight: 800; border-radius: 2px; font-variant-numeric: tabular-nums; }
+  .way-n { grid-row: span 2; justify-self: center; display: grid; place-items: center; width: 30px; height: 30px; background: var(--water); color: var(--card); font-weight: 800; border-radius: 8px; font-variant-numeric: tabular-nums; }
   .way-t { font-weight: 700; color: var(--accent); }
   .way-c { color: var(--fg); font-size: 1rem; }
   .way-note { margin: var(--s2) 0 0; font-size: 0.95rem; color: var(--muted); }

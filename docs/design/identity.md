@@ -2,6 +2,8 @@
 
 This guide says how the things we build can feel like they come from Morgantown and Monongalia County, without getting harder to read or use. It is the source of truth for colors, the one motif, and local wording. Every site, app, and tool we build should follow it.
 
+**Version 4 (December 22, 2026): the town look, on every page.** David picked it and said to put it everywhere. White pages, teal, and Fraunces headings. **[`town-look.md`](town-look.md) is the guide now.** Where a section below disagrees with it (palette, type, corners, quilt marks), `town-look.md` wins. The logo has not changed.
+
 **Version 3 (November 2, 2026): the Press look.** David picked "Press" from three preview looks in the identity wave (#396): a small local paper, set by hand. It changed the palette (sandstone and hemlock inks), added a serif for headings on everyday pages, ruled lines instead of soft boxes, quilt marks, and one spacing scale. The decision is in [`docs/decisions/2026-11-02-1545-press-look.md`](../decisions/2026-11-02-1545-press-look.md), and the full notes are in [`docs/design/looks/press.md`](looks/press.md). The sections changed are "Palette," "Type" and "No drawn motif."
 
 **The explaining pages have their own look (December 2026).** Six pages about the project (`/about/`, `/how-it-works/`, `/one-mistake/`, `/partners/`, `/hard-questions/`, `/who-is-david/`) use a whiter look David picked on December 22, 2026: Fraunces headings, Atkinson text and one teal block with a yellow button. Every other page keeps Press. See [`explaining-pages.md`](explaining-pages.md). The home page, search and `/utility-bills/` use the same colors in the [town look](town-look.md).

@@ -156,16 +156,16 @@ const worked = SITUATIONS.map((s) => ({ ...s, steps: ladder(L, s.input) }));
   .cl th, .cl td { border: 1px solid var(--line); padding: var(--s2) var(--s3); text-align: left; vertical-align: top; }
   .cl thead th { font-size: 0.9rem; }
   .cl-small { font-size: 0.9rem; color: var(--muted); }
-  .cl-sit { border: 1px solid var(--line); border-radius: 4px; margin: var(--s2) 0; background: var(--card); }
+  .cl-sit { border: 1px solid var(--line); border-radius: 12px; margin: var(--s2) 0; background: var(--card); }
   .cl-sit summary { cursor: pointer; padding: var(--s3); min-height: 44px; font-weight: 700; }
   .cl-steps { margin: 0; padding: 0 var(--s3) var(--s3); list-style: none; display: grid; gap: var(--s2); }
   .cl-step { padding: var(--s2) var(--s3); border-left: 4px solid var(--line); }
   .cl-step.is-under { border-left-color: var(--accent); }
   .cl-step.is-near { border-left-color: var(--brick); }
-  .cl-tool { margin: var(--s5) 0; padding: var(--s4); background: var(--card); border: 1px solid var(--line); border-top: 2px solid var(--fg); }
+  .cl-tool { margin: var(--s5) 0; padding: var(--s4); background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
   .cl-field { margin: 0 0 var(--s4); }
   .cl-field label[for] { display: block; font-weight: 700; margin-bottom: var(--s2); }
-  #cl-income, #cl-size { font: inherit; min-height: 44px; padding: 0 var(--s3); border: 1px solid var(--fg); border-radius: 3px; background: var(--card); color: var(--fg); }
+  #cl-income, #cl-size { font: inherit; min-height: 44px; padding: 0 var(--s3); border: 1px solid var(--fg); border-radius: 10px; background: var(--card); color: var(--fg); }
   #cl-income { width: 100%; max-width: 14rem; }
   .cl-opt { display: flex; gap: var(--s2); align-items: flex-start; min-height: 44px; padding-block: var(--s2); }
   .cl-opt input { width: 22px; height: 22px; margin-top: 2px; flex: none; accent-color: var(--accent); }
