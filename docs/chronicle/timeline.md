@@ -115,3 +115,15 @@ One line per notable event, oldest first. Times are UTC. Add new lines at the bo
 - Dec 14: Open `high-stakes` items drop from 16 to 3 over the week, 26 merged ([#2305](https://github.com/david-shortman/mon-county-community-hub/issues/2305))
 - Dec 14: Weekly findability run: 76 on the original 32, 75 on all 76 ([#2297](https://github.com/david-shortman/mon-county-community-hub/pull/2297))
 - Dec 14: Week seven dispatch: 44 PRs merged, 47 items waiting on David ([dispatch](2026-12-14-week.md))
+
+## 2026-12-15 to 2026-12-20
+
+- Dec 15: Shelter changes merge: Help now reads the Tonight record, shelter updates go out after a second check ([#2241](https://github.com/david-shortman/mon-county-community-hub/pull/2241), [#2264](https://github.com/david-shortman/mon-county-community-hub/pull/2264), [#2078](https://github.com/david-shortman/mon-county-community-hub/pull/2078))
+- Dec 15: Rolling re-check of the oldest high-stakes records starts ([#2309](https://github.com/david-shortman/mon-county-community-hub/pull/2309))
+- Dec 16: LIEAP page says how regular LIEAP took applications ([#2327](https://github.com/david-shortman/mon-county-community-hub/pull/2327))
+- Dec 18: Shot pages say Vaccines for Children is federally funded, not free ([#2347](https://github.com/david-shortman/mon-county-community-hub/pull/2347))
+- Dec 19: Weekly fact spot check, 10 of 10 confirmed ([#2360](https://github.com/david-shortman/mon-county-community-hub/pull/2360))
+- Dec 19: Discovery: the senior services site moved ([file](../discoveries/2026-12-19-senior-services-site-moved.md))
+- Dec 20: Rolling re-check reaches round 22; high-stakes records read within 30 days rise from about 20% to 58% ([#2369](https://github.com/david-shortman/mon-county-community-hub/pull/2369))
+- Dec 20: Weekly findability run: 77 on the original 32, 75 on all 76; Legal Aid online pause found ([#2373](https://github.com/david-shortman/mon-county-community-hub/pull/2373), [#2372](https://github.com/david-shortman/mon-county-community-hub/issues/2372))
+- Dec 20: Week eight dispatch: 47 PRs merged in six days, 45 items waiting on David ([dispatch](2026-12-20-week.md))
