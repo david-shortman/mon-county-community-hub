@@ -14,7 +14,6 @@ pages:
     - "disconnect notice on the door"
     - "water got turned off for nonpayment"
     - "my water is off"
-    - "water shut off and power shut off"
     - "liheap"
     - "how do i get on a payment plan for my heating bill"
     - "behind on mub bill"
@@ -162,6 +161,9 @@ pages:
     - "lost my place, dont know where to stay"
     - "do shelters take couples"
   /medicaid-2027/:
+    - "my medicaid got cut off"
+    - "got denied for medicaid"
+    - "kicked me off medicaid"
     - "work requirement for medicaid"
     - "am i gonna lose my medical card in january"
     - "80 hours a month"

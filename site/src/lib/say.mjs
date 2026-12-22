@@ -55,13 +55,13 @@ export function earlySay(q, hits, pin, page, late, also) {
 // Adds the full results under what is already on the screen, so nothing a
 // person is reading or about to tap moves.
 // Whether the first page has earned the big "Start here" block. A crisis search
-// has. Anything else needs a strong match: at 0.36 and up all 35 first pages in
-// the exam were right, while "he pulled a gun on me" once matched the dentist
-// page at 0.24. When unsure, a plain list.
+// has. Anything else needs a strong match: at 0.40 and up every first page in
+// the exam was right, while "my medicaid got cut off" once matched the SNAP page
+// at 0.38. When unsure, a plain list.
 export function sureSay(q, hits, pin) {
   if (pin) return true;
   var n = (String(q).match(/[a-z0-9]+/gi) || []).length;
-  return !!(n > 3 && hits[0] && hits[0].score >= 0.36 && hits[0].score - (hits[1] ? hits[1].score : 0) >= 0.06);
+  return !!(n > 3 && hits[0] && hits[0].score >= 0.4 && hits[0].score - (hits[1] ? hits[1].score : 0) >= 0.06);
 }
 
 export function addUnder(shown, items) {

@@ -13,7 +13,7 @@ David picked this look on December 22, 2026, from mockups they tried on their ph
 - **Help stays high.** On a phone, the search box, 211, 911 and 988 are all on the home page's first screen.
 - **Under 50 KB.** The home page and bill page load one heading font and use system text. The photo is a 440 px band of about 11 KB.
 - **Never fold a shutoff or an emergency.** Folds are for questions that can wait. Every fold has a hint, and prints open.
-- **Search:** a clear match gets the teal block with "Start here". A guess never does: outside a crisis search, the match must score 0.36 or more (`sureSay` in `say.mjs`). Words that sound like danger make the 911 and 988 line big, and put the pages that fit ahead of chance matches.
+- **Search:** a clear match gets the teal block with "Start here". A guess never does: outside a crisis search, the match must score 0.40 or more (`sureSay` in `say.mjs`). Words that sound like danger make the 911 and 988 line big, and put the pages that fit ahead of chance matches.
 - **The photo comes from `content/photos.yaml`,** with its credit at the bottom of the page.
 
 ## Where it lives
