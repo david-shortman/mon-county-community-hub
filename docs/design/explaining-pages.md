@@ -37,7 +37,8 @@ Used only on these pages, through `ExplainPage.astro` and `src/styles/explain.cs
 | Office hours no page backed up | `docs/build-log/2026-12-21-2341-drop-unsourced-text-and-hours.md` |
 | Two "last checked" dates for one shelter, and long pages | `docs/reviews/2026-12-07-site.md` |
 | 74 of 76, and 0 of 74 | `docs/scoreboard.md`, December 20, 2026 run |
-| About 10 listings re-read at random each week | `docs/scorecard/spot-checks/` (weekly since December 7, 2026) |
+| Some listings re-read at random most weeks | `docs/scorecard/spot-checks/`, then `content/accuracy/` |
+| About 50 listings re-read, one out of date, two with a detail not backed up | `docs/scorecard/spot-checks/` (five runs, November 1 to December 19, 2026) and issue 2378 |
 | Real searches pick the work from January 2027 | `docs/plans/2027-q1-experiments.md` |
 
 ## Check these when they change

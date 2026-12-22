@@ -1,0 +1,339 @@
+# Accuracy sample (docs/playbook/accuracy-check.md). Drawn by the date alone.
+# Claims are what the site said that day: never edit them.
+date: 2026-12-22
+practice: true
+pool_size: 757
+checked_by: Three blind AI checkers (Claude), five listings each. A fourth re-read both misses.
+listings:
+  - file: resources/ascend-wv-morgantown.yaml
+    name: Ascend WV, for remote workers moving to the Morgantown area
+    claims:
+      - field: Cost
+        claim: free
+        result: not-backed-up
+        url: https://ascendwv.com/terms-conditions-eligibility-requirements/
+        checked: 2026-12-22
+        note: "No page read says applying or taking part is free of charge. Nothing contradicts it: pages mention no fee and the program pays participants $12,000. Tried FAQ, apply page, terms, Morgantown Area page. The linked application form was not opened."
+        second_look: agrees
+      - field: Who it's for
+        claim: People who now live full time outside West Virginia. They also work remotely full time (or are able to) for a business based outside the state. Or they are self-employed outside the state with a business they can run remotely. You must be 18 or older and a U.S. citizen or green card holder.
+        result: matches
+        url: https://ascendwv.com/terms-conditions-eligibility-requirements/
+        checked: 2026-12-22
+      - field: What to do
+        claim: Read the program's terms and FAQ, then apply online. Its site says applications for the Morgantown Area are open now. Check the site before you plan around it, because this can change.
+        result: matches
+        url: https://ascendwv.com/featured-communities/morgantown-area/
+        checked: 2026-12-22
+  - file: resources/morgantown-adopt-a-street.yaml
+    name: Adopt a city street in Morgantown
+    claims:
+      - field: Phone
+        claim: 304-241-3116
+        result: matches
+        url: https://www.morgantownwv.gov/CivicSend/ViewMessage/message/260486
+        checked: 2026-12-22
+      - field: Cost
+        claim: free
+        result: not-backed-up
+        url: https://www.morgantownwv.gov/CivicSend/ViewMessage/message/260486
+        checked: 2026-12-22
+        note: No page read says adopting a street is free. Nothing states a fee, but volunteers are 'responsible for providing their own trash bags'. Tried both city releases (260486, 269456) and the city 311 page. The sign-up form is on seeclickfix.com, whose robots.txt bars ClaudeBot, so it was not read.
+        second_look: agrees
+      - field: Who it's for
+        claim: Groups, businesses and individuals who want to keep a street clean. Only streets the City of Morgantown maintains can be adopted.
+        result: matches
+        url: https://www.morgantownwv.gov/CivicSend/ViewMessage/message/260486
+        checked: 2026-12-22
+      - field: What to do
+        claim: Sign up through Morgantown 311 by choosing "Adopt a City Street." Do at least 4 cleanups a year to get a sign with your name on the street.
+        result: matches
+        url: https://www.morgantownwv.gov/CivicSend/ViewMessage/message/260486
+        checked: 2026-12-22
+        note: "Four-cleanup rule and 311 sign-up are in this 2025 release; the 'Adopt a City Street' category name is at https://www.morgantownwv.gov/m/newsflash/home/detail/567. Not in our listing: adopters must renew each fall."
+  - file: resources/wvu-student-legal-services.yaml
+    name: Free legal help for WVU students
+    claims:
+      - field: Phone
+        claim: 304-293-4897
+        result: could-not-check
+        checked: 2026-12-22
+        note: studentlegalservices.wvu.edu (home, /slsfaq, /apply) returned 403 'Request blocked'; not worked around. No readable WVU page gave the number.
+      - field: Cost
+        claim: No fee for the legal help. If your case goes to court, you pay court filing and service fees.
+        result: could-not-check
+        checked: 2026-12-22
+        note: studentlegalservices.wvu.edu (home, /slsfaq, /apply) returned 403 'Request blocked'; not worked around. A 2024 WVU calendar page (cal.wvu.edu/event/free-legal-services-for-wvu-students) says services are free of charge, but the court filing and service fee rule could not be checked.
+      - field: Who it's for
+        claim: WVU students who are enrolled now and have paid the student activity fee. It helps with leases and landlord problems, consumer issues and contracts. It also helps with insurance claims, family law, wills and powers of attorney, debt collection, expungements, name changes, and criminal matters (advice only). It cannot help with cases against other students, student groups, WVU staff or WVU.
+        result: could-not-check
+        checked: 2026-12-22
+        note: studentlegalservices.wvu.edu (home, /slsfaq, /apply) returned 403 'Request blocked'; not worked around. The activity fee rule, full service list and exclusions could not be checked.
+      - field: What to do
+        claim: Fill out the application for services on the Student Legal Services website. Staff will call or email you to set an appointment. Bring every paper about your problem, such as your lease, letters and emails. WVU's Off-Campus Housing office suggests a free lease review with Student Legal Services before you sign a lease. The office is in Elizabeth Moore Hall, Room G-5. Questions, call 304-293-4897 or email sls@mail.wvu.edu.
+        result: could-not-check
+        checked: 2026-12-22
+        note: studentlegalservices.wvu.edu (home, /slsfaq, /apply) returned 403 'Request blocked'; not worked around. campuslife.wvu.edu (off-campus housing) also returned 403. Application steps, office room, phone, email and lease review advice could not be checked.
+  - file: resources/monchd-dentistry.yaml
+    name: Dental care at the Monongalia County Health Department
+    claims:
+      - field: Phone
+        claim: 304-598-5108
+        result: matches
+        url: https://www.monchd.org/departments-programs/mchd-dentistry
+        checked: 2026-12-22
+      - field: Cost
+        claim: Accepts private pay, many insurance plans, WV Medicaid, and WVCHIP (health coverage for children). Without dental insurance, a first visit for adults 18 and older (exam and X-rays) is $125, and the cleaning costs extra. For children 5 and under without insurance, an exam, cleaning and fluoride is $75.
+        result: matches
+        url: https://www.monchd.org/departments-programs/mchd-dentistry
+        checked: 2026-12-22
+      - field: Who it's for
+        claim: Children and adults. The dental clinic does checkups and cleanings, and repairs teeth when needed. It is taking new patients. It suggests a child's first visit around their first birthday.
+        result: matches
+        url: https://www.monchd.org/departments-programs/mchd-dentistry
+        checked: 2026-12-22
+      - field: What to do
+        claim: Call 304-598-5108 to make an appointment.
+        result: matches
+        url: https://www.monchd.org/departments-programs/mchd-dentistry
+        checked: 2026-12-22
+  - file: resources/mpls-library-card.yaml
+    name: Get a library card
+    claims:
+      - field: Phone
+        claim: 304-291-7425
+        result: matches
+        url: https://www.morgantownwv.gov/BusinessDirectoryii.aspx?ysnShowAll=1&lngNewPage=0
+        checked: 2026-12-22
+        note: Confirmed on the City of Morgantown's own resource directory, not on the library's site, which bars Claude's crawlers.
+      - field: Cost
+        claim: Free for West Virginia residents. $20 a year for out-of-state residents.
+        result: could-not-check
+        checked: 2026-12-22
+        note: The library's own site, mympls.org, bars Claude's crawlers by name in robots.txt, so its card page was not read. Free resident card and $20 a year out-of-state fee could not be checked.
+      - field: Who it's for
+        claim: West Virginia residents get a full library card for free. Out-of-state residents can get one too.
+        result: could-not-check
+        checked: 2026-12-22
+        note: The library's own site, mympls.org, bars Claude's crawlers by name in robots.txt, so its card page was not read. Resident and out-of-state eligibility could not be checked.
+      - field: What to do
+        claim: For a full card, bring proof of identity and proof of West Virginia residence to the library. You can download the application first and bring it with you.
+        result: could-not-check
+        checked: 2026-12-22
+        note: The library's own site, mympls.org, bars Claude's crawlers by name in robots.txt, so its card page was not read. Required proofs and the downloadable application could not be checked.
+  - file: resources/mountain-line-access-and-half-fare.yaml
+    name: Riding the bus with a disability or Medicare (Mountain Line half fare)
+    claims:
+      - field: Phone
+        claim: 304-291-7433
+        result: matches
+        url: https://www.busride.org/contacts-and-comments
+        checked: 2026-12-22
+      - field: Cost
+        claim: Mountain Line's half fare page says a 75-cent fare costs 35 cents.
+        result: matches
+        url: https://www.busride.org/persons-with-disabilities
+        checked: 2026-12-22
+      - field: Who it's for
+        claim: Every Mountain Line bus has a wheelchair lift or ramp, and drivers help with lifts and securing wheelchairs. Service animals and portable oxygen are allowed. People with disabilities and Medicare cardholders can sign up for half fare.
+        result: matches
+        url: https://www.busride.org/accessible-services
+        checked: 2026-12-22
+        note: Lift or ramp on all buses is here; portable oxygen, service animals and driver help are on /accessibility; half fare on /persons-with-disabilities.
+      - field: What to do
+        claim: For half fare, fill out the form on Mountain Line's Persons with Disabilities page and mail it to 420 DuPont Road, Morgantown, WV 26501. Medicare cardholders can also sign up at the Westover office or by calling 304-291-RIDE (304-291-7433).
+        result: matches
+        url: https://www.busride.org/how-to-pay
+        checked: 2026-12-22
+        could_mislead: true
+        note: Mountain Line's pages disagree. Its web page says mail the form to 420 DuPont Road. The form says 691 Fairmont Road and to bring a photo ID.
+  - file: secondhand/animal-friends-thrift-shoppe.yaml
+    name: Animal Friends Thrift Shoppe
+    claims:
+      - field: Hours
+        claim: Tuesday, 11 a.m. to 5 p.m.; Thursday and Friday, 11 a.m. to 3 p.m.; Saturday, 10 a.m. to 3 p.m.
+        result: matches
+        url: https://www.animalfriendswv.org/thrift-shoppe/
+        checked: 2026-12-22
+      - field: Address
+        claim: Mountaineer Mall, 5000 Greenbag Road, Suite 10, Morgantown, WV 26501
+        result: matches
+        url: https://www.animalfriendswv.org/thrift-shoppe/
+        checked: 2026-12-22
+  - file: orgs/benedum-foundation.yaml
+    name: Claude Worthington Benedum Foundation
+    claims:
+      - field: Phone
+        claim: 412-288-0360
+        result: matches
+        url: https://benedum.org/about-us/f-a-q/
+        checked: 2026-12-22
+  - file: calendar/mcs-early-dismissal-2027-04-30.yaml
+    name: Two-hour early dismissal, Monongalia County Schools
+    claims:
+      - field: Phone
+        claim: 304-291-9210
+        result: matches
+        url: https://www.boe.mono.k12.wv.us/article/2813739
+        checked: 2026-12-22
+      - field: Who it's for
+        claim: This is for you if you have children in Monongalia County public schools.
+        result: matches
+        url: https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/4695/Mcs/76b99cca-14ce-44a2-9435-b139fce91ff8/At-a-Glance-Calendar-2026-27.pdf
+        checked: 2026-12-22
+        note: General audience statement; the calendar is the county school district's.
+      - field: What to do
+        claim: School lets out two hours early, by the county's 2026-27 school calendar. Plan for pickup or care. The calendar marks early dismissals with a star. They can change if the county needs to make up school days, so check closer to the date.
+        result: matches
+        url: https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/4695/Mcs/76b99cca-14ce-44a2-9435-b139fce91ff8/At-a-Glance-Calendar-2026-27.pdf
+        checked: 2026-12-22
+        note: Star on '2HR EARLY DISMISSALS*' heading; footnote covers converting days to make up instruction.
+      - field: Dates and deadlines
+        claim: 2027-04-30
+        result: matches
+        url: https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/4695/Mcs/76b99cca-14ce-44a2-9435-b139fce91ff8/At-a-Glance-Calendar-2026-27.pdf
+        checked: 2026-12-22
+        note: April 30 is listed. The calendar (updated 7/7/2026) also lists nine other early dismissals, including Jan 15, Feb 12, Feb 26 and Mar 12, 2027; judged as a listing for the one date.
+  - file: orgs/wv-vital-registration.yaml
+    name: West Virginia Vital Registration Office
+    claims:
+      - field: Phone
+        claim: 304-558-2931
+        result: matches
+        url: https://dhhr.wv.gov/HSC/about/contactinformation/Pages/default.aspx
+        checked: 2026-12-22
+  - file: resources/monchd-wic.yaml
+    name: WIC at the Monongalia County Health Department
+    claims:
+      - field: Hours
+        claim: Monday through Friday, 8:30 a.m. to 4:30 p.m. The first Tuesday of the month, 11 a.m. to 7 p.m.
+        result: matches
+        url: https://www.monchd.org/departments-programs/pages/mchd-wic-locations
+        checked: 2026-12-22
+        could_mislead: true
+        note: The health department's page states our hours. The state's page lists only second and fourth Wednesdays.
+      - field: Phone
+        claim: 304-598-5181
+        result: matches
+        url: https://www.monchd.org/departments-programs/pages/mchd-wic-locations
+        checked: 2026-12-22
+      - field: Cost
+        claim: free
+        result: matches
+        url: https://www.monchd.org/departments-programs/wic
+        checked: 2026-12-22
+      - field: Who it's for
+        claim: Pregnant women, babies, and children up to their fifth birthday. Also women breastfeeding a baby up to the baby's first birthday, and women up to six months after a pregnancy ends. Household income must be no more than 185% of the federal poverty guidelines. Families on Medicaid, TANF or SNAP qualify on income automatically. A nutrition check is done at the WIC clinic. See the full rules at the link.
+        result: matches
+        url: https://www.monchd.org/departments-programs/pages/wic-eligibility-guidelines
+        checked: 2026-12-22
+        note: Page says 'WV Works' where we say TANF; same program.
+      - field: Address
+        claim: 1311 Pineview Drive, Morgantown, WV 26505
+        result: matches
+        url: https://www.monchd.org/departments-programs/pages/mchd-wic-locations
+        checked: 2026-12-22
+      - field: What to do
+        claim: Call WIC at 304-598-5181 or 1-800-675-5181, or apply online. The Morgantown office is at 1311 Pineview Drive, White Birch Tower II, Suite 400. WIC gives nutrition and breastfeeding counseling, health checks and healthy foods. Anyone can take its free breastfeeding classes.
+        result: matches
+        url: https://www.monchd.org/departments-programs/pages/mchd-wic-locations
+        checked: 2026-12-22
+        note: Services and free public breastfeeding classes are on https://www.monchd.org/departments-programs/wic; online application on https://www.monchd.org/departments-programs/pages/wic-eligibility-guidelines
+  - file: resources/mountain-line-fares.yaml
+    name: Mountain Line bus fares and passes
+    claims:
+      - field: Hours
+        claim: Pifer Terminal depot, Monday to Sunday, 7 a.m. to 8 p.m.
+        result: matches
+        url: https://www.busride.org/WestoverTerminal
+        checked: 2026-12-22
+      - field: Phone
+        claim: 304-291-7433
+        result: matches
+        url: https://www.busride.org/WestoverTerminal
+        checked: 2026-12-22
+      - field: Cost
+        claim: "One ride, one way: $0.75 to $1.00. 15 Ride Pass: $10.00. 30 Day Pass: $38.50, in the Token Transit app only. Monster Pass: $125.00 for one month of local routes plus the Grey Line. In the Token Transit app, a single ride is $0.86."
+        result: matches
+        url: https://www.busride.org/Fares-Programs
+        checked: 2026-12-22
+        could_mislead: true
+        note: "We leave out that two passes cost more in the app: 15 Ride $11, Monster $145."
+      - field: Who it's for
+        claim: Anyone riding a local Mountain Line bus. Children 5 and under ride local routes free with an adult.
+        result: matches
+        url: https://www.busride.org/how-to-pay
+        checked: 2026-12-22
+      - field: Address
+        claim: 691 Fairmont Road, Morgantown, WV 26501
+        result: matches
+        url: https://www.busride.org/WestoverTerminal
+        checked: 2026-12-22
+      - field: What to do
+        claim: Pay the fare box with coins or a bill when you get on. Most local buses stop anywhere along the route.
+        result: matches
+        url: https://www.busride.org/getting-on-and-off-the-bus
+        checked: 2026-12-22
+        note: Coins or a bill is on https://www.busride.org/how-to-pay
+  - file: resources/vhs-morning-afternoon-adventures.yaml
+    name: Morning and Afternoon Adventures (Brookhaven, Cheat Lake, Mountainview, North)
+    claims:
+      - field: Phone
+        claim: 304-599-7743
+        result: matches
+        url: https://www.visitinghomemakerservicewv.org/afternoon-adventures
+        checked: 2026-12-22
+      - field: Cost
+        claim: "Daily fees by yearly household income, charged only for days attended: $9 ($0 to $50,000), $10 ($50,001 to $75,000), $11 (over $75,000). Add $3 if a child comes both morning and afternoon. Plus a one-time registration fee per child."
+        result: matches
+        url: https://www.visitinghomemakerservicewv.org/afternoon-adventures
+        checked: 2026-12-22
+        note: "Page wording for days attended: 'All fees are based on attendance.'"
+      - field: Who it's for
+        claim: Children ages 5 to 12, in kindergarten to 5th grade. It serves Brookhaven, Cheat Lake, Mountainview and North elementary schools.
+        result: matches
+        url: https://www.visitinghomemakerservicewv.org/afternoon-adventures
+        checked: 2026-12-22
+      - field: What to do
+        claim: Before and after school care while parents work. Enrollment is open all year, with no limit and no waitlist. First read and agree to the Parent/Student Handbook on the program's page, then register online for your child's school, or register in person at 382 Broadway Avenue. Questions, call (304) 599-7743.
+        result: matches
+        url: https://www.visitinghomemakerservicewv.org/afternoon-adventures
+        checked: 2026-12-22
+  - file: resources/wv-folklife-apprenticeship.yaml
+    name: West Virginia Folklife Apprenticeship Program
+    claims:
+      - field: Phone
+        claim: 304-346-8500
+        result: matches
+        url: https://wvfolklife.org/folklife-apprenticeship-program/
+        checked: 2026-12-22
+      - field: Who it's for
+        claim: An expert in a traditional art and a person who wants to learn it from them. That can be music, dance, craft, food traditions, storytelling and more. The two apply together for a yearlong, one-on-one apprenticeship. The program pays the mentor and the apprentice a stipend.
+        result: matches
+        url: https://wvfolklife.org/folklife-apprenticeship-program/
+        checked: 2026-12-22
+      - field: What to do
+        claim: The 2026-27 application closed September 18, 2026. The program opens every other year, and the next date is not posted yet. Check the program page for the next round.
+        result: matches
+        url: https://wvfolklife.org/folklife-apprenticeship-program/
+        checked: 2026-12-22
+        note: Page says the window has closed; no next date seen on it.
+  - file: resources/mon-county-beekeepers-meetings.yaml
+    name: Monongalia County Beekeepers Association meetings
+    claims:
+      - field: Who it's for
+        claim: Beekeepers of every level, from new to expert. They come from Mon County and nearby counties in West Virginia, Maryland and Pennsylvania.
+        result: matches
+        url: https://www.moncountybeekeepers.org/
+        checked: 2026-12-22
+      - field: Address
+        claim: 270 Mylan Park Lane, Morgantown, WV 26501
+        result: matches
+        url: https://www.moncountybeekeepers.org/
+        checked: 2026-12-22
+      - field: What to do
+        claim: Go to a monthly meeting at the Mon County Center, or see the group's site to join or find beginner classes.
+        result: matches
+        url: https://www.moncountybeekeepers.org/
+        checked: 2026-12-22
+        note: The name 'Mon County Center' appears only as the label of the map on the home page, at 270 Mylan Park Lane.

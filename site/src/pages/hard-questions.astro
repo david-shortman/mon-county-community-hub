@@ -11,12 +11,14 @@ import SourceLine from '../components/SourceLine.astro';
 import { UPKEEP_NOTICE_DAYS } from '../lib/upkeep.mjs';
 import { CONTENT_DIR, loadDir, resource, telHref, todayYmd, ymd } from '../lib/content.mjs';
 import { fixFormUrl } from '../lib/group-requests.mjs';
+import { loadDraws, summarize } from '../lib/accuracy.mjs';
 export const page = { door: "about", label: "Hard questions", summary: "Who checks, what goes wrong, what we don't know, and where we fall short" };
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const doc = (p) => `https://github.com/david-shortman/mon-county-community-hub/blob/main/${p}`;
 const wv211 = resource('wv-211');
 const fixes = loadDir('corrections');
 const outside = fixes.filter((f) => f.found_by !== 'our-check').length;
+const acc = summarize(loadDraws());
 const visits = YAML.parse(fs.readFileSync(path.join(CONTENT_DIR, 'use/visits.yaml'), 'utf8')).periods.at(-1);
 const month = new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${ymd(visits.start)}T12:00:00Z`));
 const src = {
@@ -43,7 +45,10 @@ const src = {
     <summary><h2><span class="xp-q">Does the AI get things wrong?</span> <span class="xp-a">Yes.</span></h2></summary>
     <div class="fold-body">
       <p>Our public list has {fixes.length} fixes so far. {outside === 0 ? "Our own checks found every one. That may just mean nobody outside has told us yet." : `People outside the project told us about ${outside < 10 ? 'fewer than 10' : outside} of them.`}</p>
-      <p><a class="xp-line" href={`${base}/corrections/`}>See the list</a></p>
+      {acc.ready
+        ? <p>Each week, AI re-checks a random sample of our listings against the owner's own page. So far, <strong>{acc.misses} of {acc.checked} listings ({acc.percent}%) had at least one detail wrong or not backed up</strong>. The true share is likely between {acc.range.low}% and {acc.range.high}%. Another {acc.couldMislead} were right but could still trip someone up, and {acc.couldNotCheck} couldn't be checked. This is AI checking AI, and it can't catch a mistake on a group's own page. <a href={doc('docs/playbook/accuracy-check.md')}>How we measure it</a>.</p>
+        : <p><strong>Not yet:</strong> we can't tell you how often the site is wrong. Between November 1 and December 19, 2026, AI read about 50 listings again, most about food, money and housing. One was out of date, and two more had a detail no page backed up. That sample was too small and too narrow to give you a rate. We're starting a fair one. <a href={doc('docs/playbook/accuracy-check.md')}>How we'll measure it</a>.</p>}
+      <p><a class="xp-line" href={`${base}/corrections/`}>See the list of fixes</a></p>
     </div>
   </details>
 

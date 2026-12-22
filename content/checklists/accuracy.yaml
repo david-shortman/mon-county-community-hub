@@ -1,0 +1,24 @@
+# The weekly accuracy sample (docs/playbook/accuracy-check.md). How checklists
+# work: site/scripts/checklists.mjs.
+id: accuracy
+title: Weekly accuracy sample
+issue_title: Weekly checklist, accuracy sample
+tracking: 1055
+intro: >-
+  Once a week, measure how often the site is wrong. It replaces the old weekly
+  spot check. The full steps are in docs/playbook/accuracy-check.md. Never
+  redraw, swap a listing or skip a hard one.
+items:
+  - text: >-
+      Draw the sample: `node scripts/accuracy.mjs draw YYYY-MM-DD` in site/,
+      with the day's date.
+    from: 2027-01-04
+  - text: >-
+      Have a different session check it blind, from
+      `node scripts/accuracy.mjs packet YYYY-MM-DD` only. Then have a third
+      session re-read every miss.
+    from: 2027-01-04
+  - text: >-
+      Record every result in content/accuracy/, fix each miss with a correction
+      entry, and put the `node scripts/accuracy.mjs summary` line in the PR.
+    from: 2027-01-04
