@@ -91,6 +91,29 @@ describe('sentence search', () => {
     assert.equal((await page.locator('#search-status').innerText()).trim(), '');
     await ctx.close();
   });
+  test('Show more adds results below, moves nothing, and lands on the first new one', async () => {
+    const ctx = await s.browser.newContext(PHONE);
+    const page = await ctx.newPage();
+    await page.goto(`${s.origin}/search/#q=food`);
+    const more = page.locator('#search-more');
+    await more.waitFor();
+    const links = () => page.locator('#search-results a').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
+    const before = await links();
+    assert.equal(before.length, 10);
+    await more.click();
+    const after = await links();
+    assert.ok(after.length > 10);
+    assert.deepEqual(after.slice(0, 10), before);
+    assert.equal(new Set(after).size, after.length);
+    assert.equal(await page.evaluate(() => document.activeElement.getAttribute('href')), after[10]);
+    // A new search starts over.
+    await page.fill('#search-q', 'xqzvv'); await page.press('#search-q', 'Enter');
+    await page.waitForFunction(() => /No pages match/.test(document.querySelector('#search-status').textContent));
+    assert.equal(await more.isVisible(), false);
+    assert.equal(await page.locator('#search-results li').count(), 0);
+    assert.ok(await page.locator('#search-crisis a[href="tel:988"]').isVisible());
+    await ctx.close();
+  });
   test('without the sentences, the word search still works', async () => {
     assert.ok((await search('food pantry', { block: true })).links.length > 0);
   });

@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import YAML from 'yaml';
-import { makeSay, blendSay, earlySay, sureSay, addUnder, inlineSay } from '../src/lib/say.mjs';
+import { makeSay, blendSay, earlySay, sureSay, addUnder, restOf, countLine, inlineSay } from '../src/lib/say.mjs';
 import { pinned, beside } from '../src/lib/search-plan.mjs';
 
 const read = (f) => YAML.parse(fs.readFileSync(new URL(`../../content/say/${f}`, import.meta.url), 'utf8'));
@@ -80,4 +80,23 @@ test('a clear sentence shows early, a vague one waits, and a crisis page is alwa
 
 test('later results go underneath and never repeat', () => {
   assert.deepEqual(addUnder([item('/a/')], [item('/b/'), item('/a/index.html'), item('/c/')]).map((d) => d.url), ['/b/', '/c/']);
+});
+
+test('only the first 10 word results mix with the sentences, and the rest wait for Show more', () => {
+  const items = Array.from({ length: 15 }, (_, i) => item(`/p${i}/`));
+  assert.equal(blendSay('food', { items }, []).length, 10);
+  assert.equal(blendSay('suicide', { items, crisis: true }, []).length, 10);
+  assert.deepEqual(restOf(items.slice(0, 10), items).map((d) => d.url), ['/p10/', '/p11/', '/p12/', '/p13/', '/p14/']);
+});
+
+test('the count is only given when it is true', () => {
+  const items = Array.from({ length: 12 }, (_, i) => item(`/p${i}/`));
+  const ten = items.slice(0, 10);
+  assert.equal(countLine('food', ten, { items, total: 173 }, false), 'Showing 10 of 173 pages that match "food".');
+  assert.equal(countLine('wic', ten.slice(0, 1), { items: ten.slice(0, 1), total: 1 }, false), '1 page matches "wic".');
+  assert.equal(countLine('bus map', ten, { items, total: 3 }, false), '3 pages match "bus map". The rest have some of your words.');
+  // Early answers, partial matches and pages found by sentence get no number.
+  for (const [shown, found, early] of [[ten, { items, total: 173 }, true], [ten, { items, total: 12, some: true }, false], [[item('/other/')], { items, total: 12 }, false]]) {
+    assert.equal(countLine('x', shown, found, early), 'These pages look closest to "x".');
+  }
 });
