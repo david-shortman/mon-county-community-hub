@@ -11,6 +11,7 @@ const answerForm = 'https://docs.lawv.net/start/LAWV%20Answer%20to%20Wrongful%20
 const appealGuide = 'https://legalaidwv.org/legal-information/appealing-an-eviction-case-to-circuit-court/';
 const legalAid = [
   { url: 'https://legalaidwv.org/legal-information/court-eviction-process/', checked: '2026-12-22', name: 'Legal Aid of West Virginia, Court Eviction Process' },
+  { url: appealGuide, checked: '2026-12-22', name: 'Legal Aid of West Virginia, Appealing an Eviction Case' },
   { url: answerForm, checked: '2026-12-22', name: 'Legal Aid of West Virginia, eviction answer form' },
 ];
 const court = org('monongalia-county-magistrate-court');
@@ -20,10 +21,17 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 <ol>
   <li><strong>You get a notice of the hearing.</strong> The law says the hearing "may not be less than five nor more than 10 judicial days" after the landlord files. Judicial days are days the court is open. The notice must tell you that you can file a written defense within five days of getting it.</li>
   <li><strong>Go to the hearing.</strong> If you file no answer and do not show up, the law says "the court shall make and enter an order granting immediate possession of the property to the landlord." A delay is "for cause only." If you get one, you pay rent that comes due during the delay to the court.</li>
-  <li><strong>Paying can end the case.</strong> If all the rent owed, "with interest and costs," is paid "at any time before the trial," the law says "all further proceedings in the action shall cease." Legal Aid says this works in most cases where unpaid rent is the only reason for the case. It means the back rent, all late fees and the landlord's court costs, in cash, a certified check or a money order. A personal check does not count. Go to the hearing even if the landlord takes your money, so the magistrate knows.</li>
+  <li><strong>Paying can end the case.</strong> If all the rent owed, "with interest and costs," is paid "at any time before the trial," the law says "all further proceedings in the action shall cease." Legal Aid says this works in most cases where unpaid rent is the only reason for the case. It means the back rent, all late fees and the landlord's court costs, in cash, a certified check or a money order. A personal check does not count. If the landlord won't take it, bring the money to the hearing. Go to the hearing even if the landlord takes your money, so the magistrate knows.</li>
   <li><strong>If the court rules for the landlord,</strong> the order sets a time to move out. After that time, the law says "the sheriff shall forthwith remove the tenant."</li>
 </ol>
-<p id="answer"><strong>You can answer the case yourself, any hour.</strong> Legal Aid has a free <a href={answerForm}>online form for answering an eviction case</a>. It helps you tell the court and your landlord that you are taking part. Have your court papers with you. Filling it out is not enough: make sure your answer gets to the court within the five days. If you lose, Legal Aid also has a <a href={appealGuide}>guide to appealing</a>.</p>
+<div id="answer">
+<p><strong>You can start your answer online, any hour.</strong> Legal Aid has a free <a href={answerForm}>form that helps you write an answer to an eviction case</a>. Have your court papers with you. Then do all of this:</p>
+<ol>
+  <li><strong>Get your answer to the court,</strong> and a copy to your landlord, within five days of getting the notice.</li>
+  <li><strong>Go to the hearing.</strong> Go even if you sent an answer, and even if you missed the five days. Sending an answer does not end the case.</li>
+</ol>
+<p><strong>Lost the case?</strong> Legal Aid says an appeal from magistrate court must be filed within 20 days of the magistrate's order. See its <a href={appealGuide}>guide to appealing</a>, and call Legal Aid right away.</p>
+</div>
 <p><strong>Where to go:</strong> your court papers say which court and when. The Magistrate Clerk's office is at 75 High Street, Suite 25, Morgantown: <a href={telHref(court.phone)}>{court.phone}</a>. More on <a href={`${base}/magistrate-court/`}>Magistrate Court in Mon County</a>.</p>
 <SourceLine sources={[...legalAid, ...court.sources]} about="Legal Aid's eviction help and the court's address" />
 <p class="note">This is what the law says, not legal advice. Appeals and other rules can change what happens in a case, and Legal Aid can tell you about yours.</p>

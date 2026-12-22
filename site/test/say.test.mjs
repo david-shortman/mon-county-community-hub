@@ -60,7 +60,9 @@ test('a clear sentence shows early, a vague one waits, and a crisis page is alwa
   for (const q of ['he pulled a gun on me last night', 'my husband broke my arm yesterday', 'drank antifreeze by accident']) assert.ok(pinned(q), q);
   assert.equal(say.find('my water is off')[0].page, '/utility-bills/');
   assert.equal(say.find('my medicaid was cut off')[0].page, '/medicaid-2027/');
-  for (const q of ['he said he would kill me if i leave', 'my husband bit my arm']) assert.equal(pinned(q), '/life-events/leaving-an-unsafe-home/', q);
+  assert.equal(pinned('he said hed kill himself if i leave'), '/mental-health/');
+  for (const q of ['my dad says he will fix it himself', 'my boss said he would call me', 'the landlord said he would shoot me a text']) assert.equal(pinned(q), null, q);
+  for (const q of ['my ex says he will hurt my kids', 'my landlord said he would kill me', 'my husband keeps biting me', 'he said he would kill me if i leave', 'my husband bit my arm']) assert.equal(pinned(q), '/life-events/leaving-an-unsafe-home/', q);
   for (const [q, want] of [['vaccine for my dog', '/pets/'], ['someone used my credit card', '/identity-theft/'], ['my rent went up can they do that', '/renting/'], ['eviction hearing where do i go', '/behind-on-rent/']]) assert.equal(say.find(q)[0].page, want, q);
   assert.equal(pinned('my mom said she would find me a coat'), null);
   assert.equal(pinned('my husband bit me last night'), '/life-events/leaving-an-unsafe-home/');
