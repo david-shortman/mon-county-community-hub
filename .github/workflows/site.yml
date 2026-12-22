@@ -52,8 +52,16 @@ jobs:
       # Accessibility scan (#105): axe-core on every page, light and dark, plus 320px reflow.
       # Fails only on serious or critical problems. Free: Chromium comes from npm's Playwright.
       # Pull requests only, so the daily rebuild and deploys never wait on a browser download.
+      # Kept between runs, so most runs skip the download. The key changes when Playwright does.
+      # No --with-deps: the runner image already has Chrome, and so the system files Chromium
+      # needs. Installing them again took from 20 seconds to 2 minutes.
       - if: github.event_name == 'pull_request'
-        run: npx playwright install --with-deps chromium
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('site/package-lock.json') }}
+      - if: github.event_name == 'pull_request'
+        run: npx playwright install chromium
       # End-to-end tests (docs/operations/e2e-tests.md): the full suite when a PR changes the
       # site, its content or this workflow; a quick smoke subset otherwise.
       - if: github.event_name == 'pull_request'
