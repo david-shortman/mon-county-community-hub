@@ -1,13 +1,12 @@
 ---
 // Help now (#175, the urgent lane in #248), on the crisis pattern from
 // docs/design/presentation.md: the crisis strip and quick exit (#174) on top,
-// four big choices, then places. Only real, sourced places from
+// then who to call now (docs/design/town-look.md), then places. Only real, sourced places from
 // content/resources/; where we have none, the section says so and points to
 // 211. No script needed. The /stay-tonight/ link stays the same.
 import Base from '../layouts/Base.astro';
 import PlaceCard from '../components/PlaceCard.astro';
 import HelpNowSources from '../components/HelpNowSources.astro';
-import Icon from '../components/Icon.astro';
 import Actions from '../components/Actions.astro';
 import { resource, telHref, prettyDate, ymd } from '../lib/content.mjs';
 import { loadTonight } from '../lib/tonight.mjs';
@@ -24,20 +23,25 @@ const r988 = resource('988-lifeline');
 // two pages always show the same status, checked date and source.
 const shelter = loadTonight();
 const nightly = ['open', 'closed-tonight'].includes(shelter.status);
-const choices = [
-  { href: '#bed', label: 'A bed tonight', icon: 'bed' },
-  { href: '#warm', label: 'A warm place right now', icon: 'home' },
-  { href: '#food', label: 'Food tonight', icon: 'food' },
-  { href: '#safe', label: 'Safe from someone', icon: 'people' },
-];
 ---
 <Base crisis title="Where to stay tonight in Morgantown, WV" description="A bed tonight, a warm place, food tonight, or safety from someone, in Morgantown and Monongalia County: emergency shelter, a 24-hour hotline, and 211.">
-  <h1>Where to stay tonight</h1>
-  <p class="lede">Tap what you need.</p>
+  <h1>Need a place to stay tonight? Call now.</h1>
 
-  <nav aria-label="What do you need?">
-    <ul class="choices4">
-      {choices.map((c) => <li><a href={c.href}><Icon name={c.icon} /><span>{c.label}</span></a></li>)}
+  <section class="tn-ask" id="now" aria-labelledby="now-h">
+    <h2 id="now-h">Do this now</h2>
+    <a class="tn-go" href={telHref(grace.contact.phone)}><span>Adults: Grace Shelter</span><span class="nowrap">{grace.contact.phone}</span></a>
+    <a class="tn-go" href={telHref(rdvic.contact.phone)}><span>Someone is hurting you: hotline</span><span class="nowrap">{rdvic.contact.phone}</span></a>
+    <a class="tn-go" href={telHref(r211.contact.phone)}><span>Children with you, or it's full</span><span class="nowrap">{r211.contact.phone}</span></a>
+    <p>Grace Shelter is open 24 hours, at {grace.contact.place}. Beds are first come, first served. If no one picks up, go there. The hotline and 211 answer any hour.</p>
+    {shelter.status === 'season-open' && shelter.fresh && shelter.confirm_phone === grace.contact.phone && <p>A winter <a href="#warm">warming shelter</a> in the same building is reported open every night, {shelter.hours} Ask about it on the same call.</p>}
+  </section>
+
+  <nav aria-label="On this page">
+    <ul class="tn-rows">
+      <li><a href="#bed"><span>Shelters: who can stay, and how to get in</span></a></li>
+      <li><a href="#warm"><span>A warm place right now</span></a></li>
+      <li><a href="#food"><span>Food tonight</span></a></li>
+      <li><a href="#safe"><span>Safe from someone</span></a></li>
     </ul>
   </nav>
 
@@ -45,7 +49,7 @@ const choices = [
     <h2 id="bed-h">A bed tonight</h2>
     <PlaceCard r={grace} />
     <PlaceCard r={rainbow} />
-    <p>Full, or not for you? Call <a href={telHref(r211.contact.phone)}>211</a>. They know who has room.</p>
+    <p>Full, or not for you? Call <a href={telHref(r211.contact.phone)}>211</a> and ask who has room.</p>
   </section>
 
   <section class="need" id="warm" aria-labelledby="warm-h">
@@ -87,10 +91,6 @@ const choices = [
 </Base>
 
 <style>
-  .choices4 { list-style: none; margin: 12px 0 8px; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .choices4 a { display: flex; flex-direction: column; justify-content: center; gap: 6px; min-height: 96px; padding: 12px; border-radius: 12px; background: var(--accent-bg); border: 2px solid var(--accent); color: var(--fg); text-decoration: none; font-weight: 700; line-height: 1.2; }
-  .choices4 a:hover span { text-decoration: underline; }
-  .choices4 .icon { color: var(--accent); width: 30px; height: 30px; }
   .need h2 { margin-top: 1.6em; }
   .place h3 { margin: 0 0 4px; font-size: 1.2rem; }
   .place .when { font-size: 1.05rem; }
