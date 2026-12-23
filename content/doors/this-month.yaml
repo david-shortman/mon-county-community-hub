@@ -4,7 +4,7 @@
 # Shape and rules: see doors/care.yaml and site/src/components/DoorPage.astro.
 # Within each group, steps show in the order listed here.
 door: this-month
-lede: Money is tight? Pick what's going on, and we put the steps in order. Real help never charges a fee to apply.
+lede: Pick what's going on. We put the steps in order, and each one says who to call. Real help never charges a fee to apply.
 cant_wait:
   text: Shutoff notice, or no heat right now? Call the number on your bill today and ask for a payment plan. Then call 211.
   resource: wv-211
@@ -72,7 +72,7 @@ situations:
     steps: [check-lender, call-211]
   - id: taxes
     label: I want free help filing taxes
-    page: /money/#taxes
+    page: /free-tax-help/
     steps: [taxes]
 also:
   - text: A place to stay tonight
