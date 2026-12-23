@@ -175,7 +175,8 @@ for (const r of resources) {
   if (!c.url) errors.push(`${where}: contact needs a url`);
   else if (!isUrl(c.url)) errors.push(`${where}: contact url is not a web link`);
   if (c.phone != null && !isPhone(c.phone)) errors.push(`${where}: contact phone must look like 211, 304-555-0100 or 1-877-716-1212 (quote it)`);
-  if (c.text != null && !isPhone(c.text)) errors.push(`${where}: contact text must look like 898-211 or 304-555-0100 (quote it)`);
+  // A text number can also be a 5 or 6 digit short code, like 88788.
+  if (c.text != null && !isPhone(c.text) && !/^\d{5,6}$/.test(String(c.text))) errors.push(`${where}: contact text must look like 898-211, 88788 or 304-555-0100 (quote it)`);
   if (c.place != null && (typeof c.place !== 'string' || !/,/.test(c.place))) errors.push(`${where}: contact place must be text like "200 M-Tec Dr, Morgantown, WV"`);
   if (c.email != null && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(c.email))) errors.push(`${where}: contact email does not look like an email address`);
 }
