@@ -139,7 +139,7 @@ describe('crisis strip in a browser', () => {
       const page = await ctx.newPage();
       await page.goto(s.origin + '/stay-tonight/');
       // Many phones have a wider font than the computer that wrote this page.
-      await page.addStyleTag({ content: 'body, body :not(h1, h2, h3, .brand, .brand *) { font-family: Verdana, "DejaVu Sans", sans-serif !important; }' });
+      await page.addStyleTag({ content: 'body, body :not(h1, h2, h3, .brand, .brand *) { font-family: Verdana, "DejaVu Sans", sans-serif !important; letter-spacing: 0.02em; }' });
       const bar = await page.locator('nav.main').boundingBox();
       for (const n of ['6818671002', '3042925100', '211']) {
         const b = await page.locator(`#now a.tn-go[href="tel:${n}"]`).boundingBox();

@@ -76,6 +76,7 @@ html:root #search-crisis.now .crisis-line { padding: var(--s3) 14px; border: 3px
   html:root .tn-ask { margin-top: var(--s3); padding-block: var(--s3); }
   html:root main#main > .tn-ask > h2:first-child { font-size: 1.3rem; margin-bottom: var(--s1); }
   html:root main#main a.tn-go { min-height: 48px; margin-bottom: 8px; padding-block: 0.3rem; font-size: 1.1rem; }
+  html:root .tn-ask p { line-height: 1.4; }
 }
 /* Folded questions: details.fold from Base, flat. */
 html:root main details.fold { margin: 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none; }
