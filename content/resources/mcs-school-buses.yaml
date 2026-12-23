@@ -12,4 +12,5 @@ contact:
   url_label: Bus schedules
 sources:
   - url: https://sites.google.com/boe.mono.k12.wv.us/mcstransportationdepartment/home
-    checked: 2026-10-31
+    checked: 2026-12-22
+    quote: "If a route is highlighted in orange, this indicates that the route has been reviewed and updated."

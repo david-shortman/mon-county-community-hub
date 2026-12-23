@@ -8,8 +8,11 @@ topics: [money, housing, poverty, taxes]
 area: monongalia-county
 sources:
   - url: https://ncwvcaacorp.net/counties/monongalia-county-office-2/
-    checked: 2026-11-01
+    checked: 2026-12-22
+    quote: "40 Commerce Dr. Suite 200 Westover, WV 26501 Phone: 304-363-4367"
   - url: https://ncwvcaacorp.net/programs/weatherization/
-    checked: 2026-10-31
+    checked: 2026-12-22
+    quote: "Weatherization is a Federal Program that began in 1976 with the intent of reducing energy costs of low-income households"
   - url: https://www.monongaliacounty.gov/contact_information_for_county_agencies_and_departments/index.php
-    checked: 2026-10-30
+    checked: 2026-12-22
+    quote: "Address: 1304 Goose Run Road, Fairmont, WV 26554 Phone: (304) 363-2170"
