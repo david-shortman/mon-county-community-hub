@@ -46,7 +46,9 @@ Used only on these pages, through `ExplainPage.astro` and `src/styles/explain.cs
 
 | Line | Proof |
 |---|---|
-| 11% and 73% on 108 sentences, 1 in 4 still wrong | `npm run say-test`, practice exam, December 22, 2026 |
+| 14% and 69% on 108 sentences, nearly 1 in 3 still wrong | `node scripts/say-test.mjs --final`, December 22, 2026: 13.9% and 68.5%. Not the practice half, which the settings were chosen on |
+| Only three listings show open or closed now | `/vote/`, `/drivers-license/` and `/recycling/`: `PlaceCard` with `opening_hours` |
+| Two offices would have said "Open now" on Christmas Day | The second check on pull request 2437, fixed in 2439 |
 | Money page, about 15 phone screens to 5 | Pull request 2434, measured at 390 by 844 |
 | Mental health, before and after | Pull request 2436. The pictures are in `site/public/explain/` |
 | The line about suicide that got cut, and caught | The first `## Second check` on pull request 2436 |
