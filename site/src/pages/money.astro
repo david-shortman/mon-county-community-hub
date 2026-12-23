@@ -31,6 +31,7 @@ const scamSources = [{ url: 'https://consumer.ftc.gov/consumer-alerts/2017/01/go
   {/* Rent, food, bills, taxes and child care have pages of their own. The old
       links to a part of this page (/money/#rent, #taxes) still land on a way there. */}
   <Fold id="bills" level={3} title="It's a different bill. What do I say?" hint="Phone, car, medical or anything else">
+  <p><strong>Hospital bill?</strong> Both Morgantown hospitals have programs that can lower or cancel a bill for people who qualify. See <a href={`${base}/no-insurance/#hospital-bill`}>help with a hospital bill</a>.</p>
   <p>For any other bill, call the company and say you cannot pay in full. Ask what payment plans they have. If you are not sure where to turn, call <a href="tel:211">211</a>, text your ZIP code to 898211, or visit <a href="https://wv211.org">wv211.org</a>.</p>
   <SourceLine sources={wv211.sources} org={wv211.org} about="211" />
   {lifeline && <p>Phone or internet bill? See <a href={`${base}/internet/#lifeline`}>Help paying for phone or internet</a>. Credit card or debt? See <a href={`${base}/credit-and-debt/`}>credit and debt help</a>.</p>}
@@ -51,7 +52,9 @@ const scamSources = [{ url: 'https://consumer.ftc.gov/consumer-alerts/2017/01/go
   <h2 id="own-pages">Straight to a page</h2>
   <ul class="tn-rows">
     <li><a href={`${base}/utility-bills/`}><span>Heat, water or power bill</span></a></li>
-    <li id="rent"><a href={`${base}/behind-on-rent/`}><span>Behind on rent or facing eviction</span></a></li>
+    {/* The two ids are cards that used to be here. People may have texted links to them. */}
+    <li id="rent"><span id="legal-aid-wv-eviction-help"></span><span id="catholic-charities-emergency-financial-assistance"></span><a href={`${base}/behind-on-rent/`}><span>Behind on rent or facing eviction</span></a></li>
+    <li><a href={`${base}/no-insurance/#hospital-bill`}><span>Hospital bill you can't pay</span></a></li>
     <li><a href={`${base}/help/food/`}><span>Food today, or every month</span></a></li>
     <li id="taxes"><a href={`${base}/free-tax-help/`}><span>Free help filing taxes</span></a></li>
     <li id="child-care"><a href={`${base}/families-and-kids/#child-care`}><span>Help paying for child care</span></a></li>
