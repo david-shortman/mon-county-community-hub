@@ -154,6 +154,18 @@ describe('crisis strip in a browser', () => {
     assert.ok(text.indexOf('service animals') > 0 && text.indexOf('service animals') < text.indexOf('go there'));
   });
 
+  test('home page: the photo starts below the header, on short phones too', async () => {
+    for (const [width, height] of [[390, 844], [375, 667], [360, 640]]) {
+      const ctx = await phone({ viewport: { width, height } });
+      const page = await ctx.newPage();
+      await page.goto(s.origin + '/');
+      const head = await page.locator('header.site').boundingBox();
+      const pic = await page.locator('.tn-photo').boundingBox();
+      assert.ok(pic.y >= head.y + head.height - 1, `${width}x${height}: the photo starts at ${Math.round(pic.y)}px, inside the header that ends at ${Math.round(head.y + head.height)}px`);
+      await ctx.close();
+    }
+  });
+
   test('home page: Call 211 is on the first phone screen', async () => {
     const ctx = await phone();
     const page = await ctx.newPage();
