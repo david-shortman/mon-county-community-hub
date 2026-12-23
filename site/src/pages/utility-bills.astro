@@ -10,6 +10,7 @@ import ResourceCard from '../components/ResourceCard.astro';
 import Actions from '../components/Actions.astro';
 import PassItOn from '../components/PassItOn.astro';
 import Fold from '../components/Fold.astro';
+import StateSaidNo from '../components/StateSaidNo.astro';
 import CallScript from '../components/CallScript.astro';
 import { resource, telHref, oldestChecked, loadDir } from '../lib/content.mjs';
 import { fixFormUrl } from '../lib/group-requests.mjs';
@@ -28,6 +29,13 @@ const def = resource('dollar-energy-fund-mon-power');
 const discount = resource('wv-20-percent-utility-discount');
 // Electric and gas shutoff rules (#1131, #1534): PSC rules 150CSR3 and 150CSR4,
 // read 2026-11-02 on the Secretary of State's rules site (the PSC's own site refused the read).
+// If the company says no: rule 4.8.2.b.5 (electric) and the same words for gas.
+const saidNo = [
+  { url: 'https://www.law.cornell.edu/regulations/west-virginia/W-Va-C-S-R-SS-150-3-4', checked: '2026-12-23', name: 'PSC rule 150CSR3, electric utilities, 4.8.2.b.5' },
+  { url: 'https://www.law.cornell.edu/regulations/west-virginia/W-Va-C-S-R-SS-150-4-4', checked: '2026-12-23', name: 'PSC rule 150CSR4, gas utilities' },
+  { url: 'https://www.psc.state.wv.us/scripts/complaints/instructions.cfm', checked: '2026-12-23', name: 'Public Service Commission, consumer assistance' },
+];
+const defSaidNo = [{ url: 'https://www.dollarenergy.org/program/west-virginia-utility-assistance-program/', checked: '2026-12-23', name: 'Dollar Energy Fund' }];
 const pscRules = [
   { url: 'https://apps.sos.wv.gov/adlaw/csr/readfile.aspx?DocId=50441&Format=WORD&KeyWord=', checked: '2026-11-02', name: 'PSC rule 150CSR3, electric utilities (2018), rules 4.8.1 and 4.8.2' },
   { url: 'https://apps.sos.wv.gov/adlaw/csr/readfile.aspx?DocId=50440&Format=WORD&KeyWord=', checked: '2026-11-02', name: 'PSC rule 150CSR4, gas utilities (2018), rule 4.8.2' },
@@ -54,6 +62,7 @@ const charitySources = [
     <a class="tn-go" href={telHref(monPower.contact.phone)}><span>Electric: Mon Power</span><span class="nowrap">{monPower.contact.phone}</span></a>
     <a class="tn-go" href={telHref(mub.contact.phone)}><span>Water and sewer: MUB</span><span class="nowrap">{mub.contact.phone}</span></a>
     <a class="tn-go" href={telHref(hopeGas.contact.phone)}><span>Gas: Hope Gas</span><span class="nowrap">{hopeGas.contact.phone}</span></a>
+    <p>Did they say no? See <a href="#said-no">what to do next</a>.</p>
     <CallScript id="utility" service="calling your utility about a bill" />
     <p>MUB is the Morgantown Utility Board. It takes calls Monday to Friday, 8 a.m. to 4:30 p.m., and Hope Gas Monday to Friday, 8 a.m. to 5 p.m. Another gas company, propane or oil? Call your supplier and ask about payment plans.</p>
   </section>
@@ -87,6 +96,39 @@ const charitySources = [
   <p>Call MUB at <a href={telHref(mub.contact.phone)}>{mub.contact.phone}</a> and ask what you need to do to get it back on. MUB answers the phone around the clock for emergencies.</p>
   <SourceLine sources={mub.sources} org={mub.org} about="getting water back on" />
 
+
+  <h2 id="said-no">If they say no</h2>
+  <p>A no is often not the end. Here is what to do next, by who said it. <strong>Shutoff in the next day or two?</strong> Call the company and the Commission today, not one after the other.</p>
+
+  <h3 id="company-no">The electric or gas company</h3>
+  <ul>
+    <li><strong>Ask for a meeting,</strong> by phone or in person, with someone who can approve a payment plan. State rules give you one if you ask before the shutoff. The company must send you its decision in writing.</li>
+    <li><strong>Still no? Call the state's Public Service Commission</strong> before the shutoff date: <a href="tel:18006428544">1-800-642-8544</a>, weekdays, 8 a.m. to 5 p.m. Have your account number ready. Say: "I need help with a shutoff." Call, because the Commission says not to use its online form for shutoffs.</li>
+    <li><strong>Keep paying your current bill while you wait.</strong> If you do, state rules say the company may not shut you off while the Commission has your request open, or for 7 days after it closes. This does not cover a dangerous problem with the wiring or gas line. If you broke a payment plan, ask the Commission what applies to you.</li>
+    <li><strong>Asked for a smaller plan and talks failed?</strong> You have 7 days to say yes to the standard 12-month plan. After that, the company can shut you off with no new notice.</li>
+  </ul>
+  <SourceLine sources={saidNo} about="what to do if the company says no" />
+  <p><strong>Water?</strong> The Commission helps with most water companies too. We could not confirm that this shutoff rule covers water, so ask when you call.</p>
+
+  <h3 id="state-no">State Emergency Assistance</h3>
+  <p>Bring a shutoff notice that shows the date and what you owe. <strong>Already shut off?</strong> Apply within 30 days of the day it went off.</p>
+  <StateSaidNo />
+
+  <h3 id="fund-no">A charity or fund</h3>
+  <p>The money may have run out for now. Ask three things before you hang up:</p>
+  <ul>
+    <li>"When should I call back?"</li>
+    <li>"Is there something I can fix, like a missing paper?"</li>
+    <li>"Who else should I call today?"</li>
+  </ul>
+  <p><strong>Dollar Energy Fund</strong> says no if its largest grant would not stop your shutoff. It then tells you how much more to pay so it can look at your case.</p>
+  <SourceLine sources={defSaidNo} about="why Dollar Energy Fund says no" />
+  <p>Who to try next:</p>
+  <ul>
+    <li>Catholic Charities: <a href="tel:3042926597">304-292-6597</a></li>
+    <li>Christian Help: <a href="tel:3042960221">304-296-0221</a></li>
+    <li>Any hour: <a href="tel:211">211</a></li>
+  </ul>
 
   <h2 id="call-211">Still short? Call 211</h2>
   <p>Call <strong>211</strong>, text your ZIP code to 898211, or visit <a href="https://wv211.org">wv211.org</a>. They can point you to programs near you.</p>
