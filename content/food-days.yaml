@@ -11,6 +11,8 @@
 #             "Only for" ("WVU students", "people 60 and older")
 #   when      optional; the time in words when the record does not say it on
 #             one line (places use their first `regular` line)
+#   closed    optional; { from, to }, the first and last day of a break. On those
+#             days the entry comes off every day and is listed as closed.
 # Under `appointment:` go pantries with no set walk-in days: call first.
 #
 # Leave a pantry off when its days or hours disagree between sources or no
@@ -35,7 +37,8 @@ days:
     days: [mon, tue, wed, thu, fri]
     kind: groceries
     for: WVU students
-    when: 8:15 a.m. to 4:45 p.m.
+    when: 11 a.m. to 2 p.m. in winter break, 8:15 a.m. to 4:45 p.m. other times
+    closed: { from: 2026-12-21, to: 2027-01-01 }
 appointment:
   - org: scotts-run-settlement-house
     kind: groceries

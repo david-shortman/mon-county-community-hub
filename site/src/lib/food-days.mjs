@@ -15,7 +15,7 @@ export const KINDS = { meal: 'Meal', groceries: 'Food to take home' };
 // An entry not re-read for this long says "call before you go" (monthly
 // re-check, with two weeks of slack).
 export const RECHECK_DAYS = 45;
-const ENTRY_FIELDS = ['resource', 'place', 'org', 'days', 'kind', 'for', 'when'];
+const ENTRY_FIELDS = ['resource', 'place', 'org', 'days', 'kind', 'for', 'when', 'closed'];
 const DIRS = { resource: 'resources', place: 'places', org: 'orgs' };
 
 export function loadFoodDaysFile(file = FOOD_DAYS_FILE) {
@@ -70,6 +70,9 @@ export function byDay(entries) {
   }));
 }
 
+// True on every day of the entry's break, first and last day included.
+export const isClosed = (e, today) => !!e.closed && ymd(e.closed.from) <= today && today <= ymd(e.closed.to);
+
 export function isOverdue(checked, today) {
   if (!checked) return true;
   const age = (new Date(`${today}T12:00:00Z`) - new Date(`${checked}T12:00:00Z`)) / 86_400_000;
@@ -86,6 +89,7 @@ export function foodDaysProblems(data, dirs = {}) {
       for (const k of Object.keys(e ?? {})) if (!ENTRY_FIELDS.includes(k)) errors.push(`${where}: unknown field ${k}`);
       const refs = Object.keys(DIRS).filter((k) => e?.[k]);
       if (refs.length !== 1) { errors.push(`${where}: name exactly one of resource, place or org`); continue; }
+      if (e.closed && !(/^\d{4}-\d\d-\d\d$/.test(ymd(e.closed.from) ?? '') && /^\d{4}-\d\d-\d\d$/.test(ymd(e.closed.to) ?? '') && ymd(e.closed.from) <= ymd(e.closed.to))) errors.push(`${where}: closed needs from and to dates, in order`);
       if (!KINDS[e.kind]) errors.push(`${where}: kind must be one of ${Object.keys(KINDS).join(', ')}`);
       let r;
       try { [r] = resolveEntries([e], dirs); } catch (err) { errors.push(`${where}: ${err.message}`); continue; }
