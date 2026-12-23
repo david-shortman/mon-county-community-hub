@@ -62,6 +62,7 @@ const charitySources = [
     <a class="tn-go" href={telHref(monPower.contact.phone)}><span>Electric: Mon Power</span><span class="nowrap">{monPower.contact.phone}</span></a>
     <a class="tn-go" href={telHref(mub.contact.phone)}><span>Water and sewer: MUB</span><span class="nowrap">{mub.contact.phone}</span></a>
     <a class="tn-go" href={telHref(hopeGas.contact.phone)}><span>Gas: Hope Gas</span><span class="nowrap">{hopeGas.contact.phone}</span></a>
+    <p>Did they say no? See <a href="#said-no">what to do next</a>.</p>
     <CallScript id="utility" service="calling your utility about a bill" />
     <p>MUB is the Morgantown Utility Board. It takes calls Monday to Friday, 8 a.m. to 4:30 p.m., and Hope Gas Monday to Friday, 8 a.m. to 5 p.m. Another gas company, propane or oil? Call your supplier and ask about payment plans.</p>
   </section>
@@ -120,7 +121,12 @@ const charitySources = [
   </ul>
   <p><strong>Dollar Energy Fund</strong> says no if its largest grant would not stop your shutoff. It then tells you how much more to pay so it can look at your case.</p>
   <SourceLine sources={defSaidNo} about="why Dollar Energy Fund says no" />
-  <p>Next, try <a href="tel:3042926597">Catholic Charities, 304-292-6597</a>, then <a href="tel:3042960221">Christian Help, 304-296-0221</a>, then 211.</p>
+  <p>Who to try next:</p>
+  <ul>
+    <li>Catholic Charities: <a href="tel:3042926597">304-292-6597</a></li>
+    <li>Christian Help: <a href="tel:3042960221">304-296-0221</a></li>
+    <li>Any hour: <a href="tel:211">211</a></li>
+  </ul>
 
   <h2 id="call-211">Still short? Call 211</h2>
   <p>Call <strong>211</strong>, text your ZIP code to 898211, or visit <a href="https://wv211.org">wv211.org</a>. They can point you to programs near you.</p>

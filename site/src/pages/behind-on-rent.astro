@@ -35,7 +35,7 @@ const section8 = resource('fmha-section-8-and-public-housing');
     {ccRent && <a class="tn-go" href={telHref(ccRent.contact.phone)}><span>Help with rent: Catholic Charities</span><span class="nowrap">{ccRent.contact.phone}</span></a>}
     <a class="tn-go" href={telHref(wv211.contact.phone)}><span>Other help, any hour</span><span class="nowrap">{wv211.contact.phone}</span></a>
     {legalAid?.hours && <p><strong>Legal Aid's hours:</strong> {legalAid.hours} Closed now? You can still <a href="#answer">start your answer to an eviction case</a>. <strong>Always go to the hearing,</strong> even if you sent an answer.</p>}
-    <p>Say: "I'm behind on rent." Have any notice or court papers in front of you. Legal Aid and Catholic Charities each have rules about who they can help. Both are below.</p>
+    <p>Say: "I'm behind on rent." Have any notice or court papers in front of you. Legal Aid and Catholic Charities each have rules about who they can help. Both are below. Did someone say no? See <a href="#said-no">what to do next</a>.</p>
   </section>
 
   <AfterHours where="listed on this page" />
