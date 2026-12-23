@@ -13,16 +13,21 @@ contact:
   phone: "304-558-2696"
   url: https://wvde.us/academics/special-education/general-supervision-system/idea-dispute-resolution
   url_label: Ways to settle a disagreement
-cost: Free to parents for mediation and a facilitated IEP meeting.
+cost: Mediation is free to parents. The state says it pays the whole cost.
 if_you_want_help: [wvpti-parent-center, drwv-intake]
 sources:
   - url: https://wvde.us/academics/special-education/general-supervision-system/idea-dispute-resolution
-    checked: 2026-10-31
+    checked: 2026-12-22
+    quote: "West Virginia also offers Facilitated Individualized Education Program (FIEP) meetings"
   - url: https://wvde.us/academics/special-education/general-supervision-system/idea-dispute-resolution/facilitated-individualized-education-program-fiep-process
-    checked: 2026-10-31
+    checked: 2026-12-22
+    quote: "submitting a written request to the WVDE at least 2 weeks prior to the IEP Team meeting. The parties must agree to use the FIEP process."
   - url: https://wvde.us/academics/special-education/accountability-compliance/idea-dispute-resolution/mediation-process
-    checked: 2026-10-31
+    checked: 2026-12-22
+    quote: "It can happen at any time, even if a due process complaint or state complaint has already been filed."
   - url: https://wvde.us/academics/special-education/accountability-compliance/idea-dispute-resolution/state-complaint-process
-    checked: 2026-10-31
+    checked: 2026-12-22
+    quote: "(Faxed or emailed complaints are not accepted.)"
   - url: https://wvde.us/academics/special-education/accountability-compliance/idea-dispute-resolution/due-process-complaints
-    checked: 2026-10-31
+    checked: 2026-12-22
+    quote: "a resolution meeting shall be held within 15 calendar days."
