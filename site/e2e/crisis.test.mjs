@@ -161,6 +161,22 @@ describe('crisis strip in a browser', () => {
     assert.ok(text.indexOf('service animals') > 0 && text.indexOf('service animals') < text.indexOf('go there'));
   });
 
+  test('sideways, every menu link can be reached, with big text too', async () => {
+    for (const [width, height] of [[667, 375], [844, 390], [1200, 480]]) for (const size of [100, 200]) {
+      const ctx = await s.browser.newContext({ viewport: { width, height } });
+      const page = await ctx.newPage();
+      await page.goto(s.origin + '/topics/');
+      await page.addStyleTag({ content: `html { font-size: ${size}%; }` });
+      const lost = await page.evaluate(() => [...document.querySelectorAll('nav.main .wide')].filter((a) => {
+        a.scrollIntoView({ inline: 'nearest', block: 'nearest' });
+        const r = a.getBoundingClientRect();
+        return r.left < -1 || r.right > innerWidth + 1;
+      }).map((a) => a.textContent.trim()));
+      assert.deepEqual(lost, [], `${width}x${height} at ${size}%`);
+      await ctx.close();
+    }
+  });
+
   test('home page: the photo starts below the header, on short phones too', async () => {
     for (const [width, height] of [[390, 844], [375, 667], [360, 640]]) {
       const ctx = await phone({ viewport: { width, height } });

@@ -90,7 +90,7 @@ html:root #search-crisis.now .crisis-line { padding: var(--s3) 14px; border: 3px
   html:root header.site .wrap { padding-block: 4px 0; row-gap: 0; }
   html:root header.site .brand { font-size: 1.2rem; min-height: 0; }
   html:root .brand-mark { width: 28px; height: 28px; }
-  html:root nav.main { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; }
+  html:root nav.main { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; width: 100%; max-width: 100%; box-sizing: border-box; scroll-padding-inline: 1rem; }
   html:root nav.main .wide { flex: none; font-size: 0.95rem; }
   html:root main#main { padding-top: var(--s2); }
   html:root main#main > .tn-photo { display: none; }

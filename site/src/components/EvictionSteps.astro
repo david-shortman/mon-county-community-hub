@@ -30,7 +30,13 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   <li><strong>Get your answer to the court,</strong> and a copy to your landlord, within five days of getting the notice.</li>
   <li><strong>Go to the hearing.</strong> Go even if you sent an answer, and even if you missed the five days. Sending an answer does not end the case.</li>
 </ol>
-<p><strong>Lost the case?</strong> Legal Aid says an appeal from magistrate court must be filed within 20 days of the magistrate's order. The date to move out can come sooner than that. See its <a href={appealGuide}>guide to appealing</a>, and call Legal Aid right away.</p>
+<p><strong>Lost the case? Call Legal Aid right away.</strong> The date to move out can come soon, so don't wait. You can appeal, and Legal Aid says that most of the time you can stay in your home until the appeal is finished:</p>
+<ul>
+  <li>File the appeal within 20 days of the magistrate's order. Sooner is better.</li>
+  <li>Pay all the rent that comes due while you wait, and follow your lease. If you don't, you can be evicted.</li>
+  <li>You can't stay if your lease has already run out, or ended for a reason that isn't part of this case.</li>
+</ul>
+<p>Read Legal Aid's <a href={appealGuide}>guide to appealing an eviction</a>.</p>
 </div>
 <p><strong>Where to go:</strong> your court papers say which court and when. The Magistrate Clerk's office is at 75 High Street, Suite 25, Morgantown: <a href={telHref(court.phone)}>{court.phone}</a>. More on <a href={`${base}/magistrate-court/`}>Magistrate Court in Mon County</a>.</p>
 <SourceLine sources={[...legalAid, ...court.sources]} about="Legal Aid's eviction help and the court's address" />
