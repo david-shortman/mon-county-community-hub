@@ -22,6 +22,8 @@ const overdoseSources = [
   { url: 'https://helpandhopewv.org/what-can-you-do/naloxone/', checked: '2026-12-22', name: 'Help and Hope WV' },
   { url: 'https://www.dhs.wisconsin.gov/opioids/overdose.htm', checked: '2026-12-22', name: 'Wisconsin Department of Health Services' },
   { url: 'https://nida.nih.gov/publications/drugfacts/naloxone', checked: '2026-12-22', name: 'National Institute on Drug Abuse' },
+  { url: 'https://medlineplus.gov/cpr.html', checked: '2026-12-22', name: 'MedlinePlus, CPR' },
+  { url: 'https://medlineplus.gov/ency/article/000013.htm', checked: '2026-12-22', name: 'MedlinePlus, CPR for adults' },
 ];
 const lawSources = [
   { url: 'https://code.wvlegislature.gov/16-47-4/', checked: '2026-12-22', name: 'West Virginia Code §16-47-4' },
@@ -37,12 +39,11 @@ const alcoholSources = [{ url: 'https://medlineplus.gov/ency/article/000764.htm'
     <h2 id="now-h">Call now</h2>
     <a class="tn-go" href="tel:911"><span>Overdose</span><span class="nowrap">911</span></a>
     <a class="tn-go" href={telHref(help.contact.phone)}><span>Treatment help</span><span class="nowrap">{help.contact.phone}</span></a>
-    <p><strong>Waiting for 911:</strong></p>
+    <p><strong>Until help comes,</strong> do what the 911 operator says:</p>
     <ol>
-      <li>Tell 911 if they aren't breathing, or barely are. Do what the operator says.</li>
-      <li>Give naloxone (Narcan) if you have it. No change in 2 to 3 minutes? Give another dose.</li>
-      <li><strong>Not breathing, or barely? Start CPR.</strong></li>
-      <li><strong>Breathing? Lay them on their side,</strong> so they don't choke.</li>
+      <li><strong>Not breathing, or barely? Tell 911 and start CPR.</strong> Push hard and fast on the center of the chest.</li>
+      <li>Give naloxone (Narcan) as soon as you have it, without stopping CPR. No change in 2 to 3 minutes? Give another dose.</li>
+      <li><strong>Breathing? Lay them on their side,</strong> so they don't choke. Try to keep them awake.</li>
       <li>Stay until help comes, even if they wake up. Narcan can wear off.</li>
     </ol>
     <p>Not sure it's an overdose? Treat it like one. Narcan won't hurt someone who took something else.</p>
@@ -71,13 +72,15 @@ const alcoholSources = [{ url: 'https://medlineplus.gov/ency/article/000764.htm'
     <li>Their body is limp</li>
     <li>The black centers of their eyes are very small</li>
   </ul>
-  <p>Then follow <a href="#now">the steps at the top</a>. Naloxone can bring back normal breathing in 2 to 3 minutes. Strong drugs like fentanyl may need more than one dose. It works for only 30 to 90 minutes, and some drugs last longer than that, so an overdose can come back.</p>
+  <p>Then follow <a href="#now">the steps at the top</a>. You don't need training to push on the chest of a teen or adult. A child needs breaths, too, so ask the 911 operator how.</p>
+  <p>Naloxone can bring back normal breathing in 2 to 3 minutes. Strong drugs like fentanyl may need more than one dose. It works for only 30 to 90 minutes, and some drugs last longer than that, so an overdose can come back.</p>
   <SourceLine sources={overdoseSources} about="what to do in an overdose" />
 
   <h2 id="911-law">Will I get in trouble for calling 911?</h2>
   <p><strong>West Virginia law protects you from some charges,</strong> like having drugs without a prescription and some underage drinking crimes. You must call in good faith and in time, stay until help comes, give your name if asked, and cooperate. It does not cover every crime, such as selling drugs.</p>
-  <p><strong>On probation or parole, or out on bond?</strong> The law says you can't be punished for breaking those rules when you call for help this way.</p>
-  <p>The person who overdosed can get the same protection if they finish a treatment or recovery program the court approves. We are not lawyers. Read the law for the details.</p>
+  <p>The person who overdosed can get the same protection from those charges if they finish a treatment or recovery program the court approves.</p>
+  <p><strong>Are you the one calling, and on probation or parole, or out on bond?</strong> The law says you can't be punished for breaking those rules when you call for help this way.</p>
+  <p>We are not lawyers. Read the law for the details.</p>
   <SourceLine sources={lawSources} about="the overdose 911 law" />
 
   <h2 id="narcan">Free Narcan, any hour</h2>
