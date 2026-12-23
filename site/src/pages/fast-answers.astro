@@ -62,14 +62,14 @@ const file = (p) => `${repo}/blob/main/${p}`;
     <div class="xp-slip" id="clock" hidden><p class="xp-tag">Right now in Morgantown</p><p class="xp-big" data-clock></p><p data-clock-says></p></div>
     <ul class="xp-list">
       <li><strong>Nights and weekends:</strong> the <a href={`${base}/behind-on-rent/`}>rent page</a> adds a box with what still works, like 211, and what to do first on the next weekday.</li>
-      <li><strong>Open now, or closed now:</strong> the <a href={`${base}/vote/`}>county clerk's listing</a> says which, and when it opens next. Only three listings do this so far.</li>
+      <li><strong>Open now, or closed now:</strong> the <a href={`${base}/vote/#mon-county-clerk-voter-registration`}>county clerk's listing</a> says which, and when it opens next. Only three listings do this so far.</li>
       <li><strong>Open today:</strong> <a href={`${base}/help/food/by-day/`}>free food by day</a> puts today at the top.</li>
       <li><strong>On a break:</strong> a food pantry that's closed for the holidays comes off the list, and comes back by itself after.</li>
       <li><strong>Holidays:</strong> on a public holiday, these stop saying "open" and say to call first.</li>
     </ul>
     <p>Your phone works out most of this from its own clock. It doesn't ask where you are, and the clock sends us nothing. (We do <a href={`${base}/privacy/`}>count visits</a>, like on every page.) The pantry list changes when the site rebuilds each morning. If the clock part can't run, any hours we list are still there in words.</p>
     <div class="xp-found"><h3>What went wrong</h3><p>It's only as good as the hours behind it. The food pantry for WVU students closed for winter break on December 21, 2026. We still said it was open until December 22. And until this page was checked, two offices would have said "Open now" on Christmas Day. Now we ask about holidays when we check hours.</p></div>
-    <div class="xp-found"><h3>To borrow it</h3><p>Start with one box that shows after 5 p.m. and on weekends. It's about 10 lines of code. The real work is keeping the hours right. <a href={file('site/src/components/AfterHours.astro')}>Our after-hours box</a></p></div>
+    <div class="xp-found"><h3>To borrow it</h3><p>Start with one box that shows after 5 p.m. and on weekends. It's about 10 lines of code, plus a list of holidays. The real work is keeping the hours right. <a href={file('site/src/components/AfterHours.astro')}>Our after-hours box</a></p></div>
   </section>
 
   <p slot="ask">The code is free to copy and change. The listings are too, if you say where they came from. Built something better? We'd like to borrow it back.</p>
