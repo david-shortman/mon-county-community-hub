@@ -162,12 +162,12 @@ const online = steps.map((st) => resource(st.resource)).filter((r, i, a) => r?.c
 {also.length > 0 && (
   <>
     <h2 id="also">Often goes with this</h2>
-    <ul class="topic-list">{also.map((a) => <li><a href={`${base}${a.href}`}>{a.text}</a></li>)}</ul>
+    <ul class={focus ? 'tn-rows' : 'topic-list'}>{also.map((a) => <li><a href={`${base}${a.href}`}>{focus ? <span>{a.text}</span> : a.text}</a></li>)}</ul>
   </>
 )}
 
-{inDoor.length > 0 && <h2 id="every-page">{guide ? `All pages in ${door.topics[data.topic]}` : `All pages in ${door.name}`}</h2>}
-{inDoor.map((t) => (
+{inDoor.length > 0 && !focus && <h2 id="every-page">{guide ? `All pages in ${door.topics[data.topic]}` : `All pages in ${door.name}`}</h2>}
+{!focus && inDoor.map((t) => (
   <>
     <h3 id={t.topic ? `group-${t.topic}` : undefined}>{t.label}</h3>
     <ul class="topic-list">{t.pages.map((p) => <li><a href={`${base}${p.route}`}>{p.label}</a><span class="hint">{p.summary}</span></li>)}</ul>
@@ -175,6 +175,17 @@ const online = steps.map((st) => resource(st.resource)).filter((r, i, a) => r?.c
 ))}
 
 <slot />
+
+{focus && inDoor.length > 0 && (
+  <Fold id="every-page" title={`All pages in ${door.name}`} hint={`${inDoor.reduce((n, t) => n + t.pages.length, 0)} pages`}>
+    {inDoor.map((t) => (
+      <>
+        <h3 id={t.topic ? `group-${t.topic}` : undefined}>{t.label}</h3>
+        <ul class="topic-list">{t.pages.map((p) => <li><a href={`${base}${p.route}`}>{p.label}</a></li>)}</ul>
+      </>
+    ))}
+  </Fold>
+)}
 
 <Fold id="dates" title="Dates for this" hint={dates.length ? `${dates.length} coming up. Tap to see them.` : 'None on our calendar right now.'}>
   {dates.length ? dates.map((e) => <EventCard e={e} />) : <p>No dates for this on our calendar right now. <a href={`${base}/calendar/`}>See all dates</a>.</p>}

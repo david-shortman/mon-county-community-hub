@@ -1,88 +1,64 @@
 ---
 // The Get through this month door (#251). It took over the old Money help
 // page and keeps its link: the steps come from content/doors/this-month.yaml
-// through the shared door layout, and the old sections sit below them with
-// the same anchors (#bills, #rent, #payday, #taxes). Child care help (#571) is #child-care.
+// through the shared door layout, in the town look (docs/design/town-look.md).
+// In December 2026 it stopped repeating the rent, food, bill, tax and child
+// care pages. What is only here stays: any other bill, payday loans, help for
+// WVU students and the scam warning. Old anchors still work.
 import Base from '../layouts/Base.astro';
 import DoorPage from '../components/DoorPage.astro';
 import SourceLine from '../components/SourceLine.astro';
 import ResourceCard from '../components/ResourceCard.astro';
 import Fold from '../components/Fold.astro';
-import { resource, org, telHref, loadDir } from '../lib/content.mjs';
+import { resource, telHref, loadDir } from '../lib/content.mjs';
 import { fixFormUrl } from '../lib/group-requests.mjs';
 export const page = { door: "this-month", label: "Get through this month", summary: "Can't pay a bill, behind on rent, short on food, cash fast, free tax help" };
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 // Each section names its own source and checked date (#207), read from the
 // resource record where there is one.
-const legalAid = resource('legal-aid-wv-eviction-help');
-const legalAidName = org(legalAid.org).name;
 const wv211 = resource('wv-211');
-const ccRent = resource('catholic-charities-emergency-financial-assistance');
 const dfi = resource('wv-dfi-check-a-lender');
-const taxPrep = resource('christian-help-free-tax-prep');
 const rack = resource('the-rack-wvu-student-food-pantry');
 const studentLegal = resource('wvu-student-legal-services');
-const childCare = resource('child-care-resource-center-morgantown');
 // The Lifeline link shows once its record is in (#668, #735).
 const lifeline = loadDir('resources').some((e) => e.slug === 'lifeline-phone-internet-discount');
 const scamSources = [{ url: 'https://consumer.ftc.gov/consumer-alerts/2017/01/government-program-pays-your-bills', checked: '2026-10-29', name: 'Federal Trade Commission' }];
 ---
 <Base help title="Get through this month: bills, rent and food help in Morgantown and Mon County" description="Can't pay a bill, behind on rent, short on food, need cash fast, or want free tax help? Pick what is going on for local steps in order, in Mon County, WV.">
-  <h1>Get through this month</h1>
-  <DoorPage slug="this-month" jump={[['#more', 'More about each one']]}>
-  <h2 id="more">More about each one</h2>
-  <h3 id="bills">I can't pay a bill this month</h3>
-  <p>Start with your heat, water or electric bill: <a href={`${base}/utility-bills/`}>Help paying a utility bill</a>. It lists who to call first, with phone numbers and programs.</p>
+  <h1>Can't pay everything this month? Start here.</h1>
+  <DoorPage slug="this-month" focus>
+  <h2 id="more">Other things people ask</h2>
+  {/* Rent, food, bills, taxes and child care have pages of their own. The old
+      links to a part of this page (/money/#rent, #taxes) still land on a way there. */}
+  <Fold id="bills" level={3} title="It's a different bill. What do I say?" hint="Phone, car, medical or anything else">
+  <p><strong>Hospital bill?</strong> Both Morgantown hospitals have programs that can lower or cancel a bill for people who qualify. See <a href={`${base}/no-insurance/#hospital-bill`}>help with a hospital bill</a>.</p>
   <p>For any other bill, call the company and say you cannot pay in full. Ask what payment plans they have. If you are not sure where to turn, call <a href="tel:211">211</a>, text your ZIP code to 898211, or visit <a href="https://wv211.org">wv211.org</a>.</p>
   <SourceLine sources={wv211.sources} org={wv211.org} about="211" />
-  {lifeline && <p>Phone or internet bill? See <a href={`${base}/internet/#lifeline`}>Help paying for phone or internet</a>.</p>}
-
-  <h3 id="rent">I'm behind on rent or facing eviction</h3>
-  <p>Keep any notice from your landlord or the court, and do not ignore it. {legalAidName} gives free legal help to renters with low income who face eviction. The card below says who qualifies. If you have a court hearing or another deadline in the next 10 days, call <a href={telHref(legalAid.contact.phone)}>{legalAid.contact.phone}</a> right away.</p>
-  {/* The whole Legal Aid card, so a link to /money/#rent lands on hours, who qualifies and how to apply (#803). */}
-  <ResourceCard r={legalAid} headingLevel={4} showCost />
-  <p>Catholic Charities can help some households with rent to avoid an eviction. The card says who it is for.</p>
-  {ccRent && <ResourceCard r={ccRent} headingLevel={4} />}
-  <p>For other help with rent, call <a href="tel:211">211</a> and say you are behind on rent. Got court papers? <a href={`${base}/renting/#court`}>If your landlord takes you to court</a> says what the law says happens next.</p>
-  <SourceLine sources={wv211.sources} org={wv211.org} about="211" />
-
-  <h3 id="payday">I need cash fast and I'm thinking about a payday loan</h3>
+  {lifeline && <p>Phone or internet bill? See <a href={`${base}/internet/#lifeline`}>Help paying for phone or internet</a>. Credit card or debt? See <a href={`${base}/credit-and-debt/`}>credit and debt help</a>.</p>}
+  </Fold>
+  <Fold id="payday" level={3} title="I need cash fast. Is a payday loan OK?" hint="The state says they are generally not allowed here">
   <p>The West Virginia Division of Financial Institutions says traditional payday lenders are generally prohibited in this state. If you have a problem with a lender, the Division asks you to try the lender first. If that does not help, call the Division at <a href={telHref(dfi.contact.phone)}>{dfi.contact.phone}</a>.</p>
   <p>Cheaper first steps: ask your biller for a payment plan, and call 211 about emergency help with the bill itself.</p>
   <SourceLine sources={dfi.sources} org={dfi.org} about="payday loans" />
 
-  <h3 id="taxes">I want free help filing my taxes</h3>
-  <p><strong>Christian Help</strong>, downtown Morgantown, offers free basic tax return preparation by trained, IRS-certified volunteers.</p>
-  <ul>
-    <li><strong>Call to book:</strong> <a href={telHref(taxPrep.contact.phone)}>{taxPrep.contact.phone}</a></li>
-    <li><strong>When:</strong> Wednesdays, 9 a.m. to 2 p.m., through April 1 (from the January 2026 article; the 2027 season dates are not published yet). Call to confirm.</li>
-    <li><strong>Who:</strong> Christian Help sets an income limit each season. Ask for this season's limit when you call.</li>
-    <li><strong>Bring:</strong>
-      <ul>
-        <li>a photo ID for each person who earned money</li>
-        <li>Social Security numbers and birth dates for everyone on the return</li>
-        <li>last year's returns, if you have them</li>
-        <li>W-2 and 1099 forms</li>
-        <li>bank details, if you want direct deposit</li>
-      </ul>
-      If you file together, both spouses come.</li>
-  </ul>
-  <SourceLine sources={taxPrep.sources} org={taxPrep.org} about="free tax help"> The source is a Morgantown Magazine article from January 14, 2026.</SourceLine>
-
-  <h3 id="child-care">I need help paying for child care</h3>
-  <p>Parents who work or go to school, and meet income rules, can get help paying for child care. Call the Child Care Resource Center in Morgantown at <a href={telHref(childCare.contact.phone)}>{childCare.contact.phone}</a> to ask about help with the cost and about providers near you. More in <a href={`${base}/families-and-kids/#child-care`}>Finding child care, and help paying for it</a>.</p>
-  <SourceLine sources={childCare.sources} org={childCare.org} about="child care help" />
-
-  {/* Folded (#1174): it is for one group of readers and runs about 3 phone screens. */}
-  <Fold id="students" level={3} title="Are you a WVU student?" hint="Tap to see WVU's own free help for students.">
+  </Fold>
+  <Fold id="students" level={3} title="I'm a WVU student. Is there help just for us?" hint="Free food, and help with a lease or a landlord">
   <p>WVU has its own free help for students. Start with these, then see the rest of this page.</p>
   {/* Add the WVU emergency funds card here once its record is on main (#888, #602). */}
-  <ResourceCard r={rack} headingLevel={4} lead="Short on food: The Rack is free for WVU students." />
+  <ResourceCard r={rack} headingLevel={4} lead="Short on food? The Rack is free for WVU students when it is open." />
   <ResourceCard r={studentLegal} headingLevel={4} showCost lead="Trouble with a lease or a landlord: Student Legal Services can help." />
   </Fold>
 
-  <h3>What things cost here</h3>
-  <p>We have not found a trusted, sourced list of local rent, child care or pay figures yet, so we do not show numbers. We would rather show nothing than a guess. Know a public source? <a href={fixFormUrl({ page: Astro.url.pathname })}>Tell us</a>.</p>
+  <h2 id="own-pages">Straight to a page</h2>
+  <ul class="tn-rows">
+    <li><a href={`${base}/utility-bills/`}><span>Heat, water or power bill</span></a></li>
+    {/* The two ids are cards that used to be here. People may have texted links to them. */}
+    <li id="rent"><span id="legal-aid-wv-eviction-help"></span><span id="catholic-charities-emergency-financial-assistance"></span><a href={`${base}/behind-on-rent/`}><span>Behind on rent or facing eviction</span></a></li>
+    <li><a href={`${base}/no-insurance/#hospital-bill`}><span>Hospital bill you can't pay</span></a></li>
+    <li><a href={`${base}/help/food/`}><span>Food today, or every month</span></a></li>
+    <li id="taxes"><a href={`${base}/free-tax-help/`}><span>Free help filing taxes</span></a></li>
+    <li id="child-care"><a href={`${base}/families-and-kids/#child-care`}><span>Help paying for child care</span></a></li>
+  </ul>
 
   <div class="note">
     <p><strong>Watch for scams.</strong> No government program pays your bills for a fee. Anyone who asks you to pay to apply is a scam. Real help does not ask you to pay it. Report scams at <a href="https://reportfraud.ftc.gov">reportfraud.ftc.gov</a>.</p>
