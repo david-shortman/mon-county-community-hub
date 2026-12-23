@@ -41,6 +41,12 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const local = resource('rdvic-hotline');
 const national = resource('national-domestic-violence-hotline');
 const adult = resource('wv-adult-abuse-neglect-hotline');
+const adultSources = [
+  { url: 'https://dohs.wv.gov/contact-us', checked: '2026-12-22', name: 'WV Department of Human Services' },
+  { url: 'https://bss.wv.gov/centralized-intake-abuse-and-neglect', checked: '2026-12-22', name: 'WV Bureau for Social Services' },
+  { url: 'https://code.wvlegislature.gov/9-6-9/', checked: '2026-12-22', name: 'West Virginia Code §9-6-9' },
+  { url: 'https://code.wvlegislature.gov/9-6-11/', checked: '2026-12-22', name: 'West Virginia Code §9-6-11' },
+];
 const teenSources = [{ url: 'https://www.loveisrespect.org/', checked: '2026-12-22', name: 'love is respect' }];
 const planSources = [{ url: 'https://www.rdvic.org/our-services', checked: '2026-12-22', name: 'RDVIC' }, { url: 'https://www.rdvic.org/domestic-violence', checked: '2026-12-22', name: 'RDVIC, who it helps' }];
 const childSources = [{ url: 'https://bss.wv.gov/centralized-intake-abuse-and-neglect', checked: '2026-12-22', name: 'WV Bureau for Social Services' }];
@@ -55,9 +61,9 @@ const childSources = [{ url: 'https://bss.wv.gov/centralized-intake-abuse-and-ne
     <a class="tn-go" href={telHref(local.contact.phone)}><span>Local hotline</span><span class="nowrap">{local.contact.phone}</span></a>
     <a class="tn-go" href={`sms:${national.contact.text}?&body=START`}><span>Can't talk? Text START to</span><span class="nowrap">{national.contact.text}</span></a>
     <p><strong>Hurt, threatened or controlled by a partner, an ex, family, or someone you live with? The local hotline is for you.</strong> The text line is for abuse by a partner. Both are free and confidential, but your phone company may charge for texts.</p>
-    <p>You can call even if you're not sure about leaving. If one line doesn't answer, try the other.</p>
+    <p>You can call even if you're not sure about leaving. If one line doesn't answer, try the other. In danger, call 911.</p>
     <p>To leave this page fast, tap Quick exit at the top. If someone checks your phone, use one they can't see if you can. Calls can also show in the phone account's records.</p>
-    <p lang="es">¿Español? <a href="https://espanol.thehotline.org/" hreflang="es">Línea Nacional contra la Violencia Doméstica</a>.</p>
+    <p lang="es">¿Español? <a href="https://espanol.thehotline.org/" hreflang="es">Línea Nacional sobre Violencia Doméstica</a>.</p>
   </section>
 
   <nav aria-label="On this page">
@@ -82,8 +88,8 @@ const childSources = [{ url: 'https://bss.wv.gov/centralized-intake-abuse-and-ne
   <SourceLine sources={childSources} about="reporting child abuse" />
   <p><strong>A teen hurt by someone they're dating:</strong> call love is respect at <a href="tel:18663319474">1-866-331-9474</a>, or text LOVEIS to <a href="sms:22522">22522</a>.</p>
   <SourceLine sources={teenSources} about="love is respect" />
-  <p><strong>An older or disabled adult:</strong> call the state at <a href={telHref(adult.contact.phone)}>{adult.contact.phone}</a>, any hour.</p>
-  <SourceLine sources={adult.sources} org={adult.org} about="reporting adult abuse" />
+  <p><strong>An older or disabled adult:</strong> to report abuse or neglect, call the state at <a href={telHref(adult.contact.phone)}>{adult.contact.phone}</a> any hour. Anyone may report. Health workers, social workers, care home staff and some others must. State law says to report right away, and within 48 hours at most. Are you the one being hurt? You can call the local hotline, too.</p>
+  <SourceLine sources={adultSources} org={adult.org} about="reporting adult abuse" />
   <p>Are you under 18 and on your own? There is a <a href={`${base}/stay-tonight/#under-18`}>free line for you</a>.</p>
 
   <h2 id="next">Next steps, in order</h2>
