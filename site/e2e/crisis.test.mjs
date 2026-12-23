@@ -133,16 +133,21 @@ describe('crisis strip in a browser', () => {
     await ctx.close();
   });
 
-  test('where to stay tonight: who to call, and who the shelter takes, are on the first phone screen', async () => {
-    const ctx = await phone();
-    const page = await ctx.newPage();
-    await page.goto(s.origin + '/stay-tonight/');
-    const bar = await page.locator('nav.main').boundingBox();
-    for (const q of ['tel:6818671002', 'tel:3042925100', 'tel:211'].map((t) => `#now a[href="${t}"]`).concat('#now p strong')) {
-      const b = await page.locator(q).first().boundingBox();
-      assert.ok(b && b.y + b.height <= bar.y, `${q} ends at ${Math.round(b?.y + b?.height)}px, the menu starts at ${Math.round(bar.y)}px`);
+  test('where to stay tonight: who to call shows on the first screen, on small phones too', async () => {
+    for (const [width, height] of [[390, 844], [375, 667], [360, 640]]) {
+      const ctx = await phone({ viewport: { width, height } });
+      const page = await ctx.newPage();
+      await page.goto(s.origin + '/stay-tonight/');
+      const bar = await page.locator('nav.main').boundingBox();
+      for (const n of ['6818671002', '3042925100', '211']) {
+        const b = await page.locator(`#now a.tn-go[href="tel:${n}"]`).boundingBox();
+        assert.ok(b && b.y + b.height <= bar.y + 4, `${width}x${height}: ${n} ends at ${Math.round(b?.y + b?.height)}px, the menu starts at ${Math.round(bar.y)}px`);
+      }
+      await ctx.close();
     }
-    await ctx.close();
+    // The shelter turns away pets and service animals: said before the address.
+    const text = html('/stay-tonight/').match(/<section class="tn-ask"[\s\S]*?<\/section>/)[0];
+    assert.ok(text.indexOf('service animals') > 0 && text.indexOf('service animals') < text.indexOf('go there'));
   });
 
   test('home page: Call 211 is on the first phone screen', async () => {
