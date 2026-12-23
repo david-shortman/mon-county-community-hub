@@ -4,6 +4,8 @@
 // groups page does; it never says a group works with us.
 import Base from '../../layouts/Base.astro';
 import ResourceCard from '../../components/ResourceCard.astro';
+import BusNotices from '../../components/BusNotices.astro';
+import BusHospitalNotice from '../../components/BusHospitalNotice.astro';
 import SourceLine from '../../components/SourceLine.astro';
 import { loadCalendarWithFeeds, prettyRange, prettyDate, oldestChecked, telHref } from '../../lib/content.mjs';
 import { groupPages, KIND_LABELS, AREA_LABELS } from '../../lib/group-pages.mjs';
@@ -47,7 +49,8 @@ const crisis = listings.some((r) => r.private_trace === true);
     <>
       <h2 id="listings">Its listings</h2>
       <p>These are the programs and services we list for {org.name}. Residents see each one as a card like this on our pages.</p>
-      {listings.map((r) => <ResourceCard r={r} showCost />)}
+      {org.slug === 'mountain-line-transit-authority' && <BusNotices short />}
+      {listings.map((r) => <>{r.slug.startsWith('bus-to-') && <BusHospitalNotice />}<ResourceCard r={r} showCost /></>)}
     </>
   ) : (
     <p>We don't list any programs or services for {org.name} yet. If you run one, you can <a href={fixFormUrl({ page: here })}>tell us about it</a>.</p>

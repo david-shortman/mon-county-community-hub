@@ -7,6 +7,7 @@
 // Line route page names a stop at them). PRT facts are from WVU's own PRT
 // pages, read on 2026-11-02 (#598).
 import BusNotices from '../components/BusNotices.astro';
+import BusHospitalNotice from '../components/BusHospitalNotice.astro';
 import BigChoices from '../components/BigChoices.astro';
 import Base from '../layouts/Base.astro';
 import WhoSetsRules from '../components/WhoSetsRules.astro';
@@ -22,7 +23,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   <h1>Getting around without a car</h1>
   <p class="lede">Mountain Line runs the public buses in Morgantown and Mon County. Most local buses stop anywhere along the route if you wave to the driver. For live bus times, use Mountain Line's <a href="https://www.busride.org/google-trip-planner">trip planner</a> or call <a href="tel:3042917433">304-291-RIDE (304-291-7433)</a>.</p>
 
-  <BusNotices />
+  <BusNotices short />
 
   {/* Lead block (#199): the four things most people come here for. */}
   <BigChoices label="Getting around: start here" choices={[
@@ -58,6 +59,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
   <h2 id="which-bus">Which bus gets me to the hospital?</h2>
   <p>First and last runs are when the route starts its first and last trip. The bus reaches your stop later, so check the trip planner for the time at your stop.</p>
+  <BusHospitalNotice />
   {r('bus-to-ruby-memorial') && <ResourceCard r={r('bus-to-ruby-memorial')} />}
   {r('bus-to-mon-general') && <ResourceCard r={r('bus-to-mon-general')} />}
   <p>Going somewhere else, like the Department of Human Services (DoHS) office, the Health Right clinic or a food pantry? Mountain Line's route pages do not name a stop at those places, so we have not listed a bus for them. Type the address into the <a href="https://www.busride.org/google-trip-planner">trip planner</a>, or call 304-291-RIDE and ask.</p>
