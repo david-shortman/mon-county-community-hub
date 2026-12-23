@@ -198,6 +198,7 @@ ${matterPages}
 - [About](${u('/about/')}): what AI does on this site, what one neighbor does, and what nobody does yet
 - [Who is David?](${u('/who-is-david/')}): the resident who sets the rules and answers for the site, in his own words
 - [One mistake, start to finish](${u('/one-mistake/')}): a real wrong line from December 2026, how it was caught, checked and fixed, with the proof
+- [How we get you to an answer](${u('/fast-answers/')}): three design ideas other projects can borrow: fewest steps, the answer on the first screen, and pages that react to the time of day
 - [Corrections](${u('/corrections/')}): every fix to a fact, link or out-of-date detail, newest first
 ${blog}
 - [For groups and helpers](${u('/partners/')}): how a group can see, fix or remove its listing, reuse the list for free, and what the project won't do

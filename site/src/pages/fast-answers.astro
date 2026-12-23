@@ -1,0 +1,108 @@
+---
+// How we get you to an answer: three design ideas other projects can borrow
+// (David, December 22, 2026): fewest steps, the answer on the first screen
+// with color and structure pointing at it, and parts that react to the time
+// of day. Every number and example is listed with its proof in
+// docs/design/explaining-pages.md. Update both when one changes.
+// Speaks for the project, so changes wait for David (for:david).
+import ExplainPage from '../layouts/ExplainPage.astro';
+export const page = { door: "about", label: "How we get you to an answer", summary: "Three design ideas any town's help site can borrow: fewer steps, the answer first, and pages that know the time" };
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const repo = 'https://github.com/david-shortman/mon-county-community-hub';
+const file = (p) => `${repo}/blob/main/${p}`;
+---
+<ExplainPage title="How Everything Morgantown gets you to an answer" description="Three design ideas any town's help site can borrow: the fewest steps to an answer, the answer on the first screen, and pages that react to the time of day."
+  askTitle="Take what's useful" askHref={repo} askLabel="See the code">
+  <h1>How we get you to an answer</h1>
+  <p class="lede">Someone looking for help may be scared, tired, or on a cracked phone in a parking lot. Here are three ideas we build around. Any project can borrow them.</p>
+  <nav aria-label="The three ideas">
+    <ol class="xp-rows">
+      <li><a href="#steps"><span class="xp-n" aria-hidden="true">1</span><span><strong>Fewest steps</strong><small>Say it your way, then one tap to call</small></span></a></li>
+      <li><a href="#first-screen"><span class="xp-n" aria-hidden="true">2</span><span><strong>The answer comes first</strong><small>Color points to the one thing to do</small></span></a></li>
+      <li><a href="#time"><span class="xp-n" aria-hidden="true">3</span><span><strong>The page knows what time it is</strong><small>Open now, closed now, what still works</small></span></a></li>
+    </ol>
+  </nav>
+
+  <section class="xp-band alt" id="steps">
+    <div class="xp-step"><span class="xp-n" aria-hidden="true">1</span><h2>Fewest steps</h2></div>
+    <p>We count the taps between a problem and a phone call. We aim for one or two.</p>
+    <ul class="xp-list">
+      <li><strong>Start with their words.</strong> People type "cant make rent," not "housing assistance." Our search knows whole sentences, so that one leads with the rent page.</li>
+      <li><strong>Put the phone number on the page.</strong> Don't send people to another page to find it.</li>
+      <li><strong>Say each thing once.</strong> Our money page repeated five other pages. Now it links to them. It went from about 15 phone screens to 5.</li>
+    </ul>
+    <div class="xp-two"><div class="xp-slip"><p class="xp-big">14%</p><p>right page came first, matching words only</p></div><div class="xp-slip"><p class="xp-big">69%</p><p>right page came first, once search knew sentences</p></div></div>
+    <p class="xp-src">Our test on December 22, 2026: 108 everyday sentences, written by AI, that we didn't use to tune the search.</p>
+    <div class="xp-found"><h3>Where it falls short</h3><p>Nearly 1 in 3 of those sentences still doesn't get the right page first. And no resident has tested it for us yet.</p></div>
+    <div class="xp-found"><h3>To borrow it</h3><p>Write down how people really say each problem. Match on that before you match on page titles. <a href={file('site/src/lib/say.mjs')}>Our search code</a></p></div>
+  </section>
+
+  <section class="xp-band" id="first-screen">
+    <div class="xp-step"><span class="xp-n" aria-hidden="true">2</span><h2>The answer comes first</h2></div>
+    <p>Someone in trouble may not scroll. So the first screen should be enough to act on. Not all of ours are yet.</p>
+    <div class="fa-pair">
+      <figure><img src={`${base}/explain/mental-health-before.webp`} width="390" height="844" loading="lazy" alt="The old mental health page on a phone. A heading, a paragraph with a small 988 link, and no buttons." /><figcaption><strong>Before.</strong> A small link, no buttons.</figcaption></figure>
+      <figure><img src={`${base}/explain/mental-health-after.webp`} width="390" height="844" loading="lazy" alt="The new mental health page on a phone. The heading says to call or text 988. Three yellow buttons in a teal block: call 988, text 988, and the Valley crisis line." /><figcaption><strong>After.</strong> Call, text, or call a local line.</figcaption></figure>
+    </div>
+    <p class="xp-src">Our mental health page, December 22, 2026.</p>
+    <ul class="xp-list">
+      <li><strong>The title is the answer.</strong> "Need mental health help?" became "Need to talk to someone? Call or text 988."</li>
+      <li><strong>One dark block, one job.</strong> A page gets at most one teal block, around the thing to do now. On help pages, yellow is only for the buttons in it.</li>
+      <li><strong>Then what's next, in order.</strong> Act now, know your rights, then the questions people ask.</li>
+      <li><strong>Fold what can wait.</strong> Never fold an emergency, a shutoff or an eviction.</li>
+      <li><strong>Check the smallest phone.</strong> We look at small screens, phones held sideways, and very large text.</li>
+    </ul>
+    <div class="xp-found"><h3>What went wrong</h3><p>Shorter isn't always better. Our first draft of that page cut the line telling someone thinking about suicide that 988 is for them. A second AI caught it before it went up. Cut the clutter, never the words that tell a person "this is for you."</p></div>
+    <div class="xp-found"><h3>To borrow it</h3><p>Open each page on a phone. Without scrolling, can you do the one thing it's for? <a href={file('docs/design/town-look.md')}>Our design rules</a></p></div>
+  </section>
+
+  <section class="xp-band alt" id="time">
+    <div class="xp-step"><span class="xp-n" aria-hidden="true">3</span><h2>The page knows what time it is</h2></div>
+    <p>A phone number is no help if nobody picks up until Monday. So parts of the site change with the clock in Morgantown.</p>
+    <div class="xp-slip" id="clock" hidden><p class="xp-tag">Right now in Morgantown</p><p class="xp-big" data-clock></p><p data-clock-says></p></div>
+    <ul class="xp-list">
+      <li><strong>Nights and weekends:</strong> the <a href={`${base}/behind-on-rent/`}>rent page</a> adds a box with what still works, like 211, and what to do first on the next weekday.</li>
+      <li><strong>Open now, or closed now:</strong> the <a href={`${base}/vote/#mon-county-clerk-voter-registration`}>county clerk's listing</a> says which, and when it opens next. Only three listings do this so far.</li>
+      <li><strong>Open today:</strong> <a href={`${base}/help/food/by-day/`}>free food by day</a> puts today at the top.</li>
+      <li><strong>On a break:</strong> a food pantry that's closed for the holidays comes off the list, and comes back by itself after.</li>
+      <li><strong>Holidays:</strong> on a public holiday, these stop saying "open" and say to call first.</li>
+    </ul>
+    <p>Your phone works out most of this from its own clock. It doesn't ask where you are, and the clock sends us nothing. (We do <a href={`${base}/privacy/`}>count visits</a>, like on every page.) The pantry list changes when the site rebuilds each morning. If the clock part can't run, any hours we list are still there in words.</p>
+    <div class="xp-found"><h3>What went wrong</h3><p>It's only as good as the hours behind it. The food pantry for WVU students closed for winter break on December 21, 2026. We still said it was open until December 22. And until this page was checked, two offices would have said "Open now" on Christmas Day. Now we ask about holidays when we check hours.</p></div>
+    <div class="xp-found"><h3>To borrow it</h3><p>Start with one box that shows after 5 p.m. and on weekends. It's about 10 lines of code, plus a list of holidays. The real work is keeping the hours right. <a href={file('site/src/components/AfterHours.astro')}>Our after-hours box</a></p></div>
+  </section>
+
+  <p slot="ask">The code is free to copy and change. The listings are too, if you say where they came from. Built something better? We'd like to borrow it back.</p>
+  <ul class="xp-rows" slot="after">
+    <li><a href={`${base}/how-it-works/`}>How the facts get checked</a></li>
+    <li><a href={`${base}/hard-questions/`}>Hard questions</a></li>
+    <li><a href={`${base}/partners/`}>For local groups</a></li>
+  </ul>
+</ExplainPage>
+
+<script>
+  import { holidayOn, holidayLine, morgantownDate } from '../lib/holidays.mjs';
+  // The same rule as AfterHours.astro: a weekday from 8 to 5, Morgantown time, and no holiday.
+  (function () {
+    var box = document.getElementById('clock');
+    if (!box) return;
+    var now = new Date(), tz = 'America/New_York', day = '', hour = 12;
+    new Intl.DateTimeFormat('en-US', { timeZone: tz, weekday: 'short', hour: 'numeric', hourCycle: 'h23' }).formatToParts(now).forEach(function (p) { if (p.type === 'weekday') day = p.value; if (p.type === 'hour') hour = Number(p.value); });
+    var holiday = holidayOn(morgantownDate(now));
+    var after = day === 'Sat' || day === 'Sun' || hour < 8 || hour >= 17;
+    box.querySelector('[data-clock]')!.textContent = new Intl.DateTimeFormat('en-US', { timeZone: tz, weekday: 'long', hour: 'numeric', minute: '2-digit' }).format(now).replace('AM', 'a.m.').replace('PM', 'p.m.');
+    box.querySelector('[data-clock-says]')!.textContent = holiday
+      ? holidayLine(holiday) + ', so our rent page is showing the after-hours box all day.'
+      : after
+      ? 'Most offices are closed, so our rent page is showing the after-hours box.'
+      : 'Most offices keep hours like these, so our rent page is hiding the after-hours box.';
+    box.hidden = false;
+  })();
+</script>
+
+<style>
+  .fa-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9em), 1fr)); gap: 12px; margin: var(--s4) 0 var(--s2); }
+  .fa-pair figure { margin: 0; }
+  .fa-pair img { display: block; width: 100%; height: auto; border: 2px solid var(--fg); border-radius: 10px; }
+  .fa-pair figcaption { margin-top: 6px; line-height: 1.35; }
+</style>
