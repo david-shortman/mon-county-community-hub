@@ -1,0 +1,11 @@
+name: National Domestic Violence Hotline
+slug: national-domestic-violence-hotline
+kind: nonprofit
+website: https://www.thehotline.org/
+summary: A free, confidential hotline for people hurt or controlled by a partner. You can call, text or chat with an advocate 24 hours a day, every day.
+topics: [housing, family]
+area: national
+sources:
+  - url: https://www.thehotline.org/
+    checked: 2026-12-22
+    quote: "Free. Confidential. 24/7."

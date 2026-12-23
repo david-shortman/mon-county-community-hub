@@ -1,0 +1,20 @@
+title: National Domestic Violence Hotline, by phone, text or chat
+slug: national-domestic-violence-hotline
+org: national-domestic-violence-hotline
+topics: [housing, family]
+who_it_is_for: Anyone hurt, threatened or controlled by a partner. It helps if you can't safely talk out loud, since you can text.
+what_to_do: Text START to 88788, call 1-800-799-7233, or chat on their website. An advocate can talk through what is going on and help you make a safety plan.
+hours: 24 hours a day, every day
+contact:
+  phone: "1-800-799-7233"
+  text: "88788"
+  url: https://www.thehotline.org/
+cost: free
+sources:
+  - url: https://www.thehotline.org/
+    checked: 2026-12-22
+    quote: "Text “START” to 88788"
+  - url: https://www.thehotline.org/plan-for-safety/
+    checked: 2026-12-22
+    quote: "help create a personalized safety plan that’s right for you"
+private_trace: true  # no Text, Print or Share row: a text or share leaves a trace on the phone (#555)
