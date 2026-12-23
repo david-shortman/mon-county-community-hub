@@ -200,13 +200,13 @@ export function chipDate(d, today = todayYmd()) {
 const daysBetween = (a, b) => Math.round((Date.parse(`${b}T12:00:00Z`) - Date.parse(`${a}T12:00:00Z`)) / 86400000);
 const inDays = (n) => (n === 1 ? 'tomorrow' : `in ${n} days`);
 
-// "in 3 days", "today", "open now, ends in 5 days". The page also runs the
+// "in 3 days", "today", "on now, ends in 5 days". The page also runs the
 // same rule in the browser (see Base.astro) so it stays right between builds.
 export function relativeLabel(starts, ends, today = todayYmd()) {
   if (starts > today) return inDays(daysBetween(today, starts));
   if (starts === ends) return 'today';
   if (ends === today) return 'last day is today';
-  return `open now, ends ${inDays(daysBetween(today, ends))}`;
+  return `on now, ends ${inDays(daysBetween(today, ends))}`;
 }
 
 // A map search link that opens the phone's maps app. We only pass a place

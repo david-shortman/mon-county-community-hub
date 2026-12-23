@@ -1,4 +1,4 @@
-// Topics explorer (#2025) on /topics/: interest chips (#2027) with scripts on
+// Topics explorer (#2025) on /explore/ (on /topics/ until December 2026): interest chips (#2027) with scripts on
 // and off, picks kept on the phone, and Back landing where you were (#1369);
 // Flip through (#2028); My list (#2029); and the explorer's promises (#2030):
 // motion off, no script, and 360 px phones.
@@ -12,18 +12,20 @@ describe('topics explorer', () => {
   after(async () => { await s?.close(); });
 
   test('with no script, chips are links to built pick pages', async () => {
-    const page = html('/topics/');
+    const page = html('/explore/');
     const links = [...page.matchAll(/<a class="ec-chip"[^>]*href="([^"]+)"/g)].map((m) => m[1]);
     assert.ok(links.length >= 10, 'chips are in the built page');
     for (const href of links.slice(0, 3)) assert.match(html(href), /<ul class="topic-list">\s*<li>/, `${href} lists pages`);
-    // Help now stays first: its section comes before the chips.
-    assert.ok(page.indexOf('id="help-now"') > -1 && page.indexOf('id="help-now"') < page.indexOf('id="curious"'), 'Help now comes before the chips');
+    // All topics leads here, and keeps Help now first on its own page.
+    const topics = html('/topics/');
+    assert.match(topics, /href="\/explore\/"/);
+    assert.ok(topics.indexOf('id="help-now"') > -1 && topics.indexOf('id="help-now"') < topics.indexOf('id="browse"'), 'Help now comes before the list');
   });
 
   test('scripts off: chips work as links, no bar', async () => {
     const ctx = await s.browser.newContext({ ...PHONE, javaScriptEnabled: false });
     const page = await ctx.newPage();
-    await page.goto(s.origin + '/topics/');
+    await page.goto(s.origin + '/explore/');
     assert.equal(await page.locator('#curious button[data-chip]').count(), 0);
     assert.equal(await page.locator('#explore-bar').isVisible(), false);
     await page.locator('#curious a.ec-chip', { hasText: 'Get outside' }).click();
@@ -35,7 +37,7 @@ describe('topics explorer', () => {
   test('picking chips lists pages, keeps them, and Clear empties them', async () => {
     const ctx = await s.browser.newContext(PHONE);
     const page = await ctx.newPage();
-    await page.goto(s.origin + '/topics/');
+    await page.goto(s.origin + '/explore/');
     const chip = (name) => page.locator('#curious button.ec-chip', { hasText: name });
     await chip('Get outside').click();
     await chip('Meet people').click();
@@ -62,14 +64,11 @@ describe('topics explorer', () => {
     await ctx.close();
   });
 
-  test('the bar never sits over Help now', async () => {
+  test('the bar sits above the tab bar', async () => {
     const ctx = await s.browser.newContext(PHONE);
     await ctx.addInitScript(() => localStorage.setItem('em-explore-picks', '["outside"]'));
     const page = await ctx.newPage();
-    await page.goto(s.origin + '/topics/');
-    const bar = await page.locator('#explore-bar').boundingBox();
-    const help = await page.locator('#help-now').boundingBox();
-    if (bar && help) assert.ok(bar.y >= help.y + help.height - 1, 'bar is below Help now');
+    await page.goto(s.origin + '/explore/');
     // Once you scroll into the explorer, the bar shows just above the phone's tab bar, not under it.
     await page.evaluate(() => document.getElementById('explore-h')?.scrollIntoView({ block: 'start' }));
     const b2 = await page.locator('#explore-bar').boundingBox();
@@ -82,8 +81,8 @@ describe('topics explorer', () => {
     const ctx = await s.browser.newContext(PHONE);
     await ctx.addInitScript(() => localStorage.setItem('em-explore-picks', '["outside","people"]'));
     const page = await ctx.newPage();
-    await page.goto(s.origin + '/topics/');
-    const link = page.locator('#a-to-z + ul a').nth(20);
+    await page.goto(s.origin + '/explore/');
+    const link = page.locator('.life-areas a').nth(5);
     await link.scrollIntoViewIfNeeded();
     await page.waitForTimeout(400);
     const y = await page.evaluate(() => scrollY);
@@ -102,7 +101,7 @@ describe('topics explorer', () => {
     const ctx = await s.browser.newContext(PHONE);
     await ctx.addInitScript(() => { localStorage.setItem('em-explore-picks', '["outside"]'); localStorage.removeItem('em-explore-saved'); });
     const page = await ctx.newPage();
-    await page.goto(s.origin + '/topics/');
+    await page.goto(s.origin + '/explore/');
     const opener = page.locator('#curious [data-flip]');
     assert.match(await opener.textContent(), /Flip through \d+ pages picked for you/);
     await opener.click();
@@ -137,7 +136,7 @@ describe('topics explorer', () => {
     const ctx = await s.browser.newContext({ ...PHONE, reducedMotion: 'reduce' });
     await ctx.addInitScript(() => { localStorage.removeItem('em-explore-picks'); localStorage.removeItem('em-explore-saved'); });
     const page = await ctx.newPage();
-    await page.goto(s.origin + '/topics/');
+    await page.goto(s.origin + '/explore/');
     const opener = page.locator('#curious [data-flip]');
     assert.match(await opener.textContent(), /pages to start/);
     await opener.click();
@@ -150,7 +149,7 @@ describe('topics explorer', () => {
   test('with scripts off, there is no Flip through button', async () => {
     const ctx = await s.browser.newContext({ ...PHONE, javaScriptEnabled: false });
     const page = await ctx.newPage();
-    await page.goto(s.origin + '/topics/');
+    await page.goto(s.origin + '/explore/');
     assert.equal(await page.locator('[data-flip]:visible').count(), 0);
     assert.equal(await page.locator('#flip-deck').isVisible(), false);
     await ctx.close();
@@ -160,7 +159,7 @@ describe('topics explorer', () => {
     const ctx = await s.browser.newContext({ viewport: { width: 390, height: 844 } });
     await ctx.addInitScript(() => { localStorage.setItem('em-explore-picks', '["grow"]'); localStorage.removeItem('em-explore-saved'); });
     const page = await ctx.newPage();
-    await page.goto(s.origin + '/topics/');
+    await page.goto(s.origin + '/explore/');
     await page.locator('#curious [data-flip]').click();
     const box = await page.locator('#fd-card').boundingBox();
     const drag = async (dx) => {
@@ -182,7 +181,7 @@ describe('topics explorer', () => {
     const ctx = await s.browser.newContext({ ...PHONE, permissions: ['clipboard-read', 'clipboard-write'] });
     await ctx.addInitScript(() => { if (!sessionStorage.getItem('seeded')) { localStorage.setItem('em-explore-picks', '["outside"]'); localStorage.removeItem('em-explore-saved'); sessionStorage.setItem('seeded', '1'); } });
     const page = await ctx.newPage();
-    await page.goto(s.origin + '/topics/');
+    await page.goto(s.origin + '/explore/');
     const list = page.locator('#my-list');
     assert.ok(await list.isVisible(), 'My list shows with scripts on');
     assert.ok(await page.locator('#ml-empty').isVisible(), 'empty: one line on how to add pages');
@@ -219,7 +218,7 @@ describe('topics explorer', () => {
       Object.defineProperty(navigator, 'clipboard', { value: { writeText: () => Promise.reject(new Error('no')) } });
     });
     const page = await ctx.newPage();
-    await page.goto(s.origin + '/topics/');
+    await page.goto(s.origin + '/explore/');
     await page.locator('[data-ml="copy"]').click();
     assert.ok(await page.locator('#ml-copy-text').isVisible());
     assert.match(await page.locator('#ml-copy-text').inputValue(), /\/parks\//);
@@ -230,7 +229,7 @@ describe('topics explorer', () => {
     const ctx = await s.browser.newContext({ ...PHONE, reducedMotion: 'reduce' });
     await ctx.addInitScript(() => { localStorage.setItem('em-explore-picks', '["reuse"]'); localStorage.removeItem('em-explore-saved'); });
     const page = await ctx.newPage();
-    await page.goto(s.origin + '/topics/');
+    await page.goto(s.origin + '/explore/');
     await page.locator('#curious [data-flip]').click();
     const total = Number((await page.locator('#fd-count').textContent()).split(' of ')[1]);
     for (let i = 0; i < total; i++) await page.keyboard.press(i === 0 ? 'ArrowRight' : 'ArrowLeft');
@@ -247,7 +246,7 @@ describe('topics explorer', () => {
   test('scripts off: My list does not show', async () => {
     const ctx = await s.browser.newContext({ ...PHONE, javaScriptEnabled: false });
     const page = await ctx.newPage();
-    await page.goto(s.origin + '/topics/');
+    await page.goto(s.origin + '/explore/');
     assert.equal(await page.locator('#my-list').isVisible(), false);
     await ctx.close();
   });
@@ -260,7 +259,7 @@ describe('topics explorer', () => {
     const ctx = await s.browser.newContext({ ...PHONE, reducedMotion: 'reduce' });
     await ctx.addInitScript(() => { localStorage.setItem('em-explore-picks', '["outside"]'); localStorage.removeItem('em-explore-saved'); });
     const page = await ctx.newPage();
-    await page.goto(s.origin + '/topics/');
+    await page.goto(s.origin + '/explore/');
     assert.equal(await page.locator('#curious [data-motion-switch]').isVisible(), false, 'the switch hides when the device already reduces motion');
     assert.ok(await page.locator('#curious [data-motion-note]').isVisible(), 'and a note says why');
     await page.locator('#curious [data-flip]').click();
@@ -275,7 +274,7 @@ describe('topics explorer', () => {
     const ctx = await s.browser.newContext(PHONE);
     await ctx.addInitScript(() => { if (!sessionStorage.getItem('seeded')) { localStorage.setItem('em-explore-picks', '["outside"]'); localStorage.removeItem('em-motion-off'); sessionStorage.setItem('seeded', '1'); } });
     const page = await ctx.newPage();
-    await page.goto(s.origin + '/topics/');
+    await page.goto(s.origin + '/explore/');
     const sw = page.locator('#curious [data-motion-switch]');
     assert.equal(await sw.textContent(), 'Turn off motion');
     await sw.click();
@@ -292,10 +291,10 @@ describe('topics explorer', () => {
   test('scripts off: no empty boxes or dead buttons, and every chip link works', async () => {
     const ctx = await s.browser.newContext({ ...SMALL, javaScriptEnabled: false });
     const page = await ctx.newPage();
-    await page.goto(s.origin + '/topics/');
+    await page.goto(s.origin + '/explore/');
     assert.equal(await page.locator('main button:visible').count(), 0, 'no buttons that need a script');
     for (const id of ['#picked', '#my-list', '#explore-bar', '#flip-deck']) assert.equal(await page.locator(id).isVisible(), false, `${id} hidden`);
-    assert.ok(await page.locator('#help-now').isVisible() && await page.locator('#a-to-z').isVisible(), 'Help now and the A to Z show');
+    assert.ok(await page.locator('main .lede a[href="/topics/"]').isVisible(), 'the way back to all topics shows');
     const hrefs = await page.locator('#curious a.ec-chip').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
     assert.equal(hrefs.length, 20);
     for (const h of hrefs) assert.equal((await page.request.get(s.origin + h)).status(), 200, h);
@@ -307,7 +306,7 @@ describe('topics explorer', () => {
     const ctx = await s.browser.newContext(SMALL);
     await ctx.addInitScript(() => { localStorage.setItem('em-explore-picks', '["new","say","older"]'); localStorage.setItem('em-explore-saved', '["/parks/","/grow/","/vote/"]'); });
     const page = await ctx.newPage();
-    await page.goto(s.origin + '/topics/');
+    await page.goto(s.origin + '/explore/');
     assert.ok(await sideways(page) <= 0, 'no sideways scroll with picks and My list');
     for (const height of [640, 560]) { // address bar hidden, then showing
       await page.setViewportSize({ width: 360, height });

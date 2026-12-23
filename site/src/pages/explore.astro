@@ -1,0 +1,28 @@
+---
+// For people who came to look around, not to fix a problem. These tools sat in
+// the middle of /topics/ until December 2026: interest chips (#2027), Flip
+// through (#2028), My list (#2029), Ways to explore (#1039), life areas and
+// Keep exploring (#1040). The wrapper keeps the chips' sticky bar inside it.
+import Base from '../layouts/Base.astro';
+import WaysToExplore from '../components/WaysToExplore.astro';
+import KeepExploring from '../components/KeepExploring.astro';
+import LifeAreas from '../components/LifeAreas.astro';
+import ExploreChips from '../components/ExploreChips.astro';
+import ExploreBar from '../components/ExploreBar.astro';
+import FlipDeck from '../components/FlipDeck.astro';
+import MyList from '../components/MyList.astro';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<Base searchable={false} title="Explore Morgantown and Mon County" description="Look around Morgantown and Monongalia County, WV: pages by interest, by town and by time of life, and a few local stories.">
+  <h1>Explore Mon County</h1>
+  <p class="lede">For when you have a minute to look around. Need something specific? See <a href={`${base}/topics/`}>all topics</a>.</p>
+  <div class="explore-wrap">
+    <ExploreChips />
+    <MyList />
+    <WaysToExplore />
+    <KeepExploring />
+    <LifeAreas />
+    <ExploreBar />
+  </div>
+  <FlipDeck />
+</Base>

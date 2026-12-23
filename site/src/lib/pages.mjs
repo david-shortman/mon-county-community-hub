@@ -17,7 +17,7 @@
 import { loadDoors, todayYmd } from './content.mjs';
 
 // Pages that sit above the doors, so they carry no tags.
-const UNTAGGED = new Set(['/', '/404/', '/search/', '/topics/']);
+const UNTAGGED = new Set(['/', '/404/', '/search/', '/topics/', '/explore/']);
 
 const modules = import.meta.glob('../pages/**/*.astro');
 

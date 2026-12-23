@@ -43,6 +43,10 @@ describe('calendar', () => {
     const cards = page.locator('article.event');
     const n = await cards.count();
     assert.ok(n > 5, `only ${n} events on /calendar/`);
+    // Each date is one row that opens to its card, and shows once.
+    assert.equal(await page.locator('details.date-row').count(), n);
+    assert.equal(await cards.first().isVisible(), false);
+    await page.locator('details.date-row > summary').first().click();
     assert.ok(await cards.first().isVisible());
     const icsLinks = [...new Set(await page.locator('a[href^="/calendar/"][href$=".ics"]').evaluateAll((as) => as.map((a) => a.getAttribute('href'))))];
     assert.ok(icsLinks.length > 5, 'events should have "add to calendar" files');
@@ -58,6 +62,26 @@ describe('calendar', () => {
     await ctx.close();
   });
 
+  test('a link to a date opens its row, even inside a closed week', async () => {
+    const ctx = await s.browser.newContext(PHONE);
+    const page = await ctx.newPage();
+    await page.goto(s.origin + '/calendar/');
+    const id = await page.locator('details.date-row').last().getAttribute('id');
+    await page.goto('about:blank');
+    await page.goto(`${s.origin}/calendar/#${id}`);
+    await page.waitForFunction((x) => document.getElementById(x)?.open && document.getElementById(x).getClientRects().length > 0, id);
+    await page.waitForTimeout(300);
+    // The name of the date is on screen, not just above it.
+    const name = await page.locator(`[id="${id}"] > summary`).boundingBox();
+    assert.ok(name.y >= 0 && name.y < 500, `the name is at ${Math.round(name.y)}px`);
+    // "Print this" on one date prints its name too.
+    await page.evaluate(() => { window.print = () => {}; });
+    await page.locator(`[id="${id}"] .pi-print`).click();
+    await page.emulateMedia({ media: 'print' });
+    assert.ok(await page.locator(`[id="${id}"] .print-name`).isVisible(), 'the name prints with the card');
+    await ctx.close();
+  });
+
   test('the calendar feed is valid and has every event on the page', async () => {
     const ctx = await s.browser.newContext(PHONE);
     const page = await ctx.newPage();
@@ -69,7 +93,7 @@ describe('calendar', () => {
     const uids = new Set(events.map((e) => e.UID));
     assert.equal(uids.size, events.length, 'every event UID in the feed should be different');
     await page.goto(s.origin + '/calendar/');
-    const ids = await page.locator('article.event[id]').evaluateAll((as) => as.map((a) => a.id));
+    const ids = await page.locator('details.date-row').evaluateAll((as) => as.map((a) => a.id));
     const missing = ids.filter((id) => !uids.has(`${id}@mon-county-community-hub`));
     assert.deepEqual(missing, [], 'events on /calendar/ that are not in the feed');
     // The subscribe links point to this feed.
