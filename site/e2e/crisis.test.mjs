@@ -133,6 +133,39 @@ describe('crisis strip in a browser', () => {
     await ctx.close();
   });
 
+  test('where to stay tonight: who to call shows on the first screen, on small phones too', async () => {
+    for (const [width, height] of [[390, 844], [375, 667], [360, 640]]) {
+      const ctx = await phone({ viewport: { width, height } });
+      const page = await ctx.newPage();
+      await page.goto(s.origin + '/stay-tonight/');
+      // Many phones have a wider font than the computer that wrote this page.
+      await page.addStyleTag({ content: 'body, body :not(h1, h2, h3, .brand, .brand *) { font-family: Verdana, "DejaVu Sans", sans-serif !important; letter-spacing: 0.02em; }' });
+      const bar = await page.locator('nav.main').boundingBox();
+      for (const n of ['6818671002', '3042925100', '211']) {
+        const b = await page.locator(`#now a.tn-go[href="tel:${n}"]`).boundingBox();
+        assert.ok(b && b.y + b.height <= bar.y + 4, `${width}x${height}: ${n} ends at ${Math.round(b?.y + b?.height)}px, the menu starts at ${Math.round(bar.y)}px`);
+      }
+      const rule = await page.locator('#now p strong').first().boundingBox();
+      assert.ok(rule.y + rule.height <= bar.y + 4, `${width}x${height}: the rule about pets and service animals ends at ${Math.round(rule.y + rule.height)}px, the menu starts at ${Math.round(bar.y)}px`);
+      await ctx.close();
+    }
+    // The shelter turns away pets and service animals: said before the address.
+    const text = html('/stay-tonight/').match(/<section class="tn-ask"[\s\S]*?<\/section>/)[0];
+    assert.ok(text.indexOf('service animals') > 0 && text.indexOf('service animals') < text.indexOf('go there'));
+  });
+
+  test('home page: the photo starts below the header, on short phones too', async () => {
+    for (const [width, height] of [[390, 844], [375, 667], [360, 640]]) {
+      const ctx = await phone({ viewport: { width, height } });
+      const page = await ctx.newPage();
+      await page.goto(s.origin + '/');
+      const head = await page.locator('header.site').boundingBox();
+      const pic = await page.locator('.tn-photo').boundingBox();
+      assert.ok(pic.y >= head.y + head.height - 1, `${width}x${height}: the photo starts at ${Math.round(pic.y)}px, inside the header that ends at ${Math.round(head.y + head.height)}px`);
+      await ctx.close();
+    }
+  });
+
   test('home page: Call 211 is on the first phone screen', async () => {
     const ctx = await phone();
     const page = await ctx.newPage();

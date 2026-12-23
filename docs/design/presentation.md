@@ -66,7 +66,7 @@ Reuse these instead of inventing a new layout. "Status" says whether it exists y
 | **Quick exit** | A button that leaves the page fast, with a note that it does not erase history. Crisis pages send no referrer | A plain link to a neutral site; script swaps the page out of Back and adds the triple Shift shortcut | Exists (`CrisisStrip.astro`) |
 | **Door cards** | The doors as big cards, each listing a few problems in residents' words that link straight to their page (or open the door with that problem picked) | Plain links | Exists (`DoorCards.astro`, home and search) |
 | **Pick what fits** | On a door page: "What's going on? Pick all that fit", then one set of steps grouped Today, This week and When it opens, each step ending in an action, with its cost and source. Picks live in the web address | A list of plain links to each situation's page | Exists (`DoorPage.astro`) |
-| **Four big choices** | Big buttons that jump to sections on a crisis page: "A bed tonight", "Food tonight" | Anchor links | Exists (`/stay-tonight/`) |
+| **Four big choices** | Big buttons that jump to sections on a crisis page: "A bed tonight", "Food tonight" | Anchor links | Retired December 2026. `/stay-tonight/` leads with who to call now |
 | **Place card** | Name, hours in words, who it is for, how to get in, cost, action buttons, and a source link named for the place | Everything | Exists (`PlaceCard.astro`), with the town, an open now badge from `opening_hours` and word tags (#176, #395) |
 | **Tags** | Small icon plus word labels: walk in, appointment, no ID needed, free, hot meal, groceries, kid friendly, on a bus line | Plain text | Exists in `PlaceCard.astro` for how to get in and languages (#176) |
 | **Day list** | "Open today" first, then each day of the week, with jump links | Anchor links | Live on `/help/food/by-day/` (#60): "Open today" is filled in on the phone, each day lists its places, and a full card for each place follows. Data: `content/food-days.yaml` |
@@ -131,7 +131,7 @@ Each door and lane page has one job, and its first phone screen leads with the b
 
 | Page | Its job, in a resident's words | Leads with |
 |---|---|---|
-| Help now, `/stay-tonight/` | "I need a bed, a warm place, food or safety now" | Crisis strip, then four big choices |
+| Help now, `/stay-tonight/` | "I need a bed, a warm place, food or safety now" | Crisis strip, then who to call now, in the teal block |
 | Get through this month, `/money/` | "I can't pay a bill or I'm short this month" | Pick what fits, then my steps |
 | Get care, `/care/` | "I need care and don't know where to start" | Pick what fits, then my steps |
 | Living here, `/living-here/` | "How do things work here?" | Pick what fits, then my steps |

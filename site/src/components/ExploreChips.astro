@@ -9,7 +9,7 @@
 // phone only (localStorage em-explore-picks), and "Clear picks" empties it.
 // Nothing is sent anywhere.
 //
-// The bar (Surprise me, Clear picks, Close) is sticky at the bottom of the
+// The bar (See 6 pages, Clear) is sticky at the bottom of the
 // screen, but only inside the explorer wrapper on /explore/ (see explore.astro),
 // so it can never sit over Help now, and it never covers the last line of the
 // page because it takes its own space at the end.
@@ -19,7 +19,7 @@
 // height when the browser puts you back where you were. AppShell.astro keeps
 // the fallback that restores the spot if the browser does not.
 // Nothing here moves. The "Turn off motion" switch (MotionSwitch.astro, #2030)
-// sits under the help line and also stops Flip through's motion. Flip through (#2028) is FlipDeck.astro; its buttons carry
+// sits after the picks and also stops Flip through's motion. Flip through (#2028) is FlipDeck.astro; its buttons carry
 // data-flip and stay hidden with no script.
 import { loadChips, chipData } from '../lib/explore.mjs';
 import { loadDoors } from '../lib/content.mjs';
@@ -33,7 +33,6 @@ const data = chipData(doc, await loadPages(), doorNames);
 <section class="explore-chips" id="curious" aria-labelledby="curious-h">
   <h2 id="curious-h">What are you curious about?</h2>
   <p class="ec-help">Pick one or more to see pages for them first. Your picks stay on this phone.</p>
-  <MotionSwitch />
   <ul class="ec-chips">
     {data.chips.map((c) => <li><a class="ec-chip" href={`${base}/topics/pick/${c.id}/`} data-chip={c.id}>{c.name}</a></li>)}
   </ul>
@@ -42,6 +41,7 @@ const data = chipData(doc, await loadPages(), doorNames);
     <h3 id="picked-h" tabindex="-1">Picked for you</h3>
     <ul class="topic-list" id="picked-list"></ul>
   </div>
+  <MotionSwitch />
   <p class="sr-only" id="picked-count" aria-live="polite"></p>
   <script type="application/json" id="explore-data" set:html={JSON.stringify({ base, site: new URL(`${base}/`, Astro.site).href, ...data })}></script>
 </section>
@@ -83,7 +83,6 @@ const data = chipData(doc, await loadPages(), doorNames);
     let saved: string | null = null;
     try { saved = localStorage.getItem(KEY); } catch (e) {}
     let picked: string[] = cleanPicks(saved, data.chips);
-    let barClosed = false;
 
     // Each chip link becomes a toggle button. The link stays the no-script way.
     const buttons = [...root.querySelectorAll<HTMLAnchorElement>('a.ec-chip')].map((a) => {
@@ -131,7 +130,10 @@ const data = chipData(doc, await loadPages(), doorNames);
         return li;
       }));
       box.hidden = ranked.length === 0;
-      if (bar) bar.hidden = ranked.length === 0 || barClosed;
+      if (bar) {
+        bar.hidden = ranked.length === 0;
+        bar.querySelector('#explore-go')!.textContent = `See ${ranked.length} ${ranked.length === 1 ? 'page' : 'pages'}`;
+      }
       const detail = { picked: [...picked], pages: ranked.map((p) => p.route) };
       (window as any).__emPicks = detail;
       document.dispatchEvent(new CustomEvent('explore:picks', { detail }));
@@ -151,15 +153,6 @@ const data = chipData(doc, await loadPages(), doorNames);
       save();
       draw(true);
       buttons[0]?.focus();
-    });
-    bar?.querySelector('[data-act="close"]')?.addEventListener('click', () => {
-      barClosed = true;
-      bar.hidden = true;
-      (root.querySelector('#picked-h') as HTMLElement | null)?.focus();
-    });
-    bar?.querySelector('[data-act="surprise"]')?.addEventListener('click', () => {
-      const t = document.getElementById('show-me');
-      if (t) { t.setAttribute('tabindex', '-1'); t.scrollIntoView({ block: 'start' }); t.focus({ preventScroll: true }); }
     });
     // The shared "Turn off motion" switch (#2030): one setting for the whole
     // site, so Flip through follows it too.

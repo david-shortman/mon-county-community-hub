@@ -1,13 +1,12 @@
 ---
 // Help now (#175, the urgent lane in #248), on the crisis pattern from
 // docs/design/presentation.md: the crisis strip and quick exit (#174) on top,
-// four big choices, then places. Only real, sourced places from
+// then who to call now (docs/design/town-look.md), then places. Only real, sourced places from
 // content/resources/; where we have none, the section says so and points to
 // 211. No script needed. The /stay-tonight/ link stays the same.
 import Base from '../layouts/Base.astro';
 import PlaceCard from '../components/PlaceCard.astro';
 import HelpNowSources from '../components/HelpNowSources.astro';
-import Icon from '../components/Icon.astro';
 import Actions from '../components/Actions.astro';
 import { resource, telHref, prettyDate, ymd } from '../lib/content.mjs';
 import { loadTonight } from '../lib/tonight.mjs';
@@ -18,26 +17,34 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const grace = resource('grace-shelter');
 const rainbow = resource('rainbow-house');
 const rdvic = resource('rdvic-hotline');
+const runaway = resource('national-runaway-safeline');
 const r211 = resource('wv-211');
 const r988 = resource('988-lifeline');
 // The warming shelter line reads the same record as /tonight/ (#2224), so the
 // two pages always show the same status, checked date and source.
 const shelter = loadTonight();
 const nightly = ['open', 'closed-tonight'].includes(shelter.status);
-const choices = [
-  { href: '#bed', label: 'A bed tonight', icon: 'bed' },
-  { href: '#warm', label: 'A warm place right now', icon: 'home' },
-  { href: '#food', label: 'Food tonight', icon: 'food' },
-  { href: '#safe', label: 'Safe from someone', icon: 'people' },
-];
 ---
 <Base crisis title="Where to stay tonight in Morgantown, WV" description="A bed tonight, a warm place, food tonight, or safety from someone, in Morgantown and Monongalia County: emergency shelter, a 24-hour hotline, and 211.">
-  <h1>Where to stay tonight</h1>
-  <p class="lede">Tap what you need.</p>
+  <h1>Need a place to stay tonight? Call now.</h1>
 
-  <nav aria-label="What do you need?">
-    <ul class="choices4">
-      {choices.map((c) => <li><a href={c.href}><Icon name={c.icon} /><span>{c.label}</span></a></li>)}
+  <section class="tn-ask" id="now" aria-labelledby="now-h">
+    <h2 id="now-h">Do this now</h2>
+    <a class="tn-go" href={telHref(grace.contact.phone)}><span>Adults, no pets: Grace Shelter</span><span class="nowrap">{grace.contact.phone}</span></a>
+    <a class="tn-go" href={telHref(rdvic.contact.phone)}><span>Someone is hurting you</span><span class="nowrap">{rdvic.contact.phone}</span></a>
+    <a class="tn-go" href={telHref(r211.contact.phone)}><span>Kids, a pet, or it's full</span><span class="nowrap">{r211.contact.phone}</span></a>
+    <p><strong>Grace Shelter: adults only, no pets or service animals.</strong> Open 24 hours, at {grace.contact.place}. Beds are first come, first served. If no one picks up, go there.</p>
+    <p>The second number is a hotline for domestic or sexual violence. It and 211 answer any hour. Under 18 and on your own? There is a <a href="#under-18">free line for you</a> too.</p>
+    {shelter.status === 'season-open' && shelter.fresh && shelter.confirm_phone === grace.contact.phone && <p>A winter <a href="#warm">warming shelter</a> in the same building is reported open every night, {shelter.hours} It has its own door, on the pavilion side of the building. Ask about it on the same call, and ask if children or animals can stay.</p>}
+  </section>
+
+  <nav aria-label="On this page">
+    <ul class="tn-rows">
+      <li><a href="#bed"><span>Shelters: who can stay, and how to get in</span></a></li>
+      <li><a href="#warm"><span>A warm place right now</span></a></li>
+      <li><a href="#food"><span>Food tonight</span></a></li>
+      <li><a href="#safe"><span>Safe from someone</span></a></li>
+      <li><a href="#under-18"><span>Under 18 and on your own</span></a></li>
     </ul>
   </nav>
 
@@ -45,7 +52,7 @@ const choices = [
     <h2 id="bed-h">A bed tonight</h2>
     <PlaceCard r={grace} />
     <PlaceCard r={rainbow} />
-    <p>Full, or not for you? Call <a href={telHref(r211.contact.phone)}>211</a>. They know who has room.</p>
+    <p>Full, or not for you? Call <a href={telHref(r211.contact.phone)}>211</a> and ask who has room.</p>
   </section>
 
   <section class="need" id="warm" aria-labelledby="warm-h">
@@ -71,9 +78,18 @@ const choices = [
   <section class="need" id="safe" aria-labelledby="safe-h">
     <h2 id="safe-h">Safe from someone</h2>
     <PlaceCard r={rdvic} />
+    <p>Does someone check your phone? A call can show in your call log and in your phone account's records. If you can, use a phone they can't see.</p>
     <p>Want to ask a court for protection? See <a href={`${base}/protective-orders/`}>protective orders</a>. Next steps after leaving, in order: <a href={`${base}/life-events/leaving-an-unsafe-home/`}>I'm leaving an unsafe home</a>.</p>
     <p>In danger right now? Call <a href="tel:911">911</a>. Thinking about suicide, or in a mental health crisis? Call or text 988, any hour.</p>
     <Actions callFirst phone={r988.contact.phone} phoneLabel={r988.title} sms={r988.contact.phone} smsLabel={r988.title} />
+  </section>
+
+  <section class="need" id="under-18" aria-labelledby="under-18-h">
+    <h2 id="under-18-h">Under 18 and on your own</h2>
+    <p>Grace Shelter takes only adults. We could not find an age rule for the other shelters, so call and ask.</p>
+    <p><strong>Call the {runaway.title.split(',')[0]}:</strong> <a href={telHref(runaway.contact.phone)}>{runaway.contact.phone}</a>. It {runaway.hours.replace(/^Answers/, 'answers')}. {runaway.what_to_do.replace(/^Call [^.]*\. /, '')}</p>
+    <p>{runaway.what_happens}</p>
+    <SourceLine sources={runaway.sources} org={runaway.org} about="the National Runaway Safeline" />
   </section>
 
   <section class="note" aria-labelledby="unsure-h">
@@ -87,10 +103,6 @@ const choices = [
 </Base>
 
 <style>
-  .choices4 { list-style: none; margin: 12px 0 8px; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .choices4 a { display: flex; flex-direction: column; justify-content: center; gap: 6px; min-height: 96px; padding: 12px; border-radius: 12px; background: var(--accent-bg); border: 2px solid var(--accent); color: var(--fg); text-decoration: none; font-weight: 700; line-height: 1.2; }
-  .choices4 a:hover span { text-decoration: underline; }
-  .choices4 .icon { color: var(--accent); width: 30px; height: 30px; }
   .need h2 { margin-top: 1.6em; }
   .place h3 { margin: 0 0 4px; font-size: 1.2rem; }
   .place .when { font-size: 1.05rem; }
