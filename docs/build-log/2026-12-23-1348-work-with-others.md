@@ -1,0 +1,7 @@
+# Working with others: the plan, and a page about it
+
+David asked how this project compares with similar ones, how the next three months could include working with them, and for a page showing who we learn from and how we hope to help.
+
+- **Plan:** one small step a month beside the three experiments. 211 Counts in January, our upkeep method on one page in February, one group trying it in March. We join efforts that exist and do not start a new one. No main measure changed.
+- **Page:** Who we're learning from (`learning-from-others`). It waits for David, since it speaks for the project and names other groups.
+- **Landscape:** the Davis LocalWiki is active again. We had it as stalled.
