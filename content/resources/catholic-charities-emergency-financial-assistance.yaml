@@ -7,9 +7,10 @@ what_to_do: Call Catholic Charities' Emergency Financial Assistance line for Mon
 contact:
   phone: "304-292-6597"
   url: https://www.ccwva.org/programs/emergency-financial-assistance/
-cost: free
 sources:
   - url: https://www.ccwva.org/programs/emergency-financial-assistance/
-    checked: 2026-11-02
+    checked: 2026-12-23
+    quote: "we offer support to West Virginia households with incomes at or below 150% of the federal poverty level."
   - url: https://www.ccwva.org/locations/
-    checked: 2026-11-02
+    checked: 2026-12-23
+    quote: "Emergency Financial Assistance 304.292.6597"

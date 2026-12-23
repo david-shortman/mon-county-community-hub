@@ -6,7 +6,7 @@ who_it_is_for: Anyone who wants to see what Equifax, Experian and TransUnion hav
 what_to_do: Go to AnnualCreditReport.com or call 1-877-322-8228. The CFPB says this is how to get the free credit report authorized by law.
 steps:
   - Online, go to AnnualCreditReport.com.
-  - Or call 1-877-322-8228 (TTY 1-800-821-7232).
+  - Or call 1-877-322-8228.
   - Or fill out the Annual Credit Report request form and mail it to Annual Credit Report Request Service, PO Box 105281, Atlanta, GA 30348-5281.
 notes:
   - "How often: The CFPB says you can get a free report from each of the three companies once a week at AnnualCreditReport.com, and that you also have the right to one free report from each company every 12 months. USA.gov says that by law you can get a free credit report each year from the three companies."
@@ -20,6 +20,8 @@ contact:
 cost: free
 sources:
   - url: https://www.consumerfinance.gov/ask-cfpb/how-do-i-get-a-free-copy-of-my-credit-reports-en-5/
-    checked: 2026-11-02
+    checked: 2026-12-23
+    quote: "You also have the right to one free report from each company every 12 months."
   - url: https://www.usa.gov/credit-reports
-    checked: 2026-11-02
+    checked: 2026-12-23
+    quote: "In most cases, your credit report will not include your credit score"

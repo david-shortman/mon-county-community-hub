@@ -24,12 +24,17 @@ contact:
 if_you_want_help: [msj-consumer-debt-legal-help, legal-aid-wv-civil-legal-help]
 sources:
   - url: https://www.courtswv.gov/sites/default/pubfilesmnt/2026-04/SCA-MI-401NP.pdf
-    checked: 2026-11-02
+    checked: 2026-12-23
+    quote: "You May ELECT a Jury Trial, if the claim against you is at least $20 or involves possession of real estate."
   - url: https://www.courtswv.gov/sites/default/pubfilesmnt/2026-04/SCA-M225.pdf
-    checked: 2026-11-02
+    checked: 2026-12-23
+    quote: "CERTIFICATE OF SERVICE"
   - url: https://www.courtswv.gov/public-resources/court-forms/magistrate-court-forms
-    checked: 2026-11-02
+    checked: 2026-12-23
+    quote: "Answer Civil Answer SCA-M225"
   - url: https://www.courtswv.gov/public-resources/court-information-county/monongalia_county
-    checked: 2026-11-02
+    checked: 2026-12-23
+    quote: "75 High Street, Suite 25 Morgantown, WV 26505 304-291-7296"
   - url: https://www.consumerfinance.gov/ask-cfpb/what-should-i-do-if-im-sued-by-a-debt-collector-or-creditor-en-334/
-    checked: 2026-11-02
+    checked: 2026-12-23
+    quote: "Responding doesn't mean you're agreeing that you owe the debt or that it is valid."

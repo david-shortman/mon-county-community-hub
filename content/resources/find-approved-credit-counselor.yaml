@@ -19,12 +19,17 @@ contact:
 cost: "Fees vary. For the bankruptcy course, the U.S. Trustee Program says services are free or reduced based on what you can pay, and a household with income under 150 percent of the poverty level is presumed to get a fee waiver or reduction. See the full rules at the link."
 sources:
   - url: https://www.justice.gov/ust/list-credit-counseling-agencies-approved-pursuant-11-usc-111
-    checked: 2026-11-02
+    checked: 2026-12-23
+    quote: "Addresses listed for internet and telephone credit counseling agencies may be outside the requested state or judicial district."
   - url: https://www.justice.gov/ust/credit-counseling-debtor-education-information
-    checked: 2026-11-02
+    checked: 2026-12-23
+    quote: "must be obtained before an individual files for bankruptcy, subject to very limited exceptions."
   - url: https://www.justice.gov/ust/frequently-asked-questions-faqs-credit-counseling
-    checked: 2026-11-02
+    checked: 2026-12-23
+    quote: "a client whose household income is less than 150 percent of the poverty level is presumptively entitled to a fee waiver or fee reduction."
   - url: https://www.consumerfinance.gov/ask-cfpb/what-is-credit-counseling-en-1451/
-    checked: 2026-11-02
+    checked: 2026-12-23
+    quote: "Avoid organizations that charge for information."
   - url: https://www.consumerfinance.gov/ask-cfpb/what-is-the-difference-between-credit-counseling-and-debt-settlement-debt-consolidation-or-credit-repair-en-1449/
-    checked: 2026-11-02
+    checked: 2026-12-23
+    quote: "Never advises you to stop paying your debt"
