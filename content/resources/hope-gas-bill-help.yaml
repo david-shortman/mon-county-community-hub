@@ -7,7 +7,6 @@ what_to_do: Call Hope Gas customer service at 1-800-688-4673, Monday to Friday, 
 contact:
   phone: "1-800-688-4673"
   url: https://hopegas.com/my-account-information/help-with-my-bill
-cost: free
 if_you_want_help: [wv-211]   # Hope Gas's page sends people who are past due or facing shutoff to 211
 call_script: utility
 sources:
