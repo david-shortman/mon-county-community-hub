@@ -18,8 +18,11 @@ contact:
 what_happens: You see each nursing home's star ratings, health and safety inspection reports, quality measures and staffing levels. A special symbol marks nursing homes cited for abuse, and another marks nursing homes with a history of serious quality issues, which are not rated.
 sources:
   - url: https://www.medicare.gov/publications/02174-your-guide-to-choosing-a-nursing-home.pdf
-    checked: 2026-11-02
+    checked: 2026-12-23
+    quote: "All nursing homes on Medicare.gov/care-compare are Medicare-certified."
   - url: https://www.medicare.gov/providers-services/original-medicare/nursing-homes
-    checked: 2026-11-02
+    checked: 2026-12-23
+    quote: "Find nursing homes near you Locate a nursing home in your area."
   - url: https://www.medicare.gov/providers-services/claims-appeals-complaints/complaints
-    checked: 2026-11-02
+    checked: 2026-12-23
+    quote: "You can call 1-800-MEDICARE (1-800-633-4227)"

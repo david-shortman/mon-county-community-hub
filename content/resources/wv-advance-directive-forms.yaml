@@ -10,7 +10,7 @@ options:
   - Combined Living Will and Medical Power of Attorney
   - Mental Health Advance Directive
 steps:
-  - "Pick your form and talk with the person you want to name. The Center says: \"Choose someone who knows your values and wishes, and whom you trust to make decisions for you.\" Do not name your own doctor or nurse."
+  - "Pick your form and talk with the person you want to name. The Center says: \"Choose someone who knows your values and wishes, and whom you trust to make decisions for you.\""
   - "Sign it and have it witnessed and notarized. The form has lines for two witnesses and a notary. The Center says witnesses \"must be at least 18 years of age and not related to you by blood or marriage.\" Do not choose people who will inherit from you, the person you named, or your doctor or nurse."
   - "Keep the original in a safe place that is easy to find, and give copies to your loved ones, the person you named, and your doctors. The Center says \"A copy of your advance directive is legally valid.\""
   - "If you want your forms on file for hospitals and EMS, mark the \"Opt-In\" box and send a copy to the WV e-Directive Registry (see below)."
@@ -22,14 +22,20 @@ contact:
 cost: "Free forms. A notary may charge. State law says the most a notary may charge is \"$10.00 for each signature notarized.\""
 sources:
   - url: https://wvendoflife.org/contact/
-    checked: 2026-11-02
+    checked: 2026-12-23
+    quote: "Phone: 304-293-0695 Email: registryinfo@hsc.wvu.edu"
   - url: https://wvendoflife.org/individuals/
-    checked: 2026-10-31
+    checked: 2026-12-23
+    quote: "Most West Virginians (62%) who complete an advance directive complete this form."
   - url: https://wvendoflife.org/faq/advance-care-plan-faqs/
-    checked: 2026-10-31
+    checked: 2026-12-23
+    quote: "Your witnesses must be at least 18 years of age and not related to you by blood or marriage."
   - url: https://wvendoflife.org/resources/
-    checked: 2026-10-31
+    checked: 2026-12-23
+    quote: "WV Combined Living Will/Medical Power of Attorney WV Mental Health Advance Directive (MHAD)"
   - url: https://wvendoflife.org/media/1321/2022-new-comb-faq-rev.pdf
-    checked: 2026-10-31
+    checked: 2026-12-23
+    quote: "Anyone can complete a WV advance directive without the assistance of a lawyer."
   - url: https://code.wvlegislature.gov/39-4-30/
-    checked: 2026-10-31
+    checked: 2026-12-23
+    quote: "is $10.00 for each signature notarized."
