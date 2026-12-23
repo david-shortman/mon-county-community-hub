@@ -21,9 +21,9 @@ David asked on December 23, 2026 for the plan to include working with similar pr
 | Month | Step | Done when |
 |---|---|---|
 | **January** | Read 211 Counts for Mon County: what callers ask for, by ZIP code. Compare it with what people search for. Read [Open Referral's collaboration toolkit](https://openreferral.org/introducing-open-referrals-data-collaboration-toolkit/) | One page: needs 211 hears that Google doesn't show us, and which parts of the toolkit fit a one-person project |
-| **February** | Write our upkeep method on one page another town could follow without us: a source, a check date, a second check, public corrections, and what to do after a no | A fresh AI session that has never seen this repo can follow it on 10 listings and find planted mistakes |
+| **February** | Write our upkeep method on one page another town could follow without us: a source, a check date, a second check, public corrections, and what to do after a no | A fresh AI session that has never seen this repo can follow it on 10 listings and find at least 4 of 5 planted mistakes, with no more than 1 false alarm |
 | **March** | March's "share" step uses that page. One group, about 20 of its own listings | The group's answer in the [March plan](../measurement-plans/2027-03-retire-and-share.md): did it save time, and would they want it again? |
-| **April** | Decide: offer it to a second county, bring it to a network that exists, or stop | One line in the April 1 page |
+| **April** | Decide: offer it to a second county, bring it to a network that exists, or stop | One line in the April 1 page, or by April 15 if the group has not answered yet |
 
 **The test that matters:** does it work somewhere without David?
 
@@ -41,6 +41,7 @@ David asked on December 23, 2026 for the plan to include working with similar pr
 ## What it needs from David
 
 - **Search Console and visit numbers,** three times: about January 4, February 1 and March 1, and once more by April 1. Agents can't sign in. It takes about 10 minutes, or he can ask a Claude session to read them in his own browser.
+- **211 Counts,** once in January. It asks visitors to prove they are human, so an agent can't open it. If David would rather skip it, skip it.
 - **March's outreach.** Only David contacts anyone. He picks the group and writes the message himself.
 
 ## What it costs
@@ -49,7 +50,7 @@ $0, inside the pace in [the budget](../operations/budget.md). January and March 
 
 ## On April 1
 
-One page for David that answers four questions:
+One page for David that answers five questions:
 
 1. Did work chosen by real searches do better than work we chose ourselves?
 2. Did rewriting titles bring more people?
