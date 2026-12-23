@@ -15,10 +15,10 @@ export const page = { door: "care", topic: "health", label: "Mental health help"
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const all = loadDir('resources');
 const r = (slug) => all.find((e) => e.slug === slug);
-// What happens when you call or text 988 (#1534), read 2026-11-02.
+// What happens when you call or text 988 (#1534), read 2026-12-22.
 const expect988 = [
-  { url: 'https://988lifeline.org/get-help/what-to-expect/', checked: '2026-11-02', name: '988 Lifeline, What to expect' },
-  { url: 'https://www.samhsa.gov/mental-health/988/faqs', checked: '2026-11-02', name: 'SAMHSA, 988 frequently asked questions' },
+  { url: 'https://988lifeline.org/get-help/what-to-expect/', checked: '2026-12-22', name: '988 Lifeline, What to expect' },
+  { url: 'https://www.samhsa.gov/mental-health/988/faqs', checked: '2026-12-22', name: 'SAMHSA, 988 frequently asked questions' },
 ];
 const r988 = resource('988-lifeline');
 const valley = resource('valley-crisis-services');
@@ -29,13 +29,15 @@ const vets = resource('veterans-crisis-line');
 
   {/* The id is the old 988 card's, so links people have texted still land here. */}
   <section class="tn-ask" id="988-lifeline" aria-labelledby="now-h">
-    <h2 id="now-h">Someone answers, any hour</h2>
+    <h2 id="now-h">Open any hour, every day</h2>
     <a class="tn-go" href="tel:988"><span>Call</span><span class="nowrap">988</span></a>
     <a class="tn-go" href="sms:988"><span>Text</span><span class="nowrap">988</span></a>
-    <a class="tn-go" href={telHref(valley.contact.phone)}><span>Local crisis line</span><span class="nowrap">{valley.contact.phone}</span></a>
+    <a class="tn-go" href={telHref(valley.contact.phone)}><span>Valley crisis line</span><span class="nowrap">{valley.contact.phone}</span></a>
     <p><strong>Someone in danger right now? Call <a href="tel:911">911</a>.</strong></p>
-    <p>You don't have to be thinking about suicide to call. 988 is for anyone having a hard time, and you can call about someone else. 988 is free and confidential. Rather type? <a href="https://chat.988lifeline.org/">Chat with 988 online</a>.</p>
-    <p>Veteran? Dial 988, then press 1, or text <a href="sms:838255">838255</a>.</p>
+    <p><strong>Thinking about suicide, worried about drinking or drugs, or just having a hard time? 988 is for you.</strong> You can call about someone else, too. It is free and confidential.</p>
+    <p>When you call, you may hear a menu and music first. Stay on the line.</p>
+    <p>Veteran? Press 1, or text <a href="sms:838255">838255</a>. For Spanish, press 2. LGBTQ+ youth, press 3. Rather type? <a href="https://chat.988lifeline.org/">Chat with 988 online</a>.</p>
+    <p>The Valley line is local. Valley HealthCare runs it for Mon County and three counties nearby.</p>
   </section>
   <SourceLine sources={r988.sources} org={r988.org} about="988" />
   <SourceLine sources={vets.sources} org={vets.org} about="the Veterans Crisis Line" />
@@ -43,7 +45,7 @@ const vets = resource('veterans-crisis-line');
   <nav aria-label="On this page">
     <ul class="tn-rows">
       <li><a href="#988-what-happens"><span>What happens when you call 988</span></a></li>
-      <li><a href="#in-person"><span>See someone in person today</span></a></li>
+      <li><a href="#in-person"><span>See someone in person</span></a></li>
       <li><a href="#child-or-teen"><span>For a child or teen</span></a></li>
       <li><a href="#counseling"><span>Counseling you can afford</span></a></li>
       <li><a href="#peer-support"><span>Free support groups</span></a></li>
@@ -52,13 +54,14 @@ const vets = resource('veterans-crisis-line');
 
   <h2 id="988-what-happens">What happens when you call or text 988</h2>
   <ul>
-    <li><strong>A trained counselor answers.</strong> The 988 Lifeline says "Your skilled counselor will ask you if you are safe." Then they listen, offer support, and share resources that may help.</li>
+    <li><strong>It may take a minute.</strong> On a call you hear a short menu, then music. SAMHSA, the federal agency behind 988, says the wait is "typically under a minute," but "sometimes, the wait may be longer; please stay on the line." If you text, you get a few automatic questions first.</li>
+    <li><strong>Then a trained counselor talks with you.</strong> The 988 Lifeline says "Your skilled counselor will ask you if you are safe." Then they listen, offer support, and share resources that may help.</li>
     <li><strong>It is free.</strong> You do not have to give "any payment or insurance information." If you text, SAMHSA says "standard data rates from telecommunication mobile carriers may apply."</li>
-    <li><strong>Most calls do not need 911.</strong> SAMHSA, the federal agency behind 988, says "a small percentage of 988 Lifeline callers require activation of the 911 system, and many of those are done with the consent and cooperation of the caller."</li>
+    <li><strong>Most calls do not need 911.</strong> SAMHSA says "a small percentage of 988 Lifeline callers require activation of the 911 system, and many of those are done with the consent and cooperation of the caller." It happens when someone's life is in immediate danger and the call can't make them safer.</li>
   </ul>
   <SourceLine sources={expect988} about="what happens when you call 988" />
 
-  <h2 id="in-person">See someone in person today</h2>
+  <h2 id="in-person">See someone in person</h2>
   <p>You can walk in, Monday to Friday, 9 a.m. to 4 p.m. We found no holiday hours posted, so on or near a holiday, call the crisis line first.</p>
   <ResourceCard r={valley} />
 
