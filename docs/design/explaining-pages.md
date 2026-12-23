@@ -1,11 +1,12 @@
 # The explaining pages
 
-Six pages say what this site is and how it works. They are for a busy person who runs a program, reads on a phone, and may be wary of AI. They speak for the project, so every change waits for David.
+Seven pages say what this site is and how it works. They are for a busy person who runs a program, reads on a phone, and may be wary of AI. They speak for the project, so every change waits for David.
 
 | Page | The reader's question | The eye goes | One action |
 |---|---|---|---|
 | `/about/` | What is AI doing here, and what isn't it? | Town photo, headline, four lists | What's in it for my group |
 | `/how-it-works/` | How does it get made and checked? | Six numbered steps, then "It can miss" | Tell us |
+| `/fast-answers/` | What can my project borrow? | Three numbered ideas, two phone pictures, a live clock | See the code |
 | `/one-mistake/` | Does the checking really happen? | Dates, crossed-out line, fixed line | Read our mistakes |
 | `/partners/` | What do you want from me? | What you get, what we won't do, the button | Find my group |
 | `/hard-questions/` | What are you not telling me? | Big short answers | Tell us |
@@ -41,7 +42,21 @@ Used only on these pages, through `ExplainPage.astro` and `src/styles/explain.cs
 | About 50 listings re-read, one out of date, two with a detail not backed up, and more that it missed | `docs/scorecard/spot-checks/` (five runs, November 1 to December 19, 2026), issue 2378, and the second check on pull request 2419 |
 | Real searches pick the work from January 2027 | `docs/plans/2027-q1-experiments.md` |
 
+## Where each example on `/fast-answers/` comes from
+
+| Line | Proof |
+|---|---|
+| 11% and 73% on 108 sentences, 1 in 4 still wrong | `npm run say-test`, practice exam, December 22, 2026 |
+| Money page, about 15 phone screens to 5 | Pull request 2434, measured at 390 by 844 |
+| Mental health, before and after | Pull request 2436. The pictures are in `site/public/explain/` |
+| The line about suicide that got cut, and caught | The first `## Second check` on pull request 2436 |
+| The food pantry shown open during its break | Pull request 2435, `content/corrections/2026-12-22-the-rack-winter-break.yaml` |
+| "Now we ask about holidays" | The holiday line in `docs/playbook/second-check.md` |
+| The live clock | The same rule as `AfterHours.astro`. Change both together. |
+
 ## Check these when they change
+
+- The sentence search, the after-hours box or the open badges: `/fast-answers/`.
 
 - The rules on who approves what (`docs/COORDINATION.md`): About, Hard questions, How it works, Who is David.
 - The January, February and March 2027 experiments: step 6 of How it works.

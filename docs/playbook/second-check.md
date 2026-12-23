@@ -30,6 +30,8 @@ A PR that changes only pages (no record in `content/`) gets no packet from `clai
 
 PRs the High stakes check labeled `for:david` before that date keep the label until the check runs again. Merging `main` into the branch re-runs it: if the PR is not on the narrow list, the check takes back the `for:david` it added (#2139) and adds `high-stakes`. A `for:david` a person or session added by hand stays.
 
+**Hours: ask about breaks.** When a claim has hours in it, the checker also looks on the owner's page for a holiday, winter or summer closure. In December 2026 a food pantry was closed for a break while our listing showed its usual hours (#2435). If the owner posts nothing about holidays, say so in the notes. A place on a break can be marked with `closed` in `content/food-days.yaml`.
+
 ## What it costs
 
 No money. Each second check is one more short session, so it uses session time from the same budget as other work ([budget](../operations/budget.md)). The risk rubric keeps it to top-tier items so it does not turn into a rubber stamp.
