@@ -67,6 +67,15 @@ html:root #search-results.sure > li:first-child mark { background: none; color: 
 html:root main #search-results .rest-h { margin: var(--s4) 0 var(--s3); padding-top: var(--s4); border-top: 1px solid var(--line); color: var(--fg); font-weight: 700; }
 /* When the words sound like danger, the numbers get big. */
 html:root #search-crisis.now .crisis-line { padding: var(--s3) 14px; border: 3px solid var(--fg); border-radius: 12px; background: var(--card); font-size: 1.35rem; font-weight: 700; line-height: 1.9; }
+/* Short phones: less air, so who to call stays above the menu, also with the
+   wider system fonts many Android phones use. */
+@media (max-height: 700px) and (max-width: 40rem) {
+  html:root main#main { padding-top: var(--s3); }
+  html:root main#main h1 { font-size: 1.75rem; margin-bottom: var(--s2); }
+  html:root .tn-ask { margin-top: var(--s3); padding-block: var(--s3); }
+  html:root main#main > .tn-ask > h2:first-child { font-size: 1.3rem; margin-bottom: var(--s1); }
+  html:root main#main a.tn-go { min-height: 48px; margin-bottom: 8px; padding-block: 0.3rem; font-size: 1.1rem; }
+}
 /* Folded questions: details.fold from Base, flat. */
 html:root main details.fold { margin: 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none; }
 html:root main details.fold:last-of-type { border-bottom: 1px solid var(--line); }

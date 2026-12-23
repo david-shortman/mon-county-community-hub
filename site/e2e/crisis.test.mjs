@@ -138,11 +138,15 @@ describe('crisis strip in a browser', () => {
       const ctx = await phone({ viewport: { width, height } });
       const page = await ctx.newPage();
       await page.goto(s.origin + '/stay-tonight/');
+      // Many phones have a wider font than the computer that wrote this page.
+      await page.addStyleTag({ content: 'body, body :not(h1, h2, h3, .brand, .brand *) { font-family: Verdana, "DejaVu Sans", sans-serif !important; }' });
       const bar = await page.locator('nav.main').boundingBox();
       for (const n of ['6818671002', '3042925100', '211']) {
         const b = await page.locator(`#now a.tn-go[href="tel:${n}"]`).boundingBox();
         assert.ok(b && b.y + b.height <= bar.y + 4, `${width}x${height}: ${n} ends at ${Math.round(b?.y + b?.height)}px, the menu starts at ${Math.round(bar.y)}px`);
       }
+      const rule = await page.locator('#now p strong').first().boundingBox();
+      assert.ok(rule.y + rule.height <= bar.y + 4, `${width}x${height}: the rule about pets and service animals ends at ${Math.round(rule.y + rule.height)}px, the menu starts at ${Math.round(bar.y)}px`);
       await ctx.close();
     }
     // The shelter turns away pets and service animals: said before the address.
