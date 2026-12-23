@@ -2,25 +2,31 @@ title: Ask the court for custody or child support without a divorce
 slug: wv-custody-support-petition
 org: wv-supreme-court-of-appeals
 topics: [legal, family]
-who_it_is_for: "Parents or caregivers who are not filing for divorce. Use it to ask the Family Court to decide custody (who the child lives with), or to order another person to help support a child."
+who_it_is_for: "Parents or caregivers who want the Family Court to decide custody (who the child lives with), or to order another person to help support a child. The courts list divorce forms separately."
 what_to_do: "The West Virginia courts post a free packet for this (instructions SCA-FC-260, petition SCA-FC-261). It has the petition, a child support application, a financial statement, an income withholding form, a case information statement and a certificate of service. The instructions say you must also take a parent education class. File it at the Circuit Clerk's office."
 contact:
   url: https://www.courtswv.gov/sites/default/pubfilesmnt/2026-03/SCA-FC-260.pdf
   url_label: Instructions (PDF)
-cost: "The forms are free. The filing fee is $200, the Monongalia Circuit Clerk's fee list and state law say. Each parent also pays a $25 parent education fee. You can ask to have fees waived if you cannot afford them."
+cost: "The forms are free. State law sets the filing fee at $200. The courts' parent education page says the class costs $25 for each parent. You can ask to have fees waived if you cannot afford them."
 notes:
   - "Questions about the parent education class: call the courts' office at 304-558-6831 or email Parent.Education@courtswv.gov."
 if_you_want_help: [legal-aid-wv-guided-self-help-forms, legal-aid-wv-civil-legal-help, court-fee-waiver-wv]
 sources:
   - url: https://www.courtswv.gov/sites/default/pubfilesmnt/2026-03/SCA-FC-260.pdf
-    checked: 2026-10-31
+    checked: 2026-12-22
+    quote: "You MUST also complete a Parent Education Class."
   - url: https://www.courtswv.gov/public-resources/court-forms
-    checked: 2026-10-31
+    checked: 2026-12-22
+    quote: "Child Support/Custodial Responsibility Petition SCA-FC-261"
   - url: http://www.monongaliacircuitclerk.com/fees.html
-    checked: 2026-11-01
+    checked: 2026-12-22
+    quote: "Petition $200.00 Foreign,Judgment,expungement,name change,custody,child support"
   - url: https://code.wvlegislature.gov/59-1-11/
-    checked: 2026-11-01
+    checked: 2026-12-22
+    quote: "or any other action, cause, suit or proceeding, $200"
   - url: https://www.courtswv.gov/sites/default/pubfilesmnt/2026-02/SCA-FC-100.pdf
-    checked: 2026-11-01
+    checked: 2026-12-22
+    quote: "each parent must pay a $25 Parent Education Fee, unless fees have been waived"
   - url: https://www.courtswv.gov/lower-courts/family-courts/parent-education
-    checked: 2026-11-01
+    checked: 2026-12-22
+    quote: "The cost is $25 per class, Paid to the Circuit Clerk in the county of your case."

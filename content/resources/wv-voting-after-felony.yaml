@@ -11,9 +11,11 @@ notes:
 contact:
   url: https://sos.wv.gov/media/466/download
   url_label: Felon voting rights (PDF)
-cost: free
+not_posted: [cost]   # read the sources 2026-12-22; they do not say
 sources:
   - url: https://sos.wv.gov/media/466/download
-    checked: 2026-10-31
+    checked: 2026-12-22
+    quote: "A person may re-register to vote once he or she is no longer incarcerated, on parole or probation"
   - url: https://code.wvlegislature.gov/3-2-2/
-    checked: 2026-10-31
+    checked: 2026-12-22
+    quote: "is disqualified and is not eligible to register or to continue to be registered to vote while serving his or her sentence"
