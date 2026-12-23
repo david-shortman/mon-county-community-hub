@@ -15,7 +15,8 @@ const legalAid = [
   { url: answerForm, checked: '2026-12-22', name: 'Legal Aid of West Virginia, eviction answer form' },
 ];
 // Appeals, read 2026-12-22.
-const appealLaw = [['50-5-12', '§50-5-12'], ['50-5-10', '§50-5-10']].map(([n, name]) => ({ url: `https://code.wvlegislature.gov/${n}/`, checked: '2026-12-22', name: `West Virginia Code ${name}` }));
+const appealLaw = [['50-5-12', '§50-5-12'], ['50-5-10', '§50-5-10']].map(([n, name]) => ({ url: `https://code.wvlegislature.gov/${n}/`, checked: '2026-12-22', name: `West Virginia Code ${name}` }))
+  .concat([{ url: 'https://www.courtswv.gov/legal-community/court-rules/rules-of-civil-procedure-for-magistrate-court', checked: '2026-12-22', name: 'West Virginia Rules of Civil Procedure for Magistrate Courts, Rule 18A' }]);
 const court = org('monongalia-county-magistrate-court');
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
@@ -34,13 +35,13 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 </ol>
 <p id="lost"><strong>Lost the case in magistrate court? Call Legal Aid right away.</strong> You can appeal. Legal Aid says that most of the time you can stay in your home until the appeal is finished. To do that:</p>
 <ol>
-  <li><strong>File before the date you were told to move out,</strong> and no later than 20 days after the magistrate's order. That date can be very soon, even the same day. Filing puts the order on hold.</li>
-  <li><strong>File at the Magistrate Clerk's office.</strong> The clerk will ask for a filing fee and a bond, which is money held until the appeal is decided. Can't afford them? Ask for a Fee Waiver Affidavit. If it is approved, you don't have to pay either one to file.</li>
+  <li><strong>File before the date you were told to move out,</strong> and no later than 20 days after the magistrate's order. The move-out date can be very soon, even the same day. Filing puts the order on hold.</li>
+  <li><strong>File at the Magistrate Clerk's office.</strong> The clerk will ask for a filing fee and a bond, which is a guarantee that you will pay the judgment and court costs if you lose. Can't afford them? Ask for a Fee Waiver Affidavit. If it is approved, you don't have to pay either one to file.</li>
   <li><strong>Ask the clerk what else you have to file,</strong> and by when.</li>
   <li><strong>Keep paying the rent that comes due,</strong> and follow your lease. If you don't, you can be evicted.</li>
 </ol>
 <p>You can't stay if your lease has run out, runs out while you wait, or ended for a reason that isn't part of this case. Read Legal Aid's <a href={appealGuide}>guide to appealing an eviction</a>.</p>
-<p><strong>Missed the hearing?</strong> If you had a good reason, you can ask the magistrate to set aside the judgment and hold a new trial. You have 20 days after the judgment to ask. Call Legal Aid first if you can.</p>
+<p><strong>Missed the hearing?</strong> If you had a good reason, you can file a motion, which is a written request, for the magistrate to set aside the judgment and hold a new trial. File it at the Magistrate Clerk's office <strong>before the date you were told to move out,</strong> and no later than 20 days after the judgment. Just asking is not enough. The court's rules say that filing it puts the order on hold until the magistrate decides. If the magistrate says no, you can still appeal, so call Legal Aid right away.</p>
 </div>
 <p><strong>Where to go:</strong> your court papers say which court and when. The Magistrate Clerk's office is at 75 High Street, Suite 25, Morgantown: <a href={telHref(court.phone)}>{court.phone}</a>. More on <a href={`${base}/magistrate-court/`}>Magistrate Court in Mon County</a>.</p>
 <SourceLine sources={[...legalAid, ...appealLaw, ...court.sources]} about="Legal Aid's eviction help and the court's address" />
