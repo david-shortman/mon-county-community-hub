@@ -19,8 +19,11 @@ contact:
   url_label: Questions about lead testing
 sources:
   - url: https://dhhr.wv.gov/wvchildhoodleadpoisoning/FAQs/Pages/default.aspx
-    checked: 2026-11-02
+    checked: 2026-12-23
+    quote: "This blood test involves taking a sample of blood from your child's finger or a vein in the arm."
   - url: https://dhhr.wv.gov/wvchildhoodleadpoisoning/regulations/Pages/default.aspx
-    checked: 2026-11-02
+    checked: 2026-12-23
+    quote: "All children shall receive a screening test at one year and again at two years of age"
   - url: https://dhhr.wv.gov/wvchildhoodleadpoisoning/PublishingImages/Brochure%20-%20FINAL%2006.26.2024.pdf
-    checked: 2026-11-02
+    checked: 2026-12-23
+    quote: "Children are screened in provider facilities such as community health centers, private provider offices"
