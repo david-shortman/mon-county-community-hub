@@ -440,6 +440,8 @@ const fullTitle = !title ? SITE_NAME : `${title} | ${SITE_NAME}`.length <= 60 ? 
           {tabs.map((t) => <a class="tab" href={`${base}${t.href}`} aria-current={t.current}><Icon name={t.icon} /><span>{t.label}</span></a>)}
           {wide.map((w) => <a class="wide" href={`${base}${w.href}`} aria-current={w.current}>{w.label}</a>)}
         </nav>
+        {/* On a phone held sideways the menu scrolls: start it at the current page. */}
+        <script is:inline>(function (n) { var c = n && n.querySelector('.wide[aria-current]'); if (c && n.scrollWidth > n.clientWidth) n.scrollLeft = c.offsetLeft - (n.clientWidth - c.offsetWidth) / 2; })(document.querySelector('nav.main'));</script>
       </div>
     </header>
     <main class="wrap" id="main" tabindex="-1" data-pagefind-body={indexed ? '' : undefined}>
