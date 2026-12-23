@@ -3,62 +3,118 @@
 // (an overdose, free naloxone), then treatment and help lines. Facts are in
 // resource records or quoted below with their sources, read 2026-10-30.
 // High-stakes topic (names 911 and 988): the PR waits for David (#97).
+// December 2026: the town look (docs/design/town-look.md). Call buttons and what
+// to do in an overdose come first and are never folded. Treatment waits in folds.
 import Base from '../layouts/Base.astro';
 import { fixFormUrl } from '../lib/group-requests.mjs';
 import ResourceCard from '../components/ResourceCard.astro';
 import SourceLine from '../components/SourceLine.astro';
-import { loadDir } from '../lib/content.mjs';
+import Fold from '../components/Fold.astro';
+import { loadDir, resource, telHref } from '../lib/content.mjs';
 export const page = { door: "care", topic: "health", label: "Drugs or alcohol help", summary: "An overdose, free Narcan, detox and treatment, help lines" };
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const all = loadDir('resources');
 const r = (slug) => all.find((e) => e.slug === slug);
+const help = resource('help4wv');
 const overdoseSources = [
-  { url: 'https://helpandhopewv.org/what-can-you-do/naloxone/', checked: '2026-10-30' },
-  { url: 'https://www.cdc.gov/stop-overdose/response/index.html', checked: '2026-10-30', name: 'CDC' },
-  { url: 'https://www.fda.gov/news-events/press-announcements/fda-approves-first-over-counter-naloxone-nasal-spray', checked: '2026-10-30', name: 'FDA' },
+  { url: 'https://www.cdc.gov/stop-overdose/response/index.html', checked: '2026-12-22', name: 'CDC, if someone is overdosing' },
+  { url: 'https://www.cdc.gov/stop-overdose/caring/naloxone.html', checked: '2026-12-22', name: 'CDC, naloxone' },
+  { url: 'https://helpandhopewv.org/what-can-you-do/naloxone/', checked: '2026-12-22', name: 'Help and Hope WV' },
+  { url: 'https://www.dhs.wisconsin.gov/opioids/overdose.htm', checked: '2026-12-22', name: 'Wisconsin Department of Health Services' },
+  { url: 'https://nida.nih.gov/publications/drugfacts/naloxone', checked: '2026-12-22', name: 'National Institute on Drug Abuse' },
+  { url: 'https://medlineplus.gov/cpr.html', checked: '2026-12-22', name: 'MedlinePlus, CPR' },
+  { url: 'https://medlineplus.gov/ency/article/000013.htm', checked: '2026-12-22', name: 'MedlinePlus, CPR for adults' },
 ];
 const lawSources = [
-  { url: 'https://code.wvlegislature.gov/16-47-4/', checked: '2026-10-30', name: 'West Virginia Code §16-47-4' },
-  { url: 'https://code.wvlegislature.gov/16-47-5/', checked: '2026-10-30', name: 'West Virginia Code §16-47-5' },
+  { url: 'https://code.wvlegislature.gov/16-47-4/', checked: '2026-12-22', name: 'West Virginia Code §16-47-4' },
+  { url: 'https://code.wvlegislature.gov/16-47-5/', checked: '2026-12-22', name: 'West Virginia Code §16-47-5' },
 ];
+const kitSources = [{ url: 'https://helpandhopewv.org/what-can-you-do/naloxone/', checked: '2026-12-22', name: 'Help and Hope WV' }];
+const alcoholSources = [{ url: 'https://medlineplus.gov/ency/article/000764.htm', checked: '2026-12-22', name: 'MedlinePlus, alcohol withdrawal' }];
 ---
 <Base crisis title="Help with drugs or alcohol in Morgantown and Mon County, and free Narcan" description="Drug and alcohol help in Mon County: what to do in an overdose, free naloxone (Narcan) from the health department, detox and treatment, and free 24/7 help lines.">
-  <h1>Help with drugs or alcohol</h1>
-  <p class="lede">Someone overdosing? Call <a href="tel:911">911</a>. Naloxone (Narcan) is free from the Mon County Health Department. For treatment, call Valley HealthCare at <a href="tel:3042961731">304-296-1731</a> or WVU Medicine's Chestnut Ridge Center at <a href="tel:3045984214">304-598-4214</a>.</p>
+  <h1>Help with drugs or alcohol, any hour</h1>
 
-  <h2>If someone may be overdosing</h2>
-  <p>West Virginia's Help and Hope site says to call 911 right away if a person has any of these signs:</p>
+  <section class="tn-ask" id="now" aria-labelledby="now-h">
+    <h2 id="now-h">Call now</h2>
+    <a class="tn-go" href="tel:911"><span>Overdose</span><span class="nowrap">911</span></a>
+    <a class="tn-go" href={telHref(help.contact.phone)}><span>Treatment help</span><span class="nowrap">{help.contact.phone}</span></a>
+    <p>Do what the 911 operator says:</p>
+    <ol>
+      <li><strong>Not breathing, barely, or only gasping? Tell 911 and start CPR.</strong> Lay them on their back. Push hard and fast on the center of the chest.</li>
+      <li>Give naloxone (Narcan) as soon as you have it. If you're doing CPR, go right back to it. No change in 2 to 3 minutes? Give another dose.</li>
+      <li><strong>Breathing? Lay them on their side,</strong> so they don't choke. Try to keep them awake.</li>
+      <li>Stay until help comes, even if they wake up. Narcan can wear off.</li>
+    </ol>
+    <p>Not sure it's an overdose? Treat it like one. Narcan won't hurt someone who took something else.</p>
+    <p><strong>Want help for yourself or someone you love?</strong> The second number is HELP4WV. It's confidential, and you can text it, too: <a href={`sms:${help.contact.text.replace(/\D/g, '')}`}>text HELP4WV</a>.</p>
+  </section>
+
+  <nav aria-label="On this page">
+    <ul class="tn-rows">
+      <li><a href="#signs"><span>Signs of an overdose</span></a></li>
+      <li><a href="#911-law"><span>Will I get in trouble for calling 911?</span></a></li>
+      <li><a href="#narcan"><span>Free Narcan, any hour</span></a></li>
+      <li><a href="#quit-drinking"><span>Before you stop drinking</span></a></li>
+      <li><a href="#help-lines"><span>Someone to talk to, any hour</span></a></li>
+      <li><a href="#treatment"><span>Detox and treatment</span></a></li>
+    </ul>
+  </nav>
+
+  <h2 id="signs">Signs of an overdose</h2>
+  <p>Call <a href="tel:911">911</a> right away for any of these:</p>
   <ul>
-    <li>Their face is very pale or feels clammy</li>
+    <li>You can't wake them, or they can't speak</li>
+    <li>Their breathing or heartbeat is slow, or stops</li>
+    <li>They are choking, gurgling or throwing up</li>
     <li>Their lips or fingernails are purple or blue</li>
-    <li>They cannot be woken up or cannot speak</li>
-    <li>Their breathing or heartbeat slows or stops</li>
+    <li>Their face is very pale or feels clammy</li>
+    <li>Their body is limp</li>
+    <li>The black centers of their eyes are very small</li>
   </ul>
-  <p>The CDC says to give naloxone if you have it and call 911, try to keep the person awake and breathing, lay them on their side so they do not choke, and stay with them until help arrives.</p>
-  <p>Naloxone nasal spray is sold over the counter, with no prescription. The FDA approved this in 2023.</p>
+  <p>Then follow <a href="#now">the steps at the top</a>. You don't need training to push on the chest of a teen or adult. A child needs breaths, too, so ask the 911 operator how.</p>
+  <p>Naloxone can bring back normal breathing in 2 to 3 minutes. Strong drugs like fentanyl may need more than one dose. It works for only 30 to 90 minutes, and some drugs last longer than that, so an overdose can come back.</p>
   <SourceLine sources={overdoseSources} about="what to do in an overdose" />
 
-  <h3>Calling 911 for an overdose</h3>
-  <p>West Virginia law says a person who calls for emergency help, in good faith and in time, for someone who seems to be overdosing cannot be held criminally responsible for some crimes. These include having drugs without a prescription and some underage drinking crimes. To be covered, the caller must stay with the person until help comes, give their name if asked, and cooperate. It does not cover every crime. The person who overdosed can get the same protection if they take part in and finish a treatment or recovery program the court approves. Read the law for the details.</p>
+  <h2 id="911-law">Will I get in trouble for calling 911?</h2>
+  <p><strong>West Virginia law protects you from some charges,</strong> like having drugs without a prescription and some underage drinking crimes. You must call in good faith and in time, stay until help comes, give your name if asked, and cooperate. It does not cover every crime, such as selling drugs.</p>
+  <p>The person who overdosed can get the same protection from those charges if they finish a treatment or recovery program the court approves.</p>
+  <p><strong>Are you the one calling, and on probation or parole, or out on bond?</strong> The law says you can't be punished for breaking those rules when you call for help this way.</p>
+  <p>We are not lawyers. Read the law for the details.</p>
   <SourceLine sources={lawSources} about="the overdose 911 law" />
 
-  <h2>Get free naloxone (Narcan)</h2>
+  <h2 id="narcan">Free Narcan, any hour</h2>
+  <p>Anyone can carry it. You can also buy it without a prescription.</p>
   {r('monchd-free-naloxone') && <ResourceCard r={r('monchd-free-naloxone')} />}
+  <p>You can also ask for a free kit from the University of Charleston School of Pharmacy: <a href="tel:3048812955">304-881-2955</a>.</p>
+  <SourceLine sources={kitSources} about="free naloxone kits" />
 
-  <h2>Help lines, any hour</h2>
+  <h2 id="quit-drinking">Before you stop drinking</h2>
+  <p><strong>If you drink a lot, stopping all at once can be dangerous.</strong> Ask a doctor how to do it safely, or call HELP4WV any hour at <a href={telHref(help.contact.phone)}>{help.contact.phone}</a>. Already stopped and feeling sick? Call your doctor right away, or go to the emergency room. Seizures, a fever, bad confusion, seeing things that aren't there, or an uneven heartbeat? Call <a href="tel:911">911</a>.</p>
+  <SourceLine sources={alcoholSources} about="stopping drinking safely" />
+
+  <h2 id="help-lines">Help lines, any hour</h2>
   {r('help4wv') && <ResourceCard r={r('help4wv')} sms={r('help4wv').contact.text} smsLabel="Text HELP4WV" />}
+  {r('valley-crisis-services') && <ResourceCard r={r('valley-crisis-services')} />}
   {r('samhsa-national-helpline') && <ResourceCard r={r('samhsa-national-helpline')} />}
+  <p>Worried about a child or teen? The <a href={`${base}/mental-health/#child-or-teen`}>Children's Crisis and Referral Line</a> is open any hour.</p>
 
-  <h2>Detox and treatment in Mon County</h2>
-  {r('valley-substance-use-treatment') && <ResourceCard r={r('valley-substance-use-treatment')} />}
-  {r('wvu-addiction-treatment') && <ResourceCard r={r('wvu-addiction-treatment')} />}
-  <p>On Medicaid or have other insurance? Ask each place whether they take your plan before your first visit. No insurance? The SAMHSA helpline above can refer you to state-funded treatment or places with a sliding fee.</p>
+  <h2 id="treatment">Detox and treatment</h2>
+  <p>Have Medicaid or other insurance? Ask each place whether they take it before your first visit. No insurance? The SAMHSA helpline can send you to treatment the state pays for, or places with a sliding fee.</p>
+  {r('valley-substance-use-treatment') && <Fold id="valley" level={3} title="Valley HealthCare" hint="Outpatient treatment, medicine, and short-term crisis care">
+    <ResourceCard r={r('valley-substance-use-treatment')} headingLevel={4} />
+  </Fold>}
+  {r('wvu-addiction-treatment') && <Fold id="chestnut-ridge" level={3} title="WVU Medicine, Chestnut Ridge Center" hint="Outpatient groups, medicine, and help for teens">
+    <ResourceCard r={r('wvu-addiction-treatment')} headingLevel={4} />
+  </Fold>}
 
-  <h2>Also check</h2>
-  <ul>
-    <li>Thinking about suicide, or in a mental health crisis? Call or text <a href="tel:988">988</a>, any hour.</li>
-    <li>Low income and no insurance: <a href={`${base}/dental-and-prescriptions/`}>the free Health Right clinic</a>.</li>
+  <h2 id="also">Also check</h2>
+  <p>Thinking about suicide, or in a mental health crisis? Call or text <a href="tel:988">988</a>, any hour.</p>
+  <ul class="tn-rows">
+    <li><a href={`${base}/mental-health/`}><span>Mental health help</span></a></li>
+    <li><a href={`${base}/no-insurance/`}><span>No insurance, or can't afford a doctor</span></a></li>
+    <li><a href={`${base}/dental-and-prescriptions/`}><span>The free Health Right clinic, a dentist and medicine</span></a></li>
   </ul>
 
-  <p class="meta">Sources checked October 30, 2026. We describe these services and the law; we do not give medical or legal advice. Call first, since hours and programs change. Something out of date? <a href={fixFormUrl({ page: Astro.url.pathname })}>Tell us</a>.</p>
+  <p class="meta">Each source shows the day we checked it. We describe these services and the law; we do not give medical or legal advice. Call first, since hours and programs change. Something out of date? <a href={fixFormUrl({ page: Astro.url.pathname })}>Tell us</a>.</p>
 </Base>
