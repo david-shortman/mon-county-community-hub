@@ -1,15 +1,19 @@
 ---
 // "I'm leaving an unsafe home" life event page (#1178, sprint #529). It uses
 // the crisis pattern (#174): the crisis strip, Quick exit and the note on
-// leaving. Links only past the lede, so it states no facts of its own; each
-// linked page has its sources. A protective order page is a gap (#1187).
+// leaving. December 2026: the town look (docs/design/town-look.md). Who to
+// call or text comes first, then the two hotlines, then links in order. Every
+// listing here has private_trace, so no Text, Print or Share row shows (#555).
+// We give no packing list or timing advice of our own: an advocate does that.
 // Waits for David: names 911 and routes to crisis help.
 import Base from '../../layouts/Base.astro';
 import GroupStart from '../../components/GroupStart.astro';
+import ResourceCard from '../../components/ResourceCard.astro';
+import SourceLine from '../../components/SourceLine.astro';
+import { resource, telHref } from '../../lib/content.mjs';
 export const page = { door: "family", topic: "family", label: "I'm leaving an unsafe home", summary: "A 24-hour hotline, a safe place tonight, free legal help and court forms, then an ID, money help and a new place, in order" };
 const sections = [
   { title: "Today", links: [
-    { href: "/stay-tonight/#safe-h", label: "Safe from someone", text: "a 24-hour hotline for domestic or sexual violence" },
     { href: "/stay-tonight/#bed-h", label: "A bed tonight", text: "emergency shelter, and who to call if it is full" },
     { href: "/help/food/", label: "Food", text: "food today or this week" },
   ] },
@@ -33,9 +37,56 @@ const sections = [
     { href: "/money/#bills", label: "A bill due this month", text: "who can help with a bill you can't pay" },
   ] },
 ];
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const local = resource('rdvic-hotline');
+const national = resource('national-domestic-violence-hotline');
+const adult = resource('wv-adult-abuse-neglect-hotline');
+const teenSources = [{ url: 'https://www.loveisrespect.org/', checked: '2026-12-22', name: 'love is respect' }];
+const planSources = [{ url: 'https://www.rdvic.org/our-services', checked: '2026-12-22', name: 'RDVIC' }, { url: 'https://www.rdvic.org/domestic-violence', checked: '2026-12-22', name: 'RDVIC, who it helps' }];
+const childSources = [{ url: 'https://bss.wv.gov/centralized-intake-abuse-and-neglect', checked: '2026-12-22', name: 'WV Bureau for Social Services' }];
 ---
-<Base crisis title="Leaving an unsafe home: first steps in Morgantown and Mon County" description="Steps for leaving an unsafe home in Mon County, WV, in order: a 24-hour hotline and a safe place tonight, free legal help, a new ID, SNAP and Medicaid, a new place.">
-  <h1>I'm leaving an unsafe home</h1>
-  <p class="lede">In danger right now? Call <a href="tel:911">911</a>. To leave this page fast, tap Quick exit at the top. Below are next steps, in order. Each link goes to one of our pages with local phone numbers and where we found them.</p>
+<Base crisis title="Leaving an unsafe home: first steps in Morgantown and Mon County" description="Not safe at home in Mon County, WV? A 24-hour local hotline, a line you can text, a safe place tonight, then free legal help, a new ID, money help and a new place.">
+  <h1>Not safe at home? Call or text any hour.</h1>
+
+  <section class="tn-ask" id="now" aria-labelledby="now-h">
+    <h2 id="now-h">Get help now</h2>
+    <a class="tn-go" href="tel:911"><span>In danger right now</span><span class="nowrap">911</span></a>
+    <p><strong>Is your phone being checked?</strong> Calls, texts and replies can show on it.</p>
+    <a class="tn-go" href={telHref(local.contact.phone)}><span>Local hotline</span><span class="nowrap">{local.contact.phone}</span></a>
+    <a class="tn-go" href={`sms:${national.contact.text}?&body=START`}><span>Can't talk? Text START to</span><span class="nowrap">{national.contact.text}</span></a>
+    <p><strong>Hurt, threatened or controlled by a partner, an ex, family, or someone you live with? The local hotline is for you.</strong> The text line is for abuse by a partner. Both are free and confidential, but your phone company may charge for texts.</p>
+    <p>You can call even if you're not sure about leaving. If one line doesn't answer, try the other.</p>
+    <p>To leave this page fast, tap Quick exit at the top. If someone checks your phone, use one they can't see if you can. Calls can also show in the phone account's records.</p>
+    <p lang="es">¿Español? <a href="https://espanol.thehotline.org/" hreflang="es">Línea Nacional contra la Violencia Doméstica</a>.</p>
+  </section>
+
+  <nav aria-label="On this page">
+    <ul class="tn-rows">
+      <li><a href="#plan"><span>Make a plan with someone</span></a></li>
+      <li><a href={`${base}/stay-tonight/#bed`}><span>A bed tonight</span></a></li>
+      <li><a href={`${base}/protective-orders/`}><span>Ask a court for protection</span></a></li>
+      <li><a href="#child"><span>A child, a teen or an older adult is being hurt</span></a></li>
+      <li><a href="#next"><span>Next steps, in order</span></a></li>
+    </ul>
+  </nav>
+
+  <h2 id="plan">Make a plan with someone</h2>
+  <p>You don't have to work this out alone. RDVIC, the local center, can help you make a safety plan and find a safe place to stay. It can also connect you with help for money, housing and legal problems.</p>
+  <SourceLine sources={planSources} about="RDVIC and who it helps" />
+  <ResourceCard r={local} />
+  <ResourceCard r={national} sms={national.contact.text} smsLabel="Text START to 88788" />
+
+  <h2 id="child">A child, a teen or an older adult is being hurt</h2>
+  <p>In danger right now? Call <a href="tel:911">911</a>.</p>
+  <p><strong>A child:</strong> to report abuse or neglect, call the state at <a href="tel:18003526513">1-800-352-6513</a> and choose option 2. Anyone may report.</p>
+  <SourceLine sources={childSources} about="reporting child abuse" />
+  <p><strong>A teen hurt by someone they're dating:</strong> call love is respect at <a href="tel:18663319474">1-866-331-9474</a>, or text LOVEIS to <a href="sms:22522">22522</a>.</p>
+  <SourceLine sources={teenSources} about="love is respect" />
+  <p><strong>An older or disabled adult:</strong> call the state at <a href={telHref(adult.contact.phone)}>{adult.contact.phone}</a>, any hour.</p>
+  <SourceLine sources={adult.sources} org={adult.org} about="reporting adult abuse" />
+  <p>Are you under 18 and on your own? There is a <a href={`${base}/stay-tonight/#under-18`}>free line for you</a>.</p>
+
+  <h2 id="next">Next steps, in order</h2>
+  <p>Do these when you can. Each link goes to one of our pages, with phone numbers and where we found them.</p>
   <GroupStart sections={sections} />
 </Base>
