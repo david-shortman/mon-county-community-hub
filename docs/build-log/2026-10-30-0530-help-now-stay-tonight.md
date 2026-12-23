@@ -13,3 +13,4 @@
   - axe is clean on 19 pages at 320, 390 and 1280px in light and dark, with no sideways scroll.
   - The page is about 31 KB, under the 100 KB budget, and works with no script.
 - **Waits for:** David's review before merge, as a high-stakes page.
+- **An independent check read it as five people at 10 p.m.** It found that "go there" could send someone with a dog or a service animal to a shelter that turns them away, and that a 16-year-old had nowhere to turn. The rule is now next to the address, and the National Runaway Safeline is a new listing, read on its own site.

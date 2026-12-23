@@ -133,6 +133,18 @@ describe('crisis strip in a browser', () => {
     await ctx.close();
   });
 
+  test('where to stay tonight: who to call, and who the shelter takes, are on the first phone screen', async () => {
+    const ctx = await phone();
+    const page = await ctx.newPage();
+    await page.goto(s.origin + '/stay-tonight/');
+    const bar = await page.locator('nav.main').boundingBox();
+    for (const q of ['tel:6818671002', 'tel:3042925100', 'tel:211'].map((t) => `#now a[href="${t}"]`).concat('#now p strong')) {
+      const b = await page.locator(q).first().boundingBox();
+      assert.ok(b && b.y + b.height <= bar.y, `${q} ends at ${Math.round(b?.y + b?.height)}px, the menu starts at ${Math.round(bar.y)}px`);
+    }
+    await ctx.close();
+  });
+
   test('home page: Call 211 is on the first phone screen', async () => {
     const ctx = await phone();
     const page = await ctx.newPage();

@@ -17,6 +17,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const grace = resource('grace-shelter');
 const rainbow = resource('rainbow-house');
 const rdvic = resource('rdvic-hotline');
+const runaway = resource('national-runaway-safeline');
 const r211 = resource('wv-211');
 const r988 = resource('988-lifeline');
 // The warming shelter line reads the same record as /tonight/ (#2224), so the
@@ -31,9 +32,10 @@ const nightly = ['open', 'closed-tonight'].includes(shelter.status);
     <h2 id="now-h">Do this now</h2>
     <a class="tn-go" href={telHref(grace.contact.phone)}><span>Adults: Grace Shelter</span><span class="nowrap">{grace.contact.phone}</span></a>
     <a class="tn-go" href={telHref(rdvic.contact.phone)}><span>Someone is hurting you: hotline</span><span class="nowrap">{rdvic.contact.phone}</span></a>
-    <a class="tn-go" href={telHref(r211.contact.phone)}><span>Children with you, or it's full</span><span class="nowrap">{r211.contact.phone}</span></a>
-    <p>Grace Shelter is open 24 hours, at {grace.contact.place}. Beds are first come, first served. If no one picks up, go there. The hotline and 211 answer any hour.</p>
-    {shelter.status === 'season-open' && shelter.fresh && shelter.confirm_phone === grace.contact.phone && <p>A winter <a href="#warm">warming shelter</a> in the same building is reported open every night, {shelter.hours} Ask about it on the same call.</p>}
+    <a class="tn-go" href={telHref(r211.contact.phone)}><span>Children, a pet, under 18, or it's full</span><span class="nowrap">{r211.contact.phone}</span></a>
+    <p><strong>Grace Shelter is for adults only, with no pets or service animals.</strong> It is open 24 hours, at {grace.contact.place}. Beds are first come, first served. If no one picks up, go there.</p>
+    <p>The hotline and 211 answer any hour.</p>
+    {shelter.status === 'season-open' && shelter.fresh && shelter.confirm_phone === grace.contact.phone && <p>A winter <a href="#warm">warming shelter</a> in the same building is reported open every night, {shelter.hours} It has its own door, on the pavilion side of the building. Ask about it on the same call, and ask if children or animals can stay.</p>}
   </section>
 
   <nav aria-label="On this page">
@@ -42,6 +44,7 @@ const nightly = ['open', 'closed-tonight'].includes(shelter.status);
       <li><a href="#warm"><span>A warm place right now</span></a></li>
       <li><a href="#food"><span>Food tonight</span></a></li>
       <li><a href="#safe"><span>Safe from someone</span></a></li>
+      <li><a href="#under-18"><span>Under 18 and on your own</span></a></li>
     </ul>
   </nav>
 
@@ -75,9 +78,16 @@ const nightly = ['open', 'closed-tonight'].includes(shelter.status);
   <section class="need" id="safe" aria-labelledby="safe-h">
     <h2 id="safe-h">Safe from someone</h2>
     <PlaceCard r={rdvic} />
+    <p>Does someone check your phone? A call stays in your call log until you delete it. If you can, use a phone they can't see.</p>
     <p>Want to ask a court for protection? See <a href={`${base}/protective-orders/`}>protective orders</a>. Next steps after leaving, in order: <a href={`${base}/life-events/leaving-an-unsafe-home/`}>I'm leaving an unsafe home</a>.</p>
     <p>In danger right now? Call <a href="tel:911">911</a>. Thinking about suicide, or in a mental health crisis? Call or text 988, any hour.</p>
     <Actions callFirst phone={r988.contact.phone} phoneLabel={r988.title} sms={r988.contact.phone} smsLabel={r988.title} />
+  </section>
+
+  <section class="need" id="under-18" aria-labelledby="under-18-h">
+    <h2 id="under-18-h">Under 18 and on your own</h2>
+    <p>The shelters above are for adults. This free line can help you work out where to go.</p>
+    <PlaceCard r={runaway} />
   </section>
 
   <section class="note" aria-labelledby="unsure-h">
