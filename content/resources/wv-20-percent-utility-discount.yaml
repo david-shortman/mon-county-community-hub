@@ -3,7 +3,7 @@ slug: wv-20-percent-utility-discount
 org: wv-department-of-human-services
 topics: [money]
 who_it_is_for: "Gas and electric customers who get SSI or WV WORKS. It is also for SNAP recipients \"sixty years of age or older.\" State law gives them a lower winter rate. It does not apply to city-owned or cooperative utilities. Mon Power's notice says SSI children under 18 do not qualify."
-what_to_do: If you get one of these benefits, the state mails you a letter and an application each fall. Questions about who qualifies, call DoHS at 800-642-8589.
+what_to_do: If you get one of these benefits, the state mails you a letter and an application each fall. Questions about who qualifies, call 800-642-8589, the state number on Mon Power's notice.
 steps:
   - Mon Power says it may enroll you on its own if you had the discount last year, and sends a letter if it does.
   - If you get no letter from Mon Power in October, mail the signed application to Mon Power, 20% Discount, 5001 NASA Boulevard, Fairmont, WV 26554. Do not send it with your bill.
@@ -17,8 +17,11 @@ contact:
 cost: free
 sources:
   - url: https://code.wvlegislature.gov/24-2A-1/
-    checked: 2026-11-02
+    checked: 2026-12-23
+    quote: "for the billing months of December, January, February, March and April of each year"
   - url: https://www.firstenergycorp.com/content/dam/customer/billinserts/2025-10%20WV%20MP%20Low%20Income%20Discount.pdf
-    checked: 2026-11-02
+    checked: 2026-12-23
+    quote: "Mon Power may automatically enroll your account on the 20% discount program if you were a participant last year."
   - url: https://hopegas.com/my-account-information/help-with-my-bill
-    checked: 2026-11-02
+    checked: 2026-12-23
+    quote: "It also offers a 20% discount program."
