@@ -68,6 +68,7 @@ const closedData = r.closed_on?.length ? JSON.stringify(Object.fromEntries(r.clo
 </style>
 
 <script>
+  import { holidayOn as publicHoliday } from '../lib/holidays.mjs';
   // "Open now" from the phone's clock, in Morgantown time. Without this the
   // badge stays hidden and the hours in words carry the facts.
   const DAYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
@@ -123,6 +124,9 @@ const closedData = r.closed_on?.length ? JSON.stringify(Object.fromEntries(r.clo
     if (todayHoliday) { label.textContent = `Closed today for ${closed[todayHoliday]}`; el.dataset.state = 'closed'; el.hidden = false; return; }
     if (nearWeekendHoliday(dateAt(0), keys)) { label.textContent = 'Holiday hours may differ today'; el.dataset.state = 'closed'; el.hidden = false; return; }
     if (hours === 'always') { label.textContent = 'Open 24 hours'; el.dataset.state = 'open'; el.hidden = false; return; }
+    // A holiday the record says nothing about: never "Open now" (lib/holidays.mjs).
+    const publicToday = publicHoliday(dateAt(0));
+    if (publicToday) { label.textContent = `Hours may differ today for ${publicToday.name}. Call first.`; el.dataset.state = 'closed'; el.hidden = false; return; }
     // Every opening as [start, end] in minutes from the start of this week (Sunday 0:00).
     const spans: [number, number][] = [];
     for (const p of hours) for (const d of p.days) {
@@ -142,7 +146,8 @@ const closedData = r.closed_on?.length ? JSON.stringify(Object.fromEntries(r.clo
       if (!next) return;
       const dayDiff = Math.floor(next[0] / 1440) - today;
       const when = dayDiff === 0 ? 'today' : dayDiff === 1 ? 'tomorrow' : NAMES[((Math.floor(next[0] / 1440) % 7) + 7) % 7];
-      label.textContent = `Closed now. Opens ${when} at ${say(((next[0] % 1440) + 1440) % 1440)}`;
+      const publicNext = publicHoliday(dateAt(dayDiff));
+      label.textContent = publicNext ? `Closed now. Hours may differ ${dayDiff === 1 ? 'tomorrow' : `on ${when}`} for ${publicNext.name}` : `Closed now. Opens ${when} at ${say(((next[0] % 1440) + 1440) % 1440)}`;
       el.dataset.state = 'closed';
     }
     el.hidden = false;

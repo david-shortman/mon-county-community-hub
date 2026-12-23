@@ -131,7 +131,8 @@ const checkedWords = (e) => (e.checked ? prettyDate(e.checked) : 'not recorded')
 
   <p class="meta">We list only places whose days and hours we found on their own page, and we re-check each one every month. Holidays and bad weather can close them. We describe these services and do not decide who can get food. Something out of date? <a href={fixFormUrl({ page: Astro.url.pathname })}>Tell us</a>.</p>
 
-  <script is:inline>
+  <script>
+    import { holidayOn, holidayLine, morgantownDate } from '../../../lib/holidays.mjs';
     (function () {
       // Open today: copy today's day (Morgantown time, from this phone's clock) to the top.
       var keys = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
@@ -140,15 +141,22 @@ const checkedWords = (e) => (e.checked ? prettyDate(e.checked) : 'not recorded')
       var day = key && document.getElementById(key);
       var box = document.getElementById('today');
       if (!day || !box) return;
-      var name = day.querySelector('h2').textContent;
-      box.querySelector('h2').textContent = 'Open today, ' + name;
-      var body = day.cloneNode(true);
-      body.querySelector('h2').remove();
+      var name = day.querySelector('h2')!.textContent;
+      // On a holiday the usual list may be wrong, so it never says "Open".
+      var holiday = holidayOn(morgantownDate());
+      box.querySelector('h2')!.textContent = holiday ? holidayLine(holiday) + '. Call before you go.' : 'Open today, ' + name;
+      if (holiday) {
+        var note = document.createElement('p');
+        note.textContent = 'These places may be closed or have different hours today. This is the usual list for a ' + name + '.';
+        box.querySelector('h2')!.after(note);
+      }
+      var body = day.cloneNode(true) as HTMLElement;
+      body.querySelector('h2')!.remove();
       body.removeAttribute('id');
       body.removeAttribute('aria-labelledby');
-      box.querySelector('[data-today-list]').appendChild(body);
+      box.querySelector('[data-today-list]')!.appendChild(body);
       box.hidden = false;
-      day.querySelector('h2').textContent = name + ' (today)';
+      day.querySelector('h2')!.textContent = name + ' (today)';
     })();
   </script>
 </Base>
