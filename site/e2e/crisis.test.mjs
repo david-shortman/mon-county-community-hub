@@ -134,6 +134,13 @@ describe('crisis strip in a browser', () => {
   });
 
   test('where to stay tonight: who to call shows on the first screen, on small phones too', async () => {
+    // Sideways: the three numbers are the whole first screen.
+    const side = await phone({ viewport: { width: 667, height: 375 } });
+    const sp = await side.newPage();
+    await sp.goto(s.origin + '/stay-tonight/');
+    const last = await sp.locator('#now a.tn-go').last().boundingBox();
+    assert.ok(last.y + last.height <= 375, `sideways: 211 ends at ${Math.round(last.y + last.height)}px`);
+    await side.close();
     for (const [width, height] of [[390, 844], [375, 667], [360, 640]]) {
       const ctx = await phone({ viewport: { width, height } });
       const page = await ctx.newPage();
@@ -166,14 +173,16 @@ describe('crisis strip in a browser', () => {
     }
   });
 
-  test('home page: Call 211 is on the first phone screen', async () => {
-    const ctx = await phone();
-    const page = await ctx.newPage();
-    await page.goto(s.origin + '/');
-    const call = page.locator('.right-now a[href="tel:211"]');
-    assert.ok(await call.isVisible());
-    const box = await call.boundingBox();
-    assert.ok(box.y + box.height <= PHONE.viewport.height, `Call 211 starts at ${Math.round(box.y)}px, below the first screen`);
-    await ctx.close();
+  test('home page: Call 211 is on the first screen, on small phones and sideways too', async () => {
+    for (const [width, height] of [[390, 844], [375, 667], [360, 640], [667, 375]]) {
+      const ctx = await phone({ viewport: { width, height } });
+      const page = await ctx.newPage();
+      await page.goto(s.origin + '/');
+      // On a wide screen the menu is at the top, so the limit is the screen's edge.
+      const limit = width <= 640 ? (await page.locator('nav.main').boundingBox()).y : height;
+      const b = await page.locator('.right-now a[href="tel:211"]').boundingBox();
+      assert.ok(b.y + b.height <= limit + 4, `${width}x${height}: Call 211 ends at ${Math.round(b.y + b.height)}px, the limit is ${Math.round(limit)}px`);
+      await ctx.close();
+    }
   });
 });
