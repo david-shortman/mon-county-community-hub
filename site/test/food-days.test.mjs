@@ -2,7 +2,7 @@
 // records, and each day's rows come from the records' own hours.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { loadFoodDaysFile, foodDaysProblems, resolveEntries, byDay, entryDays, timeOn, isOverdue } from '../src/lib/food-days.mjs';
+import { loadFoodDaysFile, foodDaysProblems, resolveEntries, byDay, entryDays, timeOn, isOverdue, isClosed } from '../src/lib/food-days.mjs';
 import { RUNS } from '../scripts/checklists.mjs';
 
 test('content/food-days.yaml has no problems', () => {
@@ -53,4 +53,10 @@ test('the monthly checklist lists every entry', () => {
   const d = loadFoodDaysFile();
   const n = resolveEntries(d.days).length + resolveEntries(d.appointment).length;
   assert.equal(RUNS['food-days']('2026-12-07').length, n);
+});
+
+test('a place on a break is closed on the first and last day, and open after', () => {
+  const e = { closed: { from: '2026-12-21', to: '2027-01-01' } };
+  assert.deepEqual(['2026-12-20', '2026-12-21', '2027-01-01', '2027-01-02'].map((d) => isClosed(e, d)), [false, true, true, false]);
+  assert.equal(isClosed({}, '2026-12-25'), false);
 });

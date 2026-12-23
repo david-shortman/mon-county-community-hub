@@ -10,8 +10,8 @@ import Base from '../../../layouts/Base.astro';
 import ResourceCard from '../../../components/ResourceCard.astro';
 import Actions from '../../../components/Actions.astro';
 import SourceLine from '../../../components/SourceLine.astro';
-import { resource, todayYmd, prettyDate, telHref, loadCalendarWithFeeds, upcoming } from '../../../lib/content.mjs';
-import { loadFoodDaysFile, resolveEntries, byDay, KINDS, isOverdue, placeOf } from '../../../lib/food-days.mjs';
+import { resource, todayYmd, ymd, prettyDate, telHref, loadCalendarWithFeeds, upcoming } from '../../../lib/content.mjs';
+import { loadFoodDaysFile, resolveEntries, byDay, KINDS, isOverdue, isClosed, placeOf } from '../../../lib/food-days.mjs';
 import { DAYS } from '../../../lib/listing.mjs';
 import { fixFormUrl } from '../../../lib/group-requests.mjs';
 export const page = { parent: "/help/food/", label: "Free food and meals by day" };
@@ -20,7 +20,9 @@ const today = todayYmd();
 const data = loadFoodDaysFile();
 const entries = resolveEntries(data.days);
 const byAppt = resolveEntries(data.appointment);
-const week = byDay(entries);
+// A place on a break comes off the days, so "Open today" never names it.
+const closedNow = entries.filter((e) => isClosed(e, today));
+const week = byDay(entries.filter((e) => !isClosed(e, today)));
 const r211 = resource('wv-211');
 // One-off free food dates in the next 7 days, shown on their day.
 const dayKey = (ymdStr) => DAYS[(new Date(`${ymdStr}T12:00:00Z`).getUTCDay() + 6) % 7];
@@ -72,6 +74,20 @@ const checkedWords = (e) => (e.checked ? prettyDate(e.checked) : 'not recorded')
       )}
     </section>
   ))}
+
+  {closedNow.length > 0 && (
+    <section class="note" aria-labelledby="closed-h">
+      <h2 id="closed-h">Closed right now</h2>
+      <ul class="day-rows">
+        {closedNow.map((e) => (
+          <li>
+            <a href={`#${e.slug}`}><strong>{e.name}</strong></a>
+            <span class="row-time">Closed {prettyDate(ymd(e.closed.from))} to {prettyDate(ymd(e.closed.to))}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
 
   <section aria-labelledby="appt-h">
     <h2 id="appt-h">By appointment: call first</h2>
