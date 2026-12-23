@@ -1,0 +1,17 @@
+---
+// "If they say no" (draft, December 2026): the state turned down Emergency
+// Assistance. Shared by the rent and utility bill pages. Facts: Board of
+// Review rules, Common Chapters 700, sections 710.16 and 710.24.
+import SourceLine from './SourceLine.astro';
+const sources = [
+  { url: 'https://oig.wv.gov/media/1696/download?inline', checked: '2026-12-23', name: 'WV Board of Review, Common Chapters 700' },
+  { url: 'https://oig.wv.gov/board-review', checked: '2026-12-23', name: 'WV Board of Review' },
+];
+---
+<ul>
+  <li><strong>Ask for a "fair hearing" the same day.</strong> Call the state's Board of Review at <a href="tel:3043520805">304-352-0805</a>, or tell the DoHS worker. Say: "I was denied Emergency Assistance and I want a fair hearing."</li>
+  <li><strong>It moves fast.</strong> The state must hold the hearing within one week after DoHS gets your request, and decide within one business day after that.</li>
+  <li><strong>Ask why, in writing.</strong> If they used the wrong income or missed a paper, bring proof to the hearing.</li>
+</ul>
+<p>You have 90 days to ask, but a shutoff or eviction won't wait that long.</p>
+<SourceLine sources={sources} about="Emergency Assistance hearings" />
