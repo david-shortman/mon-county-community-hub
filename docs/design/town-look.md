@@ -22,7 +22,7 @@ Colors and fonts are the tokens in `site/src/layouts/Base.astro`. Layout and sha
 
 ## What came out with the old look
 
-The sandstone background, Newsreader headings, quilt corners on cards, thick and thin double rules, square corners, and the quilt block on the 404 page. The 404 page has a "dead end" road sign. Link preview pictures (`share-cards.mjs`) still have the old look.
+The sandstone background, Newsreader headings, quilt corners on cards, thick and thin double rules, square corners, and the quilt block on the 404 page. The 404 page has a "dead end" road sign. Link preview pictures (`share-cards.mjs`) changed to match on the same day.
 
 ## Making another answer page
 

@@ -37,6 +37,14 @@ steps:
     when: week
     resource: dollar-energy-fund-mon-power
     text: Mon Power customers can ask about the Dollar Energy Fund.
+  wvu-bill:
+    when: week
+    resource: wvu-medicine-financial-assistance
+    text: Bill from Ruby or another WVU Medicine hospital? Ask about free or lower cost care.
+  mon-health-bill:
+    when: week
+    resource: mon-health-charity-care
+    text: Bill from Mon Health? Ask a financial counselor about charity care.
   snap:
     when: week
     resource: apply-for-snap-wv-path
@@ -54,6 +62,10 @@ situations:
     label: I can't pay a heat, water or power bill
     page: /utility-bills/
     steps: [mon-power, mub, call-211, emergency-assistance, dollar-energy, lieap]
+  - id: hospital
+    label: I can't pay a hospital bill
+    page: /no-insurance/#hospital-bill
+    steps: [wvu-bill, mon-health-bill]
   - id: bill
     label: I can't pay a different bill
     page: /money/#bills
