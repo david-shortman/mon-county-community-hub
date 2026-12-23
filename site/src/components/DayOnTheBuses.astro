@@ -20,16 +20,20 @@ import { pdfPage } from '../lib/pdf-pages.mjs';
 import { routesFromRecord } from '../lib/bus-day.mjs';
 import { dayMarkup } from '../lib/bus-day-markup.mjs';
 import '../styles/motion-switch.css';
+import { loadBusNotices } from '../lib/bus-notices-file.mjs';
 const d = pdfPage('mountain-line-routes');
+const notices = JSON.stringify(loadBusNotices().map(({ from, to, today }) => ({ from, to, today })));
 const html = dayMarkup(routesFromRecord(d), { checked: d.checked });
 ---
+<div id="bus-notice-data" data-notices={notices} hidden></div>
 <Fragment set:html={html} />
 
 <script>
   import * as api from '../lib/bus-day.mjs';
   import { initDay } from '../lib/bus-day-client.mjs';
+  import { busNoticeOn } from '../lib/bus-notices.mjs';
   const sec = document.getElementById('day-explainer');
-  if (sec) initDay(sec, JSON.parse(sec.dataset.routes ?? '[]'), api);
+  if (sec) initDay(sec, JSON.parse(sec.dataset.routes ?? '[]'), api, (day: string) => busNoticeOn(day, JSON.parse(document.getElementById('bus-notice-data')?.dataset.notices ?? '[]')));
 </script>
 
 <style is:global>

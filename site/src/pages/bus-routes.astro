@@ -9,6 +9,7 @@
 import Base from '../layouts/Base.astro';
 import FromPdf from '../components/FromPdf.astro';
 import DayOnTheBuses from '../components/DayOnTheBuses.astro';
+import BusNotices from '../components/BusNotices.astro';
 import BusNetwork from '../components/BusNetwork.astro';
 import TripPlanner from '../components/TripPlanner.astro';
 import { pdfPage } from '../lib/pdf-pages.mjs';
@@ -21,6 +22,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   <h1>Every bus route and when it runs</h1>
   <p class="lede">Mountain Line's full bus schedules are PDF brochures that are hard to read on a phone. Here is each route's days, first and last run, and stops, from Mountain Line's route pages. For the time the bus reaches your stop, use the <a href="https://www.busride.org/google-trip-planner">trip planner</a> or call <a href="tel:3042917433">304-291-RIDE (304-291-7433)</a>.</p>
   <p>First and last runs are when the route starts its first and last trip. The bus reaches your stop later.</p>
+
+  <BusNotices />
 
   <nav aria-label="On this page">
     <ul>
