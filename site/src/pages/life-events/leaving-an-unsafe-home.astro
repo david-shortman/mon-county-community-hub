@@ -55,9 +55,9 @@ const childSources = [{ url: 'https://bss.wv.gov/centralized-intake-abuse-and-ne
     <a class="tn-go" href={telHref(local.contact.phone)}><span>Local hotline</span><span class="nowrap">{local.contact.phone}</span></a>
     <a class="tn-go" href={`sms:${national.contact.text}?&body=START`}><span>Can't talk? Text START to</span><span class="nowrap">{national.contact.text}</span></a>
     <p><strong>Hurt, threatened or controlled by a partner, an ex, family, or someone you live with? The local hotline is for you.</strong> The text line is for abuse by a partner. Both are free and confidential, but your phone company may charge for texts.</p>
-    <p>You can call even if you're not sure about leaving. If one line doesn't answer, try the other.</p>
+    <p>You can call even if you're not sure about leaving. If one line doesn't answer, try the other. In danger, call 911.</p>
     <p>To leave this page fast, tap Quick exit at the top. If someone checks your phone, use one they can't see if you can. Calls can also show in the phone account's records.</p>
-    <p lang="es">¿Español? <a href="https://espanol.thehotline.org/" hreflang="es">Línea Nacional contra la Violencia Doméstica</a>.</p>
+    <p lang="es">¿Español? <a href="https://espanol.thehotline.org/" hreflang="es">Línea Nacional sobre Violencia Doméstica</a>.</p>
   </section>
 
   <nav aria-label="On this page">
@@ -82,7 +82,7 @@ const childSources = [{ url: 'https://bss.wv.gov/centralized-intake-abuse-and-ne
   <SourceLine sources={childSources} about="reporting child abuse" />
   <p><strong>A teen hurt by someone they're dating:</strong> call love is respect at <a href="tel:18663319474">1-866-331-9474</a>, or text LOVEIS to <a href="sms:22522">22522</a>.</p>
   <SourceLine sources={teenSources} about="love is respect" />
-  <p><strong>An older or disabled adult:</strong> call the state at <a href={telHref(adult.contact.phone)}>{adult.contact.phone}</a>, any hour.</p>
+  <p><strong>An older or disabled adult:</strong> to report abuse or neglect, call the state at <a href={telHref(adult.contact.phone)}>{adult.contact.phone}</a>, any hour. Not sure about reporting? Talk it over with the local hotline first.</p>
   <SourceLine sources={adult.sources} org={adult.org} about="reporting adult abuse" />
   <p>Are you under 18 and on your own? There is a <a href={`${base}/stay-tonight/#under-18`}>free line for you</a>.</p>
 
