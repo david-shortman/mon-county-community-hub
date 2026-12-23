@@ -18,6 +18,7 @@ const legalAid = resource('legal-aid-wv-eviction-help');
 const ccRent = resource('catholic-charities-emergency-financial-assistance');
 const eaSources = [
   { url: 'https://bfa.wv.gov/bfa-programs/emergency-assistance', checked: '2026-12-23', name: 'WV Bureau for Family Assistance' },
+  { url: 'https://bfa.wv.gov/media/40020/download?inline', checked: '2026-12-23', name: 'WV Income Maintenance Manual, chapter 20.2' },
   { url: 'https://dohs.wv.gov/offices/monongalia-county-dohs-office', checked: '2026-12-23', name: 'Monongalia County DoHS office' },
 ];
 const wv211 = resource('wv-211');
@@ -56,7 +57,8 @@ const section8 = resource('fmha-section-8-and-public-housing');
   <p>A no is often not the end. Here is what to do next, by who said it.</p>
 
   <h3 id="charity-no">Catholic Charities, or another charity</h3>
-  <p><strong>Try the state next.</strong> Emergency Assistance can help with rent. Go to the Mon County DoHS office at 114 South High Street, Morgantown, or call <a href="tel:3042853175">304-285-3175</a>, Monday to Friday, 8:30 a.m. to 5 p.m. You can use it for one 30-day period in any 12 months. Income limits are low.</p>
+  <p><strong>Has your landlord filed an eviction case?</strong> The state's Emergency Assistance may help with the rent. Apply before your court hearing, and bring the court papers. Go to the Mon County DoHS office at 114 South High Street, Morgantown, or call <a href="tel:3042853175">304-285-3175</a>, Monday to Friday, 8:30 a.m. to 5 p.m. Income limits are low, and you can use it for one 30-day period in any 12 months.</p>
+  <p><strong>No case filed yet?</strong> The state asks for proof of one, so this help isn't open to you yet. Call <a href="tel:211">211</a> for other rent help, and Legal Aid.</p>
   <SourceLine sources={eaSources} about="Emergency Assistance for rent" />
   <p>Before you hang up with a charity, ask: "When should I call back? Can I fix something, like a missing paper? Who else should I call today?"</p>
 
@@ -64,13 +66,13 @@ const section8 = resource('fmha-section-8-and-public-housing');
   <StateSaidNo />
 
   <h3 id="landlord-no">Your landlord</h3>
-  <p>If your landlord agrees to a payment plan, get it in writing before you pay. If your landlord won't agree, call Legal Aid now. Don't wait for court papers.</p>
+  <p>If your landlord agrees to a payment plan, get it in writing before you pay. If your landlord won't agree, call Legal Aid now. Don't wait for court papers. <strong>If a case is filed, still go to the hearing,</strong> even with a plan in writing.</p>
 
   <h3 id="legal-aid-no">Legal Aid</h3>
   <p><strong>Still go to your hearing.</strong> If you don't, you can lose your home without being heard. See <a href="#court">what happens in court</a>, or call 211 and ask who else gives legal help.</p>
 
   <h3 id="judge-no">The judge</h3>
-  <p>You may still be able to appeal, but the deadline is short, and you must file before your move-out date. See <a href="#court">the appeal steps</a> today.</p>
+  <p>You may still be able to appeal. You have 20 days, but <strong>to stay in your home while you appeal, file before your move-out date.</strong> See <a href="#lost">the appeal steps</a> today.</p>
 
   <h2 id="more">People also ask</h2>
   {section8 && <Fold level={3} id="every-month" title="Is there help with rent every month?" hint="Section 8 and public housing">
