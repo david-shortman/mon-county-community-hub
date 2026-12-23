@@ -15,7 +15,12 @@ export const page = { door: "care", topic: "health", label: "Mental health help"
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const all = loadDir('resources');
 const r = (slug) => all.find((e) => e.slug === slug);
-// What happens when you call or text 988 (#1534), read 2026-12-22.
+// What happens when you call or text 988 (#1534), read 2026-12-22. The first
+// one is also the source for the menu: "the Veterans Crisis Line (Press 1),
+// Spanish-language services (Press 2), LGBTQ+ youth (Press 3)" and "Text AYUDA
+// to 988 for Spanish-language services or PRIDE to 988 for specialized support
+// for LGBTQ+ youth." The page says press 3 "has been restored". Re-read it on
+// every recheck: that option was cut once, in 2025.
 const expect988 = [
   { url: 'https://988lifeline.org/get-help/what-to-expect/', checked: '2026-12-22', name: '988 Lifeline, What to expect' },
   { url: 'https://www.samhsa.gov/mental-health/988/faqs', checked: '2026-12-22', name: 'SAMHSA, 988 frequently asked questions' },
@@ -36,10 +41,13 @@ const vets = resource('veterans-crisis-line');
     <p><strong>Someone in danger right now? Call <a href="tel:911">911</a>.</strong></p>
     <p><strong>Thinking about suicide, worried about drinking or drugs, or just having a hard time? 988 is for you.</strong> You can call about someone else, too. It is free and confidential.</p>
     <p>When you call, you may hear a menu and music first. Stay on the line.</p>
-    <p>Veteran? Press 1, or text <a href="sms:838255">838255</a>. For Spanish, press 2. LGBTQ+ youth, press 3. Rather type? <a href="https://chat.988lifeline.org/">Chat with 988 online</a>.</p>
-    <p>The Valley line is local. Valley HealthCare runs it for Mon County and three counties nearby.</p>
+    <p>Rather type? <a href="https://chat.988lifeline.org/">Chat with 988 online</a>.</p>
+    <p><strong>Veteran?</strong> Call 988, then press 1. Or text <a href="sms:838255">838255</a>.</p>
+    <p><strong>Spanish?</strong> Call 988, then press 2. Or text AYUDA to 988.</p>
+    <p><strong>LGBTQ+ youth?</strong> Call 988, then press 3. Or text PRIDE to 988.</p>
+    <p>The Valley line is local. Valley HealthCare runs it for Monongalia, Marion, Preston and Taylor counties.</p>
   </section>
-  <SourceLine sources={r988.sources} org={r988.org} about="988" />
+  <SourceLine sources={[...r988.sources, expect988[0]]} org={r988.org} about="988 and its menu" />
   <SourceLine sources={vets.sources} org={vets.org} about="the Veterans Crisis Line" />
 
   <nav aria-label="On this page">

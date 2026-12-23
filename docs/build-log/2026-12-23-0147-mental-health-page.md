@@ -9,3 +9,5 @@ Part 2 of the redesign, the third rewritten page.
 - Old links to each card still work.
 
 **The independent check caught two mistakes in the first draft.** It had dropped the words that tell a person thinking about suicide that 988 is for them. And "Someone answers, any hour" promised too much, since callers hear a menu and music first and could hang up. Both are fixed, and the page now says when 988 does bring in 911. No crisis professional has read this page.
+
+GitHub's own review then blocked the page because the menu options had no source next to them. 988's page confirms all three, including that press 3 was restored after being cut in 2025. The source now shows, with the words to text for the same help.
