@@ -3,7 +3,7 @@ slug: change-a-child-support-order
 org: wv-bureau-for-child-support-enforcement
 topics: [family, legal]
 who_it_is_for: "Parents who pay or get child support and whose situation has changed, such as a lost job, a new job or a raise."
-what_to_do: "There are two ways. You can ask BCSE to review the order, or you can file a petition with the Family Court yourself. BCSE says only a judge's order changes what you owe, so telling the clerk or BCSE is not enough. Keep paying the current amount until a new order says otherwise."
+what_to_do: "There are two ways. You can ask BCSE to review the order, or you can file a petition with the Family Court yourself. BCSE says only a judge's order changes what you owe, so telling the clerk or BCSE is not enough."
 options:
   - "Ask BCSE to review it. BCSE says either parent can ask 3 years after the order started, or sooner if there has been a big change. Ask at the BCSE office in the county handling your case. The review may raise, lower or keep the amount."
   - "File a Petition for Modification in Family Court (instructions SCA-FC-200). The court's instructions say the fee is $85 and is not refunded."
@@ -19,12 +19,17 @@ cost: "A BCSE review is free. Court petitions have the fees above, or you can as
 if_you_want_help: [legal-aid-wv-civil-legal-help, court-fee-waiver-wv]
 sources:
   - url: https://bcse.wv.gov/offices/monongalia
-    checked: 2026-11-02
+    checked: 2026-12-22
+    quote: "Phone Number 304-285-3218"
   - url: https://bcse.wv.gov/bcse-parents/modification-of-child-support-orders
-    checked: 2026-10-31
+    checked: 2026-12-22
+    quote: "it is not enough to just tell the court clerk or the BCSE, the obligor must obtain an order from the judge"
   - url: https://www.courtswv.gov/sites/default/pubfilesmnt/2026-02/SCA-FC-200.pdf
-    checked: 2026-10-31
+    checked: 2026-12-22
+    quote: "The fee for filing a Petition for Modification is $85."
   - url: https://www.courtswv.gov/sites/default/pubfilesmnt/2026-02/SCA-FC-225.pdf
-    checked: 2026-10-31
+    checked: 2026-12-22
+    quote: "A Petition for Expedited Modification of Child Support can be used ONLY to ask the court to modify child support."
   - url: https://legalaidwv.org/legal-information/changing-or-modifying-child-support/
-    checked: 2026-10-31
+    checked: 2026-12-22
+    quote: "The BCSE can help both parents with the paperwork. The BCSE attorney does not represent either parent."

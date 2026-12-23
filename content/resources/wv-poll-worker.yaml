@@ -11,8 +11,11 @@ contact:
   url_label: Poll worker sign-up
 sources:
   - url: https://apps.sos.wv.gov/elections/PollWorkers/Register
-    checked: 2026-11-01
+    checked: 2026-12-22
+    quote: "Once you fill out the form, you will be contacted by your county clerk if your services are needed."
   - url: https://sos.wv.gov/govotewv
-    checked: 2026-11-01
+    checked: 2026-12-22
+    quote: "Poll Worker Training Videos"
   - url: https://code.wvlegislature.gov/3-1-44/
-    checked: 2026-11-01
+    checked: 2026-12-22
+    quote: "All persons within a class of election officials, as classified in this section, shall be paid the same amount within the county."
