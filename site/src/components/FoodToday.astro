@@ -7,8 +7,11 @@ import ResourceCard from './ResourceCard.astro';
 import EventCard from './EventCard.astro';
 import Actions from './Actions.astro';
 import SourceLine from './SourceLine.astro';
-import { resource, org, loadCalendarWithFeeds, upcoming, loadDir } from '../lib/content.mjs';
+import { resource, org, loadCalendarWithFeeds, upcoming, loadDir, todayYmd } from '../lib/content.mjs';
+import { loadFoodDaysFile, isClosed } from '../lib/food-days.mjs';
 const { student = false } = Astro.props;
+// While The Rack is on a break (content/food-days.yaml), 211 comes first.
+const rackClosed = loadFoodDaysFile().days.some((e) => e.resource === 'the-rack-wvu-student-food-pantry' && isClosed(e, todayYmd()));
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const forSeniorsOnly = (e) => /\bseniors?\b/i.test(e.title || '');
 const pantries = upcoming(await loadCalendarWithFeeds(), undefined, 62).filter((e) => (e.topics || []).includes('food')).filter((e) => !(student && forSeniorsOnly(e))).slice(0, 6);
@@ -18,8 +21,8 @@ const srsh = org('scotts-run-settlement-house');
 ---
 <h2>Where to start</h2>
 <ol class="results">
-  {student && <li><ResourceCard r={resource('the-rack-wvu-student-food-pantry')} lead="Start here: free for WVU students." /></li>}
-  <li><ResourceCard r={resource('wv-211')} sms={resource('wv-211').contact.text} smsLabel="send your ZIP code" lead={student ? 'If The Rack is closed, or you need more:' : 'Start here: call or text, any hour.'} /></li>
+  {student && !rackClosed && <li><ResourceCard r={resource('the-rack-wvu-student-food-pantry')} lead="Start here: free for WVU students." /></li>}
+  <li><ResourceCard r={resource('wv-211')} sms={resource('wv-211').contact.text} smsLabel="send your ZIP code" lead={student && rackClosed ? 'Start here: The Rack is closed right now. Call or text, any hour.' : student ? 'If The Rack is closed, or you need more:' : 'Start here: call or text, any hour.'} /></li>
   <li>
     <article class="card">
       <h3>{srsh.name}</h3>
@@ -28,6 +31,7 @@ const srsh = org('scotts-run-settlement-house');
       <SourceLine sources={srsh.sources} org={srsh.slug} about={srsh.name} />
     </article>
   </li>
+  {student && rackClosed && <li><ResourceCard r={resource('the-rack-wvu-student-food-pantry')} lead="Free for WVU students, once it opens again." /></li>}
 </ol>
 <p><a href={`${base}/help/food/by-day/`}>See free meals and food pantries by day</a>, with what is open today first.</p>
 {meals.length > 0 && <h2>Meals you can walk in for</h2>}
