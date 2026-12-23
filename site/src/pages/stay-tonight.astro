@@ -31,10 +31,10 @@ const nightly = ['open', 'closed-tonight'].includes(shelter.status);
   <section class="tn-ask" id="now" aria-labelledby="now-h">
     <h2 id="now-h">Do this now</h2>
     <a class="tn-go" href={telHref(grace.contact.phone)}><span>Adults, no pets: Grace Shelter</span><span class="nowrap">{grace.contact.phone}</span></a>
-    <a class="tn-go" href={telHref(rdvic.contact.phone)}><span>Someone is hurting you</span><span class="nowrap">{rdvic.contact.phone}</span></a>
+    <a class="tn-go" href={telHref(rdvic.contact.phone)}><span>Being hurt? Hotline</span><span class="nowrap">{rdvic.contact.phone}</span></a>
     <a class="tn-go" href={telHref(r211.contact.phone)}><span>Kids, a pet, or it's full</span><span class="nowrap">{r211.contact.phone}</span></a>
     <p><strong>Grace Shelter: adults only, no pets or service animals.</strong> Open 24 hours, at {grace.contact.place}. Beds are first come, first served. If no one picks up, go there.</p>
-    <p>The second number is a hotline for domestic or sexual violence. It and 211 answer any hour. Under 18 and on your own? There is a <a href="#under-18">free line for you</a> too.</p>
+    <p>The hotline is for domestic or sexual violence. It and 211 answer any hour. Under 18 and on your own? There is a <a href="#under-18">free line for you</a> too.</p>
     {shelter.status === 'season-open' && shelter.fresh && shelter.confirm_phone === grace.contact.phone && <p>A winter <a href="#warm">warming shelter</a> in the same building is reported open every night, {shelter.hours} It has its own door, on the pavilion side of the building. Ask about it on the same call, and ask if children or animals can stay.</p>}
   </section>
 

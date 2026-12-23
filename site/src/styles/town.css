@@ -77,6 +77,30 @@ html:root #search-crisis.now .crisis-line { padding: var(--s3) 14px; border: 3px
   html:root main#main > .tn-ask > h2:first-child { font-size: 1.3rem; margin-bottom: var(--s1); }
   html:root main#main a.tn-go { min-height: 48px; margin-bottom: 8px; padding-block: 0.3rem; font-size: 1.1rem; }
   html:root .tn-ask p { line-height: 1.4; }
+  /* Home: search and Call 211 above the menu. */
+  html:root .tn-photo img { height: 3.75rem; }
+  html:root main .search input, html:root main .btn-search { min-height: 48px; }
+  html:root main .search { margin-bottom: var(--s3); }
+  html:root main#main .rn-top .icon { display: none; }
+  html:root .right-now { padding-block: var(--s2); }
+}
+/* A phone turned sideways gets the wide menu, which filled the whole screen. */
+@media (max-height: 500px) and (min-width: 40.01rem) {
+  html:root .dateline { display: none; }
+  html:root header.site .wrap { padding-block: 4px 0; row-gap: 0; }
+  html:root header.site .brand { font-size: 1.2rem; min-height: 0; }
+  html:root .brand-mark { width: 28px; height: 28px; }
+  html:root nav.main { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; width: 100%; max-width: 100%; box-sizing: border-box; scroll-padding-inline: 1rem; }
+  html:root nav.main .wide { flex: none; font-size: 0.95rem; }
+  html:root main#main { padding-top: var(--s2); }
+  html:root main#main > .tn-photo { display: none; }
+  html:root main .search { margin-bottom: var(--s2); gap: var(--s1); }
+  html:root main .search input, html:root main .btn-search { min-height: 44px; }
+  html:root .right-now { padding-block: var(--s1); }
+  html:root .right-now p, html:root .right-now .actions { margin-block: var(--s1); }
+  html:root main#main h1 { font-size: 1.5rem; margin-bottom: var(--s2); }
+  html:root .tn-ask { margin-top: var(--s2); padding-block: var(--s2); }
+  html:root main#main a.tn-go { min-height: 44px; margin-bottom: 6px; padding-block: 0.2rem; font-size: 1.1rem; }
 }
 /* Folded questions: details.fold from Base, flat. */
 html:root main details.fold { margin: 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none; }
