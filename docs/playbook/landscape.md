@@ -38,7 +38,7 @@ Each entry covers what the project is, who runs it, how it works, its status wit
 | Maricopa County Mari | County website assistant (Arizona) | Active, launched 2026 |
 | LinkLocally | Resource directory with a needs matcher (Wisconsin) | Active, commercial |
 | myCityCoPilot | City assistant app (Pensacola, Florida) | Active, commercial |
-| LocalWiki | Community-written local wikis | Stalled |
+| LocalWiki | Community-written local wikis | Davis is active again, others stalled (checked 2026-12-23) |
 | Colorado regional sustainability hub (Bili) | Local data with an AI assistant | Early research |
 
 ## Local government and civic records
@@ -601,7 +601,7 @@ Each entry covers what the project is, who runs it, how it works, its status wit
 
 **Approach.** Open editing by residents. Content is CC BY 4.0 and the code is open source (GPL-2.0).
 
-**Status:** stalled (checked 2026-10-30). The site is up, but the newest blog post is from July 2015 and the last code change from January 2018. Code for Philly lists the Philadelphia wiki as "Hibernating."
+**Status:** mixed (checked 2026-12-23). The [Davis, California wiki](https://localwiki.org/davis/) is active again: it has new 2026 pages, and its front page says many articles "have been updated in the first time since 2018." Elsewhere, as of 2026-10-30, the site is up, but the newest blog post is from July 2015 and the last code change from January 2018. Code for Philly lists the Philadelphia wiki as "Hibernating."
 
 **What we can adopt or integrate.** We already use CC BY 4.0 for content, the same choice.
 

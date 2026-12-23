@@ -1,12 +1,13 @@
 # The explaining pages
 
-Seven pages say what this site is and how it works. They are for a busy person who runs a program, reads on a phone, and may be wary of AI. They speak for the project, so every change waits for David.
+Eight pages say what this site is and how it works. They are for a busy person who runs a program, reads on a phone, and may be wary of AI. They speak for the project, so every change waits for David.
 
 | Page | The reader's question | The eye goes | One action |
 |---|---|---|---|
 | `/about/` | What is AI doing here, and what isn't it? | Town photo, headline, four lists | What's in it for my group |
 | `/how-it-works/` | How does it get made and checked? | Six numbered steps, then "It can miss" | Tell us |
 | `/fast-answers/` | What can my project borrow? | Three numbered ideas, two phone pictures, a live clock | See the code |
+| `/learning-from-others/` | Do you know about the others doing this? | "To be clear" box, 82% and 36% | Tell us |
 | `/one-mistake/` | Does the checking really happen? | Dates, crossed-out line, fixed line | Read our mistakes |
 | `/partners/` | What do you want from me? | What you get, what we won't do, the button | Find my group |
 | `/hard-questions/` | What are you not telling me? | Big short answers | Tell us |
@@ -56,7 +57,17 @@ Used only on these pages, through `ExplainPage.astro` and `src/styles/explain.cs
 | "Now we ask about holidays" | The holiday line in `docs/playbook/second-check.md` |
 | The live clock | The same rule as `AfterHours.astro`. Change both together. |
 
+## Rules for `/learning-from-others/`
+
+- **Never read as a partnership.** The "To be clear" box stays near the top.
+- Name a group only for something on its own public page, or in a named report. Say what it does well. Never rank or criticize.
+- Every "Where we could be useful" is something we can already do, or a dated line in [the quarter plan](../plans/2027-q1-experiments.md).
+- If a group asks to come off, take it off the same day.
+- TheLink is left off until David has written to its makers. He writes that himself.
+
 ## Check these when they change
+
+- The January to March 2027 steps with others: `/learning-from-others/`.
 
 - The sentence search, the after-hours box or the open badges: `/fast-answers/`.
 

@@ -50,7 +50,7 @@ Older pages have had longer to be found, which works against January's pages. Go
 
 ## Exploratory measures
 
-The share of January's merged work with an `Asked by` line (hoping for at least half), and the searches we could not answer.
+The share of January's merged work with an `Asked by` line (hoping for at least half), and the searches we could not answer. Also what 211 callers in Mon County ask for ([211 Counts](https://wv211.org/data)), as a second list of real needs. It does not count as a real search in the main measure.
 
 ## Counting rules
 
@@ -58,7 +58,7 @@ Follows the [shared counting rules](README.md#shared-counting-rules).
 
 ## Changes
 
-None yet.
+- **2026-12-23:** added 211 Counts as an exploratory measure, since some people call and never search. The main measure and the "helped" line did not change.
 
 ## Result
 

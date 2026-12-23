@@ -25,6 +25,8 @@ Can the site get smaller without anyone losing something? And does our way of ke
 
 David picks one group and writes to it himself. The offer is small: we check one list of theirs, once, and send back what looks out of date, with sources. They decide what to change. We do not publish their name or the results without their yes. If nobody is interested, that is the result.
 
+The check follows our one-page upkeep method, written in February, so this also tests whether the page is clear enough for someone else to use.
+
 ## Main measure
 
 - **Part 1:** visits to the whole site and times shown in Google, for the 28 days after, compared with the 28 days before.
@@ -62,7 +64,7 @@ Follows the [shared counting rules](README.md#shared-counting-rules).
 
 ## Changes
 
-None yet.
+- **2026-12-23:** Part 2 now uses the one-page method from February. The measures did not change.
 
 ## Result
 
