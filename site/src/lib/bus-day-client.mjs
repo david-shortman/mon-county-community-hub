@@ -5,7 +5,9 @@
 // (motion-client.mjs, #1441).
 import { motion, watchSteps } from './motion-client.mjs';
 
-export function initDay(sec, routes, api) {
+// noticeOn(YYYY-MM-DD): a line for a holiday or break, when the posted hours
+// do not hold (bus-notices.mjs). It takes the place of the count.
+export function initDay(sec, routes, api, noticeOn) {
   if (!sec) return;
   var m = motion();
   var byN = {}; routes.forEach(function (r) { byN[r.n] = r; });
@@ -123,13 +125,17 @@ export function initDay(sec, routes, api) {
     if (t < api.T0) { wd = (wd + 6) % 7; t += 1440; }   // before 5 a.m. still counts as the night before
     if (t > api.T1) t = api.T1;
     var key = ['u', 'm', 'm', 'm', 'r', 'r', 's'][wd];
-    return { day: key, t: t, label: label, next: ['u', 'm', 'm', 'm', 'r', 'r', 's'][(wd + 1) % 7] };
+    var date = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date(Date.now() - (t >= 1440 ? 864e5 / 4 : 0)));
+    return { date: date, day: key, t: t, label: label, next: ['u', 'm', 'm', 'm', 'r', 'r', 's'][(wd + 1) % 7] };
   }
 
   // ---- Right now: what is running in Morgantown at this minute ----
   var rnBox = sec.querySelector('#day-rightnow');
   function rightNow() {
     var n = nowInTown(); if (!rnBox || !n) return;
+    var notice = noticeOn && noticeOn(n.date);
+    rnBox.querySelector('details').hidden = rnBox.querySelector('.rn-note').hidden = !!notice;
+    if (notice) { sec.querySelector('#day-rn-line').textContent = notice; rnBox.hidden = false; return; }
     var k = counts(n.day, n.t), on = k.run + k.last;
     var line = n.label + ': ';
     if (on) {
