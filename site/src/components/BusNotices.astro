@@ -9,7 +9,7 @@ import { prettyDate, todayYmd } from '../lib/content.mjs';
 const { short = false } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const live = loadBusNotices().filter((n) => n.to >= todayYmd());
-const runs = [...Map.groupBy(live.filter((n) => n.last_runs), (n) => n.last_runs)];
+const runs = [...Map.groupBy(live.filter((n) => n.last_runs), (n) => n.last_runs.join('; '))].map(([, on]) => [on[0].last_runs, on]);
 const sources = [...new Map(live.map((n) => [n.source.url, n.source])).values()];
 ---
 {live.length > 0 && (
@@ -20,7 +20,7 @@ const sources = [...new Map(live.map((n) => [n.source.url, n.source])).values()]
     </ul>
     {short && <p>See <a href={`${base}/bus-routes/#bus-changes`}>which routes, and when the last ones leave</a>.</p>}
     {!short && runs.map(([text, on]) => (
-      <details class="bus-last"><summary>When each last bus leaves on {on.map((n) => prettyDate(n.from)).join(' and ')}</summary><p>{text}</p><p>These are the times each route starts its last trip. The bus reaches your stop later.</p></details>
+      <details class="bus-last"><summary>When each last bus leaves on {on.map((n) => prettyDate(n.from)).join(' and ')}</summary><ul>{text.map((l) => <li>{l}</li>)}</ul><p>These are the times each route starts its last trip. The bus reaches your stop later. Mountain Line's notice doesn't mention Valley View, so call about that one.</p></details>
     ))}
     <p>Not sure? Call Mountain Line at <a href="tel:3042917433">304-291-7433</a>.</p>
     <SourceLine sources={sources} org="mountain-line-transit-authority" about="holiday and break bus service" />

@@ -1,0 +1,14 @@
+---
+// Holiday last runs, right beside the hospital bus listings
+// (content/bus-notices.yaml, `hospital`). Gone the day after its last day.
+import SourceLine from './SourceLine.astro';
+import { hospitalBusNotice } from '../lib/bus-notices-file.mjs';
+import { todayYmd } from '../lib/content.mjs';
+const h = hospitalBusNotice(todayYmd());
+---
+{h && (
+  <div class="note bus-hospital">
+    <p><strong>Holiday hours are different.</strong>{' '}{h.text}</p>
+    <SourceLine sources={[h.source]} org="mountain-line-transit-authority" about="holiday buses to the hospitals" />
+  </div>
+)}

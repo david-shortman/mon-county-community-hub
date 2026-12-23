@@ -23,6 +23,7 @@ export function busNoticeProblems(list) {
     const at = `bus-notices.yaml[${i}]`;
     if (![n.from, n.to].every((d) => /^\d{4}-\d\d-\d\d$/.test(d)) || n.from > n.to) errors.push(`${at}: from and to must be dates, in order`);
     for (const f of ['title', 'text', 'today']) if (typeof n[f] !== 'string' || !n[f].trim() || /—/.test(n[f])) errors.push(`${at}: ${f} must be text with no em dashes`);
+    if (n.last_runs != null && (!Array.isArray(n.last_runs) || n.last_runs.some((l) => typeof l !== 'string'))) errors.push(`${at}: last_runs must be a list of lines`);
     if (!/^https:\/\//.test(n.source?.url ?? '') || !/^\d{4}-\d\d-\d\d$/.test(n.source?.checked ?? '')) errors.push(`${at}: source needs a url and a checked date`);
   }
   return errors;
