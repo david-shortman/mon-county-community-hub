@@ -33,7 +33,12 @@ const html = dayMarkup(routesFromRecord(d), { checked: d.checked });
   import { initDay } from '../lib/bus-day-client.mjs';
   import { busNoticeOn } from '../lib/bus-notices.mjs';
   const sec = document.getElementById('day-explainer');
-  if (sec) initDay(sec, JSON.parse(sec.dataset.routes ?? '[]'), api, (day: string) => busNoticeOn(day, JSON.parse(document.getElementById('bus-notice-data')?.dataset.notices ?? '[]')));
+  const list = JSON.parse(document.getElementById('bus-notice-data')?.dataset.notices ?? '[]');
+  if (sec) initDay(sec, JSON.parse(sec.dataset.routes ?? '[]'), api, (day: string) => busNoticeOn(day, list));
+  // The trip planner on this page answers for a normal day, so it says when today is not one.
+  const tip = document.getElementById('tp-notice');
+  const line = busNoticeOn(new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date()), list);
+  if (tip && line) { tip.querySelector('span')!.textContent = line; tip.hidden = false; }
 </script>
 
 <style is:global>

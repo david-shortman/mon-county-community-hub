@@ -202,6 +202,13 @@ export function initDay(sec, routes, api, noticeOn) {
     range.addEventListener('input', function () { nowNote.hidden = true; cancelAnimationFrame(tc.raf); tc.setTime(Number(range.value)); });
     function toNow() {
       var n = nowInTown(); if (!n) return false;
+      // On a holiday or break the chart would be wrong for today, so it stays on a normal day.
+      var notice = noticeOn && noticeOn(n.date);
+      if (notice) {
+        nowNote.hidden = false;
+        nowNote.textContent = 'Today is different. ' + notice + ' This chart shows a normal day.';
+        return false;
+      }
       pickDay(n.day); range.value = String(Math.round(n.t / 5) * 5);
       tc.setTime(n.t);
       nowNote.hidden = false;

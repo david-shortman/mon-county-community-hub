@@ -7,6 +7,7 @@
 #   from, to   first and last day
 #   title      what changes, in a few words
 #   text       the details, as the notice gives them
+#   last_runs  optional; when each route's last run leaves that day, in time order
 #   today      one line for "Right now" on those days
 notices:
   - from: 2026-12-10
@@ -17,8 +18,9 @@ notices:
     source: { url: https://www.busride.org/2026-winter-break-schedule, checked: 2026-12-22, name: "Mountain Line, winter break schedule" }
   - from: 2026-12-24
     to: 2026-12-24
-    title: "Christmas Eve: buses stop early"
-    text: No local buses after 6 p.m. The last runs leave between 4:35 and 5:40 p.m., depending on the route.
+    title: "Christmas Eve: no local buses after 6 p.m."
+    last_runs: "4:35 p.m. Pink. 4:55 Northern Circulator R. 5:00 Orange, Gold, Purple, Cassville, Blue, Don Knotts, Westridge and Wadestown. 5:15 Crown and Eastern Circulator. 5:26 Northern Circulator G. 5:30 Red and Brookhaven. 5:40 Blue & Gold."
+    text: The last runs leave between 4:35 and 5:40 p.m., depending on the route.
     today: "Local buses stop early for Christmas Eve. The last runs leave between 4:35 and 5:40 p.m., and there is no service after 6 p.m."
     source: { url: https://www.busride.org/2026-holiday-schedule-reminder, checked: 2026-12-22, name: "Mountain Line, holiday schedule" }
   - from: 2026-12-25
@@ -29,8 +31,9 @@ notices:
     source: { url: https://www.busride.org/2026-holiday-schedule-reminder, checked: 2026-12-22, name: "Mountain Line, holiday schedule" }
   - from: 2026-12-31
     to: 2026-12-31
-    title: "New Year's Eve: most buses stop early"
-    text: The Downtown PM Mall (Route 2) runs until 12:20 a.m. All other local routes end at 6 p.m. Their last runs leave between 4:35 and 5:40 p.m., depending on the route.
+    title: "New Year's Eve: most local buses end at 6 p.m."
+    last_runs: "4:35 p.m. Pink. 4:55 Northern Circulator R. 5:00 Orange, Gold, Purple, Cassville, Blue, Don Knotts, Westridge and Wadestown. 5:15 Crown and Eastern Circulator. 5:26 Northern Circulator G. 5:30 Red and Brookhaven. 5:40 Blue & Gold."
+    text: The Downtown PM Mall (Route 2) runs until 12:20 a.m. The other routes' last runs leave between 4:35 and 5:40 p.m., depending on the route.
     today: "Most local buses stop early for New Year's Eve. The last runs leave between 4:35 and 5:40 p.m. The Downtown PM Mall (Route 2) runs until 12:20 a.m."
     source: { url: https://www.busride.org/2026-holiday-schedule-reminder, checked: 2026-12-22, name: "Mountain Line, holiday schedule" }
   - from: 2027-01-01

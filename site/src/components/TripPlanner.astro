@@ -84,6 +84,7 @@ const checked = d.sources?.[0]?.checked ?? '';
       </figcaption>
     </figure>
     <div class="tp-card">
+      <p class="tp-tip" id="tp-notice" hidden><strong>Today is different.</strong> <span></span> The answer below is for a normal day.</p>
       <p class="tp-kicker" data-ex>Example trip</p>
       <div class="tp-answer" aria-live="polite"><Fragment set:html={answerHtml(ex, P[EX.from], P[EX.to], EX.day)} /></div>
       <p class="tp-care">For the time the bus reaches your stop, use Mountain Line's <a href="https://www.busride.org/google-trip-planner">trip planner</a> or call <a href="tel:3042917433">304-291-RIDE (304-291-7433)</a>. Plans use each route's main stops only, so a bus may also stop closer to you.</p>
