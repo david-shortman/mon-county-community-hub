@@ -1,0 +1,12 @@
+name: American Red Cross, Central Appalachia Region
+slug: american-red-cross-central-appalachia
+kind: nonprofit
+website: https://www.redcross.org/local/west-virginia.html
+phone: "1-800-733-2767"
+summary: The Red Cross region for West Virginia. Its page says it serves 77 counties in West Virginia, Virginia, Maryland, Ohio and Kentucky, and that if you have been through a disaster you can call 1-800-RED-CROSS.
+topics: [community]
+area: statewide
+sources:
+  - url: https://www.redcross.org/local/west-virginia.html
+    checked: 2026-12-24
+    quote: "If you have experienced a disaster we can help. Please call 1-800-RED-CROSS ( 1-800-733-2767 ) or click below."
