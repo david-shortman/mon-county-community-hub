@@ -9,6 +9,8 @@ contact:
   url_label: Search my registration
 sources:
   - url: https://apps.sos.wv.gov/Elections/Voter/FindMyPollingPlace
-    checked: 2026-11-02
+    checked: 2026-12-23
+    quote: "Enter your first name, last name, and date of birth to: Check your voter registration status"
   - url: https://sos.wv.gov/govotewv
-    checked: 2026-11-02
+    checked: 2026-12-23
+    quote: "Check Your Voter Registration Find Your Polling Place"
