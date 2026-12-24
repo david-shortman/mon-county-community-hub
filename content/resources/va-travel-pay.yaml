@@ -9,9 +9,10 @@ notes:
   - A deductible comes out first, "$3 one-way or $6 round-trip for each appointment, up to $18 total each month."
 contact:
   url: https://www.va.gov/health-care/file-travel-pay-reimbursement/
-cost: free
 sources:
   - url: https://www.va.gov/health-care/file-travel-pay-reimbursement/
-    checked: 2026-11-02
+    checked: 2026-12-23
+    quote: "Plan to file within 30 days."
   - url: https://www.va.gov/resources/reimbursed-va-travel-expenses-and-mileage-rate/
-    checked: 2026-11-02
+    checked: 2026-12-23
+    quote: "The current deductible is $3 one-way or $6 round-trip for each appointment, up to $18 total each month."
