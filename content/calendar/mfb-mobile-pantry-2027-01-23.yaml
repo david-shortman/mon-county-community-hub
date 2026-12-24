@@ -1,0 +1,24 @@
+title: Free mobile food pantry in Morgantown, January 23
+slug: mfb-mobile-pantry-2027-01-23
+starts: 2027-01-23
+start_time: "10:00"
+end_time: "11:30"
+org_name: Mountaineer Food Bank
+who_it_is_for: This is for you if your household needs food and meets the food bank's income guidelines. Its questions page lists the limit for each household size.
+what_to_do: Go to 9500 Mall Road between 10 and 11:30 a.m. Give your name, address, phone number and how many people live in your home. Each vehicle gets one food box. Check the food bank's page before you go, in case the date or place changes.
+url: https://mountaineerfoodbank.org/food-pantry/january-23/
+place: 9500 Mall Road, Morgantown, WV 26501
+phone: "304-364-5518"
+phone_label: Mountaineer Food Bank
+topics: [food]
+sources:
+  - url: https://mountaineerfoodbank.org/food-pantry/january-23/
+    checked: 2026-12-24
+    name: Mountaineer Food Bank, event page (time, and the pickup place on its map)
+  - url: https://mountaineerfoodbank.org/food-pantries/
+    checked: 2026-12-24
+    name: Mountaineer Food Bank, mobile pantry schedule
+  - url: https://mountaineerfoodbank.org/mobile-food-pantry-faqs/
+    checked: 2026-12-24
+    name: Mountaineer Food Bank, mobile pantry questions
+    quote: "We limit one food box per vehicle"
