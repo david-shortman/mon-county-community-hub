@@ -3,11 +3,13 @@ slug: the-compassionate-friends
 kind: nonprofit
 website: https://www.compassionatefriends.org/
 phone: "877-969-0010"
-summary: A national nonprofit for parents, grandparents and siblings grieving the death of a child. It runs peer-led support groups led by bereaved family members, not therapists, plus online support.
+summary: A group for parents, grandparents and siblings grieving the death of a child. It supports a nationwide network of more than 450 support groups, led by bereaved family members, not therapists. It also offers online support.
 topics: [health, family]
 area: national
 sources:
   - url: https://www.compassionatefriends.org/find-support/chapters/
-    checked: 2026-11-02
+    checked: 2026-12-24
+    quote: "Our support groups are not led by therapists or professional counselors."
   - url: https://www.compassionatefriends.org/find-support/online-communities/
-    checked: 2026-11-02
+    checked: 2026-12-24
+    quote: "The Compassionate Friends offers “virtual chapters” through an Online Support Community (live chats)."
