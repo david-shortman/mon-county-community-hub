@@ -11,7 +11,7 @@ steps:
   - Keep copies of every letter, and write down the date and time of each call. The CFPB says certified mail with a return receipt gives you proof they got your letter.
 notes:
   - The CFPB says if the collector does not or cannot give you the facts about the debt, it could be a scam. Do not give money or bank details to a caller until you know they are real.
-  - Stopping contact does not make the debt go away. The CFPB says a collector may still sue you or report the debt to a credit reporting company.
+  - Stopping contact does not make the debt go away. The CFPB says you could still owe it, and the collector or creditor may take other legal steps, such as filing a lawsuit.
   - The sample letters are not legal advice, the CFPB says.
 contact:
   url: https://www.consumerfinance.gov/ask-cfpb/what-should-i-do-when-a-debt-collector-contacts-me-en-1695/
@@ -19,8 +19,11 @@ contact:
 if_you_want_help: [msj-consumer-debt-legal-help, cfpb-submit-a-complaint]
 sources:
   - url: https://www.consumerfinance.gov/ask-cfpb/what-should-i-do-when-a-debt-collector-contacts-me-en-1695/
-    checked: 2026-11-02
+    checked: 2026-12-23
+    quote: "If the debt collector doesn't or can't provide this information, it could be a scam."
   - url: https://www.consumerfinance.gov/ask-cfpb/what-can-i-do-if-a-debt-collector-contacts-me-about-a-debt-i-already-paid-or-dont-think-i-owe-en-1403/
-    checked: 2026-11-02
+    checked: 2026-12-23
+    quote: "It's also generally a good idea to send the dispute by certified mail"
   - url: https://www.consumerfinance.gov/ask-cfpb/how-do-i-get-a-debt-collector-to-stop-contacting-me-en-1411/
-    checked: 2026-11-02
+    checked: 2026-12-23
+    quote: "Keep in mind, though, that you could still owe the debt."

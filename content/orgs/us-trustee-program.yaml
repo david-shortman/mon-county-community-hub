@@ -2,11 +2,13 @@ name: U.S. Trustee Program (U.S. Department of Justice)
 slug: us-trustee-program
 kind: government
 website: https://www.justice.gov/ust
-summary: A part of the U.S. Department of Justice that oversees bankruptcy cases. It keeps the lists of credit counseling agencies and debtor education providers approved for people filing bankruptcy.
+summary: A part of the U.S. Department of Justice. It approves the credit counseling agencies and debtor education providers that people filing bankruptcy use, and posts the lists.
 topics: [money]
 area: national
 sources:
   - url: https://www.justice.gov/ust/credit-counseling-debtor-education-information
-    checked: 2026-11-02
+    checked: 2026-12-23
+    quote: "Links to the lists of CC agencies and DE providers approved by the United States Trustee Program"
   - url: https://www.justice.gov/ust/list-credit-counseling-agencies-approved-pursuant-11-usc-111
-    checked: 2026-11-02
+    checked: 2026-12-23
+    quote: "List of Credit Counseling Agencies Approved Pursuant to 11 U.S.C. § 111"

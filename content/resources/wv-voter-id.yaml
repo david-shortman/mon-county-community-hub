@@ -22,6 +22,8 @@ contact:
   url_label: State voter ID page
 sources:
   - url: https://sos.wv.gov/be-registered-and-ready
-    checked: 2026-11-02
+    checked: 2026-12-23
+    quote: "Voting absentee by mail for the first time: You must send a copy of one of the forms of valid ID listed below with your ballot."
   - url: https://monongaliacountyclerk.com/index.php/elections/17-current-election/124-2026-general-election-information
-    checked: 2026-11-02
+    checked: 2026-12-23
+    quote: "you may be required to show an ID the first time you vote."
