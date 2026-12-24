@@ -16,15 +16,18 @@ options:
 notes:
   - People who already live in West Virginia cannot apply.
   - The site also lists free outdoor recreation, free outdoor gear rentals, a welcome trip, free coworking space and social events for people in the program.
-  - The payments are taxable. You must live in West Virginia for 2 years in a row to get the full $12,000. If you leave early, you keep what you were paid up to then.
+  - The payments are taxable. You must live in West Virginia for 2 years in a row to get the full $12,000.
   - The program says it is run by West Virginia University and was made possible by a $25 million gift from Brad and Alys Smith. It is not a government benefit.
 contact:
   url: https://ascendwv.com/
   url_label: Ascend WV site
 sources:
   - url: https://ascendwv.com/
-    checked: 2026-11-02
+    checked: 2026-12-24
+    quote: "we will pay you $12,000 over two years"
   - url: https://ascendwv.com/terms-conditions-eligibility-requirements/
-    checked: 2026-11-02
+    checked: 2026-12-24
+    quote: "Be 18 years or older."
   - url: https://ascendwv.com/faq-2026/
-    checked: 2026-11-02
+    checked: 2026-12-24
+    quote: "you must live in West Virginia for at least 2 consecutive years."
