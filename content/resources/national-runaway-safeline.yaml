@@ -12,6 +12,6 @@ what_happens: What you say is confidential, with one exception. The Safeline say
 cost: free
 sources:
   - url: https://www.1800runaway.org/youth-teens
-    checked: 2026-12-23
+    checked: 2026-12-24
     quote: "Hotline – Call 1-800-RUNAWAY (1-800-786-2929) to speak with a trained NRS staff member or volunteer who will listen and support you."
 private_trace: true  # no Text, Print or Share row: a text or share leaves a trace on the phone (#555)
