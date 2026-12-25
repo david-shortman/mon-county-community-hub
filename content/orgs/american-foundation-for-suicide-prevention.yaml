@@ -2,11 +2,13 @@ name: American Foundation for Suicide Prevention (AFSP)
 slug: american-foundation-for-suicide-prevention
 kind: nonprofit
 website: https://afsp.org/
-summary: A national nonprofit that works to prevent suicide and supports people who have lost someone to suicide. It has a West Virginia chapter and keeps a public list of suicide loss support groups.
+summary: A national group that works to prevent suicide and supports people who have lost someone to suicide. It has a West Virginia chapter. It lists suicide loss support groups as a public service, and says it does not run or endorse the groups on the list.
 topics: [health]
 area: national
 sources:
   - url: https://afsp.org/chapter/west-virginia
-    checked: 2026-11-02
+    checked: 2026-12-24
+    quote: "AFSP West Virginia Chapter"
   - url: https://afsp.org/ive-lost-someone
-    checked: 2026-11-02
+    checked: 2026-12-24
+    quote: "We do not run, recommend, endorse or fund any of the groups listed."

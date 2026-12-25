@@ -3,7 +3,7 @@ slug: wv-domestic-violence-protective-order
 org: monongalia-county-magistrate-court
 topics: [legal, family]
 who_it_is_for: "People being abused by a family or household member, or by someone they dated or had a romantic relationship with. The West Virginia courts say adults and children can get protection. A relative can go to court for a victim who cannot. A person who saw or reported the abuse can ask for protection if they are being threatened for it."
-what_to_do: "A case starts with a form called a petition at Magistrate Court. In Monongalia County, the Magistrate Court is in the Justice Center, Suite 25. The courts' brochure says magistrates are on call 24 hours a day, seven days a week, and that police can take you to court, or you can go on your own. You can bring a support person. A local advocate can go with you, for free."
+what_to_do: "A case starts with a form called a petition at Magistrate Court. In Monongalia County, the Magistrate Clerk's office is in the Justice Center, Suite 25. The courts' brochure says magistrates are on call 24 hours a day, seven days a week, and that police can take you to court, or you can go on your own."
 steps:
   - "Fill out the Domestic Violence Petition (form MDVPETN, also in Spanish). Write the most recent abuse, and any past abuse. Say if the other person has guns or ammunition. You can ask that your own address be kept confidential."
   - "A magistrate asks you questions the same day. If there is an immediate and present danger, the magistrate gives an Emergency Protective Order. The form says to stay at the magistrate office until you get the order."
@@ -24,25 +24,36 @@ cost: "State law says no fees are charged to file or serve the papers until the 
 if_you_want_help: [rdvic-court-advocacy, legal-aid-wv-civil-legal-help]
 sources:
   - url: https://www.courtswv.gov/public-resources/domestic-violence
-    checked: 2026-10-31
+    checked: 2026-12-24
+    quote: "has released an 18-minute video explaining the domestic violence petition process"
   - url: https://www.courtswv.gov/sites/default/pubfilesmnt/2026-04/DV_Brochure_English_R.pdf
-    checked: 2026-11-01
+    checked: 2026-12-24
+    quote: "Magistrates are on call 24 hours a day, seven days a week"
   - url: https://www.courtswv.gov/sites/default/pubfilesmnt/2026-03/MDVDNYE.pdf
-    checked: 2026-11-01
+    checked: 2026-12-24
+    quote: "THE MAGISTRATE CLERK WILL NOT CHARGE A FILING FEE IF YOU FILE AN APPEAL."
   - url: https://code.wvlegislature.gov/48-27-510/
-    checked: 2026-11-01
+    checked: 2026-12-24
+    quote: "within five days of the denial, to the family court"
   - url: https://www.courtswv.gov/sites/default/pubfilesmnt/2026-04/MDVPETNCombo.pdf
-    checked: 2026-10-31
+    checked: 2026-12-24
+    quote: "Petitioner is strongly recommended to remain at the Magistrate office"
   - url: https://www.courtswv.gov/sites/default/pubfilesmnt/2026-03/MDVNORP-Monongalia.pdf
-    checked: 2026-10-31
+    checked: 2026-12-24
+    quote: "NOTICE MUST BE FILED 48 HOURS BEFORE THE FINAL HEARING"
   - url: https://www.courtswv.gov/public-resources/court-information-county/monongalia_county
-    checked: 2026-10-31
+    checked: 2026-12-24
+    quote: "75 High Street, Suite 25 Morgantown, WV 26505 304-291-7296"
   - url: https://code.wvlegislature.gov/48-27-308/
-    checked: 2026-10-31
+    checked: 2026-12-24
+    quote: "No fees shall be charged for the filing of petitions or other papers"
   - url: https://code.wvlegislature.gov/48-27-403/
-    checked: 2026-10-31
+    checked: 2026-12-24
+    quote: "The hearing shall be scheduled not later than 10 days following the entry of the order by the magistrate."
   - url: https://code.wvlegislature.gov/48-27-505/
-    checked: 2026-10-31
+    checked: 2026-12-24
+    quote: "modify the terms of a protective order upon motion of either party"
   - url: https://legalaidwv.org/legal-information/personal-safety-orders/
-    checked: 2026-10-31
+    checked: 2026-12-24
+    quote: "If you need protection against a household member or someone who was in a romantic or dating relationship with you"
 private_trace: true  # no Text, Print or Share row (#555)
