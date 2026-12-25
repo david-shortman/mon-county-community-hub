@@ -10,6 +10,8 @@ contact:
   url_label: City voter page
 sources:
   - url: https://www.morgantownwv.gov/590/Voter-Information
-    checked: 2026-11-14
+    checked: 2026-12-24
+    quote: "Polling places are based on a resident's precinct, not by ward."
   - url: https://www.morgantownwv.gov/157/Election-Information
-    checked: 2026-11-14
+    checked: 2026-12-24
+    quote: "The next Morgantown City Council Election takes place on April 27, 2027."

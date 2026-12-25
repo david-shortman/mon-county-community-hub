@@ -13,8 +13,11 @@ contact:
   url: https://bfa.wv.gov/summer-ebt
 sources:
   - url: https://bfa.wv.gov/summer-ebt
-    checked: 2026-11-14
+    checked: 2026-12-24
+    quote: "There is no online application option."
   - url: https://dohs.wv.gov/article/west-virginia-department-human-services-announces-launch-summer-ebt-program-west-virginian
-    checked: 2026-11-02
+    checked: 2026-12-24
+    quote: "may contact the DoHS Customer Service Center at 1-877-716-1212"
   - url: https://wvde.us/wv-sebt/
-    checked: 2026-11-02
+    checked: 2026-12-24
+    quote: "The total benefit per eligible child is $120."
