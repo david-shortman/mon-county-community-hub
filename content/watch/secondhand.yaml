@@ -26,9 +26,10 @@ entries:
     kind: page
     url: https://montrails.org/mrtc-handmade-market
     start: "Fund/Fundraise Volunteer Handmade Market:"
+    end: Celebrate Trails Day is an annual
     quote: Saturday, April 25, 2026
-    checked: 2026-10-31
-    note: When the 2026 date goes away, look for the April 2027 date.
+    checked: 2026-12-25
+    note: When the 2026 date goes away, look for the April 2027 date. The end marker keeps the rest of the page out, since the links at the foot of the page change between reads (#2472).
 
   - name: Morgantown Farmers Market dates
     kind: page
