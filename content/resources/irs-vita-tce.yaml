@@ -21,7 +21,9 @@ contact:
 cost: free
 sources:
   - url: https://www.irs.gov/individuals/free-tax-return-preparation-for-qualifying-taxpayers
-    checked: 2026-10-31
+    checked: 2026-12-24
+    quote: "People who generally make about $70,244 or less"
   - url: https://www.irs.gov/individuals/checklist-for-free-tax-return-preparation
     name: IRS checklist for free tax return preparation
-    checked: 2026-11-14
+    checked: 2026-12-24
+    quote: "Social Security cards for you, your spouse and dependents"
