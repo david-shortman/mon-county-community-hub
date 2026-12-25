@@ -14,8 +14,11 @@ contact:
   url_label: I/DD Waiver
 sources:
   - url: https://iddwprogram.wv.gov/
-    checked: 2026-10-31
+    checked: 2026-12-24
+    quote: "The Waitlist Support Grant is for people on the IDDW eligibility application list."
   - url: https://bbh.wv.gov/media/35576/download?inline
-    checked: 2026-11-01
+    checked: 2026-12-24
+    quote: "Although family income is not a basis for eligibility, cost sharing may be required."
   - url: https://bbh.wv.gov/media/35575/download?inline
-    checked: 2026-11-01
+    checked: 2026-12-24
+    quote: "Funding for this program is limited."
