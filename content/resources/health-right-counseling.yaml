@@ -8,7 +8,7 @@ contact:
   phone: "304-292-8234"
   url: https://mphealthright.org/mental-health-and-outreach/
   place: 10 Scott Avenue, Morgantown, WV 26508
-cost: free
+cost: Free for patients who qualify, the clinic says.
 sources:
   - url: https://mphealthright.org/mental-health-and-outreach/
     checked: 2026-12-16
@@ -16,3 +16,6 @@ sources:
     checked: 2026-12-16
   - url: https://mphealthright.org/services/
     checked: 2026-12-16
+  - url: https://mphealthright.org/services/
+    checked: 2026-12-25
+    quote: "are free of charge to qualified patients"

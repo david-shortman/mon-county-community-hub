@@ -16,7 +16,7 @@ what_happens: Mon Health tells you in writing if you are approved or denied. You
 contact:
   phone: "304-598-1560"
   url: https://www.monhealth.com/main/financial-assistance
-cost: free
+cost: Free or lower-cost care, depending on what you qualify for. Mon Health says it gives "free and/or discounted services."
 call_script: medical-bill
 sources:
   - url: https://www.monhealth.com/main/financial-assistance
@@ -25,3 +25,6 @@ sources:
     checked: 2026-12-18
   - url: https://www.monhealth.com/Uploads/Public/Documents/Billing%20Financial%20Assistance/Financial%20Assistance%20Application%20040119%201.pdf
     checked: 2026-12-18
+  - url: https://www.monhealth.com/main/financial-assistance
+    checked: 2026-12-25
+    quote: "in the form of free and/or discounted services"

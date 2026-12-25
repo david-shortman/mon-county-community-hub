@@ -7,7 +7,6 @@ what_to_do: Use the IRS EITC Assistant to check if you qualify. The IRS says "Be
 contact:
   url: https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/use-the-eitc-assistant
   url_label: Check if you qualify
-cost: free
 sources:
   - url: https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit-eitc
     checked: 2026-12-17

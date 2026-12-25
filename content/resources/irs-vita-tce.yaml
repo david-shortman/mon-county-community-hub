@@ -27,3 +27,6 @@ sources:
     name: IRS checklist for free tax return preparation
     checked: 2026-12-24
     quote: "Social Security cards for you, your spouse and dependents"
+  - url: https://www.irs.gov/individuals/free-tax-return-preparation-for-qualifying-taxpayers
+    checked: 2026-12-25
+    quote: "Free tax return preparation for qualifying taxpayers"

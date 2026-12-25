@@ -1,0 +1,29 @@
+# "Free" with no saved quote, batch 1: 24 listings
+
+- **Date:** 2026-12-25 (UTC), pages read 2026-12-25 (Eastern)
+- **Who:** Claude Code (daily run)
+- **Follows:** #2423
+
+## What I considered
+
+`main` was green, with no `for:code` issue labeled `up-next`. The rolling re-check (#2303) is past its week 9 goal (83% of high-stakes records read within 30 days, goal 75%). #2423 is the next trust gap: 91 listings said `cost: free` with no saved quote that says so. In the accuracy sample's practice draw, both misses were this kind (#2420, #2422).
+
+## What I chose and why
+
+A batch of 24, food, health, housing and money first, as the issue asks. I skipped two whose files name a crisis line (they would wait for David) and any site that refuses robots.
+
+## What shipped
+
+I read every source page for each listing and looked for free, no cost, no charge or no fee.
+
+- **15 keep "free", now with a quote** from the page that says it: Starting Points, WIC, WIC breastfeeding, DBSA support groups, Alzheimer's caregiver groups, Morgantown Vet Center, WV Home Visiting, WVU Medicine language services, CFPB foreclosure help, Mountain State Justice, Jobs & Hope, IRS Free File, IRS VITA and TCE, AARP Tax-Aide and Christian Help tax prep.
+- **4 now say what the page says:** the two Health Right cards say free for patients who qualify. Mon Health charity care says free or lower-cost care, depending on what you qualify for. The naloxone card says the Wise Path vending machine is free and the health department holds Free Naloxone Day events. It no longer calls the Quick Response Team's naloxone free, and its title drops "Free".
+- **5 lose the cost line**, because no page says free: Christian Help Food Pantry, Medicaid or WVCHIP for pregnancy, the 2027 Medicaid help line, the EITC and the WV Family Tax Credit. The food pantry and pregnancy coverage matter to people in need, so they are in `needs-verification` issue #2476.
+
+Each new quote sits on its own source entry dated 2026-12-25. Earlier checked dates stay as they were, because I read these pages only for the cost this time.
+
+Correction: `content/corrections/2026-12-25-free-batch-1.yaml`.
+
+## Scoreboard
+
+Listings saying free with no saved quote: 91 before, 67 after. Check the count again on January 1.
