@@ -2,8 +2,8 @@ title: Free car seat check at WVU Medicine Children's
 slug: car-seat-check-wvu-medicine-childrens
 org: wvu-medicine
 topics: [family]
-who_it_is_for: Anyone who wants a child car seat checked. The state says seats are checked free of charge by a Safe Kids certified Child Passenger Safety Technician. The station is the WVU Medicine Children's Injury Prevention and Safety Program.
-what_to_do: Call or email the fitting station to set up an appointment. The state asks people not to reach fitting stations through social media.
+who_it_is_for: Anyone who wants a child car seat checked. The state says seats are checked free of charge by a Safe Kids certified Child Passenger Safety Technician. The station is the WVU Medicine Golisano Children's Injury Prevention and Safety Program.
+what_to_do: Call the fitting station at the phone number listed to set up an appointment. The state asks people not to reach fitting stations through social media.
 contact:
   phone: "304-554-8519"
   email: wvumchildrensinjuryprevention@wvumedicine.org
@@ -15,3 +15,6 @@ get_in: appointment
 sources:
   - url: https://dmv.wv.gov/governors-highway-safety-program-ghsp/child-passenger-safety/cps-seat-fitting-stations
     checked: 2026-12-16
+  - url: https://dmv.wv.gov/governors-highway-safety-program-ghsp/child-passenger-safety/cps-seat-fitting-stations
+    checked: 2026-12-25
+    quote: "a child's safety seat can be inspected, free of charge, by a Safe Kids™ certified Child Passenger Safety (CPS) Technician"

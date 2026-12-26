@@ -15,3 +15,6 @@ get_in: call-first
 sources:
   - url: https://mountainstatejustice.org/get-help/
     checked: 2026-11-01
+  - url: https://mountainstatejustice.org/get-help/
+    checked: 2026-12-25
+    quote: "We provide free legal services to underserved West Virginians."

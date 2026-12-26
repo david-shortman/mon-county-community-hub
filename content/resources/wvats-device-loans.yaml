@@ -13,3 +13,6 @@ cost: free
 sources:
   - url: https://wvats.cedwvu.org/wvats-services/
     checked: 2026-10-31
+  - url: https://wvats.cedwvu.org/wvats-services/
+    checked: 2026-12-25
+    quote: "WVATS offers free statewide services to individuals of all ages and all abilities"
