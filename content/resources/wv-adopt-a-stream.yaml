@@ -9,7 +9,6 @@ contact:
   url: https://apps.dep.wv.gov/ppod/adopt-a-stream.a5w
   url_label: Apply online
   email: depadoptastream@wv.gov
-cost: free
 sources:
   - url: https://dep.wv.gov/environmental-advocate/reap/Pages/Adopt-a-Stream.aspx
     checked: 2026-11-02

@@ -7,7 +7,6 @@ what_to_do: Look up the address on the City of Morgantown Zoning Viewer map. The
 contact:
   url: https://morgantownwv.maps.arcgis.com/apps/instant/sidebar/index.html?appid=7e73a491ac63495b846f4ada7358f24f
   url_label: Open the Zoning Viewer
-cost: free
 sources:
   - url: https://www.morgantownwv.gov/747/Permitting-Licensing-Registration
     checked: 2026-11-02

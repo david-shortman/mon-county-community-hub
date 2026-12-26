@@ -7,7 +7,6 @@ what_to_do: The city posts its openings on an online job board, linked as "Job O
 contact:
   url: https://recruiting.paylocity.com/recruiting/jobs/All/effdc15d-c347-442b-ab66-bbbd3ac9cd65/City-of-Morgantown
   url_label: See city jobs
-cost: free
 sources:
   - url: https://www.morgantownwv.gov/
     checked: 2026-11-01

@@ -12,7 +12,6 @@ contact:
   url: https://apps.dep.wv.gov/reap_aah_2010_xt/default.cfm
   url_label: Apply online
   email: DEP.AAH@wv.gov
-cost: free
 sources:
   - url: https://dep.wv.gov/environmental-advocate/reap/aah/Pages/default.aspx
     checked: 2026-11-02
