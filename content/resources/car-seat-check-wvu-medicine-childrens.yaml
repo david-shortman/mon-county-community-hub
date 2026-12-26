@@ -15,3 +15,6 @@ get_in: appointment
 sources:
   - url: https://dmv.wv.gov/governors-highway-safety-program-ghsp/child-passenger-safety/cps-seat-fitting-stations
     checked: 2026-12-16
+  - url: https://dmv.wv.gov/governors-highway-safety-program-ghsp/child-passenger-safety/cps-seat-fitting-stations
+    checked: 2026-12-25
+    quote: "a child's safety seat can be inspected, free of charge, by a Safe Kids™ certified Child Passenger Safety (CPS) Technician"
