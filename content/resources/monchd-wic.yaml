@@ -37,3 +37,6 @@ sources:
   - url: https://www.monchd.org/departments-programs/pages/wic-eligibility-guidelines
     checked: 2026-12-25
     quote: "Household income no more than 185% of the federal poverty income guidelines."
+  - url: https://www.monchd.org/departments-programs/wic
+    checked: 2026-12-25
+    quote: "WIC provides nutrition, breastfeeding support, health education and other services, free of charge"
