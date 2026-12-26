@@ -3,7 +3,7 @@ slug: wv-medicaid-pregnancy
 org: wv-department-of-human-services
 topics: [health, family]
 who_it_is_for: Pregnant West Virginians who need health coverage. The state decides who qualifies. Since 2022, West Virginia Medicaid and WVCHIP cover mothers for 12 months after pregnancy, up from 60 days.
-what_to_do: Apply online at WV PATH, the state's recommended way to apply for most health coverage, or call the DoHS hotline at 1-877-716-1212. You can also apply at your local DoHS office.
+what_to_do: Apply online at WV PATH, the state's recommended way to apply for most health coverage, or at your local DoHS office. For questions, call the DoHS hotline at 1-877-716-1212. You can apply by phone for some types of Medicaid and WVCHIP, so ask if yours is one.
 cost: "Pregnant women have no Medicaid copays, and that includes pregnancy-related services for up to a year after the pregnancy. WVCHIP charges no copays for pregnant women over 19, but some of them pay a premium."
 contact:
   phone: "1-877-716-1212"
@@ -14,7 +14,7 @@ sources:
     checked: 2026-12-20
     quote: "from the current mandatory 60-day period to 12 months."
   - url: https://bms.wv.gov/members/applying-healthcare
-    checked: 2026-12-20
+    checked: 2026-12-25
     quote: "WV PATH is the recommended method of application for most types of Healthcare."
   - url: https://bms.wv.gov/members/copay-information
     checked: 2026-12-23
