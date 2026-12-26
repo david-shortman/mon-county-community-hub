@@ -27,3 +27,7 @@ Correction: `content/corrections/2026-12-26-free-batch-2.yaml`.
 ## Scoreboard
 
 Listings saying free with no saved quote: 69 before, 48 after. Check again January 1.
+
+## After the second check
+
+The blind check confirmed every row but two on the WVU Medicine car seat card. The state list names the station "WVU Medicine Golisano Children's Injury Prevention and Safety Program", and says to book by phone. The card now says both. The WIOA card also gets a quote for the $25 a week ride help, which the review noticed had none.
