@@ -22,3 +22,7 @@ Correction: `content/corrections/2026-12-26-free-batch-3.yaml`. Discovery: the D
 ## Scoreboard
 
 Listings saying free with no saved quote: 48 before, 20 after. Of the 20 left, 7 are on the sites above that we cannot read, 6 name a crisis line (they wait for David), and 7 are on WVU, school district, Health Right, SAMHSA or state aging and Medicare help pages that refuse robots or show a bot check. Check January 1.
+
+## Fix after merge
+
+The three new quotes went in dated 2026-12-25, but their pages were read on 2026-12-26 (Eastern). The quote script had the date typed in from the run before. They now say 2026-12-26, and the script takes the read date as an input.
