@@ -3,11 +3,10 @@ slug: mon-county-parcel-viewer
 org: monongalia-county-commission
 topics: [moving]
 who_it_is_for: "Anyone who wants to check if a property is inside a town. It covers Morgantown, Westover, Star City, Granville and Blacksville."
-what_to_do: Open the county's free GIS Parcel Viewer and find the address. Turn on the map layer named IncorporatedPlace to see town lines. The county says the map is not a legal record, so check with the town if it matters.
+what_to_do: Open the county's GIS Parcel Viewer and find the address. Turn on the map layer named IncorporatedPlace to see town lines. The county says the map is not a legal record, so check with the town if it matters.
 contact:
   url: https://experience.arcgis.com/experience/ebaf60bd87bd475ea7b4710a575eb3eb
   url_label: Open the county map
-cost: free
 sources:
   - url: https://experience.arcgis.com/experience/ebaf60bd87bd475ea7b4710a575eb3eb
     checked: 2026-11-01

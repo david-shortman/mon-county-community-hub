@@ -7,7 +7,6 @@ what_to_do: Fill out the county's online complaint form. The county's Abandoned 
 contact:
   url: https://www.monongaliacounty.gov/departments/adp_citizen_complaint_form.php
   url_label: Complaint form
-cost: free
 sources:
   - url: https://www.monongaliacounty.gov/departments/abandoned_dilapidated_property_enforcement_agency.php
     checked: 2026-11-02

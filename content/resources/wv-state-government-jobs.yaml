@@ -8,7 +8,6 @@ contact:
   phone: "304-414-1852"
   url: https://www.governmentjobs.com/careers/wv
   url_label: Search state jobs
-cost: free
 sources:
   - url: https://personnel.wv.gov/empopp
     checked: 2026-11-01

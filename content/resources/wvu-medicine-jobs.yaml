@@ -7,7 +7,6 @@ what_to_do: Search all WVU Medicine jobs on its online job board and apply there
 contact:
   url: https://wvumedicine.wd1.myworkdayjobs.com/WVUH
   url_label: Search WVU Medicine jobs
-cost: free
 sources:
   - url: https://wvumedicine.org/careers/
     checked: 2026-11-01

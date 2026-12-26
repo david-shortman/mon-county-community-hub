@@ -7,7 +7,6 @@ what_to_do: Open the FOIA Database search and look up a public body, like a city
 contact:
   url: https://erls.wvsos.gov/FOIA_Database/Search
   url_label: Search the FOIA Database
-cost: free
 sources:
   - url: https://sos.wv.gov/freedom-information-act-foia-request
     checked: 2026-11-01
