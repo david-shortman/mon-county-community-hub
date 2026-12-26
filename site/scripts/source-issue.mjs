@@ -30,7 +30,8 @@ const CHANGED_LABEL = 'source-changed';
 const API = 'https://api.github.com';
 const MAX_BODY = 60_000; // GitHub's limit is 65,536 characters
 const PART_SIZE = 60_000; // characters of saved state per hidden comment
-const PART_RE = /<!-- source-state-part (\d+)\/(\d+): (.*?) -->/s;
+// Each part carries its run's tag, so parts from two runs are never joined.
+const PART_RE = /<!-- source-state-part (\d+)\/(\d+)(?: run (\S+))?: (.*?) -->/s;
 
 export function readState(body) {
   const m = body?.match(/<!-- source-state: (.*?) -->/s);
@@ -40,12 +41,12 @@ export function readState(body) {
 
 // Saved state split into comment bodies of at most PART_SIZE characters of JSON
 // each. The JSON holds only URL hashes and fingerprints, never "-->".
-export function stateParts(packed, size = PART_SIZE) {
+export function stateParts(packed, size = PART_SIZE, run = String(Date.now())) {
   const json = JSON.stringify(packed);
   const n = Math.max(1, Math.ceil(json.length / size));
   const parts = [];
   for (let i = 0; i < n; i++) {
-    parts.push(`Saved page fingerprints for the daily Source check, part ${i + 1} of ${n}. The workflow updates this comment. Please do not edit it.\n<!-- source-state-part ${i + 1}/${n}: ${json.slice(i * size, (i + 1) * size)} -->`);
+    parts.push(`Saved page fingerprints for the daily Source check, part ${i + 1} of ${n}. The workflow updates this comment. Please do not edit it.\n<!-- source-state-part ${i + 1}/${n} run ${run}: ${json.slice(i * size, (i + 1) * size)} -->`);
   }
   return parts;
 }
@@ -53,18 +54,21 @@ export function stateParts(packed, size = PART_SIZE) {
 // The part number of a saved-state comment, or 0 if it is not one.
 export const partIndex = (body) => Number(body?.match(PART_RE)?.[1] || 0);
 
-// Rebuild the saved state from the issue's comments. Every part of the newest
-// set must be there; otherwise it returns null and the caller falls back.
+// Rebuild the saved state from the issue's comments. Every part must come from
+// the same run (same tag and count); otherwise it returns null and the caller
+// falls back.
 export function readStateParts(comments = []) {
   const parts = new Map();
+  const sets = new Set();
   let total = 0;
   for (const c of comments) {
     const m = c?.body?.match(PART_RE);
     if (!m) continue;
     total = Number(m[2]);
-    parts.set(Number(m[1]), m[3]);
+    sets.add(`${m[2]} ${m[3] || ''}`);
+    parts.set(Number(m[1]), m[4]);
   }
-  if (!total) return null;
+  if (!total || sets.size !== 1) return null;
   let json = '';
   for (let i = 1; i <= total; i++) {
     if (!parts.has(i)) return null;
