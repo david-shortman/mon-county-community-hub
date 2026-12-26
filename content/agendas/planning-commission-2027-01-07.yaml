@@ -1,0 +1,34 @@
+# Plain-language guide to one meeting's agenda (#529). Rules:
+# docs/decisions/2026-10-31-2132-agenda-guide-neutrality.md
+# How to make one: docs/process/agenda-guides.md
+slug: planning-commission-2027-01-07
+body: planning-commission
+meeting: Special Ward Meeting
+date: 2027-01-07
+time: "18:00"
+place: Suncrest United Methodist Church, Drummond Chapel, 479 Van Voorhis Road
+watch: The agenda does not name a live stream.
+agenda_url: https://www.morgantownwv.gov/AgendaCenter/ViewFile/Agenda/_01072027-3966
+read: 2026-12-26
+items:
+  - number: "I"
+    title: CALL TO ORDER AND ROLL CALL
+    kind: opening
+    line: The meeting is called to order and the roll is called.
+  - number: "II"
+    title: NEW BUSINESS
+    kind: other
+    line: New items. The agenda lists one, below.
+  - number: "II.A"
+    title: "PUD26-098 / RDR, LLC. / 1345 Van Voorhis Road. Request by [name] with Moonlight Engineering, on behalf of RDR, LLC., for a Planned Unit Development (PUD) outline plan for the properties generally located at 1345 Van Voorhis Road. City Tax District 15 (Seventh Ward), Tax Map 54, Parcels 163, 164, and 165, R-1; Single-Family Residential District."
+    kind: request
+    line: A request for a Planned Unit Development (PUD) outline plan, an early plan for building on several lots as one project, at 1345 Van Voorhis Road. The agenda says the three parcels are zoned R-1, Single-Family Residential. The commission hears it and decides.
+    topics: [zoning-and-planning]
+  - number: "III"
+    title: ADJOURNMENT
+    kind: closing
+    line: The meeting ends.
+note: "This is a special ward meeting, held at a church on Van Voorhis Road, not City Hall. If you need an accommodation, the agenda says to call 304-284-7431 or TDD 304-284-7512."
+sources:
+  - url: https://www.morgantownwv.gov/AgendaCenter/ViewFile/Agenda/_01072027-3966
+    checked: 2026-12-26
