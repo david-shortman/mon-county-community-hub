@@ -7,12 +7,9 @@ what_to_do: Health Right holds specialty clinics on diabetes, cardiology (heart)
 contact:
   phone: "304-292-8234"
   url: https://mphealthright.org/services/
-cost: Free for patients who qualify, the clinic says.
+cost: free
 sources:
   - url: https://mphealthright.org/services/
     checked: 2026-12-16
   - url: https://mphealthright.org/new-patients/
     checked: 2026-12-16
-  - url: https://mphealthright.org/services/
-    checked: 2026-12-25
-    quote: "are free of charge to qualified patients"
