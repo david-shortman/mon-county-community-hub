@@ -28,3 +28,7 @@ No workflow permissions change. `issues: write` already covers comments.
 ## Scoreboard
 
 The number to watch: items listed on #506 should equal the count in its title after the next daily run (11:41 UTC). Check 2026-12-27.
+
+## After review
+
+The review pointed out that if a run stopped partway through saving, parts from two runs could be joined into one bad state. Each part now carries its run's tag, and `get-state` joins parts only when every tag and count match; otherwise it falls back as before. A test covers mixed parts. The other suggestion, pruning fingerprints for pages no longer cited, already happens: each run saves only the pages it checked.

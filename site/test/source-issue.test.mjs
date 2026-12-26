@@ -53,3 +53,12 @@ test('state saved in the body by older runs still reads', () => {
   const old = `List\n<!-- source-state: ${JSON.stringify({ v: 2, s: { a: 'b' }, w: {} })} -->`;
   assert.deepEqual(readState(old), { v: 2, s: { a: 'b' }, w: {} });
 });
+
+test('parts from two different runs are never joined', () => {
+  const a = stateParts(bigState, undefined, 'run-a');
+  const b = stateParts({ ...bigState, extra: 'y'.repeat(100) }, undefined, 'run-b');
+  assert.ok(a.length >= 2 && b.length >= 2);
+  const mixed = [b[0], ...a.slice(1)].map((body) => ({ body }));
+  assert.equal(readStateParts(mixed), null);
+  assert.deepEqual(readStateParts(a.map((body) => ({ body }))), bigState);
+});
