@@ -204,6 +204,8 @@ The author merges with a squash merge once the review passes and the PR checklis
 
 **The build log is one file per entry (decided by David, 2026-10-28).** Entries live in [`docs/build-log/`](../build-log/) as `YYYY-MM-DD-HHMM-<short-name>.md` (UTC time), so parallel sessions never edit the same file. Each file has one `# YYYY-MM-DD: Title` heading and the same four bullets as before: Considered, Chose, Shipped, Scoreboard. Newest first is reverse file name order. The time keeps several entries on one day in order. [`docs/build-log.md`](../build-log.md) stays as a short pointer so old links still work.
 
+**Tonight's shelter during its season (proposed 2026-12-21).** When an official page or a dated news report gives the warming shelter's nightly schedule for the season (for example "open 8 p.m. to 8 a.m. nightly through March 15"), the status file may say `season-open` instead of `not-announced`. The page then leads with "Open nightly this season, 8 p.m. to 8 a.m., through March 15 (reported December 16). Call before you go." It names where, the hours, a phone number to confirm, and the report's date. `season-open` is not a claim about tonight, so it does not need a same-day source, but the daily re-check still reads the sources each day, and the status goes back to `not-announced` or to `closed-tonight` (with a same-day source) as soon as a source says the schedule changed. `open` and `closed-tonight` keep the same-day rule.
+
 ### 7. Measure
 
 - The Findability scout lane owns [`docs/scoreboard.md`](../scoreboard.md) and the findability tests in `content/findability/`.
