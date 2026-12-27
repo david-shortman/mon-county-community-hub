@@ -14,12 +14,10 @@ steps:
   - "Mon County is in District 4, based in Clarksburg: call 304-842-1500, Monday to Friday, 7:30 a.m. to 4 p.m."
 contact:
   phone: "304-842-1500"
-  url: https://transportation.wv.gov/routes-and-priorities
+  url: https://transportation.wv.gov/citizen/winter-driving
   url_label: State snow priorities
 sources:
-  - url: https://transportation.wv.gov/routes-and-priorities
-    checked: 2026-12-04
-  - url: https://transportation.wv.gov/winter-driving
-    checked: 2026-12-04
-  - url: https://transportation.wv.gov/district-four
-    checked: 2026-12-04
+  - url: https://transportation.wv.gov/citizen/winter-driving
+    checked: 2026-12-22
+  - url: https://transportation.wv.gov/agencies/highways/report-road-problem
+    checked: 2026-12-27
