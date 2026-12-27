@@ -21,17 +21,20 @@ what_to_bring:
 what_happens: Lifeline says it will contact you if it needs more papers and tell you how to send them. After you are approved, you sign up with a phone or internet company that offers Lifeline.
 sources:
   - url: https://www.lifelinesupport.org/how-to-qualify/
-    checked: 2026-12-12
+    checked: 2026-12-27
+    quote: "You can get Lifeline if your income is at 135% or less than the 2026 Federal Poverty Guidelines."
   - url: https://www.lifelinesupport.org/how-to-apply/
-    checked: 2026-10-31
+    checked: 2026-12-27
+    quote: "Lifeline Support Center PO Box 1000 Horseheads, NY 14845"
   - url: https://www.lifelinesupport.org/about-lifeline/
-    checked: 2026-12-12
+    checked: 2026-12-27
     quote: "a monthly discount of up to $9.25 off the cost of their phone, internet, or bundled services"
   - url: https://www.usac.org/lifeline/rules-and-requirements/minimum-service-standards/
-    checked: 2026-12-12
+    checked: 2026-12-27
     quote: "the basic Lifeline support of $5.25 remains available to eligible consumers who subscribe to voice-only service through November 30, 2027"
   - url: https://www.lifelinesupport.org/faqs/
-    checked: 2026-12-12
+    checked: 2026-12-27
     quote: "Up to $9.25 monthly discount on internet or bundled service (or up to $5.25 monthly discount on phone service)."
   - url: https://www.lifelinesupport.org/supporting-documents/
-    checked: 2026-11-01
+    checked: 2026-12-27
+    quote: "We will contact you to let you know if we need more documents and how to submit them."

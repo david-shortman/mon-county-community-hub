@@ -18,7 +18,9 @@ what_happens: If you don't have all the information the paper form asks for, the
 if_you_want_help: [wv-navigator, monongalia-county-dohs-office]
 sources:
   - url: https://bms.wv.gov/members/applying-healthcare
-    checked: 2026-12-11
+    checked: 2026-12-27
+    quote: "If you complete either of these applications and are denied Medicaid or WVCHIP, the eligibility worker will see if you are eligible for any other type of Medicaid."
   - url: https://bms.wv.gov/media/40622/download?inline
-    checked: 2026-12-11
+    checked: 2026-12-27
     name: Health care application for one person (short form)
+    quote: "If you don't have all the information we ask for, sign and submit your application anyway."
