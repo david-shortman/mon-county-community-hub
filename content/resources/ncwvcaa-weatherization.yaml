@@ -20,10 +20,11 @@ contact:
   place: "40 Commerce Dr. Suite 200, Westover, WV 26501"
 sources:
   - url: https://ncwvcaacorp.net/programs/weatherization/
-    checked: 2026-10-31
+    checked: 2026-12-27
+    quote: "Priority points are given to homes with children, the elderly, and disable individuals."
   - url: https://ncwvcaacorp.net/counties/monongalia-county-office-2/
-    checked: 2026-12-10
+    checked: 2026-12-27
     quote: "Monongalia County Contact Info 40 Commerce Dr. Suite 200 Westover, WV 26501 Phone: 304-363-4367"
   - url: https://ncwvcaacorp.net/wp-content/uploads/2026/07/2026-WX-APPLICATION-2.pdf
-    checked: 2026-12-12
+    checked: 2026-12-27
     quote: "In all other situations, a mandatory landlord contribution of 25% of the total cost of weatherization to the sub grantee performing the work is expected."
