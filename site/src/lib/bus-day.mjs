@@ -75,10 +75,30 @@ export function tally(routes, dayKey, t) {
   return by;
 }
 
+// The earliest trip start after minute t for one route: a run's first trip or
+// an early trip, whichever comes first. Infinity if none is left that day.
+// Early trips come before the first run (5:40 before 5:55), so take the
+// smallest, never the first in the list (#2444).
+export function nextStart(r, dayKey, t) {
+  const later = spans(r, dayKey).map((s) => s.a).concat(earlyTimes(r, dayKey)).filter((a) => a > t);
+  return later.length ? Math.min(...later) : Infinity;
+}
+
+// When the next bus leaves, over every route that has not started yet or is
+// between runs at minute t. Infinity if none does. For the "Right now" line.
+export function nextBusAfter(routes, dayKey, t) {
+  let at = Infinity;
+  for (const r of routes) {
+    const st = stateAt(r, dayKey, t);
+    if (st === 'before' || st === 'gap') at = Math.min(at, nextStart(r, dayKey, t));
+  }
+  return at;
+}
+
 // One plain line on what a route is doing at minute t, for the "Right now" box.
 export function nowStatus(r, dayKey, t) {
   const sp = spans(r, dayKey), ea = earlyTimes(r, dayKey), st = stateAt(r, dayKey, t);
-  const next = sp.map((s) => s.a).concat(ea).filter((a) => a > t).sort((a, b) => a - b)[0];
+  const n = nextStart(r, dayKey, t), next = Number.isFinite(n) ? n : undefined;
   let s;
   if (st === 'off') s = 'no service today';
   else if (st === 'run') s = `running, last run starts at ${fmt(sp.find((x) => t >= x.a && t <= x.b).b)}`;

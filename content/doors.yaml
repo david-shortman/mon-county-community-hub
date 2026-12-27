@@ -24,7 +24,7 @@ doors:
     icon: receipt
     examples:
       - text: Can't pay a bill
-        href: /money/?pick=bill
+        href: /money/
       - text: Heat, water or power bill
         href: /utility-bills/
       - text: Behind on rent

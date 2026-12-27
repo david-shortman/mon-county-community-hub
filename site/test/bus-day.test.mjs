@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { pdfPage, pdfPageProblems } from '../src/lib/pdf-pages.mjs';
-import { routesFromRecord, tally, nowStatus, firstStart, mins, fmt } from '../src/lib/bus-day.mjs';
+import { routesFromRecord, tally, nowStatus, firstStart, nextStart, nextBusAfter, mins, fmt } from '../src/lib/bus-day.mjs';
 
 const d = pdfPage('mountain-line-routes');
 const routes = routesFromRecord(d);
@@ -31,4 +31,16 @@ test('late nights and Sundays', () => {
   assert.equal(nowStatus(r('30'), 'r', mins('20:30')).text, 'between runs, next runs start at 9 p.m. (WVU sessions only)');
   assert.equal(nowStatus(r('2'), 'm', mins('23:30')).text, 'on its last trip of the day');
   assert.equal(count('u', '16:00'), 6);
+});
+
+// "Right now" before the first bus (#2444): at 5 a.m. on a weekday the next bus
+// is the first early trip, not the first regular run that comes after it.
+test('the next bus before dawn is the earliest trip, early trips included', () => {
+  assert.equal(fmt(nextBusAfter(routes, 'm', mins('5:00'))), fmt(firstStart(routes, 'm')));
+  assert.equal(fmt(nextBusAfter(routes, 'm', mins('5:00'))), '5:40 a.m.');
+  const made = { n: 'X', runs: [[['m'], '05:55', '18:00']], early: { days: ['m'], at: ['05:40'] }, trip: 30 };
+  assert.equal(nextStart(made, 'm', mins('5:00')), mins('5:40'));
+  assert.equal(nextStart(made, 'm', mins('5:45')), mins('5:55'));
+  assert.equal(nextStart(made, 'm', mins('19:00')), Infinity);
+  assert.equal(nowStatus(made, 'm', mins('5:00')).text, 'starts at 5:40 a.m.');
 });
