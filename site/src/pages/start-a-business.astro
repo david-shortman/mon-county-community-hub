@@ -9,8 +9,9 @@
 // Every step, food permits and City Hall read from fact records in
 // content/facts/business/ (#122), each with its own checked date.
 // A business at home and hiring a first worker (#1985, sprint wave 20): from
-// the city's home occupation packet, the county planning pages, WorkForce WV
-// and the Insurance Commissioner. No fees or tax rates: none are stated there.
+// the city's home occupation application (#2007), the county planning pages,
+// WorkForce WV and the Insurance Commissioner. No fees or tax rates: none are
+// stated there.
 import Base from '../layouts/Base.astro';
 import ResourceCard from '../components/ResourceCard.astro';
 import Icon from '../components/Icon.astro';
@@ -85,7 +86,7 @@ const fact = factsFor('business');
   <Fact f={fact('home-occupation-city')} about="a home business in Morgantown" />
   <Fact f={fact('home-occupation-rules')} about="Morgantown's home business rules" />
   <div class="actions">
-    <a class="btn" href="https://www.morgantownwv.gov/DocumentCenter/View/314/Home-Occupation-Application-Packet-PDF"><Icon name="open" /><span>City home business packet (PDF)</span></a>
+    <a class="btn" href="https://www.morgantownwv.gov/DocumentCenter/View/147"><Icon name="open" /><span>City home business application (PDF)</span></a>
   </div>
   <Fact f={fact('home-occupation-county')} about="a home business outside any town" />
   <div class="actions">
