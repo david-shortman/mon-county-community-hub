@@ -35,6 +35,12 @@ const saidNo = [
   { url: 'https://www.law.cornell.edu/regulations/west-virginia/W-Va-C-S-R-SS-150-4-4', checked: '2026-12-23', name: 'PSC rule 150CSR4, gas utilities' },
   { url: 'https://www.psc.state.wv.us/scripts/complaints/instructions.cfm', checked: '2026-12-23', name: 'Public Service Commission, consumer assistance' },
 ];
+// Getting power or gas back on after a shutoff (#2444): rule 4.8.2.b.4 (what you
+// pay first) and rule 4.8.3 (the reconnection fee), the same words in both rules.
+const reconnect = [
+  { url: 'https://www.law.cornell.edu/regulations/west-virginia/W-Va-C-S-R-SS-150-3-4', checked: '2026-12-27', name: 'PSC rule 150CSR3, electric utilities, 4.8.2.b.4 and 4.8.3' },
+  { url: 'https://www.law.cornell.edu/regulations/west-virginia/W-Va-C-S-R-SS-150-4-4', checked: '2026-12-27', name: 'PSC rule 150CSR4, gas utilities, 4.8.2.b.4 and 4.8.3' },
+];
 const defSaidNo = [{ url: 'https://www.dollarenergy.org/program/west-virginia-utility-assistance-program/', checked: '2026-12-23', name: 'Dollar Energy Fund' }];
 const pscRules = [
   { url: 'https://apps.sos.wv.gov/adlaw/csr/readfile.aspx?DocId=50441&Format=WORD&KeyWord=', checked: '2026-11-02', name: 'PSC rule 150CSR3, electric utilities (2018), rules 4.8.1 and 4.8.2' },
@@ -92,6 +98,15 @@ const charitySources = [
   <p>Mon Power's page lists a one-time payment, open year-round, for customers at risk of shutoff. Bring your disconnect notice to your county DoHS office, or call <a href={telHref(emergency.contact.phone)}>{emergency.contact.phone}</a>. The state's own page gives no phone number. It says to contact your local DoHS office, and that this help is limited to one 30-day period in any 12 months. The Mon County DoHS office is at 114 South High Street, Morgantown: <a href="tel:3042853175">304-285-3175</a>.</p>
   <SourceLine sources={emergency.sources} org={emergency.org} about="Emergency Assistance" />
   <div class="actions"><a class="btn" href={telHref(emergency.contact.phone)}><span>Emergency Assistance: call</span></a></div>
+  <h3 id="already-off">Power or gas already off?</h3>
+  <p>Call the company and ask what you need to pay to get it back on. If the company shut you off after you did not answer the shutoff notice, state rules say it does not have to turn service back on until you:</p>
+  <ul>
+    <li>pay at least half of what you owe, up front,</li>
+    <li>pay any deposit the company's rates call for, and</li>
+    <li>agree to pay the rest over six months, with a 2 percent fee on that rest.</li>
+  </ul>
+  <p>There is also a reconnection fee: $5, unless the company's rates on file with the Public Service Commission set another amount. You can ask to add it to the six-month plan. If you were shut off for missing payments on a payment plan, similar rules apply, so ask the company or the Commission what you owe. State Emergency Assistance, above, takes applications within 30 days of the shutoff.</p>
+  <SourceLine sources={reconnect} about="getting power or gas back on" />
   <h3>Water already off?</h3>
   <p>Call MUB at <a href={telHref(mub.contact.phone)}>{mub.contact.phone}</a> and ask what you need to do to get it back on. MUB answers the phone around the clock for emergencies.</p>
   <SourceLine sources={mub.sources} org={mub.org} about="getting water back on" />
@@ -105,6 +120,7 @@ const charitySources = [
     <li><strong>Ask for a meeting,</strong> by phone or in person, with someone who can approve a payment plan. State rules give you one if you ask before the shutoff. The company must send you its decision in writing.</li>
     <li><strong>Still no? Call the state's Public Service Commission</strong> before the shutoff date: <a href="tel:18006428544">1-800-642-8544</a>, weekdays, 8 a.m. to 5 p.m. Have your account number ready. Say: "I need help with a shutoff." Call, because the Commission says not to use its online form for shutoffs.</li>
     <li><strong>Keep paying your current bill while you wait.</strong> If you do, state rules say the company may not shut you off while the Commission has your request open, or for 7 days after it closes. This does not cover a dangerous problem with the wiring or gas line. If you broke a payment plan, ask the Commission what applies to you.</li>
+    <li><strong>Already shut off?</strong> See <a href="#already-off">what you need to pay to get power or gas back on</a>.</li>
     <li><strong>Asked for a smaller plan and talks failed?</strong> You have 7 days to say yes to the standard 12-month plan. After that, the company can shut you off with no new notice.</li>
   </ul>
   <SourceLine sources={saidNo} about="what to do if the company says no" />
