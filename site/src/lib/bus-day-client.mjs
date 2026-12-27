@@ -145,7 +145,7 @@ export function initDay(sec, routes, api, noticeOn) {
     } else {
       var later = k.by.before.concat(k.by.gap).length;
       var at = later ? null : api.firstStart(routes, n.next);
-      if (later) at = Math.min.apply(null, routes.map(function (r) { var s = api.nowStatus(r, n.day, n.t); return s.state === 'before' || s.state === 'gap' ? api.spans(r, n.day).map(function (x) { return x.a; }).concat(api.earlyTimes(r, n.day)).filter(function (a) { return a > n.t; })[0] : Infinity; }));
+      if (later) at = api.nextBusAfter(routes, n.day, n.t);
       line += 'no buses are running.' + (at != null && isFinite(at) ? ' The next bus leaves at ' + api.fmt(at) + (later ? (/\.$/.test(api.fmt(at)) ? '' : '.') : ' ' + (n.t >= 1440 ? 'this morning.' : 'tomorrow.')) : '');
     }
     sec.querySelector('#day-rn-line').textContent = line;

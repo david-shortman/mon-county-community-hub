@@ -18,7 +18,7 @@ what_happens: You fill out every section of the form and attach your proof of in
 contact:
   phone: "304-598-6260"
   url: https://wvumedicine.org/billing-and-insurance/financial-assistance/policies-and-financial-applications/
-cost: free
+cost: "Free care on eligible services if your household income is at or below 200% of the Federal Poverty Level, the 2026 summary says. Other rules apply."
 call_script: medical-bill
 sources:
   - url: https://wvumedicine.org/billing-and-insurance/financial-assistance/faq/
