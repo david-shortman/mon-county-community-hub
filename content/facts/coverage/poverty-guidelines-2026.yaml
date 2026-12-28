@@ -6,5 +6,5 @@ sources:
     name: U.S. Department of Health and Human Services, poverty guidelines
     checked: 2026-12-09
 recheck_days: 90   # new guidelines each January
-# For the coverage ladder (/coverage-by-income/). Dollars a year.
+# Dollars a year. (The coverage ladder page was taken down 2026-12-28, #2501.)
 limits: { base: 15960, per_person: 5680 }

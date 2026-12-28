@@ -3,8 +3,7 @@
 // Console searches like "how to apply for medicaid in west virginia"). The
 // ways to apply come from the Bureau for Medical Services' "Applying for
 // Healthcare" page, and the office from its DoHS page, both read 2026-12-11.
-// Who qualifies lives on /coverage-by-income/; what happens after you apply
-// on /after-you-apply/medicaid/.
+// What happens after you apply is on /after-you-apply/medicaid/.
 import Base from '../layouts/Base.astro';
 import ResourceCard from '../components/ResourceCard.astro';
 import OnThisPage from '../components/OnThisPage.astro';
@@ -18,7 +17,7 @@ const bms = 'https://bms.wv.gov/members/applying-healthcare';
   <h1>How to apply for Medicaid in West Virginia</h1>
   <p class="lede">You can apply for Medicaid or WVCHIP (health coverage for children) online at WV PATH, at the DoHS office in Morgantown, by mail, or at HealthCare.gov. The state says WV PATH is the recommended way for most types of coverage.</p>
 
-  <p>Not sure if you qualify? See <a href={`${base}/coverage-by-income/`}>health coverage by income</a>. Already applied? See <a href={`${base}/after-you-apply/medicaid/`}>what happens after you apply</a>.</p>
+  <p>Already applied? See <a href={`${base}/after-you-apply/medicaid/`}>what happens after you apply</a>.</p>
 
   <OnThisPage items={[['#online', 'Apply online or by phone'], ['#office', 'Apply in person or by mail'], ['#ssi', 'If you get SSI'], ['#more', 'More help']]} />
 
