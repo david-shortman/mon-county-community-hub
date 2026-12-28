@@ -48,7 +48,7 @@ needs:
       - name: ours
         kind: ours
         url: https://everythingmorgantown.org/utility-bills/
-        answer_text: Call your utility first
+        answer_text: "I can't pay the full amount. Can I set up a payment plan?"
       - <<: *guide
         answer_text: "Christian Help: 304-296-0221"
       - <<: *city
@@ -80,7 +80,7 @@ needs:
       - name: ours
         kind: ours
         url: https://everythingmorgantown.org/utility-bills/
-        answer_text: Morgantown Utility Board (water and sewer)
+        answer_text: "Water and sewer: MUB"
       - <<: *guide
         answer_text: "Christian Help: 304-296-0221"
       - <<: *city
@@ -143,8 +143,10 @@ needs:
       - name: ours
         kind: ours
         start: https://everythingmorgantown.org/money/
-        url: https://everythingmorgantown.org/money/#rent
-        answer_text: Legal Aid of West Virginia gives free legal help
+        # Since 2026-12-22 (#2434) the Legal Aid card is on /behind-on-rent/,
+        # one tap from /money/ (its #rent line links there).
+        url: https://everythingmorgantown.org/behind-on-rent/
+        answer_text: "Free legal help: Legal Aid"
       - <<: *guide
         answer_text: Legal Aid of West Virginia
       - <<: *city
