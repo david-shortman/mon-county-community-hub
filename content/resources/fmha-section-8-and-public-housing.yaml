@@ -3,9 +3,10 @@ slug: fmha-section-8-and-public-housing
 org: fairmont-morgantown-housing-authority
 topics: [housing, money]
 who_it_is_for: Households with lower income in Monongalia, Marion, Preston or Taylor county who need help paying rent over time. Applicants go on a waiting list first.
-what_to_do: Get the Section 8 or public housing application from fmhousing.com or at either office, 103 12th Street, Fairmont, or the Morgantown office at 430 Spruce Street, Second Floor. Fill in every part, because an incomplete application can be sent back and delay your place in line. Drop it off, mail it to P.O. Box 2738, Fairmont, WV 26555-2738, or fax every page to 304-366-0469. You are placed on the waiting list by the date and time your application arrives, and you stay on it until they send you a letter. Tell the office about any change in your household while you wait. The Fairmont and Morgantown offices keep different hours, so call before you go. For questions, call 304-363-0860.
+what_to_do: Get the application from fmhousing.com. You can also pick up a Section 8 form at either office, 103 12th Street, Fairmont, or 430 Spruce Street, Second Floor, Morgantown. Pick up a public housing form at the Fairmont office. Fill in every part, because an incomplete application can be sent back and delay your place in line. Drop it off, mail it to P.O. Box 2738, Fairmont, WV 26555-2738, or fax every page to 304-366-0469. Your place on the waiting list goes by the date and time your application arrives, and by any preferences you qualify for, such as working, having a disability or living in West Virginia. Tell the office about any change in your household while you wait. For public housing, if they cannot reach you within 10 days, they take you off the list. The Fairmont and Morgantown offices keep different hours, so call before you go. For questions, call 304-363-0860.
 notes:
-  - Public housing is only in the city limits of Fairmont. Section 8 covers Monongalia County too. One of the housing authority's voucher buildings, Seneca Village Apartments, is in Morgantown. To live there, check both the Section 8 program and the project based program on the application.
+  - Public housing is only in the city limits of Fairmont. Section 8 covers Monongalia County too.
+  - Seneca Village Apartments in Morgantown takes these vouchers. It is for people who are 55 or older or have a disability. To live there, check both the Section 8 program and the project based program on the application, and also contact Pison Management at 304-212-5838.
   - The Morgantown office is open Tuesday to Thursday, 8 a.m. to 5 p.m., closed noon to 12:30. It is closed Monday and Friday, and follows the City of Morgantown's holiday schedule. Both offices have drop boxes for applications after hours.
   - On December 28, 2026, the housing authority's home page said the Section 8 voucher waiting list opened May 18, 2026, and gave no closing date. It said the public housing one-bedroom list "is currently closed." People already on another list "must apply separately for the Section 8 Waiting List." Call to check before you apply.
 what_happens: When your name comes up on the waiting list, the housing authority sends you a letter inviting you to a group orientation meeting, and decides if you qualify after that. Then you have 60 days to find a place with your voucher, and you can ask in writing for more time, up to 120 days in all. Help with rent starts only after the unit passes inspection and the papers are signed.
@@ -15,16 +16,19 @@ contact:
   url_label: Section 8 questions
 sources:
   - url: https://fmhousing.com/visitors/faq_-_section_8.php
-    checked: 2026-12-24
-    quote: "it may be sent back to you for your completion, which could delay you being placed on the waiting list."
+    checked: 2026-12-28
+    quote: "according to the date and time your application was received and any preferences that may apply to the household."
   - url: https://fmhousing.com/project_based_vouchers.php
     checked: 2026-12-28
     quote: "please make sure to check both the Section 8 program and the project based programs on the application as both can be used at Gaston Avenue Apartments and Seneca Village Apartments."
+  - url: https://fmhousing.com/seneca_village_apartments.php
+    checked: 2026-12-28
+    quote: "Seneca Village apartments is an elderly (55 and older) and/or disabled building."
   - url: https://fmhousing.com/faq_-_public_housing.php
     checked: 2026-12-28
     quote: "Public Housing is a federally funded rental assistance program that is located ONLY in the city limits of Fairmont."
   - url: https://fmhousing.com/hours_and_directions.php
-    checked: 2026-12-24
+    checked: 2026-12-28
     quote: "A dropbox has been provided at each location for your convenience."
   - url: https://fmhousing.com/
     checked: 2026-12-28
