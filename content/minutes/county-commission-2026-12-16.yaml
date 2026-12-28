@@ -1,0 +1,35 @@
+# What was decided at one meeting, from its official minutes (#529).
+# How to make one: docs/process/agenda-guides.md, "What was decided".
+slug: county-commission-2026-12-16
+body: county-commission
+meeting: Regular session
+date: 2026-12-16
+minutes_url: https://monongaliacountyclerk.com/index.php/21-additional-info/48-commission-meetings-minutes-draft
+minutes_status: Draft
+read: 2026-12-27
+actions:
+  - item: "3. Consent and Approval"
+    motion: "for the Commission to give their consent and approval to the following agenda items: a) Erroneous Assessments (attached) b) Minutes – December 10, 2026 (Regular Session), November 3, 2026 (Board of Canvassers General Election) c) Pay Vouchers d) Miscellaneous Bonds, etc. e) Budget Revisions f) Vacancies for Boards and Authorities g) Fiduciary Orders"
+    result: unanimously carried
+    topics: [budget-and-taxes, appointments]
+  - item: "4a. Introduction of new employees/personnel changes"
+    motion: "to approve the employment of [name] as a full-time Personal Property Deputy for the Monongalia County Assessor’s Office at a rate of $33,000.00 per year effective January 1, 2027, with a health insurance eligibility date of January 1, 2027."
+    result: unanimously carried
+    topics: [staff]
+  - item: "5. Grants"
+    motion: "to approve requests for reimbursements for the Community Corrections Grant ($22,116.52), Community Development Block Grant ($966.19), Sexual Assault Kit Initiative (SAKI) Grant ($24,853.10), and the Victims of Crime Act (VOCA) Grant ($8,261.77)."
+    result: unanimously carried
+    topics: [public-safety]
+  - item: "8a. New Business"
+    motion: "to approve the Resolution and Order of the County Commission as presented and authorize the President signing all documents as they are updated and finalized, which would authorize the issuance of the Second Amended and Restated Tax Increment Revenue Bonds, Series 2021 B (Harmony Grove Phase I Infrastructure Project), in the principal amount of $21,500,000"
+    result: unanimously carried
+    topics: [budget-and-taxes]
+  - item: "12. Adjournment"
+    motion: "to adjourn at 10:44 A.M."
+    result: unanimously carried
+note: These minutes are a draft until the Commission approves them. The County Clerk posts only the newest draft on its page, so the link may show a later meeting. We read the December 16 draft on December 27, 2026. Private people's names are shown as [name].
+sources:
+  - url: https://monongaliacountyclerk.com/index.php/21-additional-info/48-commission-meetings-minutes-draft
+    checked: 2026-12-27
+  - url: https://monongaliacountyclerk.com/myfiles/drafts/draft.pdf
+    checked: 2026-12-27
