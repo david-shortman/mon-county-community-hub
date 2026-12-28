@@ -3,11 +3,15 @@ slug: fairmont-morgantown-housing-authority
 kind: government
 website: https://fmhousing.com/
 phone: "304-363-0860"
-summary: The public housing authority for Marion, Monongalia, Preston and Taylor counties. It runs the Section 8 housing voucher program, public housing, and project-based voucher apartments.
+summary: The public housing authority for Marion, Monongalia, Preston and Taylor counties. It runs the Section 8 housing voucher program, public housing in the city of Fairmont, and project-based voucher apartments.
 topics: [housing]
 area: monongalia-county
 sources:
   - url: https://fmhousing.com/visitors/faq_-_section_8.php
     checked: 2026-12-14
   - url: https://fmhousing.com/project_based_vouchers.php
-    checked: 2026-12-14
+    checked: 2026-12-28
+    quote: "Project based vouchers are a special type of voucher that is attached to a certain apartment."
+  - url: https://fmhousing.com/faq_-_public_housing.php
+    checked: 2026-12-28
+    quote: "Public Housing is a federally funded rental assistance program that is located ONLY in the city limits of Fairmont."
