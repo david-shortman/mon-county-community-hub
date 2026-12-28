@@ -69,7 +69,7 @@ situations:
   - id: bill
     label: I can't pay a different bill
     page: /money/#bills
-    steps: [call-211]
+    steps: [wvu-bill, mon-health-bill, call-211]
   - id: food
     label: I'm short on food
     page: /help/food/
