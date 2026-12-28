@@ -22,6 +22,7 @@ Dispatches so far:
 - [2026-12-07: Week six](2026-12-07-week.md)
 - [2026-12-14: Week seven](2026-12-14-week.md)
 - [2026-12-20: Week eight](2026-12-20-week.md) (covers Dec 15 to Dec 20)
+- [2026-12-27: Week nine](2026-12-27-week.md) (covers Dec 21 to Dec 27)
 
 ### A daily snapshot
 

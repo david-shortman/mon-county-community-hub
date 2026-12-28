@@ -139,3 +139,17 @@ One line per notable event, oldest first. Times are UTC. Add new lines at the bo
 - Dec 20: Rolling re-check reaches round 22; high-stakes records read within 30 days rise from about 20% to 58% ([#2369](https://github.com/david-shortman/mon-county-community-hub/pull/2369))
 - Dec 20: Weekly findability run: 77 on the original 32, 75 on all 76; Legal Aid online pause found ([#2373](https://github.com/david-shortman/mon-county-community-hub/pull/2373), [#2372](https://github.com/david-shortman/mon-county-community-hub/issues/2372))
 - Dec 20: Week eight dispatch: 47 PRs merged in six days, 45 items waiting on David ([dispatch](2026-12-20-week.md))
+
+## 2026-12-21 to 2026-12-27
+
+- Dec 21: Legal Aid online application pause goes on the site ([#2384](https://github.com/david-shortman/mon-county-community-hub/pull/2384))
+- Dec 22: The town look reaches every page, with a new home page headline ([#2427](https://github.com/david-shortman/mon-county-community-hub/pull/2427), [#2426](https://github.com/david-shortman/mon-county-community-hub/pull/2426))
+- Dec 22: Warming shelter reported open nightly through March 15; news-is-enough rule written ([#2399](https://github.com/david-shortman/mon-county-community-hub/pull/2399), [#2400](https://github.com/david-shortman/mon-county-community-hub/pull/2400))
+- Dec 22: Site search matches what people say, with no AI on the phone ([#2410](https://github.com/david-shortman/mon-county-community-hub/pull/2410))
+- Dec 22: First random accuracy sample: 44 of 46 claims backed up, 0 wrong ([#2419](https://github.com/david-shortman/mon-county-community-hub/pull/2419))
+- Dec 22: 33 PRs merged in one day, the most so far
+- Dec 22: Three experiments set for January to March ([#2405](https://github.com/david-shortman/mon-county-community-hub/pull/2405))
+- Dec 23: Holiday bus changes and "no Open now on a holiday" ([#2440](https://github.com/david-shortman/mon-county-community-hub/pull/2440), [#2439](https://github.com/david-shortman/mon-county-community-hub/pull/2439))
+- Dec 27: Rolling re-check reaches round 37; high-stakes records read within 30 days rise from 58% to 84% ([#2496](https://github.com/david-shortman/mon-county-community-hub/pull/2496))
+- Dec 27: Weekly findability run: 77 on the original 32, 76 on all 78 ([build log](../build-log/2026-12-28-0033-findability-weekly-2026-12-27.md))
+- Dec 27: Week nine dispatch: 98 PRs merged, 39 items waiting on David ([dispatch](2026-12-27-week.md))

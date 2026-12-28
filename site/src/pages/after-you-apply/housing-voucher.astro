@@ -22,7 +22,7 @@ const ORG = 'fairmont-morgantown-housing-authority';
 const cfr = (s, name) => ({ url: `https://www.ecfr.gov/current/title-24/section-${s}`, checked, name: `24 CFR ${s}, ${name}` });
 const src = {
   faq8: { url: 'https://fmhousing.com/visitors/faq_-_section_8.php', checked, name: 'FMHA, Section 8 FAQ' },
-  faqPh: { url: 'https://fmhousing.com/faq_-_public_housing.php', checked, name: 'FMHA, Public Housing FAQ' },
+  faqPh: { url: 'https://fmhousing.com/faq_-_public_housing.php', checked: '2026-12-28', name: 'FMHA, Public Housing FAQ' },
   app8: { url: 'https://fmhousing.com/docs/2024%20Section%208%20Application%20and%20Forms%20Redacted.pdf', checked, name: 'FMHA, Section 8 application (2024)' },
   lease: { url: 'https://fmhousing.com/Public%20Housing%20Lease%2020231204.pdf', checked, name: 'FMHA, Public Housing Lease (December 4, 2023)' },
   grievance: { url: 'https://fmhousing.com/Public%20Housing%20Grievance%20Procedure.pdf', checked, name: 'FMHA, Public Housing Grievance Procedure' },
@@ -45,7 +45,7 @@ const ok = (r) => r && !r.hidden;
 <Base help title="After you apply for Section 8 or public housing in Mon County: the waiting list, vouchers and reviews" description="What happens after you apply for a Section 8 Housing Choice Voucher or public housing with the Fairmont-Morgantown Housing Authority: the waiting list, keeping your place, the orientation, the 60 day voucher, reporting changes within 10 days, yearly reexams, and asking for a review if you are denied. Quoted from the housing authority and federal rules.">
   <h1>After you apply for a housing voucher or public housing</h1>
   <p class="lede">Keep your address and phone number up to date with the housing authority, and answer every letter fast. That is how you keep your place on the waiting list.</p>
-  <p>In Mon County, the Fairmont-Morgantown Housing Authority (FMHA) runs Section 8 Housing Choice Vouchers and public housing. This is help paying rent over time, not quick help for rent due now. For rent due now, see <a href={`${base}/money/`}>Get through this month</a>. Not applied yet? The steps are in the card below.</p>
+  <p>The Fairmont-Morgantown Housing Authority (FMHA) runs Section 8 Housing Choice Vouchers for Mon County and nearby counties. It also runs public housing, but only in the city of Fairmont. This is help paying rent over time, not quick help for rent due now. For rent due now, see <a href={`${base}/money/`}>Get through this month</a>. Not applied yet? The steps are in the card below.</p>
   <p class="note">This page quotes FMHA's own pages and the federal rules. FMHA decides each case. It is information, not legal advice.</p>
   <WhereYouAre label="Steps after you apply for a housing voucher or public housing" steps={[
     { id: 'list', title: 'The waiting list' },
@@ -94,6 +94,7 @@ const ok = (r) => r && !r.hidden;
 
   <h2 id="ph">3. When your name comes up: public housing</h2>
   <ul>
+    <li><strong>Where.</strong> FMHA says public housing is "located ONLY in the city limits of Fairmont." Fairmont is in Marion County, not Mon County.</li>
     <li>FMHA says "you will remain on our waiting list until your name reaches the top."</li>
     <li>The federal rule says applicants found eligible "must be notified of the approximate date of occupancy insofar as that date can be reasonably determined."</li>
     <li><strong>Saying no to a unit.</strong> FMHA says "Should you refuse the unit that is offered to you it may cause your name to be removed from the waiting list."</li>
