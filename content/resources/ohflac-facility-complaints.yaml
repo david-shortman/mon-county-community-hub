@@ -12,8 +12,11 @@ contact:
   url_label: OHFLAC page
 sources:
   - url: https://oig.wv.gov/OHFLAC
-    checked: 2026-11-02
+    checked: 2026-12-23
+    quote: "Mail: State Capitol Complex Building 6, Suite 825 Charleston, WV 25305"
   - url: https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information
-    checked: 2026-11-02
+    checked: 2026-12-23
+    quote: "https://ohflac.wvdhhr.org/complaint.html Phone Number 304-558-0050"
   - url: https://www.medicare.gov/providers-services/claims-appeals-complaints/complaints
-    checked: 2026-11-02
+    checked: 2026-12-23
+    quote: "Abuse of a resident, not enough staff, unsafe or unsanitary conditions, or other forms of mistreatment File a complaint with your State Survey Agency."
