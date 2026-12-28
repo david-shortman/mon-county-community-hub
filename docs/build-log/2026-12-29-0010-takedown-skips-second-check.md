@@ -1,0 +1,7 @@
+# 2026-12-29: Takedowns skip the second check
+
+- **Considered:** #2520 takes an unsourced address off a money card. `scripts/safe-merge.sh` refused it because a `high-stakes` PR needs a blind second check, and no checker could read WVU's site that day (robots.txt answered 403). `docs/COORDINATION.md` already says taking down a wrong item merges at any stakes level, but `safe-merge.sh` had no exception for it. David decided on 2026-12-28, in this session: "Let takedowns skip it."
+- **Chose:** a check that can prove a PR only removes, so that nothing new or reworded can skip the second check. It compares each touched top-tier record at the merge base and at the PR head. It passes only when every record is deleted, newly hidden, or keeps its values with whole sentences, fields or list items dropped. Dropping single words does not count, since dropping "not" flips a meaning. A moved `checked:` date, a new field, a new record or a reordered sentence all still need the check.
+- **Shipped:** `isTakedown()` in `site/src/lib/second-check.mjs` with two tests, the `takedown --pr N` command in `site/scripts/second-check.mjs`, the step in `scripts/safe-merge.sh` (it runs before the second check and skips it only on a pass; the initiative milestone check still runs), and a paragraph in `docs/playbook/second-check.md`. Tried on live PRs: #2496 (moved dates and quotes) answers "no", and #2520 answers "no" until its edit drops a whole sentence.
+- **Scoreboard:** takedowns no longer wait on a second check. Check when #2520 merges.
+- **Cost:** $0.

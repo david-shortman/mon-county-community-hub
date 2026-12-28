@@ -122,3 +122,34 @@ export function verdict(rows, expected = null) {
   }
   return { ok: !problems.length, problems };
 }
+
+// A takedown only removes (#2520, David's decision 2026-12-28): COORDINATION.md
+// says taking down a wrong item merges at any stakes level, so it needs no
+// second check. `before` and `after` are one record parsed from YAML; `after`
+// is null when the file is deleted. It is a takedown when every value left is
+// the same as before, or before's text with whole sentences dropped, or a list
+// with whole items dropped, or an object with keys dropped, plus at most
+// `hidden` added. Dropping single words never counts, since removing "not"
+// can flip a meaning; nothing may be added or reworded.
+const sentences = (s) => s.split(/(?<=[.!?])\s+/).map((x) => x.trim()).filter(Boolean);
+function subseq(small, big, same) {
+  let i = 0;
+  for (const x of big) if (i < small.length && same(small[i], x)) i++;
+  return i === small.length;
+}
+const deepEqual = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+function onlyRemoves(after, before) {
+  if (deepEqual(after, before)) return true;
+  if (typeof after === 'string' && typeof before === 'string') return subseq(sentences(after), sentences(before), (a, b) => a === b);
+  if (Array.isArray(after) && Array.isArray(before)) return subseq(after, before, deepEqual);
+  if (after && before && typeof after === 'object' && typeof before === 'object' && !Array.isArray(after) && !Array.isArray(before)) {
+    return Object.keys(after).every((k) => k in before && onlyRemoves(after[k], before[k]));
+  }
+  return false;
+}
+export function isTakedown(before, after) {
+  if (before == null) return false; // a new record adds facts
+  if (after == null) return true; // the file is deleted
+  if (after.hidden != null && before.hidden == null) return true; // hidden records are off the site (#519)
+  return onlyRemoves(after, before);
+}

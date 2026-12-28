@@ -107,3 +107,24 @@ test('only checks posted after the head commit count (#1867)', () => {
   assert.deepEqual(currentChecks(comments, '2026-12-02T11:00:00Z'), ['new']);
   assert.deepEqual(currentChecks(comments, null), ['old', 'new']);
 });
+
+import { isTakedown } from '../src/lib/second-check.mjs';
+
+test('isTakedown: dropping whole sentences, fields, list items, a file, or hiding counts', () => {
+  const before = { title: 'Fund', what_to_do: 'Apply online. Call 304-555-0100. Go to Room 5.', contact: { phone: '304-555-0100', place: '1 Main St' }, topics: ['money', 'housing'], sources: [{ url: 'https://a', checked: '2026-10-31' }] };
+  assert.equal(isTakedown(before, { ...before, what_to_do: 'Apply online. Call 304-555-0100.', contact: { phone: '304-555-0100' } }), true);
+  assert.equal(isTakedown(before, { ...before, topics: ['money'] }), true);
+  assert.equal(isTakedown(before, null), true);
+  assert.equal(isTakedown(before, { ...before, hidden: 'wrong address' }), true);
+  assert.equal(isTakedown(before, before), true);
+});
+
+test('isTakedown: anything added, reworded or cut inside a sentence needs the check', () => {
+  const before = { title: 'Fund', who_it_is_for: 'You do not need an appointment. Bring ID.', cost: 'Free', sources: [{ url: 'https://a', checked: '2026-10-31' }] };
+  assert.equal(isTakedown(null, before), false, 'a new record');
+  assert.equal(isTakedown(before, { ...before, who_it_is_for: 'You do need an appointment. Bring ID.' }), false, 'a word dropped flips the meaning');
+  assert.equal(isTakedown(before, { ...before, cost: '$5' }), false, 'a changed value');
+  assert.equal(isTakedown(before, { ...before, hours: '9 to 5' }), false, 'a new field');
+  assert.equal(isTakedown(before, { ...before, sources: [{ url: 'https://a', checked: '2026-12-28' }] }), false, 'a moved checked date');
+  assert.equal(isTakedown(before, { ...before, who_it_is_for: 'Bring ID. You do not need an appointment.' }), false, 'reordered sentences');
+});
