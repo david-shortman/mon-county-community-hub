@@ -14,7 +14,7 @@ Does work chosen by real searches reach more people than work we choose ourselve
 
 ## How it runs
 
-1. Around January 4, read Search Console for the last 28 days: every search that showed one of our pages, how often, the position and the clicks. Record totals in `docs/visibility/`. Leave out any search that names a private person or looks personal.
+1. Around January 4, read Search Console for the last 28 days: every search that showed one of our pages, how often, the position and the clicks. Record totals in `docs/visibility/`, on the [reading sheet](../visibility/2027-01-real-searches.md). Leave out any search that names a private person or looks personal.
 2. Sort the searches into: we answer it well, we show the wrong page, we answer it badly, or we have no answer.
 3. Build from the last three, most-shown first, one digestible chunk per run. Each issue and PR has a line: `Asked by: search "<words>", shown N times` or `Asked by: David's idea`.
 4. No other new pages in January. Everything under "Always allowed" in the quarter plan carries on.
@@ -59,6 +59,7 @@ Follows the [shared counting rules](README.md#shared-counting-rules).
 ## Changes
 
 - **2026-12-23:** added 211 Counts as an exploratory measure, since some people call and never search. The main measure and the "helped" line did not change.
+- **2026-12-28:** added the [reading sheet](../visibility/2027-01-real-searches.md), with the sorting steps and the 43 baseline pages (first shipped November and December 2026). No change to the question, measure or "helped" line.
 
 ## Result
 
