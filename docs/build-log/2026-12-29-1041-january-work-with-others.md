@@ -1,0 +1,7 @@
+# 2026-12-29: January work-with-others notes
+
+- **Considered:** the week 10 queue. #2402 waits on David's Search Console reading, #2520 and #2522 wait on David, and the dated January notes (#2431, #2444, #2383) are not due yet. #2448 (the SNAP age limit for the 20% discount) was settled this run from FirstEnergy's current West Virginia assistance guide, which says "Must receive SNAP and be over the age of 60", so it closed with no site change. Item 11 was open: the quarter plan's January "work with others" step.
+- **Chose:** that step, as one page: what 211 callers in Mon County ask for, and which parts of Open Referral's data collaboration toolkit fit a one-person project. Public pages only, nobody contacted.
+- **Shipped:** [`docs/research/2027-01-work-with-others.md`](../research/2027-01-work-with-others.md). The toolkit part is done: a fit table for each of its pieces, with what we already have (HSDS export, re-check, second check, `needs-verification` issues), what to borrow for February's upkeep page, and what stays David's. The 211 part is blocked: wv211.org/data answered 429 twice, and wv.211counts.org answers robots.txt with a 403. The page has a 10-minute browser step and an empty table for it.
+- **Scoreboard:** no number moves. The plan's "done when" (one page) is half met. Check on 2027-01-04, with the Search Console reading, whether the 211 table can be filled.
+- **Cost:** $0.
