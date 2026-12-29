@@ -8,7 +8,7 @@
 
 - BOPARC's notice says the Wiles Hill Community Center and Eureka Cafe are closed December 24 to January 3. Our listing had only four closed days.
 - The ice arena page lists extra public skating for the school break. It labels one closed day "Thursday, Dec 30th", but December 30 is a Wednesday. BOPARC's notice says the arena is closed December 31 and January 1, so we use that.
-- The Dominion Post reported on December 29 that the city takes live Christmas trees, and that it matches Snow Angel volunteers with neighbors who need help with sidewalks. The city pages we could read do not mention either one yet.
+- The Dominion Post reported on December 28 that the city takes live Christmas trees, and that it matches Snow Angel volunteers with neighbors who need help with sidewalks. The city pages we could read do not mention either one yet.
 - The city posted the January 6 Cultural Arts Commission agenda today. It lists a "recommendation on possible sunsetting" and does not say what would end.
 
 ## What shipped
