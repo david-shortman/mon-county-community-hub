@@ -5,14 +5,14 @@
 # days after it is closed (#1785). The median stays off: the run says 14
 # closed or archived requests have no closed date.
 credit: Data from SeeClickFix, Morgantown 311.
-counted: 2026-12-21
-run: https://github.com/david-shortman/mon-county-community-hub/actions/runs/50906005567
-window_from: 2025-12-21
-window_to: 2026-12-21
+counted: 2026-12-28
+run: https://github.com/david-shortman/mon-county-community-hub/actions/runs/52407966349
+window_from: 2025-12-28
+window_to: 2026-12-28
 all_requests:
-  opened: 971
-  closed: 789
+  opened: 972
+  closed: 788
 potholes_and_streets:
-  opened: 230
-  closed: 223
+  opened: 228
+  closed: 222
 report_url: https://www.morgantownwv.gov/428/Service-Request
