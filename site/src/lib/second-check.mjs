@@ -150,6 +150,7 @@ function onlyRemoves(after, before) {
 export function isTakedown(before, after) {
   if (before == null) return false; // a new record adds facts
   if (after == null) return true; // the file is deleted
+  if (before.hidden != null && after.hidden == null) return false; // un-hiding puts a record back on the site
   if (after.hidden != null && before.hidden == null) return true; // hidden records are off the site (#519)
   return onlyRemoves(after, before);
 }

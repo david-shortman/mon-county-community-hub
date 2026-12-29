@@ -141,6 +141,10 @@ if (cmd === 'claims') {
   const inDirs = (f) => f && DIRS.some((d) => f.startsWith(`content/${d}/`)) && /\.ya?ml$/.test(f);
   const problems = [];
   let records = 0;
+  // Besides the records, a takedown may only log a correction and a build
+  // log, so nothing else (a page, a fact file, tonight's status) rides along.
+  const allowed = (f) => inDirs(f) || f.startsWith('content/corrections/') || f.startsWith('docs/');
+  for (const f of list) if (!allowed(f.filename) || (f.previous_filename && !allowed(f.previous_filename))) problems.push(`${f.filename}: not a record, a correction or a doc`);
   for (const f of list) {
     const was = f.previous_filename ?? f.filename;
     if (!inDirs(f.filename) && !inDirs(was)) continue;

@@ -127,4 +127,7 @@ test('isTakedown: anything added, reworded or cut inside a sentence needs the ch
   assert.equal(isTakedown(before, { ...before, hours: '9 to 5' }), false, 'a new field');
   assert.equal(isTakedown(before, { ...before, sources: [{ url: 'https://a', checked: '2026-12-28' }] }), false, 'a moved checked date');
   assert.equal(isTakedown(before, { ...before, who_it_is_for: 'Bring ID. You do not need an appointment.' }), false, 'reordered sentences');
+  const hidden = { ...before, hidden: 'unconfirmed-risky' };
+  const { hidden: _h, ...unhidden } = hidden;
+  assert.equal(isTakedown(hidden, unhidden), false, 'un-hiding a record');
 });
