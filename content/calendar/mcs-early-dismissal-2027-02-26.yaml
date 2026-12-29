@@ -13,3 +13,7 @@ sources:
     checked: 2026-10-31
   - url: https://aptg.co/n93BY_
     checked: 2026-10-31
+hidden:
+  reason: unconfirmed-risky
+  since: 2026-12-28
+  note: The district's online calendar and its calendar feed, read on December 28, list no early dismissal on February 26. The October calendar PDF listed one. Off until a current district page says which is right (#2523).
