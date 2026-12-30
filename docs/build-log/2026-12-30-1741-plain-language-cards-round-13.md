@@ -1,0 +1,7 @@
+# 2026-12-30: Plain language cards, round 13 (high-stakes)
+
+- **Considered:** #2520 and #2522 wait on David, and the dated January items are not due. Round 12 (#2539) did the low-stakes cards that could be fixed, so the next step on #1660 is the high-stakes cards: 40 of the 48 card openings above grade 9.
+- **Chose:** three high-stakes cards whose owner pages the robots check allows, so a blind second check can read them: the Day Report Center, Rainbow House and the Lifeline discount. Left out: cards that name a crisis line (a change there waits for David), cards whose official quote sets the grade (AARP Tax-Aide), and cards with a Spanish translation. Wording only: no fact, number, name, phone or link changes, and quotes stay word for word. I also tried the WVU Medicine financial assistance card, but the new wording made the grade checker skip it (it splits on "J.W."). That would have looked like a fix without being one, so it was put back.
+- **Shipped:** new "Who it's for" openings. Day Report Center: "Adults that a court sends to the program instead of jail...", 12.8 to 6.7. Rainbow House: "People who have no place to live. Project Rainbow says the shelter focuses on LGBTQ+ people without a home...", 11.1 to 4.3. Lifeline: low income is its own sentence, 10.7 to 8.9.
+- **Scoreboard:** built-site `cards_above_9`, **48 to 45**. Check on the next weekly scorecard (2027-W01).
+- **Cost:** $0.
