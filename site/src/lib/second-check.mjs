@@ -44,7 +44,7 @@ export function claimsFor(r) {
 
 export function packetMd(items) {
   const L = ['# Second check: claims to verify', '',
-    'You are the second checker. You get only these claims, not the draft\'s sources or notes.',
+    'You are the second checker. You get only these claims, not the draft\'s sources.',
     'For each claim, find the owner\'s own page (the group\'s site, or the office that runs the program), read it, and mark the claim confirmed, changed or not found.',
     'Do not open the record\'s file, the PR or its diff: they show the draft\'s sources.',
     'Use the owner\'s page when there is one. For a one-time event with no owner page, a named local news story may count (docs/playbook/source-order.md). Never a directory or a search snippet. Copies of one page count once.',
