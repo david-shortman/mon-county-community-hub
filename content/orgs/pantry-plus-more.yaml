@@ -1,0 +1,15 @@
+name: Pantry Plus More
+slug: pantry-plus-more
+kind: nonprofit
+website: https://pantryplusmore.org/
+phone: "304-241-4751"
+summary: A Morgantown nonprofit that runs food pantries inside Monongalia County schools, and a monthly Saturday food box program for families with school-age kids. Its own storeroom is not a walk-in pantry.
+topics: [food, family]
+area: monongalia-county
+sources:
+  - url: https://pantryplusmore.org/get-help/
+    checked: 2026-12-29
+    quote: "Pantry Plus More operates in-school pantries at participating Monongalia County schools."
+  - url: https://pantryplusmore.org/programs/
+    checked: 2026-12-29
+    quote: "The Saturday Distribution Program provides monthly food boxes and other available items to Monongalia County families with school-aged children who need additional support."

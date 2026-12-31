@@ -125,13 +125,15 @@ entries:
     checked: 2026-10-31
     note: The page gives the end time as 9:00p, likely a typo. See #932.
 
-  - name: Pantry Plus More (mobile giveaways)
+  - name: Pantry Plus More (school pantries and Saturday food boxes)
+    org: pantry-plus-more
     kind: page
-    url: https://www.pantryplusmore.org/mobile-food-giveaways/
-    start: "DATE:"
-    end: Pantry Plus More partners with
-    checked: 2026-10-31
-    note: The last date shown was April 2026. The United Way list says its pantries are in schools.
+    url: https://pantryplusmore.org/get-help/
+    start: What kind of help are you looking for?
+    end: How to get started
+    quote: There are no public opening hours or walk-in services at any PPM location.
+    checked: 2026-12-29
+    note: The old mobile giveaways page is gone. This page sends people to Mountaineer Food Bank's schedule for those dates.
 
   - name: Mountaineer Food Bank mobile pantry (Monongalia County)
     kind: page

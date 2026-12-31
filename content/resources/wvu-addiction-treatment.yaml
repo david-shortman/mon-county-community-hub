@@ -1,18 +1,23 @@
-title: Addiction treatment at WVU Medicine's Chestnut Ridge Center
+title: Addiction treatment at WVU Medicine
 slug: wvu-addiction-treatment
 org: wvu-medicine
 topics: [health]
-who_it_is_for: "Adults with alcohol or drug problems, and their families. Teens with substance use problems can get help too. The inpatient unit is for adults with an urgent mental health need who are having problems because of alcohol or drugs. It also treats women who are pregnant."
-what_to_do: Call 304-598-4214. Programs include an intensive outpatient program (groups three days a week, usually about 12 weeks), an 11-bed inpatient unit with safe detox, an opioid treatment program (COAT), and the PREVENT clinic for teens.
+who_it_is_for: "Adults with alcohol or drug problems. Teens who are at risk for or struggling with substance use can get help at WVU Medicine's PREVENT Clinic, with their families. The Center for Hope and Healing offers residential care for adults, with special programs for recent overdose survivors and pregnant women."
+what_to_do: "Call 304-598-4214 to make an appointment. WVU Medicine's addiction services include the Comprehensive Opioid Addiction Treatment (COAT) program, dual diagnosis treatment, medically supervised detox and outpatient addiction psychiatry."
+options:
+  - "Center for Hope and Healing, 751 Benefactor Drive: detox and residential treatment for up to 28 days. Fill out its online referral form, or call its admissions team at 304-974-4673, which is available 24/7."
+  - "PREVENT Clinic for teens: call 304-598-4214 to schedule an evaluation."
 contact:
   phone: "304-598-4214"
-  url: https://health.wvu.edu/coeaddiction/treatment/intensive-outpatient-program/
+  url: https://wvumedicine.org/our-care/institutes/rni/departments/bmed/addictionservices/
+  url_label: WVU Medicine addiction services
 sources:
-  - url: https://health.wvu.edu/coeaddiction/treatment/intensive-outpatient-program/
-    checked: 2026-10-31
-  - url: https://health.wvu.edu/coeaddiction/treatment/dual-diagnosis-unit/
-    checked: 2026-10-31
-  - url: https://health.wvu.edu/coeaddiction/treatment/coat/
-    checked: 2026-10-31
-  - url: https://health.wvu.edu/coeaddiction/treatment/pediatric-referral-for-evaluation-of-the-essential-needs-of-teens/
-    checked: 2026-10-31
+  - url: https://wvumedicine.org/our-care/institutes/rni/departments/bmed/addictionservices/
+    checked: 2026-12-29
+    quote: "Comprehensive Opioid Addiction Treatment (COAT) Program"
+  - url: https://wvumedicine.org/our-care/institutes/rni/departments/bmed/addictionservices/hope/
+    checked: 2026-12-29
+    quote: "Specialized programming for recent overdose survivors and pregnant women"
+  - url: https://wvumedicine.org/our-care/institutes/childrens/our-care/center-of-excellence/neuroscience-center/behavioral-medicine-psychiatry/
+    checked: 2026-12-29
+    quote: "Call 304-598-4214 to learn more about a specific clinic or to schedule an evaluation."
