@@ -14,7 +14,7 @@ test('the pool covers every kind of listing, and claims carry no links', () => {
 test('options, notes and what to bring are checked too', () => {
   const c = fullClaims({ _file: 'resources/x.yaml', title: 'X', cost: 'free', options: ['Call first.', 'See https://a.org now'], notes: ['Closed Fridays.'] }).claims;
   assert.deepEqual(c.map((x) => x.field), ['Cost', 'Options', 'Notes']);
-  assert.equal(c[1].claim, 'Call first. See [link removed] now');
+  assert.equal(c[1].claim, '(1) Call first. (2) See [link removed] now');
 });
 
 test('the date alone decides the sample', () => {

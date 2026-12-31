@@ -20,14 +20,16 @@ export const FOLDERS = ['orgs', 'resources', 'calendar', 'places', 'secondhand']
 export const RESULTS = ['matches', 'wrong', 'not-backed-up', 'could-not-check'];
 const MISS = new Set(['wrong', 'not-backed-up']);
 
-// The rest of what a resource card tells people. The second check's packet
-// leaves these out, and the practice draw showed why they matter: a checker
-// called a listing incomplete when its options said the missing part.
+// The rest of what a resource card tells people. The practice draw showed why
+// they matter: a checker called a listing incomplete when its options said the
+// missing part. Since 2026-12-31 claimsFor() includes them too (#2551), so
+// this adds only what it has not.
 const MORE = [['Options', 'options'], ['What to bring', 'what_to_bring'], ['What happens', 'what_happens'], ['Notes', 'notes']];
 const plain = (v) => [v].flat().filter((x) => typeof x === 'string').join(' ').replace(/https?:\/\/\S+/g, '[link removed]').replace(/\s+/g, ' ').trim();
 export function fullClaims(r) {
   const c = claimsFor(r);
-  if (r._file?.startsWith('resources/')) for (const [field, key] of MORE) if (plain(r[key])) c.claims.push({ field, claim: plain(r[key]) });
+  const have = new Set(c.claims.map((x) => x.field));
+  if (r._file?.startsWith('resources/')) for (const [field, key] of MORE) if (!have.has(field) && plain(r[key])) c.claims.push({ field, claim: plain(r[key]) });
   return c;
 }
 

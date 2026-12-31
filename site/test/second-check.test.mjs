@@ -131,3 +131,9 @@ test('isTakedown: anything added, reworded or cut inside a sentence needs the ch
   const { hidden: _h, ...unhidden } = hidden;
   assert.equal(isTakedown(hidden, unhidden), false, 'un-hiding a record');
 });
+
+test('claimsFor includes the list fields a card shows: steps, options, what to bring, notes, what happens', () => {
+  const c = claimsFor({ _file: 'resources/y.yaml', title: 'Fund', what_to_do: 'Apply.', what_happens: 'Staff call you back.', steps: ['Fill out the form.', 'Mail it.'], options: ['A photo ID'], what_to_bring: ['A lease'], notes: ['Landlords pay 25% unless they qualify.'] });
+  assert.deepEqual(c.claims.map((x) => x.field), ['What to do', 'What happens', 'Steps', 'Options', 'What to bring', 'Notes']);
+  assert.equal(c.claims.find((x) => x.field === 'Steps').claim, '(1) Fill out the form. (2) Mail it.');
+});

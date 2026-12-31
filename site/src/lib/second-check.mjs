@@ -1,11 +1,16 @@
 // The blind second check (#1098, docs/playbook/second-check.md; decided on
 // #97). Two halves:
 //   claimsFor(record)   the claim list a checker gets: one line per field,
-//                       with no source links, no URLs and no notes, so the
-//                       checker finds the owner's page on its own
+//                       with no source links and no URLs, so the checker
+//                       finds the owner's page on its own
 //   parseTable(text)    reads the "Second check" table a checker posts on the
 //                       PR, and verdict() says whether it lets the PR merge
 import { ymd } from './content.mjs';
+
+// A list field (steps, options, notes) as one claim, items in order. Residents
+// read these on the card, so they get the same blind check as the rest (#2551:
+// a note held the fact a checker was told was missing).
+const list = (v) => (Array.isArray(v) && v.length ? v.map((x, i) => `(${i + 1}) ${typeof x === 'string' ? x : x?.text ?? JSON.stringify(x)}`).join(' ') : (typeof v === 'string' && v ? v : null));
 
 // The fields the PR template's table names, and where each lives in a record.
 export const FIELDS = [
@@ -15,6 +20,11 @@ export const FIELDS = [
   { field: "Who it's for", from: (r) => r.who_it_is_for ?? r.who_can_use ?? null },
   { field: 'Address', from: (r) => r.contact?.place ?? r.place ?? r.address ?? null },
   { field: 'What to do', from: (r) => r.what_to_do ?? null },
+  { field: 'What happens', from: (r) => r.what_happens ?? null },
+  { field: 'Steps', from: (r) => list(r.steps) },
+  { field: 'Options', from: (r) => list(r.options) },
+  { field: 'What to bring', from: (r) => list(r.what_to_bring) },
+  { field: 'Notes', from: (r) => list(r.notes) },
   { field: 'Dates and deadlines', from: (r) => (r.starts ? [ymd(r.starts), r.ends && ymd(r.ends) !== ymd(r.starts) ? `to ${ymd(r.ends)}` : '', r.start_time ? `at ${r.start_time}` : ''].filter(Boolean).join(' ') : null) },
 ];
 
@@ -34,7 +44,7 @@ export function claimsFor(r) {
 
 export function packetMd(items) {
   const L = ['# Second check: claims to verify', '',
-    'You are the second checker. You get only these claims, not the draft\'s sources or notes.',
+    'You are the second checker. You get only these claims, not the draft\'s sources.',
     'For each claim, find the owner\'s own page (the group\'s site, or the office that runs the program), read it, and mark the claim confirmed, changed or not found.',
     'Do not open the record\'s file, the PR or its diff: they show the draft\'s sources.',
     'Use the owner\'s page when there is one. For a one-time event with no owner page, a named local news story may count (docs/playbook/source-order.md). Never a directory or a search snippet. Copies of one page count once.',
