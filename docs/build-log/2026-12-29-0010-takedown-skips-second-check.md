@@ -5,5 +5,6 @@
 - **Shipped:** `isTakedown()` in `site/src/lib/second-check.mjs` with two tests, the `takedown --pr N` command in `site/scripts/second-check.mjs`, the step in `scripts/safe-merge.sh` (it runs before the second check and skips it only on a pass; the initiative milestone check still runs), and a paragraph in `docs/playbook/second-check.md`. Tried on live PRs: #2496 (moved dates and quotes) answers "no", and #2520 answers "no" until its edit drops a whole sentence.
 - **Review fixes:** un-hiding a record is not a takedown (it puts the record back on the site), and a takedown PR may change nothing besides those records, `content/corrections/` and `docs/`, so a page or fact file cannot ride along. Both have tests or a live try.
 - **Second review fix:** calendar records count as top tier by their folder, so the check now passes the file path when it decides; before, a calendar change riding along with a takedown would have been skipped. A test covers it.
+- **Third review fix:** `hidden: false` counts as shown, as it does on the site (`isHidden`), and the sentence splitter no longer breaks after common abbreviations or initials ("Dr.", "Mon.", "J.W."), so part of a sentence cannot be dropped. Tests cover both.
 - **Scoreboard:** takedowns no longer wait on a second check. Check when #2520 merges.
 - **Cost:** $0.

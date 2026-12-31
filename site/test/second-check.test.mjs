@@ -144,3 +144,13 @@ test('takedownFile counts calendar records as top tier by their path', () => {
   assert.equal(takedownFile('content/orgs/club.yaml', null, { ...ev, topics: ['community'] }, { ...ev, topics: ['community'], title: 'Club' }), 'skip', 'a low-stakes org is skipped');
   assert.equal(takedownFile('content/calendar/pantry.yaml', null, ev, null), 'ok', 'deleting a calendar entry is a takedown');
 });
+
+test('isTakedown: hidden: false is not hidden, and abbreviations do not split sentences', () => {
+  const before = { title: 'Clinic', what_to_do: 'See Dr. Smith on Mon. and Wed. at noon. Call first.', sources: [{ url: 'https://a', checked: '2026-12-01' }] };
+  assert.equal(isTakedown(before, { ...before, what_to_do: 'Call first, any day.', hidden: false }), false, 'hidden: false with new text');
+  assert.equal(isTakedown({ ...before, hidden: false }, { ...before, hidden: false, what_to_do: 'Call first.' }), true, 'dropping a whole sentence is still a takedown');
+  assert.equal(isTakedown(before, { ...before, what_to_do: 'See Dr. Call first.' }), false, 'cannot drop part of a sentence after "Dr."');
+  assert.equal(isTakedown(before, { ...before, what_to_do: 'Smith on Mon. and Wed. at noon. Call first.' }), false, 'cannot drop "See Dr."');
+  assert.equal(isTakedown({ ...before, what_to_do: 'Open Mon. to Wed. Call first.' }, { ...before, what_to_do: 'Call first.' }), false, 'a weekday at a sentence end joins the next sentence, so the check stays strict');
+  assert.equal(takedownFile('content/resources/x.yaml', null, { ...before, topics: ['health'], hidden: false }, { ...before, topics: ['health'], hidden: false, what_to_do: 'New text.' }), 'content/resources/x.yaml: adds or rewords something', 'hidden: false records are on the site');
+});

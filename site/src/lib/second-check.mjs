@@ -5,7 +5,7 @@
 //                       finds the owner's page on its own
 //   parseTable(text)    reads the "Second check" table a checker posts on the
 //                       PR, and verdict() says whether it lets the PR merge
-import { ymd, isTopTier as topTierRecord } from './content.mjs';
+import { ymd, isTopTier as topTierRecord, isHidden } from './content.mjs';
 
 // A list field (steps, options, notes) as one claim, items in order. Residents
 // read these on the card, so they get the same blind check as the rest (#2551:
@@ -141,7 +141,18 @@ export function verdict(rows, expected = null) {
 // with whole items dropped, or an object with keys dropped, plus at most
 // `hidden` added. Dropping single words never counts, since removing "not"
 // can flip a meaning; nothing may be added or reworded.
-const sentences = (s) => s.split(/(?<=[.!?])\s+/).map((x) => x.trim()).filter(Boolean);
+// Split only where a sentence really ends: never after a common abbreviation
+// or an initial ("Dr.", "Mon.", "St.", "J.W."), so a takedown cannot drop half
+// a sentence. Fewer split points only makes the check stricter.
+const ABBR = /(?:^|\s)(?:[A-Z]|[A-Z]\.[A-Z]|Dr|Mr|Mrs|Ms|Jr|Sr|St|Ave|Rd|Blvd|Dr|No|Inc|Co|Mt|Ft|Apt|Ste|Mon|Tue|Tues|Wed|Thu|Thur|Thurs|Fri|Sat|Sun|Jan|Feb|Mar|Apr|Aug|Sept?|Oct|Nov|Dec|a\.m|p\.m|U\.S|e\.g|i\.e|etc|vs)\.$/;
+function sentences(s) {
+  const out = [];
+  for (const piece of s.split(/(?<=[.!?])\s+/)) {
+    if (out.length && ABBR.test(out[out.length - 1])) out[out.length - 1] += ` ${piece}`;
+    else out.push(piece);
+  }
+  return out.map((x) => x.trim()).filter(Boolean);
+}
 function subseq(small, big, same) {
   let i = 0;
   for (const x of big) if (i < small.length && same(small[i], x)) i++;
@@ -160,8 +171,8 @@ function onlyRemoves(after, before) {
 export function isTakedown(before, after) {
   if (before == null) return false; // a new record adds facts
   if (after == null) return true; // the file is deleted
-  if (before.hidden != null && after.hidden == null) return false; // un-hiding puts a record back on the site
-  if (after.hidden != null && before.hidden == null) return true; // hidden records are off the site (#519)
+  if (isHidden(before) && !isHidden(after)) return false; // un-hiding puts a record back on the site
+  if (isHidden(after) && !isHidden(before)) return true; // hidden records are off the site (#519)
   return onlyRemoves(after, before);
 }
 
@@ -171,7 +182,7 @@ export function isTakedown(before, after) {
 // which are top tier by folder, not topic (#2522 review).
 export function takedownFile(path, wasPath, before, after) {
   const rel = (p) => String(p ?? '').replace(/^content\//, '');
-  const top = (r, p) => r != null && topTierRecord({ ...r, _file: rel(p) }) && r.hidden == null;
+  const top = (r, p) => r != null && topTierRecord({ ...r, _file: rel(p) }) && !isHidden(r);
   if (!top(before, wasPath ?? path) && !top(after, path)) return 'skip';
   return isTakedown(before, after) ? 'ok' : `${path}: adds or rewords something`;
 }
