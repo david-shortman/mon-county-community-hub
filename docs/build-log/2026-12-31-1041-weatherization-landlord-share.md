@@ -1,0 +1,7 @@
+# 2026-12-31: Weatherization card tells renters about the landlord's 25% share
+
+- **Considered:** #2520 and #2522 wait on David, and the dated January items are not due. #2550 came from the round 15 second check. Its first item: NCWVCAA's weatherization rental form makes landlords who do not qualify pay 25% of the cost, and our card did not say so. A renter could apply, ask the landlord to sign, and only then learn the landlord owes money.
+- **Chose:** that item. The 25% line was already quoted in the record's sources (round 37), but it never reached the card. I read the rental page of the scanned 2026 application again on 2026-12-31 (as page images, after the robots check). It says: "1. If an owner of the dwelling unit qualifies for WAP, no landlord contribution is expected. 2. In all other situations, a mandatory landlord contribution of 25% of the total cost of weatherization ... is expected." The same form has the landlord agree not to raise the rent for two years because of the work.
+- **Shipped:** two sentences in the card's "Who it's for": if the landlord does not qualify, the form says the landlord is expected to pay 25% of the cost, and the landlord agrees not to raise the rent for two years because of the work. A second source entry quotes the rent line.
+- **Scoreboard:** one high-stakes fact a renter needs, now on the card. #2550 has three items left (DBSA hours, the naloxone browser read, Healthy Grandfamilies' session count).
+- **Cost:** $0.
