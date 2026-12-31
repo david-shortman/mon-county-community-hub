@@ -108,7 +108,7 @@ test('only checks posted after the head commit count (#1867)', () => {
   assert.deepEqual(currentChecks(comments, null), ['old', 'new']);
 });
 
-import { isTakedown } from '../src/lib/second-check.mjs';
+import { isTakedown, takedownFile } from '../src/lib/second-check.mjs';
 
 test('isTakedown: dropping whole sentences, fields, list items, a file, or hiding counts', () => {
   const before = { title: 'Fund', what_to_do: 'Apply online. Call 304-555-0100. Go to Room 5.', contact: { phone: '304-555-0100', place: '1 Main St' }, topics: ['money', 'housing'], sources: [{ url: 'https://a', checked: '2026-10-31' }] };
@@ -136,4 +136,11 @@ test('claimsFor includes the list fields a card shows: steps, options, what to b
   const c = claimsFor({ _file: 'resources/y.yaml', title: 'Fund', what_to_do: 'Apply.', what_happens: 'Staff call you back.', steps: ['Fill out the form.', 'Mail it.'], options: ['A photo ID'], what_to_bring: ['A lease'], notes: ['Landlords pay 25% unless they qualify.'] });
   assert.deepEqual(c.claims.map((x) => x.field), ['What to do', 'What happens', 'Steps', 'Options', 'What to bring', 'Notes']);
   assert.equal(c.claims.find((x) => x.field === 'Steps').claim, '(1) Fill out the form. (2) Mail it.');
+});
+
+test('takedownFile counts calendar records as top tier by their path', () => {
+  const ev = { title: 'Pantry day', starts: '2027-01-10', topics: ['community'], sources: [{ url: 'https://a', checked: '2026-12-01' }] };
+  assert.equal(takedownFile('content/calendar/pantry.yaml', null, ev, { ...ev, starts: '2027-01-11' }), 'content/calendar/pantry.yaml: adds or rewords something', 'a changed calendar date is not skipped');
+  assert.equal(takedownFile('content/orgs/club.yaml', null, { ...ev, topics: ['community'] }, { ...ev, topics: ['community'], title: 'Club' }), 'skip', 'a low-stakes org is skipped');
+  assert.equal(takedownFile('content/calendar/pantry.yaml', null, ev, null), 'ok', 'deleting a calendar entry is a takedown');
 });

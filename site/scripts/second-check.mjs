@@ -22,7 +22,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import YAML from 'yaml';
 import { isTopTier } from '../src/lib/content.mjs';
-import { claimsFor, packetMd, parseTable, verdict, openMismatches, currentChecks, isTakedown } from '../src/lib/second-check.mjs';
+import { claimsFor, packetMd, parseTable, verdict, openMismatches, currentChecks, takedownFile } from '../src/lib/second-check.mjs';
 
 const REPO = 'david-shortman/mon-county-community-hub';
 const DIRS = ['orgs', 'resources', 'calendar', 'secondhand', 'boards', 'places'];
@@ -153,10 +153,10 @@ if (cmd === 'claims') {
       if (f.status !== 'added') before = raw(was, mb);
       if (f.status !== 'removed') after = raw(f.filename, pr.head.sha);
     } catch { problems.push(`${f.filename}: could not read it`); continue; }
-    const top = (r) => r && isTopTier(r) && r.hidden == null;
-    if (!top(before) && !top(after)) continue;
+    const verdict1 = takedownFile(f.filename, was, before, after);
+    if (verdict1 === 'skip') continue;
     records++;
-    if (!isTakedown(before, after)) problems.push(`${f.filename}: adds or rewords something`);
+    if (verdict1 !== 'ok') problems.push(verdict1);
   }
   if (!records) { console.log('Takedown: no top-tier record changed.'); process.exit(1); }
   if (problems.length) { console.log('Takedown: no.'); for (const p of problems) console.log(`- ${p}`); process.exit(1); }

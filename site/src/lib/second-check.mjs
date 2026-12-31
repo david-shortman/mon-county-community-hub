@@ -5,7 +5,7 @@
 //                       finds the owner's page on its own
 //   parseTable(text)    reads the "Second check" table a checker posts on the
 //                       PR, and verdict() says whether it lets the PR merge
-import { ymd } from './content.mjs';
+import { ymd, isTopTier as topTierRecord } from './content.mjs';
 
 // A list field (steps, options, notes) as one claim, items in order. Residents
 // read these on the card, so they get the same blind check as the rest (#2551:
@@ -163,4 +163,15 @@ export function isTakedown(before, after) {
   if (before.hidden != null && after.hidden == null) return false; // un-hiding puts a record back on the site
   if (after.hidden != null && before.hidden == null) return true; // hidden records are off the site (#519)
   return onlyRemoves(after, before);
+}
+
+// One file of a takedown PR: 'skip' when neither version is a top-tier record
+// on the site, 'ok' when it only loses text, else a problem line. Paths are
+// as GitHub lists them (content/...); the path decides calendar records,
+// which are top tier by folder, not topic (#2522 review).
+export function takedownFile(path, wasPath, before, after) {
+  const rel = (p) => String(p ?? '').replace(/^content\//, '');
+  const top = (r, p) => r != null && topTierRecord({ ...r, _file: rel(p) }) && r.hidden == null;
+  if (!top(before, wasPath ?? path) && !top(after, path)) return 'skip';
+  return isTakedown(before, after) ? 'ok' : `${path}: adds or rewords something`;
 }
