@@ -107,3 +107,9 @@ test('only checks posted after the head commit count (#1867)', () => {
   assert.deepEqual(currentChecks(comments, '2026-12-02T11:00:00Z'), ['new']);
   assert.deepEqual(currentChecks(comments, null), ['old', 'new']);
 });
+
+test('claimsFor includes the list fields a card shows: steps, options, what to bring, notes, what happens', () => {
+  const c = claimsFor({ _file: 'resources/y.yaml', title: 'Fund', what_to_do: 'Apply.', what_happens: 'Staff call you back.', steps: ['Fill out the form.', 'Mail it.'], options: ['A photo ID'], what_to_bring: ['A lease'], notes: ['Landlords pay 25% unless they qualify.'] });
+  assert.deepEqual(c.claims.map((x) => x.field), ['What to do', 'What happens', 'Steps', 'Options', 'What to bring', 'Notes']);
+  assert.equal(c.claims.find((x) => x.field === 'Steps').claim, '(1) Fill out the form. (2) Mail it.');
+});
