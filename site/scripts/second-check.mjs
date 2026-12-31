@@ -11,14 +11,18 @@
 //     Reads the PR's "Second check" tables (body and comments) and says
 //     whether the PR may merge. Exit 0: confirmed, or no top-tier record
 //     changed. Exit 1: missing, unfilled, or a row changed or not found.
-//     Nothing calls this yet; wiring it into scripts/safe-merge.sh is David's
-//     call.
+//
+//   node scripts/second-check.mjs takedown --pr N
+//     Exit 0 when the PR only takes down top-tier records (deletes or hides
+//     them, or drops whole sentences, fields or list items, adding nothing),
+//     so it needs no second check (David, 2026-12-28, #2520). Exit 1
+//     otherwise, or when a file cannot be read. scripts/safe-merge.sh runs it.
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import YAML from 'yaml';
 import { isTopTier } from '../src/lib/content.mjs';
-import { claimsFor, packetMd, parseTable, verdict, openMismatches, currentChecks } from '../src/lib/second-check.mjs';
+import { claimsFor, packetMd, parseTable, verdict, openMismatches, currentChecks, takedownFile } from '../src/lib/second-check.mjs';
 
 const REPO = 'david-shortman/mon-county-community-hub';
 const DIRS = ['orgs', 'resources', 'calendar', 'secondhand', 'boards', 'places'];
@@ -121,7 +125,44 @@ if (cmd === 'claims') {
   console.log(`Second check: not ready for ${top.map((r) => r._file).join(', ')}`);
   for (const p of v.problems) console.log(`- ${p}`);
   process.exit(1);
+} else if (cmd === 'takedown') {
+  const n = opt('pr');
+  if (!n) { console.error('Usage: second-check.mjs takedown --pr N'); process.exit(2); }
+  const pr = gh1(`repos/${REPO}/pulls/${n}`);
+  const list = ghAll(`repos/${REPO}/pulls/${n}/files`);
+  const cmp = pr && gh1(`repos/${REPO}/compare/${pr.base.sha}...${pr.head.sha}`);
+  const mb = cmp?.merge_base_commit?.sha;
+  if (pr == null || list == null || !mb) { console.log('Takedown: could not read the PR from GitHub, so cannot tell.'); process.exit(1); }
+  const raw = (file, ref) => {
+    const out = tryRun('gh', ['api', '-H', 'Accept: application/vnd.github.raw', `repos/${REPO}/contents/${file}?ref=${ref}`]);
+    if (out == null) throw new Error('unreadable');
+    return YAML.parse(out);
+  };
+  const inDirs = (f) => f && DIRS.some((d) => f.startsWith(`content/${d}/`)) && /\.ya?ml$/.test(f);
+  const problems = [];
+  let records = 0;
+  // Besides the records, a takedown may only log a correction and a build
+  // log, so nothing else (a page, a fact file, tonight's status) rides along.
+  const allowed = (f) => inDirs(f) || f.startsWith('content/corrections/') || f.startsWith('docs/');
+  for (const f of list) if (!allowed(f.filename) || (f.previous_filename && !allowed(f.previous_filename))) problems.push(`${f.filename}: not a record, a correction or a doc`);
+  for (const f of list) {
+    const was = f.previous_filename ?? f.filename;
+    if (!inDirs(f.filename) && !inDirs(was)) continue;
+    let before = null; let after = null;
+    try {
+      if (f.status !== 'added') before = raw(was, mb);
+      if (f.status !== 'removed') after = raw(f.filename, pr.head.sha);
+    } catch { problems.push(`${f.filename}: could not read it`); continue; }
+    const verdict1 = takedownFile(f.filename, was, before, after);
+    if (verdict1 === 'skip') continue;
+    records++;
+    if (verdict1 !== 'ok') problems.push(verdict1);
+  }
+  if (!records) { console.log('Takedown: no top-tier record changed.'); process.exit(1); }
+  if (problems.length) { console.log('Takedown: no.'); for (const p of problems) console.log(`- ${p}`); process.exit(1); }
+  console.log(`Takedown: yes, ${records} top-tier record(s) only lose text, so no second check is needed.`);
+  process.exit(0);
 } else {
-  console.error('Usage: second-check.mjs claims [--base REF] [FILE...] | verdict --pr N | verdict --file BODY.md');
+  console.error('Usage: second-check.mjs claims [--base REF] [FILE...] | verdict --pr N | verdict --file BODY.md | takedown --pr N');
   process.exit(2);
 }
