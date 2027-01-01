@@ -7,16 +7,18 @@
 // place and the routes that stop there. The map is aria-hidden; the words
 // carry everything.
 import { readFileSync } from 'node:fs';
+import path from 'node:path';
 import { parse } from 'yaml';
+import { CONTENT_DIR } from '../lib/content.mjs';
 import { pdfPage } from '../lib/pdf-pages.mjs';
 import { routesFrom } from '../lib/bus-network.mjs';
 import { routesFromRecord } from '../lib/bus-day.mjs';
 import { joinRoutes, plan, answerHtml, mapModel, mapSvg, stopPlace } from '../lib/bus-trips.mjs';
 const d = pdfPage('mountain-line-routes');
 const routes = joinRoutes(routesFrom(d), routesFromRecord(d));
-const placesFile = parse(readFileSync(new URL('../../../content/bus-map/places.yaml', import.meta.url), 'utf8'));
+const placesFile = parse(readFileSync(path.join(CONTENT_DIR, 'bus-map/places.yaml'), 'utf8'));
 const places = placesFile.places;
-const base = JSON.parse(readFileSync(new URL('../../../content/bus-map/base.json', import.meta.url), 'utf8'));
+const base = JSON.parse(readFileSync(path.join(CONTENT_DIR, 'bus-map/base.json'), 'utf8'));
 const m = mapModel(routes, places, base);
 const EX = { from: 'sabraton', to: 'ruby', day: 'm' };
 const P = Object.fromEntries(places.map((p) => [p.id, p]));

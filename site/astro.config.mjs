@@ -26,6 +26,13 @@ export default defineConfig({
   trailingSlash: 'ignore',
   // Inline the CSS so a phone on a slow connection paints in one request.
   build: { inlineStylesheets: 'always' },
+  // Astro 7 drops the space between words when a tag starts on a new line,
+  // unless this is true. Keep the spaces our pages were written with.
+  compressHTML: true,
+  // Keep older phones working. The newer Vite aims at browsers from 2023 on and
+  // writes screen-size rules older iPhones (before iOS 16.4) skip, which would
+  // drop the phone layout. These are the browsers the site has always built for.
+  vite: { build: { target: 'es2020', cssTarget: ['chrome88', 'edge88', 'firefox78', 'safari14'] } },
   // Other languages (#1067, #1083): English stays at the root and never gets
   // a prefix. A language gets /<lang>/ pages only once it is in PUBLISHED in
   // src/lib/i18n.mjs. Until then this is English only and nothing changes.
