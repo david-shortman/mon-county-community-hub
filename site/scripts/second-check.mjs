@@ -21,8 +21,7 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import YAML from 'yaml';
-import { isTopTier } from '../src/lib/content.mjs';
-import { claimsFor, packetMd, parseTable, verdict, openMismatches, currentChecks, takedownFile } from '../src/lib/second-check.mjs';
+import { needsCheck, claimsFor, packetMd, parseTable, verdict, openMismatches, currentChecks, takedownFile } from '../src/lib/second-check.mjs';
 
 const REPO = 'david-shortman/mon-county-community-hub';
 const DIRS = ['orgs', 'resources', 'calendar', 'secondhand', 'boards', 'places'];
@@ -52,16 +51,17 @@ function base() {
 
 const fromDisk = (rel) => fs.readFileSync(path.join(root, 'content', rel), 'utf8');
 
-// Top-tier records among files (paths under content/). A file that cannot be
+// Records that need the check (needsCheck: top tier, or what the High stakes
+// label job counts) among files (paths under content/). A file that cannot be
 // read or parsed counts as top tier, so it is never skipped by mistake.
 function topTier(files, read = fromDisk) {
   const out = [];
   for (const rel of files) {
     if (!DIRS.some((d) => rel.startsWith(`${d}/`)) || !/\.ya?ml$/.test(rel)) continue;
-    let r;
-    try { r = { ...YAML.parse(read(rel)), _file: rel }; } catch { out.push({ _file: rel, unreadable: true }); continue; }
+    let r; let text;
+    try { text = read(rel); r = { ...YAML.parse(text), _file: rel }; } catch { out.push({ _file: rel, unreadable: true }); continue; }
     // Hidden records are off the site, so they need no check (#519).
-    if (isTopTier(r) && r.hidden == null) out.push(r);
+    if (needsCheck(r, text) && r.hidden == null) out.push(r);
   }
   return out;
 }
