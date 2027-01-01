@@ -5,3 +5,9 @@
 - **Shipped:** step 5 of `wv-domestic-violence-protective-order` adds one sentence: "State law also lets the judge give a one-year order in some cases, such as when the other person broke an earlier protective order or has past convictions for domestic battery or assault." A new source entry quotes 48-27-505(b). The existing quote from that page stays.
 - **Scoreboard:** one high-stakes fact more complete. This closes #2554.
 - **Cost:** $0.
+
+## After the second check
+
+The blind check confirmed 6 of 7 rows. It marked step 2 as changed: the card said a magistrate asks you questions "the same day," and no owner page says that. The courts' brochure says a magistrate holds an emergency hearing once a petition is filed. Step 2 now says that, and the brochure quote is in the sources (checked 2026-12-31). The new one-year sentence is also split in two, as the Claude review suggested.
+
+The checker also noticed that form MDVDNYE says to file a denial appeal at the Magistrate Clerk's office, while the MDVPETN notice says the Circuit Clerk's office. The card does not name an office for that appeal, so nothing on it changes. This is logged as a discovery.

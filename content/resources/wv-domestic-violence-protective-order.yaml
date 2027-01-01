@@ -6,10 +6,10 @@ who_it_is_for: "People who are being abused by someone in their family or home. 
 what_to_do: "A case starts with a form called a petition at Magistrate Court. In Monongalia County, the Magistrate Clerk's office is in the Justice Center, Suite 25. The courts' brochure says magistrates are on call 24 hours a day, seven days a week, and that police can take you to court, or you can go on your own."
 steps:
   - "Fill out the Domestic Violence Petition (form MDVPETN, also in Spanish). Write the most recent abuse, and any past abuse. Say if the other person has guns or ammunition. You can ask that your own address be kept confidential."
-  - "A magistrate asks you questions the same day. If there is an immediate and present danger, the magistrate gives an Emergency Protective Order. The form says to stay at the magistrate office until you get the order."
+  - "Once you file, a magistrate holds an emergency hearing and asks you questions. If there is an immediate and present danger, the magistrate gives an Emergency Protective Order. The form says to stay at the magistrate office until you get the order."
   - Police deliver the order to the other person. The courts' brochure says this happens within 72 hours.
   - "Family Court holds the final hearing no later than 10 days later. Go to it, or the case may be dismissed. Bring police or medical reports, text messages, photos and other proof. You do not need a lawyer."
-  - "The Family Court judge can give a protective order for 90 or 180 days. You can ask to extend it before it ends. State law also lets the judge give a one-year order in some cases, such as when the other person broke an earlier protective order or has past convictions for domestic battery or assault."
+  - "The Family Court judge can give a protective order for 90 or 180 days. You can ask to extend it before it ends. State law also lets the judge give a one-year order in some cases. Examples are when the other person broke an earlier protective order or has past convictions for domestic battery or assault."
 notes:
   - "If the magistrate says no, you can appeal to Family Court within 5 days with form MDVDNYE. The form says there is no filing fee for the appeal, and Family Court must hear it within 10 days."
   - "If you disagree with the Family Court's decision, state law says you can appeal to Circuit Court within 10 days."
@@ -29,6 +29,9 @@ sources:
   - url: https://www.courtswv.gov/sites/default/pubfilesmnt/2026-04/DV_Brochure_English_R.pdf
     checked: 2026-12-24
     quote: "Magistrates are on call 24 hours a day, seven days a week"
+  - url: https://www.courtswv.gov/sites/default/pubfilesmnt/2026-04/DV_Brochure_English_R.pdf
+    checked: 2026-12-31
+    quote: "Once a petition is filed, a Magistrate will hold an emergency hearing and will ask the petitioner questions."
   - url: https://www.courtswv.gov/sites/default/pubfilesmnt/2026-03/MDVDNYE.pdf
     checked: 2026-12-24
     quote: "THE MAGISTRATE CLERK WILL NOT CHARGE A FILING FEE IF YOU FILE AN APPEAL."
