@@ -29,6 +29,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const doc = loadChips();
 const doorNames = Object.fromEntries([...loadDoors().doors, ...loadDoors().lanes].map((d) => [d.slug, d.name]));
 const data = chipData(doc, await loadPages(), doorNames);
+// Kept up here: the Astro 7 compiler misses Astro.site when only a <script> below uses it.
+const site = new URL(`${base}/`, Astro.site).href;
 ---
 <section class="explore-chips" id="curious" aria-labelledby="curious-h">
   <h2 id="curious-h">What are you curious about?</h2>
@@ -43,7 +45,7 @@ const data = chipData(doc, await loadPages(), doorNames);
   </div>
   <MotionSwitch />
   <p class="sr-only" id="picked-count" aria-live="polite"></p>
-  <script type="application/json" id="explore-data" set:html={JSON.stringify({ base, site: new URL(`${base}/`, Astro.site).href, ...data })}></script>
+  <script type="application/json" id="explore-data" set:html={JSON.stringify({ base, site, ...data })}></script>
 </section>
 
 <style>

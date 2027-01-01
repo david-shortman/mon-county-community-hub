@@ -7,8 +7,10 @@
 // the build, with no outside service. Rules: docs/design/identity.md,
 // "Share cards".
 import fs from 'node:fs';
+import { pathToFileURL } from 'node:url';
 import satori from 'satori';
 import { Resvg } from '@resvg/resvg-js';
+import { SITE_DIR } from './site-dir.mjs';
 
 export const CARD_W = 1200;
 export const CARD_H = 630;
@@ -74,9 +76,7 @@ export const doorIcon = (door) => (door ? ICONS[door.icon] ?? ICONS[LANE_ICONS[d
 // Every text color is 7:1 or more on its ground (ink 15, muted 8, white on teal 9).
 const C = { ground: '#ffffff', ink: '#20242b', muted: '#454b54', teal: '#0f4c5c', white: '#ffffff' };
 
-// The site folder: two levels up both here (src/lib) and in the built copy
-// of this file (dist/chunks), the same way content.mjs finds content/.
-const siteDir = new URL('../../', import.meta.url);
+const siteDir = pathToFileURL(SITE_DIR + '/');
 const fontsDir = new URL('src/fonts/', siteDir);
 let assets;
 function load() {

@@ -8,11 +8,10 @@
 // tests can all use it.
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { REPO_DIR } from './site-dir.mjs';
 
-const here = path.dirname(fileURLToPath(import.meta.url));
-// The repository root (this file is site/src/lib/i18n.mjs).
-export const REPO_ROOT = path.resolve(here, '../../..');
+// The repository root.
+export const REPO_ROOT = REPO_DIR;
 
 export const DEFAULT_LOCALE = 'en';
 
