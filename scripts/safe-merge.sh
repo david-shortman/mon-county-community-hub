@@ -97,7 +97,9 @@ case ",$(labels)," in *,high-stakes,*) initiative_check; takedown_check; [ "$tak
 now=$(gh api "$REPO/pulls/$PR" --jq .head.sha)
 [ "$now" = "$sha" ] || refuse "a new commit (${now:0:7}) landed while checking. Wait for its checks, then try again."
 case ",$(labels)," in *,for:david,*) refuse "labeled for:david. It waits for David. Do not merge it." ;; esac
-case ",$(labels)," in *,high-stakes,*) [ "$checked_second" = 1 ] || { initiative_check; second_check; } ;; esac
+# A takedown that already passed needs no second check here either (#2520:
+# this line ran the check again and refused a takedown that had passed).
+case ",$(labels)," in *,high-stakes,*) [ "$checked_second" = 1 ] || [ "$takedown" = 1 ] || { initiative_check; takedown_check; [ "$takedown" = 1 ] || second_check; } ;; esac
 
 # sha= makes GitHub refuse the merge if the head changed in the last second.
 if ! out=$(gh api -X PUT "$REPO/pulls/$PR/merge" -f merge_method=squash -f sha="$sha" --jq .sha 2>&1); then
