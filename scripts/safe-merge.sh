@@ -83,14 +83,23 @@ initiative_check() {
   esac
 }
 checked_second=0
-case ",$(labels)," in *,high-stakes,*) initiative_check; second_check ;; esac
+# A takedown (it only deletes or hides records, or drops whole sentences,
+# fields or list items) needs no second check: COORDINATION.md says taking
+# down a wrong item merges at any stakes level (David, 2026-12-28, #2520).
+takedown=0
+takedown_check() {
+  t=$(cd "$(dirname "$0")/../site" && node scripts/second-check.mjs takedown --pr "$PR" 2>&1) && { takedown=1; echo "$t"; }
+}
+case ",$(labels)," in *,high-stakes,*) initiative_check; takedown_check; [ "$takedown" = 1 ] || second_check ;; esac
 
 # The head must not have moved while we checked, and the label is read once more
 # right before the merge, since the label step runs at the end of that check.
 now=$(gh api "$REPO/pulls/$PR" --jq .head.sha)
 [ "$now" = "$sha" ] || refuse "a new commit (${now:0:7}) landed while checking. Wait for its checks, then try again."
 case ",$(labels)," in *,for:david,*) refuse "labeled for:david. It waits for David. Do not merge it." ;; esac
-case ",$(labels)," in *,high-stakes,*) [ "$checked_second" = 1 ] || { initiative_check; second_check; } ;; esac
+# A takedown that already passed needs no second check here either (#2520:
+# this line ran the check again and refused a takedown that had passed).
+case ",$(labels)," in *,high-stakes,*) [ "$checked_second" = 1 ] || [ "$takedown" = 1 ] || { initiative_check; takedown_check; [ "$takedown" = 1 ] || second_check; } ;; esac
 
 # sha= makes GitHub refuse the merge if the head changed in the last second.
 if ! out=$(gh api -X PUT "$REPO/pulls/$PR/merge" -f merge_method=squash -f sha="$sha" --jq .sha 2>&1); then

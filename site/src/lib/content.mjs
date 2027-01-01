@@ -1,14 +1,13 @@
 // Loads the YAML entries in ../content so pages can render them.
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import YAML from 'yaml';
+import { REPO_DIR } from './site-dir.mjs';
 import { loadFeedEntries } from './feeds/index.mjs';
 import { FIX_FORM, fixFormUrl } from './group-requests.mjs';
 import { loadHomeRules, homeEntries, KIND_LABEL } from './home-year.mjs';
 
-const here = path.dirname(fileURLToPath(import.meta.url));
-export const CONTENT_DIR = path.resolve(here, '../../../content');
+export const CONTENT_DIR = path.join(REPO_DIR, 'content');
 
 // Hidden records (#519) stay in content/ with their history but are left out
 // of every page, the search index, calendar.ics and the counts. Checks and

@@ -88,7 +88,8 @@ const outbound = new Map(); // url -> Set of where it was found
 function linksIn(html, base) {
   const out = [];
   for (const m of html.matchAll(/<a\b[^>]*\bhref\s*=\s*("([^"]*)"|'([^']*)')/gi)) {
-    const href = (m[2] ?? m[3] ?? '').trim();
+    // The built HTML writes & as &amp;. Read it back before asking the server.
+    const href = (m[2] ?? m[3] ?? '').trim().replace(/&(amp|#38|#x26);/gi, '&');
     if (!href || href.startsWith('#') || /^(mailto|tel|javascript|data):/i.test(href)) continue;
     try { out.push(new URL(href, base).href.replace(/#.*$/, '')); } catch { /* skip bad href */ }
   }

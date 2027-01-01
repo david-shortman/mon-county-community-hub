@@ -5,6 +5,7 @@
 // is tracked.
 import fs from 'node:fs';
 import path from 'node:path';
+import { REPO_DIR } from './site-dir.mjs';
 
 // The day number of a YYYY-MM-DD date. The same date always picks the same
 // items, and the next day picks different ones.
@@ -56,7 +57,7 @@ export function recentPages(logDir, routes, ymd, { days = 7, n = 6 } = {}) {
 
 // Life areas map (#1040): docs/research/life-areas.yaml, beside the coverage
 // map. `exists(route)` says whether a page is built; a tile counts only those.
-export const LIFE_AREAS_FILE = path.join(path.dirname(new URL(import.meta.url).pathname), '../../../docs/research/life-areas.yaml');
+export const LIFE_AREAS_FILE = path.join(REPO_DIR, 'docs/research/life-areas.yaml');
 export function lifeAreaTiles(doc, exists) {
   return (doc?.areas ?? []).map((a) => {
     const pages = (a.pages ?? []).filter(exists);

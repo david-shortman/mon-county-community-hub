@@ -5,7 +5,7 @@
 //                       finds the owner's page on its own
 //   parseTable(text)    reads the "Second check" table a checker posts on the
 //                       PR, and verdict() says whether it lets the PR merge
-import { ymd } from './content.mjs';
+import { ymd, isTopTier as topTierRecord, isHidden } from './content.mjs';
 
 // A list field (steps, options, notes) as one claim, items in order. Residents
 // read these on the card, so they get the same blind check as the rest (#2551:
@@ -131,4 +131,58 @@ export function verdict(rows, expected = null) {
     }
   }
   return { ok: !problems.length, problems };
+}
+
+// A takedown only removes (#2520, David's decision 2026-12-28): COORDINATION.md
+// says taking down a wrong item merges at any stakes level, so it needs no
+// second check. `before` and `after` are one record parsed from YAML; `after`
+// is null when the file is deleted. It is a takedown when every value left is
+// the same as before, or before's text with whole sentences dropped, or a list
+// with whole items dropped, or an object with keys dropped, plus at most
+// `hidden` added. Dropping single words never counts, since removing "not"
+// can flip a meaning; nothing may be added or reworded.
+// Split only where a sentence really ends: never after a common abbreviation
+// or an initial ("Dr.", "Mon.", "St.", "J.W."), so a takedown cannot drop half
+// a sentence. Fewer split points only makes the check stricter.
+const ABBR = /(?:^|\s)(?:[A-Z]|[A-Z]\.[A-Z]|Dr|Mr|Mrs|Ms|Jr|Sr|St|Ave|Rd|Blvd|Dr|No|Inc|Co|Mt|Ft|Apt|Ste|Mon|Tue|Tues|Wed|Thu|Thur|Thurs|Fri|Sat|Sun|Jan|Feb|Mar|Apr|Aug|Sept?|Oct|Nov|Dec|a\.m|p\.m|U\.S|e\.g|i\.e|etc|vs)\.$/;
+function sentences(s) {
+  const out = [];
+  for (const piece of s.split(/(?<=[.!?])\s+/)) {
+    if (out.length && ABBR.test(out[out.length - 1])) out[out.length - 1] += ` ${piece}`;
+    else out.push(piece);
+  }
+  return out.map((x) => x.trim()).filter(Boolean);
+}
+function subseq(small, big, same) {
+  let i = 0;
+  for (const x of big) if (i < small.length && same(small[i], x)) i++;
+  return i === small.length;
+}
+const deepEqual = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+function onlyRemoves(after, before) {
+  if (deepEqual(after, before)) return true;
+  if (typeof after === 'string' && typeof before === 'string') return subseq(sentences(after), sentences(before), (a, b) => a === b);
+  if (Array.isArray(after) && Array.isArray(before)) return subseq(after, before, deepEqual);
+  if (after && before && typeof after === 'object' && typeof before === 'object' && !Array.isArray(after) && !Array.isArray(before)) {
+    return Object.keys(after).every((k) => k in before && onlyRemoves(after[k], before[k]));
+  }
+  return false;
+}
+export function isTakedown(before, after) {
+  if (before == null) return false; // a new record adds facts
+  if (after == null) return true; // the file is deleted
+  if (isHidden(before) && !isHidden(after)) return false; // un-hiding puts a record back on the site
+  if (isHidden(after) && !isHidden(before)) return true; // hidden records are off the site (#519)
+  return onlyRemoves(after, before);
+}
+
+// One file of a takedown PR: 'skip' when neither version is a top-tier record
+// on the site, 'ok' when it only loses text, else a problem line. Paths are
+// as GitHub lists them (content/...); the path decides calendar records,
+// which are top tier by folder, not topic (#2522 review).
+export function takedownFile(path, wasPath, before, after) {
+  const rel = (p) => String(p ?? '').replace(/^content\//, '');
+  const top = (r, p) => r != null && topTierRecord({ ...r, _file: rel(p) }) && !isHidden(r);
+  if (!top(before, wasPath ?? path) && !top(after, path)) return 'skip';
+  return isTakedown(before, after) ? 'ok' : `${path}: adds or rewords something`;
 }

@@ -95,7 +95,8 @@ while :; do
       echo "Checks on $sha:"; echo "$runs" | sed 's/^/  /'
       gh api "$REPO/issues/$PR/comments" --jq '.[] | select(.body | contains("<!-- claude-review -->")) | .body' \
         | sed -n '2p;/^### Blockers/,/^### Already on the site/p'
-      if grep -q '|failure$\||timed_out$' <<< "$runs"; then echo "RESULT: a check failed"; exit 1
+      # -E, not \| in a basic pattern: macOS grep misses "failure" in that form.
+      if grep -qE '\|(failure|timed_out)$' <<< "$runs"; then echo "RESULT: a check failed"; exit 1
       elif grep -q '|cancelled$' <<< "$runs"; then echo "RESULT: a check was cancelled (superseded by a newer run), not failed. Push again or re-run it if no newer run follows."
       else echo "RESULT: all checks passed or skipped"; fi
       exit 0

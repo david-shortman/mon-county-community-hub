@@ -108,8 +108,49 @@ test('only checks posted after the head commit count (#1867)', () => {
   assert.deepEqual(currentChecks(comments, null), ['old', 'new']);
 });
 
+import { isTakedown, takedownFile } from '../src/lib/second-check.mjs';
+
+test('isTakedown: dropping whole sentences, fields, list items, a file, or hiding counts', () => {
+  const before = { title: 'Fund', what_to_do: 'Apply online. Call 304-555-0100. Go to Room 5.', contact: { phone: '304-555-0100', place: '1 Main St' }, topics: ['money', 'housing'], sources: [{ url: 'https://a', checked: '2026-10-31' }] };
+  assert.equal(isTakedown(before, { ...before, what_to_do: 'Apply online. Call 304-555-0100.', contact: { phone: '304-555-0100' } }), true);
+  assert.equal(isTakedown(before, { ...before, topics: ['money'] }), true);
+  assert.equal(isTakedown(before, null), true);
+  assert.equal(isTakedown(before, { ...before, hidden: 'wrong address' }), true);
+  assert.equal(isTakedown(before, before), true);
+});
+
+test('isTakedown: anything added, reworded or cut inside a sentence needs the check', () => {
+  const before = { title: 'Fund', who_it_is_for: 'You do not need an appointment. Bring ID.', cost: 'Free', sources: [{ url: 'https://a', checked: '2026-10-31' }] };
+  assert.equal(isTakedown(null, before), false, 'a new record');
+  assert.equal(isTakedown(before, { ...before, who_it_is_for: 'You do need an appointment. Bring ID.' }), false, 'a word dropped flips the meaning');
+  assert.equal(isTakedown(before, { ...before, cost: '$5' }), false, 'a changed value');
+  assert.equal(isTakedown(before, { ...before, hours: '9 to 5' }), false, 'a new field');
+  assert.equal(isTakedown(before, { ...before, sources: [{ url: 'https://a', checked: '2026-12-28' }] }), false, 'a moved checked date');
+  assert.equal(isTakedown(before, { ...before, who_it_is_for: 'Bring ID. You do not need an appointment.' }), false, 'reordered sentences');
+  const hidden = { ...before, hidden: 'unconfirmed-risky' };
+  const { hidden: _h, ...unhidden } = hidden;
+  assert.equal(isTakedown(hidden, unhidden), false, 'un-hiding a record');
+});
+
 test('claimsFor includes the list fields a card shows: steps, options, what to bring, notes, what happens', () => {
   const c = claimsFor({ _file: 'resources/y.yaml', title: 'Fund', what_to_do: 'Apply.', what_happens: 'Staff call you back.', steps: ['Fill out the form.', 'Mail it.'], options: ['A photo ID'], what_to_bring: ['A lease'], notes: ['Landlords pay 25% unless they qualify.'] });
   assert.deepEqual(c.claims.map((x) => x.field), ['What to do', 'What happens', 'Steps', 'Options', 'What to bring', 'Notes']);
   assert.equal(c.claims.find((x) => x.field === 'Steps').claim, '(1) Fill out the form. (2) Mail it.');
+});
+
+test('takedownFile counts calendar records as top tier by their path', () => {
+  const ev = { title: 'Pantry day', starts: '2027-01-10', topics: ['community'], sources: [{ url: 'https://a', checked: '2026-12-01' }] };
+  assert.equal(takedownFile('content/calendar/pantry.yaml', null, ev, { ...ev, starts: '2027-01-11' }), 'content/calendar/pantry.yaml: adds or rewords something', 'a changed calendar date is not skipped');
+  assert.equal(takedownFile('content/orgs/club.yaml', null, { ...ev, topics: ['community'] }, { ...ev, topics: ['community'], title: 'Club' }), 'skip', 'a low-stakes org is skipped');
+  assert.equal(takedownFile('content/calendar/pantry.yaml', null, ev, null), 'ok', 'deleting a calendar entry is a takedown');
+});
+
+test('isTakedown: hidden: false is not hidden, and abbreviations do not split sentences', () => {
+  const before = { title: 'Clinic', what_to_do: 'See Dr. Smith on Mon. and Wed. at noon. Call first.', sources: [{ url: 'https://a', checked: '2026-12-01' }] };
+  assert.equal(isTakedown(before, { ...before, what_to_do: 'Call first, any day.', hidden: false }), false, 'hidden: false with new text');
+  assert.equal(isTakedown({ ...before, hidden: false }, { ...before, hidden: false, what_to_do: 'Call first.' }), true, 'dropping a whole sentence is still a takedown');
+  assert.equal(isTakedown(before, { ...before, what_to_do: 'See Dr. Call first.' }), false, 'cannot drop part of a sentence after "Dr."');
+  assert.equal(isTakedown(before, { ...before, what_to_do: 'Smith on Mon. and Wed. at noon. Call first.' }), false, 'cannot drop "See Dr."');
+  assert.equal(isTakedown({ ...before, what_to_do: 'Open Mon. to Wed. Call first.' }, { ...before, what_to_do: 'Call first.' }), false, 'a weekday at a sentence end joins the next sentence, so the check stays strict');
+  assert.equal(takedownFile('content/resources/x.yaml', null, { ...before, topics: ['health'], hidden: false }, { ...before, topics: ['health'], hidden: false, what_to_do: 'New text.' }), 'content/resources/x.yaml: adds or rewords something', 'hidden: false records are on the site');
 });

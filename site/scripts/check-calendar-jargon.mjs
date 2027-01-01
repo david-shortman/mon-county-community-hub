@@ -25,7 +25,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import yaml from 'js-yaml';
+import yaml from 'yaml';
 
 // Words a resident may not know. Add new ones in alphabetical order.
 // Each is matched as a whole word or phrase, any case, unless `exact` is set
@@ -136,7 +136,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const day = (v) => (v instanceof Date ? v.toISOString().slice(0, 10) : String(v ?? ''));
     let n = 0;
     for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.yaml')).sort()) {
-      const item = yaml.load(fs.readFileSync(path.join(dir, f), 'utf8'));
+      const item = yaml.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
       if (day(item?.ends ?? item?.starts) < today) continue; // already off the site
       for (const w of itemWarnings(item)) { n++; console.warn(`warning: calendar/${f}: ${w}`); }
     }
