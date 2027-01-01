@@ -9,7 +9,7 @@ steps:
   - "A magistrate asks you questions the same day. If there is an immediate and present danger, the magistrate gives an Emergency Protective Order. The form says to stay at the magistrate office until you get the order."
   - Police deliver the order to the other person. The courts' brochure says this happens within 72 hours.
   - "Family Court holds the final hearing no later than 10 days later. Go to it, or the case may be dismissed. Bring police or medical reports, text messages, photos and other proof. You do not need a lawyer."
-  - "The Family Court judge can give a protective order for 90 or 180 days. You can ask to extend it before it ends."
+  - "The Family Court judge can give a protective order for 90 or 180 days. You can ask to extend it before it ends. State law also lets the judge give a one-year order in some cases, such as when the other person broke an earlier protective order or has past convictions for domestic battery or assault."
 notes:
   - "If the magistrate says no, you can appeal to Family Court within 5 days with form MDVDNYE. The form says there is no filing fee for the appeal, and Family Court must hear it within 10 days."
   - "If you disagree with the Family Court's decision, state law says you can appeal to Circuit Court within 10 days."
@@ -53,6 +53,9 @@ sources:
   - url: https://code.wvlegislature.gov/48-27-505/
     checked: 2026-12-24
     quote: "modify the terms of a protective order upon motion of either party"
+  - url: https://code.wvlegislature.gov/48-27-505/
+    checked: 2026-12-31
+    quote: "the court may enter a protective order for a period of one year if the court finds by a preponderance of the evidence"
   - url: https://legalaidwv.org/legal-information/personal-safety-orders/
     checked: 2026-12-24
     quote: "If you need protection against a household member or someone who was in a romantic or dating relationship with you"
