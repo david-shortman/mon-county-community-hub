@@ -6,6 +6,15 @@
 //   parseTable(text)    reads the "Second check" table a checker posts on the
 //                       PR, and verdict() says whether it lets the PR merge
 import { ymd, isTopTier as topTierRecord, isHidden } from './content.mjs';
+import YAML from 'yaml';
+import { contentHit } from '../../scripts/high-stakes-rules.mjs';
+
+// Does a record need the blind check? Top-tier records do, and so does any
+// record the High stakes label job counts (topics housing, money or food, or a
+// named crisis line), so a PR that job labels always gets a packet (#2566: a
+// food card got the label, but the packet said no check was needed). `text` is
+// the file as written; without it the record is read back as YAML.
+export const needsCheck = (r, text) => r != null && (topTierRecord(r) || Boolean(contentHit(text ?? YAML.stringify(r))));
 
 // A list field (steps, options, notes) as one claim, items in order. Residents
 // read these on the card, so they get the same blind check as the rest (#2551:
@@ -182,7 +191,7 @@ export function isTakedown(before, after) {
 // which are top tier by folder, not topic (#2522 review).
 export function takedownFile(path, wasPath, before, after) {
   const rel = (p) => String(p ?? '').replace(/^content\//, '');
-  const top = (r, p) => r != null && topTierRecord({ ...r, _file: rel(p) }) && !isHidden(r);
+  const top = (r, p) => r != null && needsCheck({ ...r, _file: rel(p) }) && !isHidden(r);
   if (!top(before, wasPath ?? path) && !top(after, path)) return 'skip';
   return isTakedown(before, after) ? 'ok' : `${path}: adds or rewords something`;
 }

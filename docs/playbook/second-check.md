@@ -4,7 +4,7 @@ David chose a blind second check for high-stakes items on #97 (October 30, 2026)
 
 ## When it is needed
 
-A PR needs a second check when it adds or changes a record in `content/orgs/`, `resources/`, `calendar/`, `secondhand/`, `boards/` or `places/` that is top tier: a topic of `health`, `money`, `housing`, `family`, `taxes` or `voting`, any `calendar/` entry, or a record the risk rubric scores 6 or more. The tools find the first two kinds on their own (`isTopTier()` in `site/src/lib/content.mjs`). A record the rubric raises has no field that marks it yet, so its author names its file to `claims` by hand. Hiding a record does not need one (taking a wrong item down never waits), and the verdict skips hidden records.
+A PR needs a second check when it adds or changes a record in `content/orgs/`, `resources/`, `calendar/`, `secondhand/`, `boards/` or `places/` that is top tier: a topic of `health`, `money`, `housing`, `family`, `taxes` or `voting`, any `calendar/` entry, or a record the risk rubric scores 6 or more. The tools find the first two kinds on their own (`isTopTier()` in `site/src/lib/content.mjs`). They also check every record the High stakes label job counts: a topic or interest of `housing`, `money` or `food`, or a record that names a crisis line (`needsCheck()` in `site/src/lib/second-check.mjs`, #2566). So a PR that gets the `high-stakes` label always gets a packet, and a takedown cannot carry a reworded food card. A record the rubric raises has no field that marks it yet, so its author names its file to `claims` by hand. Hiding a record does not need one (taking a wrong item down never waits), and the verdict skips hidden records.
 
 ## The steps
 

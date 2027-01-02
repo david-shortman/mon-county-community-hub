@@ -154,3 +154,21 @@ test('isTakedown: hidden: false is not hidden, and abbreviations do not split se
   assert.equal(isTakedown({ ...before, what_to_do: 'Open Mon. to Wed. Call first.' }, { ...before, what_to_do: 'Call first.' }), false, 'a weekday at a sentence end joins the next sentence, so the check stays strict');
   assert.equal(takedownFile('content/resources/x.yaml', null, { ...before, topics: ['health'], hidden: false }, { ...before, topics: ['health'], hidden: false, what_to_do: 'New text.' }), 'content/resources/x.yaml: adds or rewords something', 'hidden: false records are on the site');
 });
+
+import { needsCheck } from '../src/lib/second-check.mjs';
+
+test('needsCheck covers every record the High stakes label job counts (#2566)', () => {
+  const food = { _file: 'resources/pantry.yaml', title: 'Pantry', topics: ['food'], who_it_is_for: 'Anyone.' };
+  assert.equal(needsCheck(food), true, 'a food record gets a check, as the label job marks it high-stakes');
+  assert.equal(needsCheck({ _file: 'places/hall.yaml', name: 'Free lunch', interests: ['food'] }), true, 'a place with the food interest counts too');
+  assert.equal(needsCheck({ _file: 'resources/line.yaml', title: 'Line', topics: ['arts'], what_to_do: 'Call 988 any time.' }), true, 'a record that names a crisis line counts');
+  assert.equal(needsCheck({ _file: 'resources/h.yaml', title: 'Clinic', topics: ['health'] }), true, 'top-tier topics still count');
+  assert.equal(needsCheck({ _file: 'resources/club.yaml', title: 'Book club', topics: ['arts'], what_to_do: 'Come on Tuesdays.' }), false, 'a book club needs no check');
+  assert.equal(needsCheck(null), false);
+});
+
+test('takedownFile does not skip a reworded food record (#2566)', () => {
+  const before = { title: 'Pantry', topics: ['food'], who_it_is_for: 'Everyone. One order a month.' };
+  assert.equal(takedownFile('content/resources/pantry.yaml', null, before, { ...before, who_it_is_for: 'Anyone at all. One order a month.' }), 'content/resources/pantry.yaml: adds or rewords something');
+  assert.equal(takedownFile('content/resources/pantry.yaml', null, before, { ...before, who_it_is_for: 'One order a month.' }), 'ok', 'dropping a whole sentence is still a takedown');
+});
